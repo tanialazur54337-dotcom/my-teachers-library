@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="uk">
 <head>
@@ -20,21 +19,47 @@ a,button{display:inline-block;padding:12px 18px;border:0;border-radius:9px;text-
 <h1>📚 Моя бібліотека тренажерів</h1>
 <p>Інтерактивні вебзастосунки для навчання</p>
 </header>
-<main>
-<h2>📖 Українська література</h2>
-<div class="card">
-<h3>Тарас Шевченко — 6 клас</h3>
-<p>Навчальний вебзастосунок</p>
-<a class="open" href="Шевченко%206%20клас.html" target="_blank">Відкрити</a>
-<button class="copy" onclick="navigator.clipboard.writeText(new URL('Шевченко%206%20клас.html',location.href).href).then(()=>alert('Посилання скопійовано!'))">Копіювати посилання</button>
-</div>
-<h2>🔤 Українська мова</h2>
-<div class="card">
-<h3>Звуки і букви</h3>
-<p>Навчальний вебзастосунок</p>
-<a class="open" href="звуки_букви.html" target="_blank">Відкрити</a>
-<button class="copy" onclick="navigator.clipboard.writeText(new URL('звуки_букви.html',location.href).href).then(()=>alert('Посилання скопійовано!'))">Копіювати посилання</button>
-</div>
-</main>
+<main id="library">Завантаження тренажерів...</main>
+<script>
+async function loadFiles(){
+ const library=document.getElementById('library');
+ try{
+ const response=await fetch('https://api.github.com/repos/tanialazur54337-dotcom/my-teachers-library/contents?ref=main');
+ if(!response.ok) throw new Error();
+ const files=await response.json();
+ library.textContent='';
+ files.filter(f=>f.type==='file' && /\.html$/i.test(f.name) && f.name.toLowerCase()!=='index.html').forEach(file=>{
+ const card=document.createElement('div');
+ card.className='card';
+ const title=document.createElement('h3');
+ title.textContent=file.name.replace(/\.html$/i,'').replace(/_/g,' ');
+ const url=new URL(encodeURIComponent(file.name),location.href).href;
+ const link=document.createElement('a');
+ link.className='open';
+ link.href=url;
+ link.target='_blank';
+ link.rel='noopener';
+ link.textContent='Відкрити';
+ const button=document.createElement('button');
+ button.className='copy';
+ button.textContent='Копіювати посилання';
+ button.onclick=async()=>{
+ try{
+ await navigator.clipboard.writeText(url);
+ alert('Посилання скопійовано!');
+ }catch{
+ prompt('Скопіюйте посилання:',url);
+ }
+ };
+ card.append(title,link,button);
+ library.append(card);
+ });
+ if(!library.children.length) library.textContent='Тренажерів поки немає.';
+ }catch{
+ library.textContent='Не вдалося завантажити бібліотеку. Спробуйте оновити сторінку пізніше.';
+ }
+}
+loadFiles();
+</script>
 </body>
 </html>

@@ -1,0 +1,40 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Моя бібліотека тренажерів</title>
+<style>
+body{font-family:Arial,sans-serif;background:#eef2ff;color:#26324b;margin:0}
+header{text-align:center;padding:30px 15px}
+main{max-width:850px;margin:auto;padding:15px}
+.card{background:white;padding:20px;margin:15px 0;border-radius:15px;box-shadow:0 4px 15px #0001}
+a,button{display:inline-block;padding:12px 18px;border:0;border-radius:9px;text-decoration:none;cursor:pointer;font-size:15px;margin:5px}
+.open{background:#3568e8;color:white}
+.copy{background:#e8efff;color:#2854b5}
+</style>
+</head>
+<body>
+<header>
+<h1>📚 Моя бібліотека тренажерів</h1>
+<p>Інтерактивні вебзастосунки для навчання</p>
+</header>
+<main>
+<h2>📖 Українська література</h2>
+<div class="card">
+<h3>Тарас Шевченко — 6 клас</h3>
+<p>Навчальний вебзастосунок</p>
+<a class="open" href="Шевченко%206%20клас.html" target="_blank">Відкрити</a>
+<button class="copy" onclick="navigator.clipboard.writeText(new URL('Шевченко%206%20клас.html',location.href).href).then(()=>alert('Посилання скопійовано!'))">Копіювати посилання</button>
+</div>
+<h2>🔤 Українська мова</h2>
+<div class="card">
+<h3>Звуки і букви</h3>
+<p>Навчальний вебзастосунок</p>
+<a class="open" href="звуки_букви.html" target="_blank">Відкрити</a>
+<button class="copy" onclick="navigator.clipboard.writeText(new URL('звуки_букви.html',location.href).href).then(()=>alert('Посилання скопійовано!'))">Копіювати посилання</button>
+</div>
+</main>
+</body>
+</html>

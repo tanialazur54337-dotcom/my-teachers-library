@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Іменник — досліджуємо слово</title>
+<style>
+:root{--ink:#20304a;--muted:#64748b;--blue:#4778f5;--purple:#8b5cf6;--pink:#f472b6;--yellow:#facc15;--green:#16a34a;--bg:#f5f8ff;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:linear-gradient(135deg,#f4f8ff,#fff7fb 60%,#fffbea);font-size:17px}
+header{padding:34px 20px 26px;text-align:center;background:linear-gradient(120deg,#dceaff,#f2e6ff,#ffe6f2);border-bottom:4px solid #fff}
+header .eyebrow{display:inline-block;padding:7px 14px;border-radius:30px;background:#fff;color:#5b54bf;font-weight:800;font-size:14px;letter-spacing:.04em}
+h1{font-size:clamp(30px,5vw,52px);line-height:1.1;margin:16px 0 10px;color:#263b69}
+header p{margin:0 auto;max-width:720px;color:#53617c;font-size:19px}
+.wrap{max-width:1050px;margin:auto;padding:24px 16px 50px}
+nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:0 0 22px}
+nav button{border:0;background:#fff;color:#4a5d83;padding:12px 17px;border-radius:14px;font-weight:750;cursor:pointer;box-shadow:0 4px 14px #243b6b12}
+nav button.active,nav button:hover{background:#4778f5;color:white}
+section{display:none;animation:fade .2s ease}
+section.active{display:block}
+@keyframes fade{from{opacity:.5;transform:translateY(5px)}to{opacity:1;transform:none}}
+.panel{background:var(--card);border:2px solid #e8edff;border-radius:24px;padding:clamp(18px,3vw,30px);box-shadow:0 12px 35px #344a7a0c;margin-bottom:18px}
+.panel h2{margin:0 0 12px;font-size:clamp(23px,3vw,31px);color:#344d87}
+.panel h3{margin:0 0 8px;font-size:20px}
+.lead{color:var(--muted);line-height:1.65}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:18px}
+.tile{padding:18px;border-radius:18px;background:#f1f6ff;border:1px solid #e0eaff}
+.tile:nth-child(2){background:#fff1f7;border-color:#ffe0ee}.tile:nth-child(3){background:#f4efff;border-color:#e7dcff}.tile:nth-child(4){background:#fff9df;border-color:#f7ebad}
+.tile .emoji{font-size:28px}
+.tag{display:inline-block;border-radius:10px;padding:5px 10px;background:#e8edff;color:#385cc0;font-weight:800;font-size:14px;margin:3px}
+.example{background:#f8faff;border-left:5px solid #8b5cf6;border-radius:12px;padding:14px 16px;margin-top:12px;line-height:1.6}
+.example strong{color:#6546c6}
+.task{border:2px solid #e6ebfb;border-radius:20px;padding:20px;margin:16px 0;background:white}
+.task-top{display:flex;justify-content:space-between;gap:10px;align-items:center;color:#71809b;font-weight:800;font-size:14px}
+.question{font-size:21px;font-weight:800;line-height:1.4;margin:14px 0}
+.options{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.option{padding:13px 15px;border:2px solid #e3e9f7;border-radius:13px;background:#fbfcff;text-align:left;font:inherit;font-weight:650;color:var(--ink);cursor:pointer}
+.option:hover{border-color:#8ba8ff;background:#f2f6ff}
+.option.selected{border-color:#4778f5;background:#eaf0ff}
+.option.correct{border-color:#22a45a;background:#e9f9ef}
+.option.wrong{border-color:#ef6b77;background:#fff0f1}
+.feedback{margin-top:12px;padding:12px 14px;border-radius:12px;display:none;line-height:1.5}
+.feedback.show{display:block}.feedback.good{background:#eaf9ef;color:#176b3b}.feedback.bad{background:#fff0f1;color:#9d2e3a}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.primary,.secondary{border:0;border-radius:14px;padding:13px 20px;font:inherit;font-weight:800;cursor:pointer}
+.primary{background:#4778f5;color:white;box-shadow:0 5px 14px #4778f533}
+.primary:hover{background:#315fe0}.secondary{background:#edf1ff;color:#3e58a5}
+.result{display:none;text-align:center;padding:25px;background:linear-gradient(135deg,#e6f8ed,#e9efff);border-radius:20px;margin-top:20px}
+.result.show{display:block}.score{font-size:44px;font-weight:900;color:#2e5dc6}
+.small{font-size:14px;color:var(--muted)}
+footer{text-align:center;color:#7b88a2;padding:15px;font-size:14px}
+@media(max-width:600px){body{font-size:16px}.question{font-size:19px}.task{padding:15px}nav button{flex:1 1 40%}}
+</style>
+</head>
+<body>
+<header>
+  <span class="eyebrow">МОВНА ЛАБОРАТОРІЯ · 6 КЛАС</span>
+  <h1>Іменник: досліджуємо слово</h1>
+  <p>Відкриймо, що називає іменник, які має ознаки та яку роль виконує в реченні!</p>
+</header>
+<div class="wrap">
+<nav aria-label="Розділи навчальної сторінки">
+  <button class="active" data-tab="learn">📘 Повторюємо</button>
+  <button data-tab="morph">🔎 Ознаки</button>
+  <button data-tab="syntax">🧩 У реченні</button>
+  <button data-tab="quiz">🎯 Перевір себе</button>
+</nav>
+
+<section id="learn" class="active">
+  <div class="panel">
+    <h2>Що таке іменник?</h2>
+    <p class="lead"><b>Іменник</b> — самостійна частина мови, що називає предмет у широкому значенні: істоту, річ, явище, почуття, стан або поняття. Відповідає на питання <b>хто?</b> або <b>що?</b></p>
+    <div class="tiles">
+      <div class="tile"><div class="emoji">🧑‍🤝‍🧑</div><h3>Істоти</h3><span class="tag">хто?</span><p>учень, кіт, лікар</p></div>
+      <div class="tile"><div class="emoji">🎒</div><h3>Предмети</h3><span class="tag">що?</span><p>зошит, телефон, місто</p></div>
+      <div class="tile"><div class="emoji">🌦️</div><h3>Явища</h3><span class="tag">що?</span><p>дощ, грім, веселка</p></div>
+      <div class="tile"><div class="emoji">💛</div><h3>Почуття й поняття</h3><span class="tag">що?</span><p>радість, дружба, сміливість</p></div>
+    </div>
+    <div class="example"><strong>Лексичне значення</strong> — це те, що слово означає. Наприклад, слово <b>«дружба»</b> називає близькі, доброзичливі стосунки між людьми.</div>
+  </div>
+</section>
+
+<section id="morph">
+  <div class="panel">
+    <h2>Морфологічні ознаки іменника</h2>
+    <p class="lead">Морфологічні ознаки допомагають описати іменник: який він, у якій формі вжитий.</p>
+    <div class="tiles">
+      <div class="tile"><div class="emoji">🏷️</div><h3>Власні й загальні</h3><p><b>Олена, Дніпро</b> — власні назви.<br><b>дівчина, річка</b> — загальні.</p></div>
+      <div class="tile"><div class="emoji">🐾</div><h3>Істоти й неістоти</h3><p><b>хто?</b> кіт, дитина.<br><b>що?</b> парта, вітер.</p></div>
+      <div class="tile"><div class="emoji">⚖️</div><h3>Рід</h3><p>Чоловічий: день.<br>Жіночий: ніч.<br>Середній: море.</p></div>
+      <div class="tile"><div class="emoji">🔢</div><h3>Число</h3><p>Однина: книжка.<br>Множина: книжки.</p></div>
+      <div class="tile"><div class="emoji">🔄</div><h3>Відмінок</h3><p>Н. хто? учень<br>Р. кого? учня<br>Д. кому? учневі</p></div>
+    </div>
+    <div class="example"><strong>Пам’ятай:</strong> рід іменників в українській мові визначаємо в однині. Іменники, що вживаються тільки в множині (наприклад, ножиці), роду не мають.</div>
+  </div>
+</section>
+
+<section id="syntax">
+  <div class="panel">
+    <h2>Яку роль іменник виконує в реченні?</h2>
+    <p class="lead">Синтаксична роль залежить від того, як слово пов’язане з іншими словами в реченні.</p>
+    <div class="tiles">
+      <div class="tile"><h3>Підмет</h3><p><b>Учні</b> читають книжку.</p><span class="tag">хто? що?</span></div>
+      <div class="tile"><h3>Додаток</h3><p>Учні читають <b>книжку</b>.</p><span class="tag">кого? що?</span></div>
+      <div class="tile"><h3>Іменна частина присудка</h3><p>Моя сестра — <b>лікарка</b>.</p><span class="tag">хто вона?</span></div>
+      <div class="tile"><h3>Обставина</h3><p>Ми зустрілися <b>влітку</b>.</p><span class="tag">коли?</span><p class="small">Іменник у непрямому відмінку може бути обставиною.</p></div>
+    </div>
+    <div class="example"><strong>Досліди:</strong> У реченні «Діти гралися у дворі» слово <b>діти</b> — підмет, а <b>у дворі</b> — обставина місця (іменник із прийменником).</div>
+  </div>
+</section>
+
+<section id="quiz">
+  <div class="panel">
+    <h2>🎯 Перевір себе</h2>
+    <p class="lead">Обери одну відповідь у кожному завданні. Після натискання кнопки перевірки побачиш результат і пояснення.</p>
+    <div id="quizArea"></div>
+    <div class="actions">
+      <button class="primary" id="checkBtn">Перевірити відповіді</button>
+      <button class="secondary" id="resetBtn">Пройти ще раз</button>
+    </div>
+    <div class="result" id="result" aria-live="polite"></div>
+  </div>
+</section>
+<footer>Навчальний інтерактив · Українська мова</footer>
+</div>
+<script>
+const questions=[
+{q:"На яке питання відповідає іменник «веселка»?",o:["Хто?","Що?","Який?","Що робить?"],a:1,e:"«Веселка» називає явище природи й відповідає на питання що?"},
+{q:"У якому рядку всі слова — іменники?",o:["гарний, веселий, синій","читати, писати, думати","місто, мрія, учитель","швидко, вчора, тут"],a:2,e:"Місто, мрія, учитель називають предмети або поняття й відповідають на хто? що?"},
+{q:"Яке слово є власною назвою?",o:["річка","місто","Дніпро","учень"],a:2,e:"Дніпро — власна назва, її пишемо з великої літери."},
+{q:"Визнач рід іменника «море».",o:["Чоловічий","Жіночий","Середній","Роду не має"],a:2,e:"Море — іменник середнього роду: воно моє."},
+{q:"У якому словосполученні іменник ужито в множині?",o:["новий зошит","цікава книжка","високі дерева","тепле сонце"],a:2,e:"Дерева — форма множини іменника дерево."},
+{q:"Який відмінок має слово «друга» в реченні «Я зустрів друга»?",o:["Називний","Родовий","Знахідний","Орудний"],a:2,e:"Зустрів кого? — друга. У цьому реченні це знахідний відмінок."},
+{q:"Яку синтаксичну роль виконує виділений іменник? «Мандрівники побачили **замок**».",o:["Підмет","Додаток","Обставина","Присудок"],a:1,e:"Побачили що? — замок. Це додаток."},
+{q:"Яку роль виконує іменник «сад»? «Навесні **сад** розквітнув».",o:["Підмет","Додаток","Обставина","Іменна частина присудка"],a:0,e:"Що розквітнуло? — сад. Це підмет."}
+];
+const area=document.getElementById('quizArea');
+let chosen=Array(questions.length).fill(null), checked=false;
+function render(){
+ area.innerHTML='';
+ questions.forEach((q,i)=>{
+  const card=document.createElement('div');card.className='task';card.id='task'+i;
+  card.innerHTML=`<div class="task-top"><span>ЗАВДАННЯ ${i+1} / ${questions.length}</span><span class="tag">1 бал</span></div><div class="question">${q.q}</div><div class="options"></div><div class="feedback" id="fb${i}"></div>`;
+  const opts=card.querySelector('.options');
+  q.o.forEach((opt,j)=>{
+   const b=document.createElement('button');b.className='option';b.textContent=String.fromCharCode(65+j)+'. '+opt;
+   b.addEventListener('click',()=>{if(checked)return;chosen[i]=j;card.querySelectorAll('.option').forEach(x=>x.classList.remove('selected'));b.classList.add('selected')});
+   opts.appendChild(b);
+  });
+  area.appendChild(card);
+ });
+ document.getElementById('result').className='result';document.getElementById('result').innerHTML='';
+ document.getElementById('checkBtn').disabled=false;document.getElementById('checkBtn').style.opacity=1;checked=false;
+}
+document.getElementById('checkBtn').addEventListener('click',()=>{
+ if(checked)return;
+ const missing=chosen.filter(x=>x===null).length;
+ if(missing){alert('Ще залишилося завдань без відповіді: '+missing+'. Обери відповідь у кожному завданні.');return}
+ checked=true;let score=0;
+ questions.forEach((q,i)=>{
+  const card=document.getElementById('task'+i), buttons=card.querySelectorAll('.option'),fb=document.getElementById('fb'+i);
+  buttons[q.a].classList.add('correct');
+  if(chosen[i]===q.a){score++;fb.className='feedback show good';fb.textContent='Правильно! '+q.e}
+  else{buttons[chosen[i]].classList.add('wrong');fb.className='feedback show bad';fb.textContent='Спробуй запам’ятати: '+q.e}
+ });
+ const pct=Math.round(score/questions.length*100),res=document.getElementById('result');
+ let msg=score>=7?'Чудово! Ти добре орієнтуєшся в темі.':score>=4?'Гарна робота! Переглянь пояснення до помилок.':'Повернися до навчальних блоків і спробуй ще раз.';
+ res.className='result show';res.innerHTML=`<div class="score">${score} / ${questions.length}</div><h3>${pct}% правильних відповідей</h3><p>${msg}</p>`;
+ document.getElementById('checkBtn').disabled=true;document.getElementById('checkBtn').style.opacity=.5;
+});
+document.getElementById('resetBtn').addEventListener('click',()=>{chosen=Array(questions.length).fill(null);render();window.scrollTo({top:document.getElementById('quiz').offsetTop,behavior:'smooth'})});
+document.querySelectorAll('nav button').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
+ document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));document.getElementById(btn.dataset.tab).classList.add('active');
+ window.scrollTo({top:document.querySelector('nav').offsetTop-10,behavior:'smooth'});
+}));
+render();
+</script>
+</body>
+</html>

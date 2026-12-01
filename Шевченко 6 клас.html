@@ -1,0 +1,303 @@
+
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Літературна мандрівка — 6 клас</title>
+<style>
+* {box-sizing:border-box}
+body {
+  margin:0;
+  padding:20px;
+  font-family:Arial,sans-serif;
+  background:#eef3f8;
+  color:#25344a;
+}
+.container {
+  max-width:850px;
+  margin:auto;
+  background:white;
+  padding:28px;
+  border-radius:20px;
+  box-shadow:0 5px 25px #233b5520;
+}
+header {
+  text-align:center;
+  padding:25px;
+  background:linear-gradient(135deg,#244d70,#5385a8);
+  color:white;
+  border-radius:16px;
+  margin-bottom:25px;
+}
+header h1 {font-size:27px;margin:0 0 10px}
+header p {margin:5px}
+h2 {
+  color:#28577c;
+  border-bottom:2px solid #dce8f0;
+  padding-bottom:8px;
+}
+.section {
+  background:#f7fafc;
+  padding:18px;
+  border-radius:14px;
+  margin:20px 0;
+}
+.question {
+  padding:12px 0;
+  border-bottom:1px solid #e3eaf0;
+}
+.question:last-child {border:0}
+label {display:block;margin:9px 0;cursor:pointer}
+input[type="text"],textarea {
+  width:100%;
+  padding:11px;
+  border:1px solid #cbd7e1;
+  border-radius:9px;
+  font-size:15px;
+  margin-top:7px;
+}
+textarea {min-height:85px;resize:vertical}
+select {
+  padding:9px;
+  border-radius:8px;
+  border:1px solid #cbd7e1;
+  margin:5px;
+}
+button {
+  border:0;
+  padding:13px 20px;
+  border-radius:10px;
+  font-size:15px;
+  font-weight:bold;
+  cursor:pointer;
+  margin:7px 4px;
+}
+.check {background:#28577c;color:white}
+.copy {background:#e5a94d;color:#25344a}
+.reset {background:#e5eaf0;color:#25344a}
+.result {
+  display:none;
+  background:#e7f3eb;
+  padding:18px;
+  border-radius:12px;
+  margin-top:20px;
+  font-weight:bold;
+}
+.correct {color:#16804a}
+.wrong {color:#c13e3e}
+footer {
+  text-align:center;
+  color:#718096;
+  margin-top:25px;
+  font-size:13px;
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <h1>📚 ЛІТЕРАТУРНА МАНДРІВКА</h1>
+  <p>Українська література • 6 клас</p>
+  <p>Тарас Шевченко «Думка» та «Іван Підкова»</p>
+</header>
+
+<p><b>Прізвище та ім'я:</b>
+<input type="text" id="name" placeholder="Введи своє ім'я та прізвище"></p>
+
+<div class="section">
+<h2>🌊 Завдання 1. Уважний читач</h2>
+<p>Обери правильну відповідь.</p>
+
+<div class="question">
+<b>1. Які рядки є початком вірша «Думка»?</b>
+<label><input type="radio" name="q1" value="a"> А. Зацвіла в долині червона калина</label>
+<label><input type="radio" name="q1" value="b"> Б. Тече вода в синє море, та не витікає</label>
+<label><input type="radio" name="q1" value="c"> В. Реве та стогне Дніпр широкий</label>
+</div>
+
+<div class="question">
+<b>2. Кого шукає козак у творі «Думка»?</b>
+<label><input type="radio" name="q2" value="a"> А. Друзів</label>
+<label><input type="radio" name="q2" value="b"> Б. Скарби</label>
+<label><input type="radio" name="q2" value="c"> В. Долю</label>
+</div>
+
+<div class="question">
+<b>3. Який настрій переважає у творі «Думка»?</b>
+<label><input type="radio" name="q3" value="a"> А. Сумний, задумливий</label>
+<label><input type="radio" name="q3" value="b"> Б. Веселий, жартівливий</label>
+<label><input type="radio" name="q3" value="c"> В. Урочистий, святковий</label>
+</div>
+
+<div class="question">
+<b>4. Хто є головним героєм поеми «Іван Підкова»?</b>
+<label><input type="radio" name="q4" value="a"> А. Мандрівник</label>
+<label><input type="radio" name="q4" value="b"> Б. Козацький отаман</label>
+<label><input type="radio" name="q4" value="c"> В. Селянин</label>
+</div>
+
+<div class="question">
+<b>5. Куди вирушають козаки в поемі «Іван Підкова»?</b>
+<label><input type="radio" name="q5" value="a"> А. Через Чорне море</label>
+<label><input type="radio" name="q5" value="b"> Б. До Карпат</label>
+<label><input type="radio" name="q5" value="c"> В. До Києва</label>
+</div>
+</div>
+
+<div class="section">
+<h2>⚓ Завдання 2. Знайди відповідність</h2>
+<p>Поєднай художній образ із твором, у якому він зустрічається.</p>
+
+<div class="question">
+<b>1. Козак, який шукає свою долю</b><br>
+<select id="m1">
+<option value="">Обери твір</option>
+<option value="d">«Думка»</option>
+<option value="p">«Іван Підкова»</option>
+</select>
+</div>
+
+<div class="question">
+<b>2. Козацький отаман, який веде військо</b><br>
+<select id="m2">
+<option value="">Обери твір</option>
+<option value="d">«Думка»</option>
+<option value="p">«Іван Підкова»</option>
+</select>
+</div>
+
+<div class="question">
+<b>3. Море як простір небезпечної подорожі</b><br>
+<select id="m3">
+<option value="">Обери твір</option>
+<option value="d">«Думка»</option>
+<option value="p">«Іван Підкова»</option>
+</select>
+</div>
+</div>
+
+<div class="section">
+<h2>🖋 Завдання 3. Відчуй поезію</h2>
+<p>Дай короткі відповіді власними словами.</p>
+
+<div class="question">
+<b>1. Чому козак із твору «Думка» сумує?</b>
+<textarea id="a1" placeholder="Напиши свою відповідь..."></textarea>
+</div>
+
+<div class="question">
+<b>2. Яким постає Іван Підкова? Назви дві його риси характеру.</b>
+<textarea id="a2" placeholder="Напиши свою відповідь..."></textarea>
+</div>
+
+<div class="question">
+<b>3. Яку роль відіграє образ моря в обох творах?</b>
+<textarea id="a3" placeholder="Напиши свою відповідь..."></textarea>
+</div>
+</div>
+
+<div class="section">
+<h2>🧭 Завдання 4. Порівняй твори</h2>
+<p>Обери правильне твердження.</p>
+
+<div class="question">
+<b>Що об'єднує обидва твори Тараса Шевченка?</b>
+<label><input type="radio" name="q6" value="a"> А. У них зображено тільки побут селян</label>
+<label><input type="radio" name="q6" value="b"> Б. У них є козацька тематика та образ моря</label>
+<label><input type="radio" name="q6" value="c"> В. Обидва твори є гумористичними</label>
+</div>
+
+<div class="question">
+<b>Чим відрізняються настрої творів?</b>
+<label><input type="radio" name="q7" value="a"> А. «Думка» — лірично-сумна, «Іван Підкова» — героїчна</label>
+<label><input type="radio" name="q7" value="b"> Б. Обидва твори веселі</label>
+<label><input type="radio" name="q7" value="c"> В. Обидва твори страшні й фантастичні</label>
+</div>
+</div>
+
+<div class="section">
+<h2>✨ Завдання 5. Творча хвилинка</h2>
+<p><b>Уяви, що ти можеш звернутися до одного з героїв творів. Що б ти запитав або порадив йому?</b></p>
+<textarea id="creative" placeholder="Напиши 3–5 речень..."></textarea>
+</div>
+
+<div style="text-align:center">
+<button class="check" onclick="checkAnswers()">Перевірити відповіді</button>
+<button class="copy" onclick="copyAnswers()">📋 Скопіювати відповіді вчителю</button>
+<button class="reset" onclick="resetAll()">Очистити</button>
+</div>
+
+<div class="result" id="result"></div>
+
+<footer>
+  Читай, думай, відкривай світ української літератури! 💙💛
+</footer>
+</div>
+
+<script>
+const correct = {
+ q1:"b", q2:"c", q3:"a", q4:"b", q5:"a",
+ q6:"b", q7:"a",
+ m1:"d", m2:"p", m3:"p"
+};
+
+function checkAnswers() {
+ let score=0;
+ let total=10;
+
+ for(let q in correct) {
+   let el=document.querySelector(
+     q.startsWith("m") ? "#"+q : 'input[name="'+q+'"]:checked'
+   );
+   if(el && el.value===correct[q]) score++;
+ }
+
+ let result=document.getElementById("result");
+ result.style.display="block";
+ result.innerHTML=
+ "Твій результат: "+score+" із "+total+" балів за тестові завдання!"+
+ "<br><span style='font-weight:normal'>Творчі відповіді перевіряє вчитель.</span>";
+ result.scrollIntoView({behavior:"smooth"});
+}
+
+function copyAnswers() {
+ let name=document.getElementById("name").value || "Не вказано";
+ let text="РОБОЧИЙ АРКУШ — УКРАЇНСЬКА ЛІТЕРАТУРА, 6 КЛАС\n";
+ text+="Учень/учениця: "+name+"\n\n";
+
+ for(let i=1;i<=7;i++) {
+   let el=document.querySelector('input[name="q'+i+'"]:checked');
+   text+="Тест "+i+": "+(el?el.parentElement.innerText.trim():"Не відповів/ла")+"\n";
+ }
+
+ for(let i=1;i<=3;i++) {
+   let el=document.getElementById("m"+i);
+   text+="Відповідність "+i+": "+(el.value?el.options[el.selectedIndex].text:"Не виконано")+"\n";
+ }
+
+ ["a1","a2","a3","creative"].forEach((id,i)=>{
+   let titles=["Чому козак сумує?","Риси Івана Підкови","Образ моря","Творче завдання"];
+   text+="\n"+titles[i]+":\n"+(document.getElementById(id).value || "Не виконано")+"\n";
+ });
+
+ navigator.clipboard.writeText(text).then(()=>{
+   alert("Відповіді скопійовано! Можна вставити їх у повідомлення вчителю.");
+ }).catch(()=>{
+   alert("Не вдалося скопіювати автоматично. Перевір дозволи браузера.");
+ });
+}
+
+function resetAll() {
+ if(confirm("Очистити всі відповіді?")) {
+   document.querySelectorAll("input[type=text],textarea").forEach(e=>e.value="");
+   document.querySelectorAll("input[type=radio]").forEach(e=>e.checked=false);
+   document.querySelectorAll("select").forEach(e=>e.selectedIndex=0);
+   document.getElementById("result").style.display="none";
+ }
+}
+</script>
+</body>
+</html>

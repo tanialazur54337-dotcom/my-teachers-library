@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Олімпіадний посібник 8 клас</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: study guide for a pupil and a teacher, calm but lively
+   IDEA a school workbook (зошит) with ink-blue margins and kalyna-red marks, like a teacher's corrections
+   PICTURE the 100-point bar of the olympiad: eight blocks to scale, each a door to its chapter
+   COLOUR white paper, school-ink blue, kalyna red for errors and answers, soft leaf-green for "correct"
+   TYPE Unbounded for headings, Manrope for text
+   LAYOUT title + 100-point bar across the top; then chapters: theory | exceptions side by side, task breakdown, practice cards; phone stacks */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e1426);
+--paper:light-dark(#f4f6fb,#151d36);
+--ink:light-dark(#141b33,#e8ecf7);
+--soft:light-dark(#4a5470,#a9b3cf);
+--blue:light-dark(#1f45b5,#86a6ff);
+--blueBg:light-dark(#e7edfc,#1c2a55);
+--red:light-dark(#c3141d,#ff7a7f);
+--redBg:light-dark(#fdecec,#3a1820);
+--green:light-dark(#18794e,#6fd3a2);
+--greenBg:light-dark(#e6f5ee,#123327);
+--line:light-dark(#d9deea,#2a3558);
+--yellow:light-dark(#f3b400,#f3c544)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,Manrope,sans-serif;line-height:1.1;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,5vw,50px)}
+h2{font-size:clamp(24px,3.4vw,36px)}
+h3{font-size:19px;margin:28px 0 10px}
+p{margin:0 0 12px}
+ul,ol{margin:0 0 12px;padding-left:22px}
+li{margin:3px 0}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.top{background:var(--blue);color:#fff}
+:root[data-theme=dark] .top{background:#18306f}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .top{background:#18306f}}
+.top p{max-width:720px;font-size:18px;opacity:.95}
+.top h1{margin:0 0 16px;color:#fff}
+.bar{display:flex;height:120px;border-radius:14px;overflow:hidden;margin:26px 0 10px;background:#fff2}
+.bar a{display:flex;flex-direction:column;justify-content:space-between;padding:10px;color:#fff;text-decoration:none;border-right:2px solid #ffffff55;transition:filter .2s}
+.bar a:hover,.bar a:focus-visible{filter:brightness(1.15);outline:none}
+.bar b{font:700 clamp(18px,2.6vw,30px) Unbounded,sans-serif}
+.bar span{font-size:13px;line-height:1.2}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:6px 22px;margin-top:14px;font-size:15px}
+.legend a{color:#fff;text-decoration:none;display:flex;gap:10px;align-items:baseline}
+.legend a:hover{text-decoration:underline}
+.legend i{width:12px;height:12px;border-radius:3px;flex:none;display:inline-block}
+.legend em{font-style:normal;margin-left:auto;white-space:nowrap;opacity:.85}
+.howto{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin-top:22px}
+.howto div{background:#ffffff1a;border-radius:10px;padding:12px 14px;font-size:15px}
+.howto strong{display:block;margin-bottom:2px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:4px;padding:8px max(5vw,16px);overflow-x:auto;scrollbar-width:thin}
+nav a{flex:none;padding:8px 12px;border-radius:8px;color:var(--ink);text-decoration:none;font-weight:700;font-size:14px;white-space:nowrap}
+nav a:hover{background:var(--paper)}
+nav a.done::after{content:" ✓";color:var(--green)}
+#prog{flex:none;margin-left:auto;padding:8px 12px;font-size:14px;color:var(--soft);white-space:nowrap}
+section.ch{border-top:1px solid var(--line)}
+section.ch:nth-of-type(even){background:var(--paper)}
+.chhead{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between;margin-bottom:20px}
+.pts{font:700 15px Manrope;color:var(--blue);margin-bottom:8px}
+.done-box{display:flex;gap:10px;align-items:center;font-weight:700;cursor:pointer;min-height:44px}
+.done-box input{width:22px;height:22px;accent-color:var(--green)}
+.task{border-left:5px solid var(--blue);background:var(--blueBg);padding:14px 18px;border-radius:0 10px 10px 0;margin:16px 0}
+.task .lbl,.exc .lbl,.ans .lbl{font-weight:800;font-size:14px;color:var(--blue);display:block;margin-bottom:4px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px 32px;align-items:start}
+@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.exc{background:var(--redBg);border-radius:10px;padding:14px 18px}
+.exc .lbl{color:var(--red)}
+.ans{background:var(--greenBg);border-radius:10px;padding:14px 18px;margin:12px 0}
+.ans .lbl{color:var(--green)}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+section.ch:nth-of-type(odd) .card{background:var(--paper)}
+.tw{overflow-x:auto;margin:8px 0 14px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--soft)}
+.no{color:var(--red);text-decoration:line-through;text-decoration-thickness:1.5px}
+.yes{color:var(--green);font-weight:700}
+mark{background:color-mix(in srgb,var(--yellow) 35%,transparent);color:inherit;padding:0 2px;border-radius:3px}
+.prac{margin-top:26px}
+.prac h3{display:flex;gap:10px;align-items:center}
+.prac h3::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--red);flex:none}
+.qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:12px}
+details{border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 14px;margin:0}
+section.ch:nth-of-type(odd) details{background:var(--paper)}
+details>summary{cursor:pointer;padding:12px 0;font-weight:600;list-style:none;display:flex;gap:10px;min-height:44px;align-items:flex-start}
+details>summary::-webkit-details-marker{display:none}
+details>summary::after{content:"Відповідь";margin-left:auto;flex:none;font-size:13px;font-weight:800;color:var(--blue);background:var(--blueBg);border-radius:6px;padding:3px 8px}
+details[open]>summary::after{content:"Сховати"}
+details>div{padding:0 0 14px;border-top:1px dashed var(--line);padding-top:10px;color:var(--ink)}
+.mcq{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--bg);margin-bottom:12px}
+section.ch:nth-of-type(odd) .mcq{background:var(--paper)}
+.mcq p{font-weight:700}
+.opts{display:grid;gap:6px}
+.opts button{font:inherit;font-size:15.5px;text-align:left;padding:10px 12px;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.opts button:hover{border-color:var(--blue)}
+.opts button:focus-visible{outline:3px solid var(--blue);outline-offset:1px}
+.opts button.ok{background:var(--greenBg);border-color:var(--green)}
+.opts button.bad{background:var(--redBg);border-color:var(--red)}
+.why{display:none;margin-top:10px;font-size:15.5px}
+.mcq.shown .why{display:block}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.chips span{background:var(--blueBg);border-radius:20px;padding:3px 11px;font-size:14.5px}
+.scheme{font-family:ui-monospace,Consolas,monospace;font-size:15px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;overflow-x:auto;white-space:nowrap}
+.parse{line-height:2.6;font-size:18px}
+.parse .w{position:relative;display:inline-block;padding-bottom:2px;margin-right:4px}
+.parse .w sup{position:absolute;top:-1.15em;left:0;font-size:11.5px;color:var(--soft);white-space:nowrap;line-height:1}
+.u1{border-bottom:2px solid var(--ink)}
+.u2{border-bottom:5px double var(--red)}
+.u3{border-bottom:2px dashed var(--blue)}
+.u4{text-decoration:underline wavy var(--green);text-underline-offset:5px}
+.u5{background-image:linear-gradient(90deg,var(--ink) 50%,transparent 50%,transparent 70%,var(--ink) 70%,var(--ink) 80%,transparent 80%);background-size:14px 2px;background-repeat:repeat-x;background-position:0 100%}
+.key{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14.5px;margin:10px 0}
+.key span{padding-bottom:3px}
+.poem{font-size:17px;line-height:1.75;border-left:3px solid var(--red);padding-left:16px}
+.stress{color:var(--red);font-weight:800}
+.cheat{background:var(--ink);color:var(--bg)}
+.cheat .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}
+.cheat .card{background:transparent;border-color:color-mix(in srgb,var(--bg) 30%,transparent)}
+.cheat h3{margin-top:0}
+footer{padding:24px max(5vw,16px);color:var(--soft);font-size:14px}
+@media(max-width:600px){.bar{height:96px}.bar span{display:none}table{font-size:13.5px}th,td{padding:6px 5px}.parse{font-size:16.5px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="band top">
+<div class="wrap">
+<h1>Олімпіада з української мови та літератури: посібник для 8 класу</h1>
+<p>Розбір усіх завдань ІІ етапу 2025/2026 навчального року: теорія, винятки, пастки, правильні відповіді й практика після кожної теми. Натисніть на блок, щоб перейти до розділу. Ширина блоку показує, скільки балів він дає зі 100.</p>
+<div class="bar" id="bar"></div>
+<div class="legend" id="legend"></div>
+<div class="howto">
+<div><strong>Учневі</strong>Спершу прочитайте теорію й таблицю винятків, потім виконайте практику самостійно і лише тоді відкривайте відповідь.</div>
+<div><strong>Учителеві</strong>Розділи можна брати по одному на заняття. Практичні картки придатні для усної роботи в парах.</div>
+<div><strong>Прогрес</strong>Позначайте розділ як опрацьований: позначка зберігається у вашому браузері.</div>
+</div>
+</div>
+</header>
+
+<nav><div class="scroll" id="nav"></div></nav>
+
+<!-- ================= 1 ================= -->
+<section class="ch band" id="r1">
+<div class="wrap">
+<div class="chhead"><div><div class="pts">Розділ I · 21 бал</div><h2>Лінгвістична робітня</h2></div><label class="done-box"><input type="checkbox" data-done="r1"> Опрацьовано</label></div>
+
+<h3>1.1 Пароніми</h3>
+<div class="task"><span class="lbl">Завдання з олімпіади (2 бали)</span>Поясніть відмінність між паронімами: <b>адресат – адресант</b>.</div>
+<div class="grid2">
+<div>
+<p><b>Пароніми</b> — слова, близькі за звучанням і будовою (часто зі спільним коренем), але різні за значенням. Помилка виникає, коли одне слово ставлять замість іншого.</p>
+<div class="ans"><span class="lbl">Зразкова відповідь</span><b>Адресат</b> — той, кому адресовано лист, посилку, повідомлення (одержувач). <b>Адресант</b> — той, хто надсилає лист чи повідомлення (відправник). Приклад: <i>Адресант написав листа, але адресат змінив адресу, тому лист повернувся.</i></div>
+<p>За 2 бали потрібні <b>обидва</b> значення. Ще краще додати речення-приклад: воно доводить, що ви розумієте різницю.</p>
+</div>
+<div class="exc"><span class="lbl">Підказка-запам’ятовувач</span>
+<p>Суфікс <b>-ант/-ент</b> часто означає того, хто діє: <i>адресант, практикант, консультант</i>. Суфікс <b>-ат</b> часто означає того, на кого дія спрямована: <i>адресат, стипендіат</i>.</p>
+<p>Правило не безвинятне (<i>дипломат</i> — це професія, а <i>дипломант</i> — нагороджений дипломом), тож завжди перевіряйте за значенням.</p></div>
+</div>
+<div class="tw"><table class="stack">
+<thead><tr><th>Пароніми</th><th>Перше слово</th><th>Друге слово</th></tr></thead>
+<tbody>
+<tr><td>ефектний – ефективний</td><td>який справляє враження: <i>ефектна сукня</i></td><td>який дає результат: <i>ефективний метод</i></td></tr>
+<tr><td>дипломат – дипломант</td><td>посадова особа у справах міжнародних відносин</td><td>переможець конкурсу, нагороджений дипломом</td></tr>
+<tr><td>уява – уявлення</td><td>здатність фантазувати: <i>багата уява</i></td><td>знання, розуміння: <i>маю уявлення про…</i></td></tr>
+<tr><td>громадський – громадянський</td><td>для громади: <i>громадський транспорт</i></td><td>пов’язаний із громадянином: <i>громадянський обов’язок</i></td></tr>
+<tr><td>особистий – особовий</td><td>власний: <i>особиста думка</i></td><td>стосується особи: <i>особова справа, особові займенники</i></td></tr>
+<tr><td>абонент – абонемент</td><td>людина, що користується послугою</td><td>документ на право користування: <i>абонемент у басейн</i></td></tr>
+<tr><td>компанія – кампанія</td><td>товариство, фірма: <i>весела компанія</i></td><td>комплекс заходів: <i>виборча кампанія</i></td></tr>
+<tr><td>людський – людяний</td><td>належний людині: <i>людський голос</i></td><td>чуйний, добрий: <i>людяний учинок</i></td></tr>
+<tr><td>тактичний – тактовний</td><td>стосується тактики: <i>тактичний хід</i></td><td>делікатний, ввічливий: <i>тактовна людина</i></td></tr>
+<tr><td>економічний – економний</td><td>стосується економіки: <i>економічна криза</i></td><td>ощадливий: <i>економна господиня</i></td></tr>
+</tbody></table></div>
+
+<div class="prac"><h3>Практика: пароніми</h3>
+<div class="qs">
+<details><summary>1. Лист повернувся до (адресат / адресант), бо (адресат / адресант) змінив адресу.</summary><div>Лист повернувся до <b>адресанта</b> (відправника), бо <b>адресат</b> (одержувач) змінив адресу.</div></details>
+<details><summary>2. Учениця стала (дипломатом / дипломантом) конкурсу читців.</summary><div><b>Дипломанткою</b> (дипломантом): вона отримала диплом конкурсу.</div></details>
+<details><summary>3. Письменник має багату (уяву / уявлення); я маю (уяву / уявлення) про цю подію.</summary><div>Багату <b>уяву</b>; маю <b>уявлення</b>.</div></details>
+<details><summary>4. (Громадський / громадянський) транспорт; (громадський / громадянський) обов’язок.</summary><div><b>Громадський</b> транспорт; <b>громадянський</b> обов’язок.</div></details>
+<details><summary>5. (Особисті / особові) займенники; (особиста / особова) думка.</summary><div><b>Особові</b> займенники (граматичний термін); <b>особиста</b> думка.</div></details>
+<details><summary>6. Поясніть різницю: людський – людяний. Складіть по реченню.</summary><div><i>Людський</i> — належний людині: <i>У лісі почувся людський голос.</i> <i>Людяний</i> — добрий, чуйний: <i>Допомогти незнайомцеві — людяний учинок.</i></div></details>
+</div></div>
+
+<h3>1.2 Український відповідник до іншомовного слова</h3>
+<div class="task"><span class="lbl">Завдання з олімпіади (5 балів)</span>Інтелект, ефективний, дистанція, шеф, бібліотека.</div>
+<div class="grid2">
+<div>
+<div class="ans"><span class="lbl">Відповідь</span>
+<b>інтелект</b> — розум; <b>ефективний</b> — дієвий, результативний; <b>дистанція</b> — відстань; <b>шеф</b> — керівник, начальник, очільник; <b>бібліотека</b> — книгозбірня.</div>
+<p>Відповідник має бути тією ж частиною мови: <i>ефективний</i> (прикметник) → <i>дієвий</i> (прикметник), а не <i>дія</i>. Якщо слово багатозначне, назвіть два відповідники.</p>
+</div>
+<div class="exc"><span class="lbl">Пастки</span>
+<p>Не підставляйте російське слово замість іншомовного: <i>дистанція</i> → <span class="no">растояніє</span>, правильно <span class="yes">відстань</span>.</p>
+<p>Не вигадуйте слів: відповідник має бути в словнику. Найкраще брати питомі українські слова й усталені кальки (<i>бібліотека → книгозбірня</i>, <i>фотографія → світлина</i>).</p></div>
+</div>
+<div class="chips"><span>аргумент — доказ</span><span>біографія — життєпис</span><span>гарантія — запорука</span><span>дефект — вада</span><span>екзамен — іспит</span><span>ігнорувати — нехтувати</span><span>ідентичний — тотожний</span><span>індиферентний — байдужий</span><span>компенсація — відшкодування</span><span>мемуари — спогади</span><span>монумент — пам’ятник</span><span>оптимальний — найкращий</span><span>ординарний — звичайний</span><span>оригінальний — самобутній</span><span>пауза — перерва</span><span>потенційний — можливий</span><span>прогрес — поступ</span><span>ситуація — становище</span><span>аплодисменти — оплески</span><span>фініш — завершення</span><span>хобі — уподобання</span><span>гелікоптер — гвинтокрил</span><span>фотографія — світлина</span><span>лідер — провідник, очільник</span></div>
+<div class="prac"><h3>Практика: доберіть відповідник</h3>
+<div class="qs">
+<details><summary>Аргумент, дефект, ігнорувати, мемуари, прогрес</summary><div>доказ; вада, хиба; нехтувати; спогади; поступ.</div></details>
+<details><summary>Ідентичний, ситуація, компенсація, індиферентний, пауза</summary><div>тотожний; становище; відшкодування; байдужий; перерва.</div></details>
+<details><summary>Біографія, аплодисменти, гарантія, ординарний, оригінальний</summary><div>життєпис; оплески; запорука; звичайний, пересічний; самобутній, своєрідний.</div></details>
+</div></div>
+
+<h3>1.3 Фразеологізми-синоніми</h3>
+<div class="task"><span class="lbl">Завдання з олімпіади (4 бали)</span>Доберіть 4 фразеологізми до лексеми «байдикувати».</div>
+<div class="grid2">
+<div>
+<p><b>Фразеологізм</b> — стійке неподільне сполучення слів, яке має цілісне значення й у реченні є одним членом речення: <i>бити байдики</i> = ледарювати.</p>
+<div class="ans"><span class="lbl">Можлива відповідь (будь-які 4)</span>бити байдики; ханьки м’яти; сидіти склавши (згорнувши) руки; плювати в стелю; лежати лежнем; ганяти собак; тинятися з кутка в куток.</div>
+</div>
+<div class="exc"><span class="lbl">Пастки</span>
+<p><i>Переливати з пустого в порожнє</i> означає марно балакати, а не байдикувати. <i>Пекти раків</i> — червоніти. <i>Ловити ґав</i> — бути неуважним, роззявою.</p>
+<p>Синоніми-слова (<i>ледарювати, лінуватися</i>) не зараховують: потрібні саме стійкі сполучення.</p></div>
+</div>
+<div class="prac"><h3>Практика: синонімічні ряди</h3>
+<div class="qs">
+<details><summary>Багато</summary><div>хоч греблю гати; як піску морського; як маку; видимо-невидимо; хоч лопатою горни.</div></details>
+<details><summary>Мало</summary><div>як кіт наплакав; на один зуб; раз-два і обчислився; крапля в морі.</div></details>
+<details><summary>Швидко</summary><div>одним духом; на всіх парах; як блискавка; не встиг оком змигнути; не встигнеш і оком моргнути.</div></details>
+<details><summary>Мовчати</summary><div>набрати води в рот; тримати язик за зубами; мовчати як риба; ані пари з уст.</div></details>
+<details><summary>Близько</summary><div>рукою подати; два кроки; під носом; під боком. (Пастка: «за плечима» означає «позаду, пережите», а не «близько».)</div></details>
+<details><summary>Дуже радіти</summary><div>не чути землі під собою; бути на сьомому небі; не тямити себе з радощів.</div></details>
+</div></div>
+
+<h3>1.4 Редагування речень</h3>
+<div class="task"><span class="lbl">Завдання з олімпіади (10 балів, по 2 за речення)</span>Запишіть речення, виправляючи помилки.</div>
+<div class="tw"><table class="stack">
+<thead><tr><th>Речення з помилкою</th><th>Що не так</th><th>Виправлено</th></tr></thead>
+<tbody>
+<tr><td>Кожний літературний персонаж має <mark>свої індивідуальні</mark> риси.</td><td>Плеоназм: <i>індивідуальні</i> вже означає «свої, особливі».</td><td class="yes">Кожний літературний персонаж має індивідуальні риси.</td></tr>
+<tr><td><mark>Гуманізм і людяність</mark> – <mark>самі найголовніші</mark> риси героїв цього <mark>романа</mark>.</td><td>1) <i>гуманізм</i> = <i>людяність</i> (повтор); 2) <i>самий</i> + найвищий ступінь — подвійна, ненормативна форма; 3) Р. в. — <i>роману</i>.</td><td class="yes">Людяність – найголовніша (найважливіша) риса героїв цього роману.</td></tr>
+<tr><td><mark>Підводячи</mark> підсумки, <mark>доходимо до висновку</mark>, що дієслова мають два види.</td><td>Калька: підсумки <i>підбивають</i>; висновку доходять без прийменника <i>до</i>.</td><td class="yes">Підбиваючи підсумки, доходимо висновку, що дієслова мають два види.</td></tr>
+<tr><td><mark>Кидалися в очі</mark> квіти, які вражали <mark>барвистістю веселкових барв</mark>.</td><td>Тавтологія: <i>барвистість барв</i>. Краще усталене <i>впадати в око</i>.</td><td class="yes">Впадали в око квіти, які вражали веселковими барвами.</td></tr>
+<tr><td>У <mark>п’ятидесяті</mark> роки двадцятого століття <mark>наступила</mark> ера антибіотиків.</td><td>Порядковий числівник — <i>п’ятдесятий</i>; <i>наступити</i> = стати ногою, а час <i>настає</i>.</td><td class="yes">У п’ятдесятих роках двадцятого століття настала ера антибіотиків.</td></tr>
+</tbody></table></div>
+
+<div class="grid2">
+<div>
+<h3 style="margin-top:6px">Типи помилок, які шукаємо</h3>
+<ul>
+<li><b>Плеоназм</b> — зайве слово, значення якого вже є в іншому: <i>вільна вакансія, памʼятний сувенір, своя автобіографія, моя особиста думка</i>.</li>
+<li><b>Тавтологія</b> — повтор спільнокореневих слів: <i>розповідь розповідає, барвистість барв</i>.</li>
+<li><b>Кальки з російської</b>: <i>приймати участь, на протязі, мова йдеться</i>.</li>
+<li><b>Неправильний ступінь порівняння</b>: <i>самий кращий, більш красивіший</i>.</li>
+<li><b>Паронімічна помилка</b>: <i>ефектний</i> замість <i>ефективний</i>.</li>
+<li><b>Неправильна відмінкова форма</b> чи <b>керування</b>: <i>романа, згідно наказу, дякуючи вчителю</i>.</li>
+</ul>
+</div>
+<div class="exc"><span class="lbl">Ступені порівняння</span>
+<p>Вищий: <i>кращий</i> або <i>більш гарний</i>. Найвищий: <i>найкращий</i>, <i>щонайкращий</i>, <i>якнайкращий</i>, <i>найбільш гарний</i>.</p>
+<p>Помилки: <span class="no">самий кращий</span>, <span class="no">більш кращий</span>, <span class="no">самий найкращий</span>.</p>
+<p>Не мають ступенів: <i>босий, мертвий, вороний, дерев’яний</i>.</p></div>
+</div>
+
+<h3>Довідник кальок і правильних відповідників</h3>
+<div class="tw"><table class="stack">
+<thead><tr><th>Неправильно</th><th>Правильно</th><th>Неправильно</th><th>Правильно</th></tr></thead>
+<tbody>
+<tr><td class="no">приймати участь</td><td class="yes">брати участь</td><td class="no">на протязі року</td><td class="yes">протягом року</td></tr>
+<tr><td class="no">мова йдеться про</td><td class="yes">ідеться про</td><td class="no">являтися (бути)</td><td class="yes">бути, є</td></tr>
+<tr><td class="no">слідуючий</td><td class="yes">наступний</td><td class="no">на рахунок (щось)</td><td class="yes">щодо, стосовно</td></tr>
+<tr><td class="no">співпадати</td><td class="yes">збігатися</td><td class="no">вірна відповідь</td><td class="yes">правильна відповідь</td></tr>
+<tr><td class="no">дякуючи (комусь)</td><td class="yes">завдяки (комусь)</td><td class="no">згідно наказу</td><td class="yes">згідно з наказом</td></tr>
+<tr><td class="no">приводити приклад</td><td class="yes">наводити приклад</td><td class="no">прийти до висновку</td><td class="yes">дійти висновку</td></tr>
+<tr><td class="no">вибачаюсь</td><td class="yes">перепрошую, вибачте</td><td class="no">любий із нас</td><td class="yes">будь-хто з нас</td></tr>
+<tr><td class="no">міроприємство</td><td class="yes">захід</td><td class="no">учбовий</td><td class="yes">навчальний</td></tr>
+<tr><td class="no">на наступний день</td><td class="yes">наступного дня</td><td class="no">на тій стороні</td><td class="yes">на тому боці</td></tr>
+<tr><td class="no">приймати міри</td><td class="yes">уживати заходів</td><td class="no">по крайній мірі</td><td class="yes">принаймні</td></tr>
+<tr><td class="no">задати питання</td><td class="yes">поставити запитання</td><td class="no">підводити підсумки</td><td class="yes">підбивати підсумки</td></tr>
+<tr><td class="no">невстигаючий учень</td><td class="yes">неуспішний учень</td><td class="no">втілювати в життя</td><td class="yes">утілювати, запроваджувати</td></tr>
+</tbody></table></div>
+
+<div class="prac"><h3>Практика: відредагуйте речення</h3>
+<div class="qs">
+<details><summary>1. Ми приймали активну участь у конкурсі.</summary><div>Ми <b>брали</b> активну участь у конкурсі.</div></details>
+<details><summary>2. На протязі уроку учні вірно відповідали на питання.</summary><div><b>Протягом</b> уроку учні <b>правильно</b> відповідали на <b>запитання</b>. (Запитання — те, що питають; питання — проблема, справа.)</div></details>
+<details><summary>3. Згідно наказу директора завтра відбудеться міроприємство.</summary><div>Згідно <b>з наказом</b> директора завтра відбудеться <b>захід</b>.</div></details>
+<details><summary>4. Самий кращий твір написала учениця восьмого класу.</summary><div><b>Найкращий</b> твір написала учениця восьмого класу.</div></details>
+<details><summary>5. Дякуючи вчителю, я переміг в олімпіаді.</summary><div><b>Завдяки вчителеві</b> я переміг в олімпіаді.</div></details>
+<details><summary>6. Моя думка співпадає з вашою.</summary><div>Моя думка <b>збігається</b> з вашою.</div></details>
+<details><summary>7. Він являється головним героєм повісті.</summary><div>Він <b>є</b> головним героєм повісті. / Він — головний герой повісті.</div></details>
+<details><summary>8. Ми прийшли до висновку, що треба більш краще готуватися.</summary><div>Ми <b>дійшли висновку</b>, що треба <b>краще</b> готуватися.</div></details>
+<details><summary>9. Вона розповіла біографію свого життя.</summary><div>Вона розповіла <b>свою біографію</b> / <b>про своє життя</b>. Біографія — це вже опис життя (плеоназм).</div></details>
+<details><summary>10. Вільних вакансій на цій посаді немає.</summary><div><b>Вакансій</b> на цій посаді немає. Вакансія — вільна посада (плеоназм).</div></details>
+</div></div>
+</div>
+</section>
+
+<!-- ================= 2 ================= -->
+<section class="ch band" id="r2">
+<div class="wrap">
+<div class="chhead"><div><div class="pts">Розділ II · 5 балів</div><h2>Мовознавчий бліц: тести</h2></div><label class="done-box"><input type="checkbox" data-done="r2"> Опрацьовано</label></div>
+<p>Спершу пройдіть тести з олімпіади: натисніть варіант, і з’явиться пояснення. Нижче — теорія до кожного тесту й додаткові тести.</p>
+<div id="mcqA"></div>
+
+<h3>Тест 2 · Родовий відмінок: -а(-я) чи -у(-ю)</h3>
+<div class="grid2">
+<div class="tw"><table>
+<thead><tr><th>-а / -я</th><th>-у / -ю</th></tr></thead>
+<tbody>
+<tr><td>Назви осіб, тварин: <i>пасажира, учня, кота</i></td><td>Речовини, маси: <i>меду, цукру, піску, борщу</i></td></tr>
+<tr><td>Конкретні предмети: <i>олівця, ножа, супутника, компаса</i></td><td>Збірні поняття: <i>бузку, лісу, гаю, народу</i></td></tr>
+<tr><td>Назви дерев: <i>дуба, ясена, клена</i></td><td>Абстрактні поняття, почуття: <i>сміху, смутку, болю, жалю</i></td></tr>
+<tr><td>Дні тижня, місяці: <i>вівторка, понеділка, січня</i></td><td>Явища природи: <i>вітру, морозу, дощу, грому</i></td></tr>
+<tr><td>Мовні та математичні терміни: <i>відмінка, суфікса, ромба, трикутника</i></td><td>Процеси, стани: <i>руху, щебету, сну</i></td></tr>
+<tr><td>Одиниці виміру, грошові одиниці: <i>метра, грама, долара</i></td><td>Будівлі, приміщення, установи: <i>коридору, вокзалу, театру, інституту</i></td></tr>
+<tr><td>Населені пункти: <i>Києва, Львова, Харкова, Парижа</i></td><td>Країни, регіони: <i>Китаю, Єгипту, Криму, Кавказу</i></td></tr>
+<tr><td></td><td>Ігри, танці: <i>футболу, вальсу, гопака</i></td></tr>
+</tbody></table></div>
+<div class="exc"><span class="lbl">Винятки та подвійні форми</span>
+<p>Будівлі з -а: <i>гаража, млина, хліва</i> (а <i>сараю</i> — з -ю).</p>
+<p>Значення змінює закінчення:</p>
+<ul>
+<li><i>апарата</i> (прилад) — <i>апарату</i> (установа)</li>
+<li><i>клуба</i> (диму) — <i>клубу</i> (заклад)</li>
+<li><i>рахунка</i> (у банку) — <i>рахунку</i> (лічба, рахунок матчу)</li>
+<li><i>блока</i> (деталь) — <i>блоку</i> (об’єднання)</li>
+</ul>
+<p>Порада: якщо вагаєтесь, запитайте себе, чи предмет можна порахувати й потримати в руках. Якщо так, найчастіше -а.</p></div>
+</div>
+
+<h3>Тест 3 · Дієприслівниковий зворот</h3>
+<div class="grid2">
+<div>
+<p>Дія, названа дієприслівником, виконується <b>тією самою особою (предметом), що й дія присудка</b>, тобто підметом. Перевірка: «хто переїхав?» і «хто має проблеми?» мають дати одну відповідь.</p>
+<p><span class="no">Переїхавши до міста, у нього почалися проблеми.</span> Переїхав він, а «почалися» проблеми: різні діячі.</p>
+<p><span class="yes">Переїхавши до міста, він почав мати проблеми зі здоров’ям.</span> / <span class="yes">Коли він переїхав до міста, у нього почалися проблеми зі здоров’ям.</span></p>
+</div>
+<div class="exc"><span class="lbl">Коли зворот неможливий</span>
+<ul>
+<li>у безособових реченнях із давальним відмінком: <span class="no">Виходячи з дому, мені стало холодно</span>;</li>
+<li>у пасивних конструкціях: <span class="no">Прочитавши книжку, вона була повернута</span>.</li>
+</ul>
+<p><b>Допустимо:</b> у безособовому реченні з інфінітивом: <i>Готуючись до олімпіади, треба повторити правила</i> (готується той, хто має повторити).</p>
+<p>Зворот завжди відокремлюємо комами.</p></div>
+</div>
+<div class="prac"><h3>Практика: перебудуйте речення</h3>
+<div class="qs">
+<details><summary>Читаючи книжку, мені згадалося дитинство.</summary><div>Читаючи книжку, <b>я згадав</b> дитинство.</div></details>
+<details><summary>Виконавши вправу, зошит був зданий учителеві.</summary><div>Виконавши вправу, <b>учень здав</b> зошит учителеві.</div></details>
+<details><summary>Повернувшись додому, на мене чекала несподіванка.</summary><div><b>Коли я повернувся</b> додому, на мене чекала несподіванка.</div></details>
+<details><summary>Слухаючи музику, у неї піднявся настрій.</summary><div>Слухаючи музику, <b>вона повеселішала</b>.</div></details>
+</div></div>
+
+<h3>Тест 4 · Числівник та іменник</h3>
+<div class="grid2">
+<div>
+<ul>
+<li><b>2, 3, 4</b> (і складені з ними: 22, 33) + іменник у Н. в. множини: <i>два учні, три учителі, чотири столи, двадцять два кілограми</i>. <span class="no">чотири учителя</span> — помилка.</li>
+<li><b>5 і більше</b> + Р. в. множини: <i>п’ять днів, вісім апельсинів</i>.</li>
+<li><b>Півтора</b> (ч., с. р.) і <b>півтори</b> (ж. р.) + Р. в. однини: <i>півтора дня, півтори години</i>.</li>
+<li><b>Дробові</b> + Р. в. однини: <i>три четверті метра, п’ять восьмих кілограма</i>.</li>
+<li><b>Обидва</b> (ч., с. р.), <b>обидві</b> (ж. р.): <i>обидва курсанти, обидві дівчини</i>.</li>
+<li>Складені кількісні відмінюються всіма частинами: <i>п’ятистам двадцятьом</i>. У складених порядкових змінюється тільки останнє слово: <i>дві тисячі двадцять шостого року</i>.</li>
+</ul>
+</div>
+<div class="exc"><span class="lbl">Збірні числівники (двоє, троє, четверо…)</span>
+<p><b>Можна</b> з назвами осіб чоловічого роду (<i>троє учнів</i>), дітей і малят тварин (<i>троє поросят, двоє дівчат</i>), з іменниками, що мають лише множину (<i>двоє ножиць, двоє дверей</i>), та з займенниками (<i>нас троє</i>).</p>
+<p><b>Не можна</b> з іменниками жіночого роду: <span class="no">двоє сестер</span> → <span class="yes">дві сестри</span>.</p>
+<p><i>Вісім</i> у Р. в. — <i>восьми</i> або <i>вісьмох</i>; <i>одною</i> й <i>однією</i> — обидві форми правильні.</p></div>
+</div>
+<div class="prac"><h3>Практика: узгодьте</h3>
+<div class="qs">
+<details><summary>(2) учень, (4) олівець, (22) кілограм</summary><div>два учні; чотири олівці; двадцять два кілограми.</div></details>
+<details><summary>(5) зошит, (1,5) година, (1,5) місяць</summary><div>п’ять зошитів; півтори години; півтора місяця.</div></details>
+<details><summary>(3) сестра, (2) двері, (обидва) дівчина</summary><div>три сестри; двоє дверей; обидві дівчини.</div></details>
+<details><summary>(3/4) метр; 2026 рік у Р. в.</summary><div>три четверті метра; дві тисячі двадцять шостого року.</div></details>
+</div></div>
+
+<h3>Тест 5 · Імена та по батькові</h3>
+<div class="grid2">
+<div class="tw"><table>
+<thead><tr><th>Ім’я</th><th>По батькові (ч.)</th><th>По батькові (ж.)</th></tr></thead>
+<tbody>
+<tr><td>Петро, Павло</td><td>Петрович, Павлович</td><td>Петрівна, Павлівна</td></tr>
+<tr><td>Андрій, Юрій, <b>Валерій</b>, Сергій</td><td>Андрійович, Юрійович, <b>Валерійович</b>, Сергійович</td><td>Андріївна, Юріївна, <b>Валеріївна</b>, Сергіївна</td></tr>
+<tr><td>Василь, Ігор</td><td>Васильович, Ігорович</td><td>Василівна, Ігорівна</td></tr>
+<tr><td>Микола</td><td>Миколайович</td><td>Миколаївна</td></tr>
+<tr><td>Григорій</td><td>Григорович</td><td>Григорівна</td></tr>
+<tr><td>Яків</td><td>Якович</td><td>Яківна</td></tr>
+<tr><td>Лев</td><td>Львович</td><td>Львівна</td></tr>
+<tr><td>Ілля, Лука, Кузьма, Сава, Хома</td><td>Ілліч, Лукич, Кузьмич, Савич, Хомич</td><td>Іллівна, Луківна, Кузьмівна, Савівна, Хомівна</td></tr>
+</tbody></table></div>
+<div class="exc"><span class="lbl">Відмінювання</span>
+<p><b>Давальний</b>: <i>Іванові Івановичу</i>, <i>Михайлові Гнатовичу</i> (щоб не повторювати -ові, друге слово бере -у); жіночі: <i>Ользі Іллівні</i> (г → з), <i>Олені Петрівні</i>.</p>
+<p><b>Кличний</b>: <i>Олено Петрівно, Ігорю Олеговичу, Миколо Івановичу, Наталіє Василівно, Сергію Андрійовичу</i>. Помилка: <span class="no">Олена Петрівна, доброго дня!</span></p>
+<p><b>Орудний</b>: <i>Іллею Пилиповичем, Сергієм, Таїсією В’ячеславівною</i>.</p></div>
+</div>
+<div class="prac"><h3>Практика: утворіть форми</h3>
+<div class="qs">
+<details><summary>По батькові від: Олексій, Ілля, Микола, Лев (ч. і ж.)</summary><div>Олексійович, Олексіївна; Ілліч, Іллівна; Миколайович, Миколаївна; Львович, Львівна.</div></details>
+<details><summary>Кличний: Ольга Іллівна, Ігор Петрович, Лука Миколайович</summary><div>Ольго Іллівно; Ігорю Петровичу; Луко Миколайовичу.</div></details>
+<details><summary>Давальний: Василь Олегович, Ольга Сергіївна</summary><div>Василеві (Василю) Олеговичу; Ользі Сергіївні.</div></details>
+</div></div>
+
+<h3>Додаткові тести для тренування</h3>
+<div id="mcqB"></div>
+</div>
+</section>
+
+<!-- ================= 3 ================= -->
+<section class="ch band" id="r3">
+<div class="wrap">
+<div class="chhead"><div><div class="pts">Розділ III · 12 балів</div><h2>Синтаксичний ринг</h2></div><label class="done-box"><input type="checkbox" data-done="r3"> Опрацьовано</label></div>
+<div class="task"><span class="lbl">Завдання з олімпіади</span>Виконайте синтаксичний розбір речення (підкресліть члени речення, дайте загальну характеристику), надпишіть частини мови.<br><i>Мавка йде до калини, швидко ламає на ній червоні китиці ягід, звиває собі віночок, розпускає собі коси, квітчається вінком і склоняється перед Лісовиком… (Леся Українка).</i></div>
+
+<div class="key">
+<span class="u1">підмет</span><span class="u2">присудок</span><span class="u3">додаток</span><span class="u4">означення</span><span class="u5">обставина</span>
+</div>
+<div class="card parse">
+<span class="w u1"><sup>ім.</sup>Мавка</span>
+<span class="w u2"><sup>дієсл.</sup>йде</span>
+<span class="w u5"><sup>прийм. ім.</sup>до калини</span>,
+<span class="w u5"><sup>присл.</sup>швидко</span>
+<span class="w u2"><sup>дієсл.</sup>ламає</span>
+<span class="w u5"><sup>прийм. займ.</sup>на ній</span>
+<span class="w u4"><sup>прикм.</sup>червоні</span>
+<span class="w u3"><sup>ім.</sup>китиці</span>
+<span class="w u4"><sup>ім.</sup>ягід</span>,
+<span class="w u2"><sup>дієсл.</sup>звиває</span>
+<span class="w u3"><sup>займ.</sup>собі</span>
+<span class="w u3"><sup>ім.</sup>віночок</span>,
+<span class="w u2"><sup>дієсл.</sup>розпускає</span>
+<span class="w u3"><sup>займ.</sup>собі</span>
+<span class="w u3"><sup>ім.</sup>коси</span>,
+<span class="w u2"><sup>дієсл.</sup>квітчається</span>
+<span class="w u3"><sup>ім.</sup>вінком</span>
+<span class="w"><sup>спол.</sup>і</span>
+<span class="w u2"><sup>дієсл.</sup>склоняється</span>
+<span class="w u3"><sup>прийм. ім.</sup>перед Лісовиком</span>…
+</div>
+<div class="grid2" style="margin-top:18px">
+<div>
+<div class="ans"><span class="lbl">Загальна характеристика</span>Речення розповідне, неокличне, просте, двоскладне, поширене, повне, ускладнене однорідними присудками (<i>йде, ламає, звиває, розпускає, квітчається, склоняється</i>).</div>
+<p><b>Схема:</b></p>
+<div class="scheme">[ — ═ , ═ , ═ , ═ , ═ і ═ ].</div>
+<p style="margin-top:10px">Розділові знаки: між однорідними присудками без сполучників ставимо кому; перед одиничним <i>і</i> кома не ставиться. Три крапки в кінці позначають незавершеність, недомовленість.</p>
+</div>
+<div class="exc"><span class="lbl">Пояснення до спірних слів</span>
+<ul>
+<li><i>до калини</i> — обставина місця (іде куди?).</li>
+<li><i>на ній</i> — обставина місця (ламає де?).</li>
+<li><i>ягід</i> — неузгоджене означення (китиці які? чого?). Деякі підручники допускають і тлумачення як додаток; головне — пояснити питання.</li>
+<li><i>собі</i> — додаток (звиває кому?).</li>
+<li><i>перед Лісовиком</i> — додаток (склоняється перед ким?).</li>
+<li><i>швидко</i> — обставина способу дії (як?).</li>
+<li><i>і</i> — сполучник, членом речення не є.</li>
+</ul></div>
+</div>
+
+<h3>Алгоритм характеристики простого речення</h3>
+<div class="grid2">
+<ol>
+<li><b>За метою висловлювання</b>: розповідне, питальне, спонукальне.</li>
+<li><b>За емоційним забарвленням</b>: окличне чи неокличне.</li>
+<li><b>За кількістю граматичних основ</b>: просте чи складне.</li>
+<li><b>За наявністю головних членів</b>: двоскладне чи односкладне (означено-особове, неозначено-особове, узагальнено-особове, безособове, називне).</li>
+<li><b>За наявністю другорядних членів</b>: поширене чи непоширене.</li>
+<li><b>За повнотою</b>: повне чи неповне.</li>
+<li><b>Ускладнене чи ні</b> і чим саме: однорідними членами, звертанням, вставними словами, відокремленими членами.</li>
+</ol>
+<div class="exc"><span class="lbl">Типи присудків</span>
+<p><b>Простий дієслівний</b>: <i>Мавка йде</i>.</p>
+<p><b>Складений дієслівний</b> (допоміжне дієслово + інфінітив): <i>почала співати, хоче вчитися</i>.</p>
+<p><b>Складений іменний</b> (зв’язка + іменна частина): <i>був учителем, стала сміливою</i>.</p>
+<p>Займенник при дієслові (<i>собі, нам</i>) зазвичай є додатком, а прислівник — обставиною.</p></div>
+</div>
+
+<div class="prac"><h3>Практика: розберіть речення</h3>
+<div class="qs">
+<details><summary>Дівчинка вийшла на подвір’я, весело привіталася з бабусею і понесла кошик стиглих яблук до хати.</summary><div>
+<p><b>Підмет</b>: дівчинка (ім.). <b>Однорідні присудки</b>: вийшла, привіталася, понесла (дієсл.). <b>Обставини</b>: на подвір’я, до хати (місця), весело (способу дії). <b>Додатки</b>: з бабусею, кошик. <b>Означення</b>: стиглих (узгоджене), яблук (неузгоджене).</p>
+<p>Розповідне, неокличне, просте, двоскладне, поширене, повне, ускладнене однорідними присудками. Схема: [ — ═, ═ і ═ ].</p></div></details>
+<details><summary>Над рікою пливе ранковий туман.</summary><div>
+<p><b>Підмет</b>: туман (ім.). <b>Присудок</b>: пливе (дієсл.). <b>Обставина місця</b>: над рікою (прийм. + ім.). <b>Означення</b>: ранковий (прикм.).</p>
+<p>Розповідне, неокличне, просте, двоскладне, поширене, повне, неускладнене. Порядок слів непрямий: присудок стоїть перед підметом.</p></div></details>
+<details><summary>Друзі, ми почали готуватися до олімпіади.</summary><div>
+<p><b>Підмет</b>: ми (займ.). <b>Складений дієслівний присудок</b>: почали готуватися. <b>Додаток</b>: до олімпіади. <i>Друзі</i> — звертання, членом речення не є.</p>
+<p>Розповідне, неокличне, просте, двоскладне, поширене, повне, ускладнене звертанням.</p></div></details>
+</div></div>
+</div>
+</section>
+
+<!-- ================= 4 ================= -->
+<section class="ch band" id="r4">
+<div class="wrap">
+<div class="chhead"><div><div class="pts">Розділ IV · 12 балів</div><h2>Критичний вимір: поради блогерам</h2></div><label class="done-box"><input type="checkbox" data-done="r4"> Опрацьовано</label></div>
+<div class="task"><span class="lbl">Завдання з олімпіади</span>Запропонуйте 4 конструктивні коментарі-поради для блогерів щодо дотримання грамотности.</div>
+<div class="grid2">
+<div>
+<p><b>Конструктивний коментар</b> не просто вказує на помилку, а допомагає її виправити. 12 балів за 4 коментарі означає приблизно 3 бали за кожен, тому кожен має містити:</p>
+<ol>
+<li>ввічливе звертання й позитив;</li>
+<li>конкретну помилку з прикладом;</li>
+<li>правильний варіант і коротке пояснення;</li>
+<li>доброзичливе побажання.</li>
+</ol>
+<p>Беріть <b>4 різні аспекти</b> мови, а не чотири кальки поспіль: лексика, граматика, правопис і пунктуація, милозвучність чи наголоси.</p>
+</div>
+<div class="exc"><span class="lbl">Зверніть увагу на саму умову</span>
+<p>У тексті завдання є форми <i>вправности, грамотности</i> і <i>щоби</i>. Це не помилки: чинний правопис 2019 року дозволяє в Р. в. іменників жіночого роду на <i>-ть</i> після приголосного обидва варіанти (<i>радості</i> й <i>радости</i>), а <i>щоб</i> і <i>щоби</i> — рівноправні варіанти сполучника.</p>
+<p>Не «виправляйте» їх у своїх порадах.</p></div>
+</div>
+<h3>Зразки коментарів</h3>
+<div class="qs">
+<div class="card"><b>Лексика (кальки)</b><p>Чудове відео, дякую! Маленька порада: замість «приймайте участь у розіграші» кажіть «<b>беріть участь</b>». Приймати можна гостей чи рішення, а участь в українській мові беруть.</p></div>
+<div class="card"><b>Граматика (кличний відмінок)</b><p>Подобається, як ви спілкуєтеся з підписниками! Звертаючись до когось, використовуйте кличний відмінок: «<b>Дякую, Андрію!</b>», «<b>Пані Олено</b>», а не «Дякую, Андрій». Так звучить природно й шанобливо.</p></div>
+<div class="card"><b>Милозвучність (у/в, і/й)</b><p>Ваш канал надихає! Пропоную стежити за чергуванням: на початку речення перед приголосним пишемо <b>у</b>: «<b>Усім</b> привіт!», а не «Всім привіт»; між голосними — <b>в</b>: «я <b>в</b> Одесі»; перед <i>в, ф</i> — <b>у</b>: «вона <b>у</b> Вінниці». Мова стане співучою.</p></div>
+<div class="card"><b>Пунктуація й наголоси</b><p>Цікавий контент! Не забувайте виділяти комами звертання: «Привіт, друзі!». А у відео стежте за наголосами: <i>завд<span class="stress">а</span>ння, катал<span class="stress">о</span>г, чотирн<span class="stress">а</span>дцять, кропив<span class="stress">а</span></i>.</p></div>
+</div>
+<div class="prac"><h3>Практика: напишіть коментар-пораду</h3>
+<div class="qs">
+<details><summary>«Всім привіт! Сьогодні розкажу вам самий крутий лайфхак.»</summary><div>«Усім привіт!» (на початку речення перед приголосним — <i>у</i>); «найкращий», «найкрутіший» замість «самий крутий»; англіцизм <i>лайфхак</i> можна замінити на «корисна порада», «хитрість».</div></details>
+<details><summary>«Дякуючи вам, мій канал набрав 10 тисяч підписників!»</summary><div>«<b>Завдяки вам</b> мій канал набрав 10 тисяч підписників!» <i>Дякуючи</i> — дієприслівник від «дякувати» (той, хто дякує).</div></details>
+<details><summary>«Пишіть в коментарях на рахунок наступної теми.»</summary><div>«Пишіть <b>у</b> коментарях <b>щодо</b> наступної теми» (або «про наступну тему»).</div></details>
+<details><summary>«Олена, як ти вважаєш, це вірне рішення?»</summary><div>«<b>Олено</b>, як ти вважаєш, це <b>правильне</b> рішення?» Кличний відмінок; <i>вірний</i> — відданий (вірний друг), а не правильний.</div></details>
+</div></div>
+</div>
+</section>
+
+<!-- ================= 5 ================= -->
+<section class="ch band" id="r5">
+<div class="wrap">
+<div class="chhead"><div><div class="pts">Розділ V · 24 бали (найдорожче завдання)</div><h2>Твір-роздум</h2></div><label class="done-box"><input type="checkbox" data-done="r5"> Опрацьовано</label></div>
+<div class="task"><span class="lbl">Завдання з олімпіади</span>Напишіть твір-роздум (1–1,5 сторінки) на тему «<b>Чому важливо зберігати людяність?</b>». Наведіть 2 приклади з вивчених творів, зазначте автора та назву.</div>
+<div class="grid2">
+<div>
+<h3 style="margin-top:0">Будова твору-роздуму</h3>
+<ol>
+<li><b>Вступ і теза</b> (3–4 речення): ваша відповідь на запитання теми одним чітким реченням.</li>
+<li><b>Аргумент 1 + приклад</b> з літературного твору: автор, назва, герой, ситуація, висновок, що повертає до тези.</li>
+<li><b>Аргумент 2 + приклад</b> з іншого твору.</li>
+<li>(За бажанням) <b>приклад із життя</b> або історії.</li>
+<li><b>Висновок</b>: повторіть тезу іншими словами й додайте думку про себе чи сучасність.</li>
+</ol>
+<p>Перевіряють зазвичай: відповідність темі, наявність тези, логічність аргументів, доречність і точність прикладів, композицію, багатство мовлення, грамотність, обсяг.</p>
+</div>
+<div class="exc"><span class="lbl">Типові втрати балів</span>
+<ul>
+<li>переказ сюжету замість аргументу: приклад має <b>доводити</b> тезу;</li>
+<li>не названо автора й назву твору;</li>
+<li>лише один приклад з літератури;</li>
+<li>висновок не пов’язаний із тезою;</li>
+<li>назву твору не взято в лапки (<i>«Лісова пісня»</i>).</li>
+</ul></div>
+</div>
+<h3>Приклади, які підходять до теми людяності</h3>
+<div class="qs">
+<div class="card"><b>Леся Українка, «Лісова пісня»</b><p>Мавка, лісова істота, виявляється людянішою за людей: вона прощає Лукашеві зраду й повертає йому людську подобу. Килина, навпаки, через жадібність і заздрість втрачає людяність. Висновок: людяність — це здатність любити й прощати, а не лише належність до роду людського.</p></div>
+<div class="card"><b>Марко Вовчок, «Інститутка»</b><p>Панночка, здобувши освіту, лишається жорстокою до кріпаків. Прості люди, Устина й Прокіп, зберігають доброту й співчуття попри приниження. Висновок: освіта й становище не роблять людину людяною, якщо немає доброго серця.</p></div>
+<div class="card"><b>Тарас Шевченко, «Катерина»</b><p>Суспільство й навіть батьки відвертаються від Катерини, боячись людського осуду. Іван, упізнавши сина, відмовляється від нього. Висновок: коли страх і пиха перемагають співчуття, людина стає жорстокою, а страждають беззахисні.</p></div>
+<div class="card"><b>Григорій Сковорода, байки</b><p>Байка «Два цінні камінці» (див. розділ VI) показує, що справжня цінність — у внутрішніх чеснотах: милосерді, справедливості, великодушності. Їх не дає посада і не відбирає зневага.</p></div>
+</div>
+<h3>Корисні мовні звороти</h3>
+<div class="chips"><span>На мою думку, …</span><span>Я переконаний(-а), що…</span><span>Доведу це на прикладах.</span><span>Яскравим підтвердженням цього є…</span><span>Згадаймо героя твору…</span><span>Цей приклад переконує, що…</span><span>Отже, …</span><span>Підсумовуючи, можу сказати…</span></div>
+<div class="prac"><h3>Практика</h3>
+<div class="qs">
+<details><summary>Сформулюйте тезу до теми «Чому важливо зберігати людяність?»</summary><div>Наприклад: <i>Людяність важливо зберігати, бо саме вона робить нас людьми: без доброти, співчуття й уміння прощати сила, розум і багатство стають небезпечними.</i></div></details>
+<details><summary>Напишіть вступ до теми «Що означає бути справжнім другом?»</summary><div>Зразок: <i>Друзів у кожного з нас може бути багато, але справжніх — одиниці. На мою думку, справжній друг — це той, хто залишається поруч у біді й говорить правду навіть тоді, коли вона неприємна. Доведу це на прикладах із літератури.</i></div></details>
+<details><summary>Перевірте план: «Вступ — переказ “Лісової пісні” — висновок». Що не так?</summary><div>Немає тези, лише один твір і переказ замість аргументу. Треба: теза → аргумент + приклад 1 → аргумент + приклад 2 → висновок.</div></details>
+</div></div>
+</div>
+</section>
+
+<!-- ================= 6 ================= -->
+<section class="ch band" id="r6">
+<div class="wrap">
+<div class="chhead"><div><div class="pts">Розділ VI · 8 балів</div><h2>Робота з текстом: байка Сковороди</h2></div><label class="done-box"><input type="checkbox" data-done="r6"> Опрацьовано</label></div>
+<div class="task"><span class="lbl">Завдання з олімпіади</span>Байка Г. Сковороди «Два цінні камінці: Адамантій і Смарагд» (збірка «Байки Харківські»). 1) Визначте тему та ідею. 2) Розкрийте алегоричність образів Адамантія та Смарагда.</div>
+<div class="grid2">
+<div>
+<div class="ans"><span class="lbl">Тема</span>Листування двох дорогоцінних каменів, Смарагда й Адамантія (Алмаза), про те, у чому полягає справжня цінність і честь.</div>
+<div class="ans"><span class="lbl">Ідея</span>Справжня цінність людини — у її внутрішніх чеснотах (освіченості, вірі, милосерді, великодушності, справедливості), а не в посаді, славі чи похвалі. Честь не примножується від слави і не зменшується від зневаги. Це підсумовує прислів’я із «Сили»: дурний шукає місця, а розумного й у кутку видно.</div>
+</div>
+<div>
+<div class="tw"><table class="stack">
+<thead><tr><th>Образ</th><th>Що означає</th></tr></thead>
+<tbody>
+<tr><td><b>Смарагд</b></td><td>Людина, яка прагне слави, зовнішнього блиску й визнання; вважає, що таланти мають цінність лише тоді, коли ними захоплюються інші. Марнославство.</td></tr>
+<tr><td><b>Адамантій (Алмаз)</b></td><td>Мудра, скромна людина, яка знає свою справжню цінність і не потребує похвали. Внутрішня гідність.</td></tr>
+<tr><td>Королівський двір</td><td>Світ влади, слави, показного блиску.</td></tr>
+<tr><td>Попіл, світильник під землею</td><td>Скромне, непомітне життя.</td></tr>
+<tr><td>Гранувальники</td><td>Учителі, вихователі: вони не дають цінності, а відкривають ту, що вже є в людині.</td></tr>
+<tr><td>Фальшивий алмаз, підроблена монета</td><td>Людина, чия «честь» — лише зовнішня, підтверджена чужими словами.</td></tr>
+</tbody></table></div>
+</div>
+</div>
+<h3>Теорія: байка Сковороди</h3>
+<div class="grid2">
+<div>
+<p><b>Байка</b> — невеликий, переважно віршований або прозовий повчальний твір алегоричного змісту. Складається з <b>розповіді</b> (сюжетна частина) і <b>моралі</b> (повчання).</p>
+<p>Байки Сковороди написані <b>прозою</b>, а мораль він називав <b>«Сила»</b>. Збірка «Байки Харківські» містить 30 байок. Улюблені ідеї автора: <b>сродна праця</b> (праця за покликанням), внутрішня цінність людини, критика марнославства й паразитизму.</p>
+<p><b>Алегорія</b> — іносказання: абстрактне поняття або людські риси зображено через конкретний образ (тварин, предметів).</p>
+</div>
+<div class="exc"><span class="lbl">Тема чи ідея? Не плутайте</span>
+<p><b>Тема</b> — <i>про що</i> твір: які події, явища, проблеми зображено.</p>
+<p><b>Ідея</b> — <i>чого вчить</i> твір: головна думка, висновок автора.</p>
+<p>Формула для ідеї: «Автор утверджує / засуджує…, показуючи, що…».</p></div>
+</div>
+<div class="prac"><h3>Практика: інші байки Сковороди</h3>
+<div class="qs">
+<details><summary>«Бджола та Шершень»: які алегорії й яка ідея?</summary><div><b>Бджола</b> — людина, що займається сродною працею, працює з радістю за покликанням. <b>Шершень</b> — дармоїд, що живе чужою працею. Ідея: щастя — у праці за покликанням, а не в нагромадженні благ чужим коштом.</div></details>
+<details><summary>Сформулюйте тему й ідею прислів’я «Не шукай слави — шукай правди».</summary><div>Тема: вибір між славою і правдою. Ідея: важливіше чесно жити й діяти за совістю, ніж здобувати зовнішнє визнання.</div></details>
+<details><summary>Чим байка Сковороди відрізняється за будовою від байки Глібова?</summary><div>Сковорода пише прозою і виносить мораль окремо під назвою «Сила»; мораль часто довша й філософська. Глібов писав віршовані байки з короткою мораллю.</div></details>
+</div></div>
+</div>
+</section>
+
+<!-- ================= 7 ================= -->
+<section class="ch band" id="r7">
+<div class="wrap">
+<div class="chhead"><div><div class="pts">Розділ VII · 6 балів</div><h2>Теорія літератури: терміни</h2></div><label class="done-box"><input type="checkbox" data-done="r7"> Опрацьовано</label></div>
+<div class="task"><span class="lbl">Завдання з олімпіади</span>Подайте визначення: 1) ліричний герой; 2) повість.</div>
+<div class="grid2">
+<div class="ans"><span class="lbl">Ліричний герой</span>Образ людини в ліричному творі, чиї думки, почуття й переживання в ньому відтворено. Ліричний герой не тотожний авторові, хоча може бути йому близьким.</div>
+<div class="ans"><span class="lbl">Повість</span>Епічний прозовий твір середнього обсягу (більший за оповідання, менший за роман), у якому зображено кілька епізодів чи значний період із життя героя (героїв), з кількома персонажами й однією-двома сюжетними лініями.</div>
+</div>
+<p>Щоб отримати повний бал, у визначенні мають бути <b>рід</b> (лірика, епос), <b>ознаки</b> і за можливості <b>приклад</b>.</p>
+<h3>Словник термінів: перевірте себе</h3>
+<div class="qs" id="terms"></div>
+</div>
+</section>
+
+<!-- ================= 8 ================= -->
+<section class="ch band" id="r8">
+<div class="wrap">
+<div class="chhead"><div><div class="pts">Розділ VIII · 12 балів</div><h2>Аналіз поезії за схемою</h2></div><label class="done-box"><input type="checkbox" data-done="r8"> Опрацьовано</label></div>
+<div class="task"><span class="lbl">Завдання з олімпіади</span>Проаналізуйте поезію Миколи Вінграновського «Моя осінь» за схемою: рід, жанр, вид лірики, ліричний герой, художні засоби, віршовий розмір, римування.</div>
+<div class="grid2">
+<div class="poem">
+<b>Моя осінь</b><br>
+Шеп<span class="stress">о</span>че д<span class="stress">о</span>щ про т<span class="stress">е</span>бе у трав<span class="stress">і</span>, <em>а</em><br>
+Рік<span class="stress">у</span> чит<span class="stress">а</span>є с<span class="stress">і</span>рими оч<span class="stress">и</span>ма. <em>б</em><br>
+Ідуть з роботи землі степові, <em>а</em><br>
+Лежить гора з сосною за плечима. <em>б</em><br>
+Сухе намокло небо і стебло,<br>
+У зайченят ростуть веселі зуби,<br>
+І кавуняче зернятко стекло<br>
+Червоною краплиною на губи.<br>
+Подовшали тривоги і листи,<br>
+Ліси на глину, на пісок опали.<br>
+Лиш ти одна, мені одна лиш ти<br>
+Мій палиш сон і душу мою палиш.<br>
+<small style="color:var(--soft)">Микола Вінграновський</small>
+</div>
+<div>
+<div class="tw"><table>
+<tbody>
+<tr><th>Рід</th><td>Лірика</td></tr>
+<tr><th>Жанр</th><td>Вірш (ліричний вірш)</td></tr>
+<tr><th>Вид лірики</th><td>Інтимна (любовна) з елементами пейзажної</td></tr>
+<tr><th>Ліричний герой</th><td>Закоханий чоловік: в усьому осінньому світі (дощ, степ, ліси) бачить кохану й думає лише про неї («лиш ти одна»). Почуття тривожне, палке, щире.</td></tr>
+<tr><th>Віршовий розмір</th><td>Ямб п’ятистопний (наголоси на 2, 4, 6, 8, 10 складах; частина з них пропущена — це пірихії)</td></tr>
+<tr><th>Римування</th><td>Перехресне (абаб); чергуються чоловіча (траві – степові) та жіноча (очима – плечима) рими; рима опали – палиш неточна</td></tr>
+</tbody></table></div>
+</div>
+</div>
+<h3>Художні засоби у вірші</h3>
+<div class="tw"><table class="stack">
+<thead><tr><th>Засіб</th><th>Приклад</th></tr></thead>
+<tbody>
+<tr><td>Персоніфікація (уособлення)</td><td>шепоче дощ; ріку читає сірими очима; ідуть з роботи землі степові; лежить гора з сосною за плечима</td></tr>
+<tr><td>Епітети</td><td>сірими (очима); степові (землі); сухе (небо); веселі (зуби); червоною (краплиною)</td></tr>
+<tr><td>Метафори</td><td>кавуняче зернятко стекло червоною краплиною; мій палиш сон і душу мою палиш</td></tr>
+<tr><td>Оксиморон</td><td>сухе намокло</td></tr>
+<tr><td>Поєднання різнорідних понять (зевгма)</td><td>намокло небо і стебло; подовшали тривоги і листи</td></tr>
+<tr><td>Повтор, хіазм (дзеркальний повтор)</td><td>лиш ти одна, мені одна лиш ти; палиш … палиш</td></tr>
+<tr><td>Інверсія</td><td>землі степові; мій палиш сон</td></tr>
+</tbody></table></div>
+
+<h3>Теорія: як визначити віршовий розмір</h3>
+<div class="grid2">
+<div>
+<ol>
+<li>Прочитайте рядок уголос і поділіть на склади.</li>
+<li>Позначте наголошені склади та запишіть їхні номери.</li>
+<li>Порівняйте з таблицею. Номери «з кроком 2» — двоскладовий розмір, «з кроком 3» — трискладовий.</li>
+<li>Порахуйте стопи: кількість наголосів за схемою (разом із пропущеними).</li>
+</ol>
+<div class="tw"><table>
+<thead><tr><th>Розмір</th><th>Схема</th><th>Наголошені склади</th></tr></thead>
+<tbody>
+<tr><td>Хорей</td><td>/ –</td><td>1, 3, 5, 7…</td></tr>
+<tr><td>Ямб</td><td>– /</td><td>2, 4, 6, 8…</td></tr>
+<tr><td>Дактиль</td><td>/ – –</td><td>1, 4, 7, 10…</td></tr>
+<tr><td>Амфібрахій</td><td>– / –</td><td>2, 5, 8, 11…</td></tr>
+<tr><td>Анапест</td><td>– – /</td><td>3, 6, 9, 12…</td></tr>
+</tbody></table></div>
+</div>
+<div class="exc"><span class="lbl">Пастки</span>
+<p><b>Пірихій</b> — пропущений наголос у ямбі чи хореї. Через нього ямб інколи схожий на інші розміри: дивіться на загальну схему, а не на один рядок.</p>
+<p><b>Римування:</b> перехресне — абаб; суміжне (парне) — аабб; кільцеве (охопне) — абба.</p>
+<p><b>Рима:</b> чоловіча — наголос на останньому складі (<i>траві – степові</i>); жіноча — на передостанньому (<i>очима – плечима</i>); дактилічна — на третьому з кінця.</p>
+<p><b>Види лірики:</b> громадянська (патріотична), пейзажна, інтимна (любовна), філософська, медитативна.</p></div>
+</div>
+<div class="prac"><h3>Практика: визначте розмір</h3>
+<div class="qs">
+<details><summary>«Сніг лягає на дорогу»</summary><div>СНІГ ля-ГА-є НА до-РО-гу: 1, 3, 5, 7 — <b>хорей</b> чотиристопний.</div></details>
+<details><summary>«Гуси летять над широкою нивою»</summary><div>ГУ-си ле-ТЯТЬ над ши-РО-ко-ю НИ-во-ю: 1, 4, 7, 10 — <b>дактиль</b>.</div></details>
+<details><summary>«Над полем зелена пливе далина»</summary><div>над ПО-лем зе-ЛЕ-на пли-ВЕ да-ли-НА: 2, 5, 8, 11 — <b>амфібрахій</b>.</div></details>
+<details><summary>«Над рікою туман, над рікою зоря»</summary><div>над рі-КО-ю ту-МАН, над рі-КО-ю зо-РЯ: 3, 6, 9, 12 — <b>анапест</b>.</div></details>
+<details><summary>Т. Шевченко: «Садок вишневий коло хати, / Хрущі над вишнями гудуть» — розмір, вид лірики?</summary><div>са-ДОК виш-НЕ-вий КО-ло ХА-ти: 2, 4, 6, 8 — <b>ямб чотиристопний</b>. Пейзажна лірика (з побутовими картинами). Рими: гудуть – йдуть – ждуть (чоловічі), хати – дівчата (жіноча, неточна).</div></details>
+<details><summary>Знайдіть засоби: «Плаче осінь дрібними дощами».</summary><div><i>Плаче осінь</i> — персоніфікація; <i>дрібними</i> — епітет; увесь вислів — метафора (дощ як сльози).</div></details>
+</div></div>
+</div>
+</section>
+
+<!-- ================= cheat ================= -->
+<section class="band cheat" id="cheat">
+<div class="wrap">
+<h2 style="margin-bottom:20px">Шпаргалка за 5 хвилин перед олімпіадою</h2>
+<div class="grid3">
+<div class="card"><h3>Лексика</h3><ul><li>Пароніми: пояснити обидва + приклад.</li><li>Іншомовне → питоме, та сама частина мови.</li><li>Фразеологізми — стійкі сполучення, не слова-синоніми.</li></ul></div>
+<div class="card"><h3>Редагування</h3><ul><li>Шукайте: плеоназм, тавтологію, кальку, «самий», паронім, відмінок.</li><li>брати участь, протягом, ідеться, дійти висновку, підбивати підсумки, настати.</li></ul></div>
+<div class="card"><h3>Граматика</h3><ul><li>Р. в.: предмет у руках → -а; речовина, явище, будівля → -у.</li><li>2–4 + Н. в. мн.: три учителі.</li><li>Дієприслівник = дія підмета.</li><li>Валерій → Валерійович; Ілля → Ілліч; Лука → Лукич.</li></ul></div>
+<div class="card"><h3>Синтаксис</h3><ul><li>7 кроків характеристики речення.</li><li>Однорідні члени: кома без сполучника, без коми перед одиничним «і».</li><li>Займенник при дієслові — додаток.</li></ul></div>
+<div class="card"><h3>Твір</h3><ul><li>Теза → 2 аргументи з творами (автор, «назва») → висновок.</li><li>Доводьте, а не переказуйте.</li></ul></div>
+<div class="card"><h3>Література</h3><ul><li>Тема — про що; ідея — чого вчить.</li><li>Розмір: номери наголошених складів.</li><li>Рід → жанр → вид → герой → засоби → розмір → рима.</li></ul></div>
+</div>
+</div>
+</section>
+<footer>Посібник укладено за завданнями ІІ етапу Всеукраїнської учнівської олімпіади з української мови та літератури, 8 клас, 2025/2026 н. р. Відповіді — зразкові; журі може зараховувати й інші обґрунтовані варіанти.</footer>
+
+<script>
+{
+const S=[["r1","Лінгвістична робітня",21,"#1f45b5"],["r2","Тести",5,"#3b67d6"],["r3","Синтаксис",12,"#5b3fb0"],["r4","Поради блогерам",12,"#0f7b8a"],["r5","Твір-роздум",24,"#c3141d"],["r6","Байка Сковороди",8,"#a2531a"],["r7","Терміни",6,"#18794e"],["r8","Аналіз поезії",12,"#7a1d5c"]];
+const bar=document.getElementById('bar'),leg=document.getElementById('legend'),nav=document.getElementById('nav');
+bar.innerHTML=S.map(s=>`<a href="#${s[0]}" style="width:${s[2]}%;background:${s[3]}" title="${s[1]}: ${s[2]} б."><b>${s[2]}</b><span>${s[1]}</span></a>`).join('');
+leg.innerHTML=S.map((s,i)=>`<a href="#${s[0]}"><i style="background:${s[3]}"></i>${['I','II','III','IV','V','VI','VII','VIII'][i]}. ${s[1]}<em>${s[2]} б.</em></a>`).join('');
+nav.innerHTML=S.map((s,i)=>`<a href="#${s[0]}" id="n-${s[0]}">${['I','II','III','IV','V','VI','VII','VIII'][i]}. ${s[1]}</a>`).join('')+'<a href="#cheat">Шпаргалка</a><span id="prog"></span>';
+
+let st={};try{st=JSON.parse(localStorage.getItem('olimp8')||'{}')}catch(e){}
+const upd=()=>{let n=0;S.forEach(s=>{const d=!!st[s[0]];if(d)n++;document.getElementById('n-'+s[0]).classList.toggle('done',d)});document.getElementById('prog').textContent=`Опрацьовано ${n} з 8`};
+document.querySelectorAll('[data-done]').forEach(c=>{c.checked=!!st[c.dataset.done];c.addEventListener('change',()=>{st[c.dataset.done]=c.checked;try{localStorage.setItem('olimp8',JSON.stringify(st))}catch(e){}upd()})});
+upd();
+
+const A=[
+{q:"1. У якому рядку всі словосполучення відповідають нормам української мови?",o:["приймати участь, правильна відповідь, втілювати в життя, на протязі року","мова йдеться, невстигаючий учень, аркуш паперу, узагальнювати питання","любий із нас, у тебе багате уявлення, на наступний день, на тій стороні","колишній учень, краєвид із вікна, загальний вигляд, виконавець завдання"],a:3,w:"Правильно г. Помилки в інших: <i>приймати участь</i> → брати участь; <i>на протязі</i> → протягом; <i>втілювати в життя</i> → утілювати; <i>мова йдеться</i> → ідеться; <i>невстигаючий</i> → неуспішний; <i>любий із нас</i> → будь-хто з нас; <i>багате уявлення</i> → багата уява; <i>на наступний день</i> → наступного дня; <i>на тій стороні</i> → на тому боці."},
+{q:"2. У якому рядку є помилки у формі Р. в. іменників ч. р. ІІ відміни?",o:["супутника, коридора, пасажира, сміху","компаса, відмінка, вівторка, смутку","меду, борщу, бузку, дуба","гаража, стрибка, бюлетеня, щебету"],a:0,w:"Правильно а: <i>коридор</i> — приміщення, тому <b>коридору</b>. Решта форм нормативні: компаса (прилад), відмінка (термін), вівторка (день тижня), бузку (збірне), дуба (дерево), гаража (виняток)."},
+{q:"3. У якому рядку речення з дієприслівниковим зворотом побудовано неправильно?",o:["Вислухавши учня, вчитель дав йому кілька слушних порад.","Переїхавши до міста, у нього почалися проблеми зі здоров’ям.","Прочитавши синового листа, мати відразу заспокоїлася.","Оглядаючи хворого, лікар розпитував його про харчові звички."],a:1,w:"Правильно б: переїхав «він», а почалися «проблеми». Дієприслівник має позначати дію підмета."},
+{q:"4. У якому рядку неправильно поєднано числівник з іменником?",o:["з першим вересня, півтора дня, три професори, троє учнів","двоє ножиць, шостий кілометр, вісьмох апельсинів","чотири учителя, другого класу, шести кілограмам, три сини","шестеро студентів, троє поросят, обидва курсанти, другий поверх, одною дівчиною"],a:2,w:"Правильно в: після 2–4 іменник стоїть у Н. в. множини: <b>чотири учителі</b>. <i>Вісьмох</i> і <i>одною</i> — допустимі варіанти."},
+{q:"5. У якому рядку допущено помилки у формах імен і по батькові?",o:["Ользі Іллівні, Федора Петровича, Іллею Пилиповичем, Таїсією В’ячеславівною","Іриною Прокопівною, Вікторові Анатолійовичу, Василем Олеговичем, Іванові Івановичу","Михайлові Гнатовичу, Степанові Лукичу, Якову Федотовичу, Олексію Олександровичу","Мирослава Валерієвича, Михайла Васильовича, Оксану Сергіївну, Максимові Віталійовичу"],a:3,w:"Правильно г: від імені Валерій — <b>Валерійович</b> (як Андрій → Андрійович). <i>Лукич</i> від Лука — норма."}];
+const B=[
+{q:"У якому рядку всі словосполучення нормативні?",o:["брати участь, протягом року, ідеться про, наступного дня","вірна відповідь, слідуючий урок, згідно наказу","самий кращий, співпадати з думкою, дякуючи друзям","на протязі тижня, приймати міри, по крайній мірі"],a:0,w:"Правильно а. Решта рядків складаються з кальок: правильна відповідь, наступний урок, згідно з наказом; найкращий, збігатися, завдяки друзям; протягом тижня, уживати заходів, принаймні."},
+{q:"У якому рядку всі іменники в Р. в. мають закінчення -у (-ю)?",o:["вокзал, мед, сміх, Кавказ","стіл, вітер, ясен, ніж","театр, сусід, листопад, ромб","клен, папір, кіт, понеділок"],a:0,w:"Правильно а: вокзалу, меду, сміху, Кавказу. В інших рядках є слова з -а: стола, ясена, ножа, сусіда, листопада, ромба, клена, кота, понеділка."},
+{q:"Укажіть речення, побудоване правильно.",o:["Під’їжджаючи до станції, у мене злетів капелюх.","Прочитавши книжку, вона була повернута до бібліотеки.","Закінчивши роботу, майстер прибрав інструменти.","Виходячи з дому, мені стало холодно."],a:2,w:"Правильно в: закінчив і прибрав той самий діяч — майстер."},
+{q:"У якому рядку числівники з іменниками поєднано правильно?",o:["два студенти, п’ять днів, півтори години, обидві подруги","три учня, півтора години, двоє сестер","чотири стола, обидва дівчини, сім днів","двоє подруг, три професора, півтори дня"],a:0,w:"Правильно а. Помилки: три учні, півтори години, дві сестри; чотири столи, обидві дівчини; дві подруги, три професори, півтора дня."},
+{q:"У якому рядку всі форми кличного відмінка правильні?",o:["Олено Петрівно, Ігорю Олеговичу, Миколо Івановичу","Олена Петрівна, Ігор Олегович, Микола Іванович","Олено Петрівна, Ігорю Олегович, Миколо Іванович","Олена Петрівно, Ігоре Олеговичу, Миколе Івановичу"],a:0,w:"Правильно а: у кличному відмінку змінюються і ім’я, і по батькові."},
+{q:"У якому реченні є паронімічна помилка?",o:["Учні відвідали громадянську бібліотеку.","Громадянський обов’язок кожного — шанувати закон.","Цей метод виявився ефективним.","Учениця стала дипломанткою конкурсу."],a:0,w:"Правильно а: бібліотека для громади — <b>громадська</b>."}];
+const mk=(id,L)=>{const box=document.getElementById(id);box.innerHTML=L.map((t,i)=>`<div class="mcq" data-i="${i}"><p>${t.q}</p><div class="opts">${t.o.map((o,j)=>`<button type="button" data-j="${j}">${'абвг'[j]}) ${o}</button>`).join('')}</div><div class="why">${t.w}</div></div>`).join('');
+box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const m=b.closest('.mcq'),t=L[+m.dataset.i],j=+b.dataset.j;m.querySelectorAll('button').forEach(x=>x.classList.remove('ok','bad'));b.classList.add(j===t.a?'ok':'bad');m.querySelectorAll('button')[t.a].classList.add('ok');m.classList.add('shown')})};
+mk('mcqA',A);mk('mcqB',B);
+
+const T=[["Тема","Те, про що йдеться у творі: зображені події, явища, проблеми."],["Ідея","Головна думка твору, те, чого він навчає; висновок автора."],["Сюжет","Система подій у творі, що розкриває характери героїв."],["Композиція","Побудова твору, розташування його частин. Елементи сюжету: експозиція, зав’язка, розвиток дії, кульмінація, розв’язка."],["Оповідання","Невеликий епічний прозовий твір про один чи кілька епізодів із життя героя, з невеликою кількістю персонажів."],["Роман","Великий епічний твір із багатьма сюжетними лініями й персонажами, що охоплює тривалий період."],["Новела","Короткий епічний твір з напруженим сюжетом і несподіваною кінцівкою."],["Балада","Ліро-епічний віршований твір з фантастичним або героїчним сюжетом, часто з трагічним фіналом."],["Поема","Великий ліро-епічний віршований твір із сюжетом."],["Алегорія","Іносказання: абстрактне поняття або людські риси через конкретний образ (Лисиця — хитрість)."],["Епітет","Художнє означення, що підкреслює характерну рису: сірими очима."],["Метафора","Перенесення ознак одного предмета на інший за схожістю, приховане порівняння: золота осінь."],["Порівняння","Зіставлення двох предметів, найчастіше зі сполучниками як, мов, ніби: очі, як небо."],["Персоніфікація","Наділення неживих предметів чи явищ людськими рисами: шепоче дощ."],["Гіпербола","Художнє перебільшення: море сліз."],["Антитеза","Протиставлення образів чи понять: Смарагд — Адамантій."],["Анафора","Повтор слів на початку рядків."],["Риторичне запитання","Запитання, що не потребує відповіді й підсилює емоційність."],["Оксиморон","Поєднання протилежних за значенням слів: сухе намокло, дзвінка тиша."],["Інверсія","Непрямий порядок слів для виразності: землі степові."]];
+document.getElementById('terms').innerHTML=T.map(t=>`<details><summary>${t[0]}</summary><div>${t[1]}</div></details>`).join('');
+}
+</script>
+</body>
+</html>

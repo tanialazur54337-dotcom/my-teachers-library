@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Симулятор «Місто власних назв» — 6 клас</title>
+<style>
+:root{--navy:#172b4d;--blue:#315fa8;--ice:#eaf3ff;--gold:#f4c76b;--green:#237a55;--red:#b64b4b;--muted:#64748b;--line:#d8e2ef}
+*{box-sizing:border-box}body{margin:0;background:#f3f7fc;color:var(--navy);font:16px/1.55 system-ui,Segoe UI,sans-serif}
+header{padding:30px 16px 28px;text-align:center;color:white;background:linear-gradient(130deg,#152c55,#477fbd);position:relative;overflow:hidden}
+header:after{content:"✦  ❄  ✧  ❄  ✦";position:absolute;right:5%;top:12px;color:#ffffff55;font-size:28px;letter-spacing:9px}
+.kicker{font-size:12px;letter-spacing:2px;color:#dbeafe;font-weight:700}h1{font-size:clamp(27px,5vw,43px);line-height:1.1;margin:9px 0}header p{margin:0;color:#e7f0ff}
+main{max-width:900px;margin:22px auto;padding:0 14px 45px}.topline{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;background:white;border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.track{height:8px;background:#e7edf5;border-radius:10px;overflow:hidden;flex:1;min-width:120px}.track span{display:block;height:100%;width:0;background:#48a17b;transition:.3s}
+.scene{display:none}.scene.active{display:block}.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:20px;margin:16px 0;box-shadow:0 6px 20px #1d37600b}
+h2{font-size:23px;margin:0 0 7px}h3{font-size:18px;margin:14px 0 6px}.muted{color:var(--muted)}.pill{display:inline-block;background:var(--ice);color:#315fa8;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:750}
+.story{background:#f5f8ff;border-left:4px solid #6b91ca;border-radius:9px;padding:12px 14px;margin:12px 0}
+.btn{border:0;border-radius:11px;background:#e8eef8;color:#27436e;padding:11px 16px;font:inherit;font-weight:700;cursor:pointer}.btn.primary{background:var(--blue);color:white}.btn:disabled{opacity:.4;cursor:not-allowed}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+.option{display:block;border:1px solid var(--line);padding:11px 12px;border-radius:11px;margin:8px 0;cursor:pointer;background:#fff}.option:has(input:checked){border-color:#7194cb;background:#f0f5ff}
+input[type=text],textarea{width:100%;border:1px solid #cbd7e6;border-radius:10px;padding:11px;font:inherit;color:var(--navy)}textarea{min-height:90px;resize:vertical}
+.feedback{padding:10px 12px;border-radius:10px;margin-top:10px;display:none}.feedback.show{display:block}.good{background:#eaf7f0;color:#216b4a}.oops{background:#fff0f0;color:#a33f3f}
+.score{font-size:25px;font-weight:800;color:#315fa8}.map{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:9px;margin:14px 0}
+.place{background:#f7faff;border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}.place span{font-size:26px;display:block}
+small{color:var(--muted)}footer{text-align:center;color:var(--muted);font-size:13px;margin-top:25px}
+@media(max-width:560px){.panel{padding:15px}h2{font-size:20px}}
+</style></head>
+<body>
+<header><div class="kicker">ІНТЕРАКТИВНА МОВНА ПРИГОДА · 6 КЛАС</div><h1>🏙️ Місто власних назв</h1><p>Симулятор редактора: врятуй місто від мовних помилок!</p></header>
+<main>
+<div class="topline"><b id="stageName">Місія 0 із 5</b><div class="track"><span id="bar"></span></div><b>⭐ <span id="points">0</span></b></div>
+<section class="scene active" id="intro"><div class="panel">
+<span class="pill">ТВОЯ МІСІЯ</span><h2>Місто потребує уважного редактора!</h2>
+<p>У місті зникли великі літери й загубилися лапки. Через це вивіски, афіші та оголошення стали неправильними. Ти — мовний редактор, який має відновити порядок.</p>
+<div class="map"><div class="place"><span>📚</span>Книгарня</div><div class="place"><span>🎬</span>Кінотеатр</div><div class="place"><span>🏞️</span>Набережна</div><div class="place"><span>🍬</span>Кондитерська</div><div class="place"><span>📰</span>Редакція</div></div>
+<div class="story"><b>Правила місії</b><br>• Читай ситуацію й обирай правильне написання.<br>• За правильне рішення отримуй зірки.<br>• Після кожної місії побачиш пояснення.<br>• Наприкінці отримаєш звання мовного редактора.</div>
+<button class="btn primary" onclick="startMission(1)">Розпочати пригоду →</button>
+</div></section>
+
+<section class="scene" id="m1"><div class="panel"><span class="pill">МІСІЯ 1 · КНИГАРНЯ</span><h2>📚 Віднови книжкову полицю</h2>
+<div class="story">На полицю надійшли книжки. Продавець надрукував етикетки, але забув про великі літери й лапки. Допоможи виправити три назви.</div>
+<div id="bookTasks"></div><div id="fb1" class="feedback"></div>
+<div class="actions"><button class="btn primary" onclick="checkMission(1)">Перевірити етикетки</button></div></div></section>
+
+<section class="scene" id="m2"><div class="panel"><span class="pill">МІСІЯ 2 · НАБЕРЕЖНА</span><h2>🌊 Географічний маршрут</h2>
+<div class="story">Туристична карта міста має помилки. Визнач, як правильно записати географічні назви. Пам’ятай: назви міст, річок, гір і країн пишемо з великої літери без лапок.</div>
+<div id="geoTasks"></div><div id="fb2" class="feedback"></div>
+<div class="actions"><button class="btn primary" onclick="checkMission(2)">Перевірити карту</button></div></div></section>
+
+<section class="scene" id="m3"><div class="panel"><span class="pill">МІСІЯ 3 · КІНОТЕАТР</span><h2>🎬 Афіша без помилок</h2>
+<div class="story">Кінотеатр готує афішу вихідного дня. Обери правильне написання назв творів, видань і власних імен.</div>
+<div id="filmTasks"></div><div id="fb3" class="feedback"></div>
+<div class="actions"><button class="btn primary" onclick="checkMission(3)">Перевірити афішу</button></div></div></section>
+
+<section class="scene" id="m4"><div class="panel"><span class="pill">МІСІЯ 4 · КОНДИТЕРСЬКА</span><h2>🍬 Назви брендів і виробів</h2>
+<div class="story">Кондитер створив нові солодощі. Відредагуй назви продукції та поясни, чому потрібні лапки.</div>
+<div id="sweetTasks"></div>
+<h3>Поясни одне правило своїми словами</h3><textarea id="ruleExplain" placeholder="Назви виробів / товарів..."></textarea>
+<div id="fb4" class="feedback"></div><div class="actions"><button class="btn primary" onclick="checkMission(4)">Перевірити продукцію</button></div></div></section>
+
+<section class="scene" id="m5"><div class="panel"><span class="pill">МІСІЯ 5 · РЕДАКЦІЯ ГАЗЕТИ</span><h2>📰 Фінальне випробування редактора</h2>
+<div class="story">До редакції надійшов короткий текст. Виправ усі помилки у вживанні великої літери й лапок. Зверни увагу на назви міста, річки, книжки, журналу та кличку тварини.</div>
+<p>У неділю ми приїхали до міста одеси. Біля річки дніпро зустріли собаку дружка. Потім зайшли до книгарні й купили книжку «маленький принц» та журнал «пізнайко». Увечері дивилися фільм «захар беркут».</p>
+<textarea id="finalText" placeholder="Відредагуй і перепиши весь текст тут..."></textarea>
+<div id="fb5" class="feedback"></div><div class="actions"><button class="btn primary" onclick="checkMission(5)">Завершити редактуру</button></div></div></section>
+
+<section class="scene" id="result"><div class="panel" style="text-align:center"><span class="pill">МІСІЮ ВИКОНАНО</span><h2>🎉 Місто врятовано!</h2><div class="score" id="finalScore">0 зірок</div><h3 id="rank">Початківець</h3><p id="rankText" class="muted"></p><div class="story" style="text-align:left"><b>Що ти потренував / потренувала:</b><ul><li>написання географічних назв і кличок тварин;</li><li>уживання лапок у назвах книжок, журналів, фільмів і виробів;</li><li>редагування тексту та пояснення орфограм.</ul></div>
+<h3 style="text-align:left">Моя рефлексія</h3><textarea id="reflection" placeholder="Сьогодні я зрозумів / зрозуміла, що... Найцікавішою була місія..."></textarea>
+<div class="actions"><button class="btn primary" onclick="copyResult()">Скопіювати результат для вчителя</button><button class="btn" onclick="location.reload()">Пройти ще раз</button></div><p id="copyMsg" class="muted"></p></div></section>
+<footer>Симулятор з української мови · 6 клас · Велика літера й лапки у власних назвах</footer>
+</main>
+<script>
+const missions=[null,
+{title:'Книгарня',tasks:[
+['Як правильно написати назву книжки?', ['«Кобзар»','Кобзар','«кобзар»'],0,'Назви книжок беремо в лапки. Перше слово назви пишемо з великої літери.'],
+['Яка етикетка правильна?', ['«лісова пісня»','«Лісова пісня»','Лісова пісня'],1,'Назву твору пишемо в лапках, перше слово — з великої літери.'],
+['Обери правильний запис назви роману.', ['«Тореадори з Васюківки»','Тореадори з Васюківки','«тореадори з васюківки»'],0,'Назву книжки беремо в лапки; з великої літери пишемо перше слово назви та власні назви у її складі.']]},
+{title:'Набережна',tasks:[
+['Назва якої річки написана правильно?', ['«Дніпро»','дніпро','Дніпро'],2,'Назви річок пишемо з великої літери без лапок.'],
+['Як правильно записати назву міста?', ['місто Львів','місто львів','місто «Львів»'],0,'Назви міст пишемо з великої літери без лапок.'],
+['Обери правильний запис.', ['гора «Говерла»','гора Говерла','гора говерла'],1,'Назви гір пишемо з великої літери без лапок.']]},
+{title:'Кінотеатр',tasks:[
+['Назва фільму:', ['Захар Беркут','«захар беркут»','«Захар Беркут»'],2,'Назви фільмів беремо в лапки; перше слово назви — з великої літери.'],
+['Назва журналу:', ['Барвінок','«Барвінок»','«барвінок»'],1,'Назви періодичних видань беремо в лапки.'],
+['Кличка песика:', ['«Рекс»','рекс','Рекс'],2,'Клички тварин пишемо з великої літери без лапок.']]},
+{title:'Кондитерська',tasks:[
+['Назва цукерок:', ['Ромашка','«ромашка»','«Ромашка»'],2,'Умовні назви товарів, виробів беремо в лапки.'],
+['Назва магазину (умовна назва):', ['«Сонечко»','Сонечко','«сонечко»'],0,'Умовні назви закладів можуть братися в лапки; перше слово пишемо з великої літери.'],
+['Назва газети:', ['Українська правда','«Українська правда»','«українська правда»'],1,'Назви газет беремо в лапки; перше слово пишемо з великої літери.']]}
+];
+let score=0,completed=new Set(),answers={};
+function show(id){document.querySelectorAll('.scene').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}
+function startMission(n){if(n===1)buildTasks('bookTasks',missions[1].tasks,'b');if(n===2)buildTasks('geoTasks',missions[2].tasks,'g');if(n===3)buildTasks('filmTasks',missions[3].tasks,'f');if(n===4)buildTasks('sweetTasks',missions[4].tasks,'s');show('m'+n);updateTop(n)}
+function buildTasks(id,tasks,prefix){document.getElementById(id).innerHTML=tasks.map((t,i)=>`<div class="task"><b>${i+1}. ${t[0]}</b>${t[1].map((o,j)=>`<label class="option"><input type="radio" name="${prefix}${i}" value="${j}"> ${o}</label>`).join('')}<div id="${prefix}fb${i}" class="feedback"></div></div>`).join('')}
+function updateTop(n){document.getElementById('stageName').textContent='Місія '+n+' із 5';document.getElementById('bar').style.width=(completed.size/5*100)+'%';document.getElementById('points').textContent=score}
+function checkMission(n){if(completed.has(n))return;let tasks=n===1?missions[1].tasks:n===2?missions[2].tasks:n===3?missions[3].tasks:n===4?missions[4].tasks:null;let prefix=['','b','g','f','s'][n];let correct=0,all=true;
+if(tasks){tasks.forEach((t,i)=>{let sel=document.querySelector(`input[name="${prefix}${i}"]:checked`),fb=document.getElementById(prefix+'fb'+i);fb.classList.add('show');if(!sel){all=false;fb.textContent='Обери відповідь.';fb.className='feedback show oops'}else if(+sel.value===t[2]){correct++;fb.textContent='✓ Правильно! '+t[3];fb.className='feedback show good'}else{fb.textContent='Не зовсім. Правильна відповідь: '+t[1][t[2]]+'. '+t[3];fb.className='feedback show oops'}});if(!all)return;score+=correct;document.querySelectorAll(`#m${n} input`).forEach(x=>x.disabled=true)}
+else{let txt=document.getElementById('finalText').value.trim();if(txt.length<25){alert('Напиши виправлений текст, перш ніж завершити місію.');return}let expected=['Одеси','Дніпро','Дружка','«Маленький принц»','«Пізнайко»','«Захар Беркут»'];let hits=expected.filter(x=>txt.includes(x)).length;correct=hits;score+=hits;let fb=document.getElementById('fb5');fb.className='feedback show '+(hits>=5?'good':'oops');fb.textContent=`У тексті знайдено ${hits} із 6 очікуваних правильних форм. Перевір, чи написав/написала: Одеси, Дніпро, Дружка, «Маленький принц», «Пізнайко», «Захар Беркут».`;document.getElementById('finalText').disabled=true}
+completed.add(n);document.getElementById('points').textContent=score;document.getElementById('bar').style.width=(completed.size/5*100)+'%';
+let fb=document.getElementById('fb'+n);if(n!==5){fb.className='feedback show good';fb.textContent=`Місію завершено! Ти отримав/отримала ${correct} із ${tasks.length} можливих зірок.`}
+let next=n===5?'result':'m'+(n+1);let action=document.createElement('button');action.className='btn primary';action.textContent=n===5?'Побачити результат →':'Наступна місія →';action.onclick=()=>{if(n===5)finish();else startMission(n+1)};document.querySelector('#m'+n+' .actions').appendChild(action);action.scrollIntoView({behavior:'smooth',block:'center'});updateTop(n)}
+function finish(){show('result');document.getElementById('finalScore').textContent=score+' зірок';let rank=score>=14?'Майстер мовної редактури 🏆':score>=10?'Досвідчений редактор 🌟':score>=6?'Уважний дослідник 🔎':'Редактор-початківець ✏️';document.getElementById('rank').textContent=rank;document.getElementById('rankText').textContent=score>=14?'Ти чудово орієнтуєшся у власних назвах!':score>=10?'Гарна робота! Ще трохи практики — і правила стануть легкими.':score>=6?'Ти впорався/впоралася з більшістю завдань. Повтори правила й спробуй ще раз.':'Не засмучуйся: помилки допомагають навчатися. Повтори правила й пройди симулятор знову.';document.getElementById('bar').style.width='100%'}
+async function copyResult(){let t='СИМУЛЯТОР «МІСТО ВЛАСНИХ НАЗВ»\\nРезультат: '+score+' зірок із 15+\\n'+document.getElementById('rank').textContent+'\\n\\nФінальний текст:\\n'+document.getElementById('finalText').value+'\\n\\nРефлексія:\\n'+document.getElementById('reflection').value;try{await navigator.clipboard.writeText(t);document.getElementById('copyMsg').textContent='Результат скопійовано. Встав його в повідомлення вчителю.'}catch(e){document.getElementById('copyMsg').textContent='Скопіюй текст фінального завдання та рефлексію вручну.'}}
+</script></body></html>

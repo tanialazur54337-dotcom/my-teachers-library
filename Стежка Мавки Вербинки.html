@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Стежка Мавки Вербинки</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning for 10–11-year-olds: warm, clear, playful but calm
+   IDEA a forest trail map: the lesson is a walk from clearing to clearing, each with a task
+   PICTURE an illustrated willow forest with Mavka, the hare and Khukhy; every station has its own drawn characters
+   COLOUR willow green ground and fields, deep forest ink, violet (Mavka's eyes) as the accent, night-blue hair as support
+   TYPE Rubik 700 display + Nunito text (both Cyrillic)
+   LAYOUT scene band with title in the sky corner, trail of stations under it, one station panel at a time; phone stacks title, scene, trail, panel */
+:root{color-scheme:light dark;--bg:light-dark(#f3f8ec,#0e1b15);--ink:light-dark(#18291e,#e4eee1);--mut:light-dark(#4d6253,#a9bcae);--card:light-dark(#ffffff,#15271e);--line:light-dark(#cddcc3,#2a4335);--leaf:light-dark(#3f7f2e,#7cc261);--leaf2:light-dark(#dcebcf,#1d3528);--vio:light-dark(#6a3c9e,#bf9cf0);--vio2:light-dark(#efe6fa,#2b2140);--blue:light-dark(#26357f,#9aaaff);--ok:light-dark(#237a34,#73d483);--okb:light-dark(#e2f4e3,#173a22);--bad:light-dark(#b8381f,#ff917c);--badb:light-dark(#fbe7e2,#41201a);--sky1:light-dark(#cfe7f0,#0b1f2c);--sky2:light-dark(#eef7e2,#173326);--t1:light-dark(#a9cf95,#21412f);--t2:light-dark(#76ae5f,#1a3526);--t3:light-dark(#3f7f2e,#11281b);--disc:light-dark(#e3efd6,#1f3a2b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Rubik,Nunito,sans-serif;line-height:1.08;letter-spacing:-.01em;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--vio);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:max(16px,4vw)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;background:linear-gradient(var(--sky1),var(--sky2))}
+.scene{display:block;width:100%;height:clamp(300px,42vw,500px)}
+.htxt{position:absolute;left:max(16px,4vw);top:clamp(18px,3vw,44px);max-width:min(520px,46%)}
+.htxt h1{font-size:clamp(32px,4.4vw,52px);color:var(--ink)}
+.htxt p{margin:.6em 0 0;font-size:17px;color:var(--mut);max-width:34ch}
+.who{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
+.who input{font:inherit;font-size:16px;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);width:min(260px,100%)}
+.btn{border:0;border-radius:999px;padding:11px 20px;min-height:44px;font-weight:800;background:var(--vio);color:#fff}
+:root[data-theme=dark] .btn{color:#1b1030}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .btn{color:#1b1030}}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn:hover{filter:brightness(1.08)}
+.bob{animation:bob 4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+@media (max-width:760px){.htxt{position:static;max-width:none;padding:22px 16px 6px}.scene{height:260px}}
+</style>
+<header class="hero" id="top">
+  <div class="htxt">
+    <h1>Стежкою Мавки Вербинки</h1>
+    <p>Дійові особи й будова казки Василя Королева-Старого. Пройди сім галявин, виконай завдання й одразу дізнайся, чи все зрозумів.</p>
+    <div class="who">
+      <label for="nm" style="position:absolute;left:-9999px">Твоє ім’я</label>
+      <input id="nm" placeholder="Напиши своє ім’я" autocomplete="off">
+      <button class="btn" id="go">Рушаймо!</button>
+    </div>
+  </div>
+  <svg class="scene" id="scene" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMax slice" aria-label="Ліс, стара верба над болотом, Мавка Вербинка, Заєць і Хухи"></svg>
+</header>
+
+<style>
+.trail{background:var(--leaf2);border-block:1px solid var(--line)}
+.trail .wrap{display:flex;gap:8px;overflow-x:auto;padding-block:14px;scroll-snap-type:x proximity}
+.stop{flex:none;scroll-snap-align:start;display:flex;align-items:center;gap:10px;padding:6px 14px 6px 6px;border-radius:999px;border:2px solid transparent;background:var(--card);min-height:52px;font-weight:700;font-size:15px}
+.stop .n{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--disc);font-family:Rubik;font-size:16px;flex:none}
+.stop.on{border-color:var(--vio)}
+.stop.done .n{background:var(--leaf);color:#fff}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--vio);border-radius:9px;transition:width .4s}
+.prog{display:flex;align-items:center;gap:12px;padding-bottom:12px;font-size:15px;color:var(--mut)}
+.prog .bar{flex:1}
+</style>
+<nav class="trail" aria-label="Маршрут">
+  <div class="wrap" id="stops"></div>
+  <div class="wrap prog"><span id="ptxt"></span><div class="bar"><i id="pbar"></i></div></div>
+</nav>
+
+<style>
+main{padding-block:clamp(24px,4vw,48px)}
+.st h2{font-size:clamp(30px,3.6vw,44px)}
+.lead{font-size:18px;color:var(--mut);margin:.5em 0 1.2em;max-width:62ch}
+.grid2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(18px,3vw,40px);align-items:start}
+.box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(16px,2.4vw,26px)}
+.box h3{font-size:22px;margin-bottom:.4em}
+.box p{margin:.4em 0}
+.term{background:var(--vio2);border-radius:16px;padding:14px 18px;margin:12px 0}
+.term b{color:var(--vio)}
+.av{width:100%;aspect-ratio:1;display:block}
+.cast{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.cast .box{padding:12px;text-align:center}
+.cast .box svg{max-width:140px;margin:0 auto}
+.cast h3{font-size:19px;margin:.3em 0}
+.cast p{font-size:15px;margin:0;color:var(--mut)}
+.task{margin-top:28px}
+.task>h3{font-size:24px;margin-bottom:6px}
+.task>p{margin:0 0 14px;color:var(--mut)}
+.q{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin-bottom:12px}
+.q .t{font-weight:800;margin-bottom:10px}
+.q .t em{font-weight:600}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{border:2px solid var(--line);background:var(--bg);border-radius:14px;padding:9px 15px;min-height:44px;text-align:left;font-weight:600}
+.opt:hover:not(:disabled){border-color:var(--vio)}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:var(--okb)}
+.opt.bad{border-color:var(--bad);background:var(--badb)}
+.why{margin-top:10px;padding:10px 14px;border-radius:12px;font-size:16px}
+.why.ok{background:var(--okb)}
+.why.bad{background:var(--badb)}
+.why b{font-family:Rubik}
+.nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:30px}
+</style>
+<main class="wrap" id="main" aria-live="polite"></main>
+
+<style>
+.sort{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.chip{display:flex;gap:10px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:8px 10px}
+.chip.ok{border-color:var(--ok);background:var(--okb)}
+.chip.bad{border-color:var(--bad);background:var(--badb)}
+.chip .pic{width:52px;height:52px;flex:none}
+.chip .nmx{font-weight:800;line-height:1.2}
+.chip .row{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.chip .row button{border:2px solid var(--line);background:var(--bg);border-radius:10px;padding:4px 9px;min-height:36px;font-size:14px;font-weight:700}
+.chip small{display:block;font-size:14px;color:var(--mut);margin-top:4px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.cols .box h3{font-size:19px}
+.cols ul{margin:.3em 0 0;padding-left:1.1em}
+@media (max-width:700px){.grid2,.cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<style>
+.plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-radius:20px;overflow:hidden;border:1px solid var(--line)}
+.zone{padding:18px}
+.zone h3{font-size:21px}
+.zone .tag{font-size:14px;font-weight:800;color:var(--mut)}
+.z1{background:var(--leaf2)}
+.z2{background:var(--card)}
+.z3{background:var(--vio2)}
+.zone ol{margin:.6em 0 0;padding-left:1.3em}
+.zone li{margin:.35em 0}
+.zone li.hot{font-weight:800;color:var(--bad)}
+.mirror{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center;margin-top:16px}
+.mirror .box{text-align:center}
+.mirror .box svg{width:92px;height:92px;margin:0 auto}
+.arrow{font-family:Rubik;font-size:15px;text-align:center;color:var(--vio);font-weight:700;max-width:140px}
+.arrow svg{width:120px;height:40px;display:block;margin:0 auto}
+@media (max-width:760px){.plan{grid-template-columns:minmax(0,1fr)}.mirror{grid-template-columns:minmax(0,1fr)}.arrow svg{transform:rotate(90deg);height:60px}}
+.pool,.lane{display:grid;gap:8px}
+.ev{display:flex;gap:12px;align-items:center;width:100%;border:2px solid var(--line);background:var(--card);border-radius:16px;padding:8px 12px;text-align:left;font-weight:700;min-height:60px}
+.ev .pic{width:48px;height:48px;flex:none}
+.ev .no{width:32px;height:32px;border-radius:50%;background:var(--vio);color:#fff;display:grid;place-items:center;font-family:Rubik;flex:none}
+.ev.ok{border-color:var(--ok);background:var(--okb)}
+.ev.bad{border-color:var(--bad);background:var(--badb)}
+.ev.used{opacity:.35}
+.lane:empty::before{content:"Натискай події в тому порядку, як вони відбуваються в казці";color:var(--mut);padding:20px;border:2px dashed var(--line);border-radius:16px;text-align:center}
+.yn .opts .opt{min-width:84px;text-align:center}
+.res{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(18px,3vw,40px);align-items:center}
+.big{font-family:Rubik;font-size:clamp(56px,9vw,96px);line-height:1;color:var(--vio)}
+.rows .r{display:grid;grid-template-columns:minmax(0,1fr) 120px 56px;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.rows .r b{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media (max-width:700px){.res{grid-template-columns:minmax(0,1fr)}.rows .r{grid-template-columns:minmax(0,1fr) 70px 50px}}
+.note{font-size:14px;color:var(--mut)}
+footer{padding:26px 0 40px;color:var(--mut);font-size:14px}
+</style>
+
+<footer class="wrap">За підручником: О. Авраменко. Українська література, 5 клас (Грамота, 2022). Ілюстрації намальовано для цього маршруту.</footer>
+
+<script>
+{
+/* ---------- characters (viewBox 0 0 120 120) ---------- */
+const SK='#f3dac6';
+const leaves=(n,cx,cy,r,col)=>{let s='';for(let i=0;i<n;i++){const a=Math.PI*(1.1+i*0.8/(n-1));s+=`<ellipse cx="${(cx+Math.cos(a)*r).toFixed(1)}" cy="${(cy+Math.sin(a)*r).toFixed(1)}" rx="6" ry="2.6" fill="${col}" transform="rotate(${(a*57.3+90).toFixed(0)} ${(cx+Math.cos(a)*r).toFixed(1)} ${(cy+Math.sin(a)*r).toFixed(1)})"/>`}return s};
+const CH={
+mavka:()=>`<path d="M33 54C28 18 92 18 87 54C93 82 97 102 90 120H30C23 102 27 82 33 54Z" fill="#24307a"/><path d="M38 120C40 94 47 83 60 83S80 94 82 120Z" fill="#9fd393"/><path d="M60 83L54 120M60 83L66 120" stroke="#7fbf72" stroke-width="2"/><rect x="55.5" y="70" width="9" height="15" rx="4" fill="${SK}"/><ellipse cx="60" cy="56" rx="17" ry="19" fill="${SK}"/><path d="M42 54C43 33 77 33 78 54C71 42 51 42 42 54Z" fill="#24307a"/><ellipse cx="53" cy="58" rx="2.8" ry="3.4" fill="#6a3c9e"/><ellipse cx="67" cy="58" rx="2.8" ry="3.4" fill="#6a3c9e"/><circle cx="54" cy="57" r=".9" fill="#fff"/><circle cx="68" cy="57" r=".9" fill="#fff"/><circle cx="49" cy="64" r="3" fill="#f2a9a0" opacity=".6"/><circle cx="71" cy="64" r="3" fill="#f2a9a0" opacity=".6"/><path d="M55 67Q60 71 65 67" stroke="#a5564b" stroke-width="1.8" fill="none" stroke-linecap="round"/>${leaves(7,60,46,22,'#6fae4f')}`,
+lisovyk:()=>`<path d="M96 22L91 120" stroke="#5a3e22" stroke-width="6" stroke-linecap="round"/><circle cx="95" cy="38" r="4" fill="#5a3e22"/><path d="M26 120C28 92 42 80 60 80S90 92 92 120Z" fill="#7a5a3a"/><path d="M34 98l6-6 6 6 6-6 6 6 6-6 6 6 6-6 6 6 6-6" stroke="#9c7a52" stroke-width="3" fill="none"/><circle cx="91" cy="84" r="6" fill="#d9bea6"/><ellipse cx="60" cy="50" rx="18" ry="20" fill="#e2c7b0"/><path d="M38 48C37 22 83 22 82 48C76 34 44 34 38 48Z" fill="#8f969c"/><path d="M41 52C41 82 52 98 60 102C68 98 79 82 79 52C72 64 48 64 41 52Z" fill="#c2c6ca"/><path d="M46 44l9 3M74 44l-9 3" stroke="#6d7378" stroke-width="3" stroke-linecap="round"/><circle cx="52" cy="50" r="5" fill="#4fb6ff" opacity=".35"/><circle cx="68" cy="50" r="5" fill="#4fb6ff" opacity=".35"/><circle cx="52" cy="50" r="2.6" fill="#1f8fe0"/><circle cx="68" cy="50" r="2.6" fill="#1f8fe0"/><ellipse cx="60" cy="58" rx="4" ry="3" fill="#c9a58a"/>`,
+khukha:()=>{let s='';for(let i=0;i<20;i++){const a=i/20*Math.PI*2;s+=`<circle cx="${(60+Math.cos(a)*30).toFixed(1)}" cy="${(70+Math.sin(a)*28).toFixed(1)}" r="9" fill="#58a347"/>`}return `<ellipse cx="46" cy="104" rx="9" ry="5" fill="#3f7f2e"/><ellipse cx="74" cy="104" rx="9" ry="5" fill="#3f7f2e"/>${s}<path d="M40 48l-6-16 14 10ZM80 48l6-16-14 10Z" fill="#58a347"/><ellipse cx="60" cy="70" rx="31" ry="29" fill="#6dbb57"/><ellipse cx="60" cy="80" rx="18" ry="12" fill="#8fd178"/><circle cx="49" cy="66" r="9" fill="#fff"/><circle cx="71" cy="66" r="9" fill="#fff"/><circle cx="51" cy="68" r="4.5" fill="#1b2a1f"/><circle cx="69" cy="68" r="4.5" fill="#1b2a1f"/><circle cx="52.5" cy="66.5" r="1.4" fill="#fff"/><circle cx="70.5" cy="66.5" r="1.4" fill="#fff"/><path d="M55 80Q60 84 65 80" stroke="#2c5a22" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M60 41C58 33 64 28 70 30C68 36 64 40 60 41Z" fill="#a6d66a"/>`},
+lisnyk:()=>`<path d="M24 120C26 92 40 80 60 80S94 92 96 120Z" fill="#5f6e3c"/><path d="M36 84L84 120" stroke="#7b4f2a" stroke-width="5"/><path d="M88 30L78 96" stroke="#3a3a3a" stroke-width="4" stroke-linecap="round"/><rect x="54" y="68" width="12" height="14" rx="5" fill="${SK}"/><ellipse cx="60" cy="56" rx="17" ry="18" fill="${SK}"/><path d="M50 62q-4 6 4 5q6 0 6-3q0 3 6 3q8 1 4-5" fill="#7a5132"/><path d="M50 53q3-3 6 0M64 53q3-3 6 0" stroke="#3b2a1e" stroke-width="2.2" fill="none" stroke-linecap="round"/><ellipse cx="60" cy="41" rx="31" ry="7" fill="#33502a"/><path d="M44 41C44 22 76 22 76 41Z" fill="#40632f"/><rect x="44" y="35" width="32" height="4" fill="#7b4f2a"/><circle cx="48" cy="60" r="3" fill="#f2a9a0" opacity=".5"/><circle cx="72" cy="60" r="3" fill="#f2a9a0" opacity=".5"/>`,
+hunter:()=>`<path d="M24 120C26 92 40 80 60 80S94 92 96 120Z" fill="#8a5a3a"/><rect x="54" y="68" width="12" height="14" rx="5" fill="${SK}"/><ellipse cx="60" cy="56" rx="17" ry="18" fill="${SK}"/><circle cx="53" cy="55" r="2.2" fill="#2b2b2b"/><circle cx="67" cy="55" r="2.2" fill="#2b2b2b"/><path d="M48 63q12-5 24 0" stroke="#4a3322" stroke-width="3.5" fill="none" stroke-linecap="round"/><ellipse cx="60" cy="41" rx="34" ry="8" fill="#2f6b3a"/><path d="M42 41C44 20 76 20 78 41Z" fill="#3d8a4a"/><path d="M70 100C88 104 100 94 98 80" stroke="#d6a531" stroke-width="7" fill="none" stroke-linecap="round"/><ellipse cx="98" cy="78" rx="6" ry="4" fill="#d6a531"/>`,
+hare:(b)=>`<ellipse cx="60" cy="96" rx="26" ry="20" fill="#a8a097"/><ellipse cx="60" cy="100" rx="14" ry="12" fill="#ddd6cd"/><ellipse cx="48" cy="28" rx="7" ry="22" fill="#a8a097" transform="rotate(-12 48 28)"/><ellipse cx="72" cy="28" rx="7" ry="22" fill="#a8a097" transform="rotate(12 72 28)"/><ellipse cx="45" cy="12" rx="5" ry="8" fill="#2a2522" transform="rotate(-12 45 12)"/><ellipse cx="75" cy="12" rx="5" ry="8" fill="#2a2522" transform="rotate(12 75 12)"/><circle cx="60" cy="60" r="20" fill="#b5ada4"/><circle cx="53" cy="56" r="3" fill="#1d1a18"/><circle cx="67" cy="56" r="3" fill="#1d1a18"/><ellipse cx="60" cy="66" rx="3.5" ry="2.5" fill="#d98a8a"/><path d="M45 66h-10M45 70h-9M75 66h10M75 70h9" stroke="#6b645d" stroke-width="1.3"/>${b?'<rect x="72" y="104" width="18" height="9" rx="3" fill="#6fae4f"/><path d="M74 108h14" stroke="#e8f4d8" stroke-width="2"/>':''}`,
+goat:()=>`<path d="M34 86v26M46 88v24M76 88v24" stroke="#8a5a32" stroke-width="6" stroke-linecap="round"/><path d="M86 86v26" stroke="#8a5a32" stroke-width="6" stroke-linecap="round"/><rect x="81" y="96" width="10" height="10" rx="3" fill="#f3f0e6"/><ellipse cx="60" cy="80" rx="32" ry="16" fill="#b97f4c"/><ellipse cx="62" cy="86" rx="20" ry="7" fill="#d9a877"/><path d="M28 74C22 60 24 50 30 44" stroke="#b97f4c" stroke-width="12" stroke-linecap="round" fill="none"/><ellipse cx="28" cy="40" rx="12" ry="10" fill="#c48a56"/><path d="M24 31l-4-10M32 31l3-10" stroke="#6b4a2a" stroke-width="3" stroke-linecap="round"/><ellipse cx="38" cy="36" rx="7" ry="3" fill="#b97f4c" transform="rotate(20 38 36)"/><circle cx="25" cy="39" r="2" fill="#1d1a18"/><ellipse cx="18" cy="44" rx="2.4" ry="1.8" fill="#5a3a22"/><path d="M92 74q8-6 6-12" stroke="#b97f4c" stroke-width="5" stroke-linecap="round" fill="none"/>`,
+wolf:()=>`<path d="M28 20L46 52L22 58ZM92 20L74 52L98 58Z" fill="#6c757d"/><path d="M32 28L42 50L30 52ZM88 28L78 50L90 52Z" fill="#3e454b"/><path d="M22 56C24 38 96 38 98 56C100 78 80 104 60 106C40 104 20 78 22 56Z" fill="#7d8790"/><path d="M42 78C44 96 76 96 78 78C70 72 50 72 42 78Z" fill="#c4c9cd"/><path d="M38 60l12 4M82 60l-12 4" stroke="#2c3135" stroke-width="3" stroke-linecap="round"/><ellipse cx="46" cy="66" rx="5" ry="3.4" fill="#f2c230"/><ellipse cx="74" cy="66" rx="5" ry="3.4" fill="#f2c230"/><ellipse cx="46" cy="66" rx="1.5" ry="3" fill="#1d1a18"/><ellipse cx="74" cy="66" rx="1.5" ry="3" fill="#1d1a18"/><ellipse cx="60" cy="80" rx="6" ry="4" fill="#1d1a18"/>`,
+fox:()=>`<path d="M26 18L46 50L22 56ZM94 18L74 50L98 56Z" fill="#d9692b"/><path d="M22 54C26 40 94 40 98 54L60 104Z" fill="#e57a35"/><path d="M30 64L60 104L90 64C76 74 44 74 30 64Z" fill="#fbf2e6"/><path d="M42 62q5-4 10 0M68 62q5-4 10 0" stroke="#1d1a18" stroke-width="2.6" fill="none" stroke-linecap="round"/><ellipse cx="60" cy="98" rx="5" ry="4" fill="#1d1a18"/>`,
+bowl:()=>`<path d="M44 40c-6-8 6-12 0-22M60 38c-6-8 6-12 0-22M76 40c-6-8 6-12 0-22" stroke="#9fb3a6" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="60" cy="62" rx="42" ry="12" fill="#f6efdd"/><circle cx="48" cy="60" r="2" fill="#a0612f"/><circle cx="62" cy="64" r="2" fill="#a0612f"/><circle cx="72" cy="58" r="2" fill="#a0612f"/><circle cx="55" cy="66" r="1.6" fill="#a0612f"/><path d="M18 62C20 96 40 108 60 108S100 96 102 62C98 70 22 70 18 62Z" fill="#2f5aa8"/><path d="M30 84q8 6 16 0t16 0 16 0 16 0" stroke="#f6efdd" stroke-width="3" fill="none"/>`
+};
+const av=(k,arg)=>`<svg class="av" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="60" fill="var(--disc)"/>${CH[k](arg)}</svg>`;
+const raw=(k,arg,x,y,w)=>`<svg x="${x}" y="${y}" width="${w}" height="${w}" viewBox="0 0 120 120">${CH[k](arg)}</svg>`;
+
+/* ---------- hero scene ---------- */
+{
+ let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+ const row=(y,h,col,n)=>{let s='';for(let i=0;i<n;i++){const x=i*(1260/n)-30+rnd()*30,hh=h*(.7+rnd()*.5)*(x<620?.5:1),w=hh*.55;s+=`<path d="M${x} ${y}L${x+w/2} ${y-hh}L${x+w} ${y}Z" fill="${col}"/>`}return s+`<rect x="0" y="${y-1}" width="1200" height="${500-y+1}" fill="${col}"/>`};
+ let wil='';for(let i=0;i<16;i++){const x=820+i*22+rnd()*10,len=150+rnd()*110;wil+=`<path d="M${x} 110Q${x+16} ${110+len*.5} ${x+6} ${110+len}" stroke="var(--t3)" stroke-width="3" fill="none"/>`;for(let j=0;j<7;j++){const t=.2+j*.12,yy=110+len*t,xx=x+14*Math.sin(t*3);wil+=`<ellipse cx="${xx.toFixed(0)}" cy="${yy.toFixed(0)}" rx="4" ry="9" fill="${j%2?'#86bf63':'#5f9d44'}"/>`}}
+ const g=`<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky1)"/><stop offset="1" style="stop-color:var(--sky2)"/></linearGradient></defs>
+ <rect width="1200" height="500" fill="url(#sk)"/>
+ ${row(330,120,'var(--t1)',26)}${row(390,140,'var(--t2)',20)}
+ <g class="bob">${raw('mavka',0,735,290,170)}</g>
+ <path d="M0 500V430Q300 400 600 428T1200 420V500Z" fill="var(--t3)"/>
+ <ellipse cx="770" cy="452" rx="150" ry="18" fill="#3b6f84" opacity=".55"/>
+ <path d="M930 470C920 380 900 300 860 230C880 200 930 190 960 220C1000 190 1060 200 1070 236C1040 300 1020 380 1020 470Z" fill="#6b4b2e"/>
+ <path d="M930 470C925 400 912 330 880 260L920 240C950 300 960 400 965 470Z" fill="#7f5a37"/>
+ <ellipse cx="975" cy="330" rx="20" ry="30" fill="#2c1c10"/>
+ <ellipse cx="960" cy="170" rx="170" ry="90" fill="var(--t2)"/><ellipse cx="930" cy="150" rx="120" ry="60" fill="#7cb85a" opacity=".8"/>
+ ${wil}
+ ${raw('hare',0,430,360,120)}
+ ${raw('khukha',0,1040,410,70)}${raw('khukha',0,1100,425,56)}${raw('khukha',0,600,430,54)}`;
+ document.getElementById('scene').innerHTML=g;
+}
+
+/* ---------- data ---------- */
+const ST=[
+{t:'Автор і казка',i:'lisnyk'},{t:'Лісові дива',i:'khukha'},{t:'Дійові особи',i:'mavka'},
+{t:'Хто це сказав?',i:'hare'},{t:'Будова казки',i:'lisovyk'},{t:'Розстав події',i:'goat'},{t:'Так чи ні?',i:'wolf'},{t:'Фінал',i:'bowl'}];
+
+const Q={
+a1:{t:'«Мавка Вербинка» — це казка…',o:['народна','літературна'],k:1,w:'Казку написав конкретний автор, вона записана й не має різних варіантів. Отже, це літературна казка, хоч і зростає з народних повір’їв.'},
+a2:{t:'Ким працював Василь Королів-Старий, через що так добре знав і жалів тварин?',o:['мисливцем','лісником','ветеринаром'],k:2,w:'Він навчався у ветеринарному інституті, лікував тварин і навіть написав для цього посібник.'},
+a3:{t:'До якої збірки входить казка?',o:['«Нечиста сила»','«Коли ще звірі говорили»','«Чмелик»'],k:0,w:'«Нечиста сила» — збірка казок про міфічних істот. «Коли ще звірі говорили» — це збірка І. Франка, а «Чмелик» — роман.'},
+b1:{t:'Очі кольору фіалок, довге темно-синє волосся, світло-зелені шати. Хто це?',o:['Русалка','Мавка Вербинка','Хуха'],k:1,w:'Так автор змальовує Мавку, коли вона вперше постала перед лісником.'},
+b2:{t:'Світлі блакитні очі палають, як сині вогники, довгі кігті, сукувата патериця. Хто це?',o:['Лісовик','Вовк','мисливець'],k:0,w:'Це Лісовик — лісовий дух і батько Вербинки («Доню!» — «Тату»).'},
+b3:{t:'Маленькі, зелені, покотилися з лісу, мов перекотиполе. Хто це?',o:['джмелики','Куріпки','Хухи'],k:2,w:'Хухи — добрі лісові духи. Вербинка послала їх кликати на поміч інших Мавок.'},
+b4:{t:'Де вдень ховалася Мавка (звідси й її ім’я)?',o:['у норі під дубом','у дуплі старої верби над болотом','у лісниковій хатці'],k:1,w:'Верба — Вербинка. Ім’я Мавки пов’язане з її деревом.'},
+c1:{t:'«Біда, братця! Біда-а!.. Тисячі, ти-и-сячі йдуть сюди…»',o:['Лисиця','Заєць чорновухий','Лісовик'],k:1,w:'Бувалий чорновухий Заєць першим приніс до лісу звістку про мисливців. Перебільшення «тисячі» показує, як він налякався.'},
+c2:{t:'«Пізно! Буде пізно! Може, уже там є прибиті, підстрелені…»',o:['Мавка Вербинка','лісник','Хухи'],k:0,w:'Так подумала Вербинка, коли почула нові постріли: вона хвилюється за кожну тваринку.'},
+c3:{t:'«Ой, нароблять сьогодні ті безбожники великого нещастя…»',o:['Водяник','Лісовик','Заєць'],k:1,w:'Лісовик сумний і сердитий на мисливців. Він пішов попередити Водяника й Русалок.'},
+c4:{t:'«Убили, убили мене, сестричко Вербинко!..»',o:['Кізонька','Зайчик-Вуханчик','Лисичка'],k:1,w:'Пораненого Зайчика Мавка лікує порхавкою, подорожником, медом і водою.'},
+c5:{t:'«Я вскочила в терновий кущ, і він пороздирав мені ніжки…»',o:['Кізонька','Куріпка','Мавка'],k:0,w:'Кізонька не могла втекти на трьох ніжках. Щоб її врятувати, Мавка вперше показалася людині.'},
+c6:{t:'«То ж Мавка — не людина. Для неї Ваше слово нічого не важить…»',o:['лісник','Лісовик','панич-мисливець'],k:2,w:'Панич хотів купити Кізоньку й умовляв лісника порушити обіцянку.'},
+c7:{t:'«Коли даєш якусь обітницю, то мусиш її додержати»',o:['Мавка','лісник','Вовк'],k:1,w:'Лісник тримає слово, навіть дане Мавці. Ці слова показують його чесність.'},
+c8:{t:'«Нам тут краще, як удома! Бо ваші Зайці та Кози ще не вчені…»',o:['Вовки-зайди','мисливці','Хухи'],k:0,w:'Так глузують Вовки-зайди, що прийшли в чужий ліс і кривдять звірят.'},
+d1:{t:'Як починається казка (зачин)?',o:['«Жили собі дід та баба…»','«У лісі знявся переляк…»','«Було це дуже давно…»'],k:1,w:'Зачин незвичний: без «жили-були». Ми одразу потрапляємо в тривогу, бо в ліс ідуть мисливці.'},
+d2:{t:'Який епізод найнапруженіший?',o:['Заєць попереджає звірів','Лісник у ямі сам на сам із Вовком','Лісник варить кашу'],k:1,w:'Темно, Вовк поруч, у рушниці лишився один набій. Здається, що порятунку немає. Це найнапруженіша мить казки.'},
+d3:{t:'Чим закінчується казка (кінцівка)?',o:['Мавки засинають до весни','Вовки тікають з лісу','Лісник дякує Мавці, і в лісі веселий бенкет із молочною кашею'],k:2,w:'Кінцівка радісна й жартівлива, як у народній казці: «Аж мені шкода, що мене туди не покликали!»'},
+d4:{t:'Яка головна думка казки?',o:['Хто сильніший, той і правий','Добро повертається добром, а слово треба тримати','У ліс краще не ходити'],k:1,w:'Лісник урятував Кізоньку й дотримав слова, а згодом Мавка й Лісовик урятували його самого.'}
+};
+const YN=[
+['Першим про мисливців розповів чорновухий Заєць.',1,'Так, він перебіг увесь ліс і всіх попереджав.'],
+['Мавка Вербинка вдень жила в дуплі старого дуба.',0,'Ні, у дуплі старої верби над болотом.'],
+['Лісовик — батько Мавки Вербинки.',1,'Так, він кличе її «Доню», а вона його «Тату».'],
+['Хухи побігли кликати інших Мавок: Ясининку, Дубовинку, Вільхівку…',1,'Так, Вербинка боялася, що сама не впорається.'],
+['Зайчикові Мавка обмотала ніжку листком подорожника.',1,'Так, а рани притрусила сухою порхавкою.'],
+['Уперше Мавка показалася людині, рятуючи Зайчика.',0,'Ні, вона заступила собою Кізоньку.'],
+['Лісник продав Кізоньку паничеві за великі гроші.',0,'Ні, він дотримав слова й не продав її.'],
+['Лісник упав у яму, яку сам викопав на Вовків.',1,'Так, увечері не догледів і провалився.'],
+['Лісника з ями витягли мисливці.',0,'Ні, Лісовик звалив на яму дерево, і лісник видерся по гілках.'],
+['Наприкінці лісник поставив на пеньок кашу з цукром і корицею.',1,'Так, щоб подякувати лісовим мешканцям.'],
+['Мавка, Лісовик і Хухи — фантастичні (міфічні) дійові особи.',1,'Так, таких істот у житті немає, вони з народних повір’їв.'],
+['«Мавка Вербинка» — народна казка.',0,'Ні, вона літературна: у неї є автор, Василь Королів-Старий.']];
+YN.forEach((y,i)=>Q['y'+i]={t:y[0],o:['Так','Ні'],k:y[1]?0:1,w:y[2],yn:1});
+
+const SORT=[
+['lisnyk','Лісник','L','lisnyk'],['myslyvtsi','Мисливці й загонщики','L','hunter'],['panych','Панич','L',''],
+['zayets','Заєць чорновухий','T','hare'],['vukhanchyk','Зайчик-Вуханчик','T','hare'],['kiz','Кізонька','T','goat'],['vovky','Вовки','T','wolf'],['lys','Лисичка','T','fox'],['psy','Пси (мисливські собаки)','T',''],['kur','Куріпки, сойки, ракші, джмелики','T',''],
+['mavka','Мавка Вербинка','M','mavka'],['lisovyk','Лісовик','M','lisovyk'],['khukhy','Хухи','M','khukha'],['vod','Водяник і Русалки','M',''],['podr','Мавки-подружки (Ясининка, Дубовинка…)','M','']];
+const GN={L:'Люди',T:'Тварини',M:'Міфічні істоти'};
+SORT.forEach(s=>Q['s_'+s[0]]={sort:1});
+
+const EV=[
+['e1','Мавка кличе Хух і просить покликати подружок-Мавок','khukha'],
+['e2','Мавка лікує пораненого Зайчика-Вуханчика','hare',1],
+['e3','Мавка постає перед лісником і просить захистити Кізоньку','goat'],
+['e4','Лісник опиняється в ямі разом із Вовком','wolf'],
+['e5','Лісовик звалює дерево на яму, лісник вибирається','lisovyk'],
+['e6','Лісник варить молочну кашу з корицею','bowl']];
+const MIX=['e4','e2','e6','e1','e5','e3'];
+
+const STQ=[['a1','a2','a3'],['b1','b2','b3','b4'],SORT.map(s=>'s_'+s[0]),['c1','c2','c3','c4','c5','c6','c7','c8'],['d1','d2','d3','d4'],['ord'],YN.map((y,i)=>'y'+i)];
+const MAXS=STQ.map((a,i)=>i===5?6:a.length);
+
+/* ---------- state ---------- */
+let S={name:'',cur:0,a:{},ord:[]};
+try{const v=JSON.parse(localStorage.getItem('mavka-route')||'null');if(v&&v.a)S=Object.assign(S,v)}catch(e){}
+const save=()=>{try{localStorage.setItem('mavka-route',JSON.stringify(S))}catch(e){}};
+const pts=i=>i===5?(S.ordFirst||0):STQ[i].filter(id=>S.a[id]&&S.a[id].ok).length;
+const answered=i=>i===5?S.ordFirst!==undefined:STQ[i].every(id=>S.a[id]);
+
+/* ---------- renderers ---------- */
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const qHTML=id=>{const q=Q[id],a=S.a[id];
+ const opts=q.o.map((o,j)=>{let c='';if(a){if(j===q.k)c='ok';else if(j===a.p)c='bad'}return `<button class="opt ${c}" data-q="${id}" data-j="${j}" ${a?'disabled':''}>${o}</button>`}).join('');
+ const why=a?`<div class="why ${a.ok?'ok':'bad'}"><b>${a.ok?'Правильно!':'Не зовсім.'}</b> ${q.w}</div>`:'';
+ return `<div class="q ${q.yn?'yn':''}"><div class="t">${q.t}</div><div class="opts">${opts}</div>${why}</div>`};
+const nav=i=>`<div class="nav">${i>0?`<button class="btn ghost" data-go="${i-1}">← ${ST[i-1].t}</button>`:'<span></span>'}${i<7?`<button class="btn" data-go="${i+1}">Далі: ${ST[i+1].t} →</button>`:''}</div>`;
+
+const V=[];
+V[0]=()=>`<section class="st"><h2>Галявина 1. Автор і казка</h2>
+<p class="lead">Перш ніж вирушити в ліс, познайомся з тим, хто цей ліс вигадав.</p>
+<div class="grid2"><div class="box"><h3>Василь Королів-Старий (1879–1943)</h3>
+<p>Народився на Полтавщині. Вивчився на <b>ветеринара</b>, тобто лікаря для тварин. Тому так уважно описує, як Мавка перев’язує ранки звірятам.</p>
+<p>Від 1919 року жив у Чехословаччині, там і розквітнув його талант. Казка «Мавка Вербинка» входить до збірки <b>«Нечиста сила»</b>, побудованої на народних повір’ях про лісових духів.</p>
+<div class="term"><b>Літературна казка</b> — авторський твір, заснований на фольклорі, з фантастичними подіями. Кінцівка зазвичай оптимістична: добро перемагає зло.</div></div>
+<div class="box" style="text-align:center">${av('mavka')}<p class="note">Мавка Вербинка: лісова дівчина з фіалковими очима й темно-синім волоссям</p></div></div>
+<div class="task"><h3>Перевір себе</h3><p>Обери відповідь — і одразу побачиш, чи правильно.</p>${STQ[0].map(qHTML).join('')}</div>${nav(0)}</section>`;
+
+V[1]=()=>`<section class="st"><h2>Галявина 2. Лісові дива</h2>
+<p class="lead">У казці живуть не лише люди й звірі, а й істоти з української міфології. Придивися до них уважно.</p>
+<div class="cast">
+<div class="box">${av('mavka')}<h3>Мавка</h3><p>Лісова дівчина. У цій казці добра: оберігає й лікує звірят.</p></div>
+<div class="box">${av('lisovyk')}<h3>Лісовик</h3><p>Дух лісу, бородатий дід із палаючими очима. Покровитель звірів.</p></div>
+<div class="box">${av('khukha')}<h3>Хухи</h3><p>Маленькі пухнасті добрі духи. Живуть між корінням дерев.</p></div>
+<div class="box">${av('lisnyk')}<h3>Добрий лісник</h3><p>Людина, яка поважає Лісовика і ставить Мавці кашку на пеньок.</p></div>
+</div>
+<div class="task"><h3>Упізнай за описом</h3><p>Автор описує героїв так, що їх легко впізнати. Спробуй!</p>${STQ[1].map(qHTML).join('')}</div>${nav(1)}</section>`;
+
+V[2]=()=>{const chips=SORT.map(s=>{const a=S.a['s_'+s[0]];const cls=a?(a.ok?'ok':'bad'):'';
+ const pic=s[3]?`<div class="pic">${av(s[3],s[0]==='vukhanchyk')}</div>`:'';
+ const body=a?`<small>${a.ok?'✓ ':'✗ Насправді: '}${GN[s[2]]}</small>`:`<div class="row">${['L','T','M'].map(g=>`<button data-s="${s[0]}" data-g="${g}">${GN[g]}</button>`).join('')}</div>`;
+ return `<div class="chip ${cls}">${pic}<div><div class="nmx">${s[1]}</div>${body}</div></div>`}).join('');
+ const done=STQ[2].every(id=>S.a[id]);
+ const table=done?`<div class="cols">${['L','T','M'].map(g=>`<div class="box"><h3>${GN[g]}</h3><ul>${SORT.filter(s=>s[2]===g).map(s=>`<li>${s[1]}</li>`).join('')}</ul></div>`).join('')}</div>`:'';
+ return `<section class="st"><h2>Галявина 3. Дійові особи</h2>
+<div class="grid2"><div><div class="term"><b>Дійова особа (персонаж)</b> — герой твору, наділений характером, якого зображено у взаєминах з іншими. У казках це можуть бути люди, тварини, рослини й фантастичні істоти.</div>
+<p><b>Головні герої</b> в центрі подій: це <b>Мавка Вербинка</b> та <b>лісник</b>. Усі події казки пов’язані з ними.</p>
+<p><b>Другорядні</b> допомагають розкрити головних: Лісовик, Хухи, Заєць, Зайчик-Вуханчик, Кізонька, Вовки, панич, мисливці та інші.</p></div>
+<div class="box" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:center"><div>${av('mavka')}<b>Мавка</b></div><div>${av('lisnyk')}<b>лісник</b></div><p class="note" style="grid-column:1/-1;margin:0">Головні герої казки</p></div></div>
+<div class="task"><h3>Розклади героїв на три групи</h3><p>Для кожного героя натисни: люди, тварини чи міфічні істоти.</p><div class="sort">${chips}</div>${table}</div>${nav(2)}</section>`};
+
+V[3]=()=>`<section class="st"><h2>Галявина 4. Хто це сказав?</h2>
+<p class="lead">Мова героїв розкриває їхні характери. Прочитай репліку й угадай, кому вона належить.</p>
+<div class="grid2" style="grid-template-columns:minmax(0,1fr)"><div>${STQ[3].map(qHTML).join('')}</div></div>${nav(3)}</section>`;
+
+V[4]=()=>`<section class="st"><h2>Галявина 5. Будова казки</h2>
+<p class="lead">Як і народна, ця казка має три частини: <b>зачин</b>, <b>основну частину</b> й <b>кінцівку</b>. Ось її план.</p>
+<div class="plan">
+<div class="zone z1"><span class="tag">Зачин</span><h3>Тривога в лісі</h3><ol><li>Заєць попереджає всіх про мисливців.</li></ol></div>
+<div class="zone z2"><span class="tag">Основна частина</span><h3>Дві пригоди</h3><ol start="2"><li>Мавка посилає Хух по допомогу.</li><li>Зустріч із Лісовиком.</li><li>Мавка лікує Зайчика-Вуханчика.</li><li>Мавка вперше постає перед людиною й рятує Кізоньку.</li><li>Лісник дотримує слова й не продає Кізоньку.</li><li>Вовки-зайди в лісі, лісник копає яму.</li><li class="hot">Лісник у ямі з Вовком (найнапруженіший момент).</li><li>Хухи кличуть Мавку, Лісовик валить дерево.</li></ol></div>
+<div class="zone z3"><span class="tag">Кінцівка</span><h3>Бенкет у лісі</h3><ol start="10"><li>Лісник дякує молочною кашею з корицею.</li></ol><p class="note">«Бо хто ж таки не любить молочної каші з корицею?!» Жартівливе закінчення, як у народних казках.</p></div></div>
+<h3 style="margin-top:28px;font-size:24px">Секрет будови: добро повертається</h3>
+<div class="mirror"><div class="box">${av('goat')}<h3>Пригода 1</h3><p>Лісник рятує Кізоньку, бо Мавка попросила, і тримає слово.</p></div>
+<div class="arrow"><svg viewBox="0 0 120 40"><path d="M6 20H104" stroke="currentColor" stroke-width="4"/><path d="M100 8L116 20L100 32Z" fill="currentColor"/></svg>добро за добро</div>
+<div class="box">${av('lisovyk')}<h3>Пригода 2</h3><p>Мавка й Лісовик рятують лісника з вовчої ями.</p></div></div>
+<div class="task"><h3>Перевір себе</h3>${STQ[4].map(qHTML).join('')}</div>${nav(4)}</section>`;
+
+V[5]=()=>{const done=!!S.ordChk;const right=EV.map(e=>e[0]);
+ const pool=MIX.map(id=>{const e=EV.find(x=>x[0]===id);const used=S.ord.includes(id);return `<button class="ev ${used?'used':''}" data-pick="${id}" ${used||done?'disabled':''}><span class="pic">${av(e[2],e[3])}</span>${e[1]}</button>`}).join('');
+ const lane=S.ord.map((id,k)=>{const e=EV.find(x=>x[0]===id);const c=done?(right[k]===id?'ok':'bad'):'';return `<button class="ev ${c}" data-un="${id}" ${done?'disabled':''}><span class="no">${k+1}</span>${e[1]}</button>`}).join('');
+ const fb=done?`<div class="why ${S.ordShow===6?'ok':'bad'}"><b>${S.ordShow===6?'Усе на своїх місцях!':'На своєму місці '+S.ordShow+' з 6.'}</b> Правильний порядок:<ol style="margin:.4em 0 0;padding-left:1.3em">${EV.map(e=>'<li>'+e[1]+'</li>').join('')}</ol></div>`:'';
+ return `<section class="st"><h2>Галявина 6. Розстав події</h2>
+<p class="lead">Натискай картки в тому порядку, як усе відбувається в казці. Помилився — натисни картку праворуч, і вона повернеться.</p>
+<div class="grid2"><div><h3 style="margin-bottom:10px">Події</h3><div class="pool">${pool}</div></div>
+<div><h3 style="margin-bottom:10px">Твій порядок</h3><div class="lane">${lane}</div>
+${!done&&S.ord.length===6?'<button class="btn" id="chk" style="margin-top:12px">Перевірити</button>':''}
+${done?`<button class="btn ghost" id="again" style="margin-top:12px">Спробувати ще раз (бали за першу спробу)</button>`:''}${fb}</div></div>${nav(5)}</section>`};
+
+V[6]=()=>`<section class="st"><h2>Галявина 7. Так чи ні?</h2>
+<p class="lead">Гра «Так — ні»: перевір, як уважно ти читав казку.</p>
+<div class="grid2" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:0 14px">${STQ[6].map(qHTML).join('')}</div>${nav(6)}</section>`;
+
+V[7]=()=>{const tot=[0,1,2,3,4,5,6].reduce((s,i)=>s+pts(i),0),max=MAXS.reduce((a,b)=>a+b,0);const pc=Math.round(tot/max*100);
+ const msg=pc>=90?'Ти справжній знавець лісу! Мавка Вербинка пишається тобою.':pc>=70?'Дуже добре! Ще трохи уважності, і ти знатимеш казку досконало.':pc>=50?'Непогано! Перечитай казку й пройди галявини, де найменше балів.':'Повернися до казки й пройди маршрут ще раз. Хухи допоможуть!';
+ const left=[0,1,2,3,4,5,6].filter(i=>!answered(i));
+ return `<section class="st"><h2>Фінал: бенкет у лісі</h2>
+<div class="res" style="margin-top:18px"><div class="box" style="text-align:center">${av('bowl')}<div class="big">${tot}<span style="font-size:.4em">/${max}</span></div><p style="font-weight:800">${S.name?esc(S.name)+', ':''}${msg}</p>${left.length?`<p class="note">Ще не завершено: ${left.map(i=>ST[i].t).join(', ')}.</p>`:'<p class="note">Зроби знімок екрана й надішли вчительці.</p>'}</div>
+<div><div class="rows">${[0,1,2,3,4,5,6].map(i=>`<div class="r"><span>${ST[i].t}</span><div class="bar"><i style="width:${pts(i)/MAXS[i]*100}%"></i></div><b>${pts(i)}/${MAXS[i]}</b></div>`).join('')}</div>
+<div class="box" style="margin-top:18px"><h3>Подумай і розкажи (усно або в зошиті)</h3><ul><li>Чому лісник не продав Кізоньку, хоч йому давали великі гроші?</li><li>Що в казці реальне, а що фантастичне?</li><li>З ким із міфічних героїв ти хотів би подружитися? Чому?</li></ul></div>
+<p><button class="btn ghost" id="reset">Почати маршрут спочатку</button></p></div></div>${nav(7)}</section>`};
+
+/* ---------- render & events ---------- */
+const M=document.getElementById('main');
+const stopsEl=document.getElementById('stops');
+const draw=()=>{
+ stopsEl.innerHTML=ST.map((s,i)=>`<button class="stop ${i===S.cur?'on':''} ${i<7&&answered(i)?'done':''}" data-go="${i}" aria-current="${i===S.cur}"><span class="n">${i<7&&answered(i)?'✓':i+1}</span>${s.t}</button>`).join('');
+ const n=[0,1,2,3,4,5,6].filter(answered).length;
+ document.getElementById('ptxt').textContent=`Пройдено галявин: ${n} з 7`;
+ document.getElementById('pbar').style.width=(n/7*100)+'%';
+ M.innerHTML=V[S.cur]();
+ const on=stopsEl.querySelector('.on');if(on)on.scrollIntoView({block:'nearest',inline:'center'});
+};
+const goTo=(i,scroll)=>{S.cur=Math.max(0,Math.min(7,i));save();if(location.hash!=='#st'+(S.cur+1))history.replaceState(null,'','#st'+(S.cur+1));draw();if(scroll)document.querySelector('.trail').scrollIntoView({behavior:'smooth'})};
+
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.go!==undefined){goTo(+b.dataset.go,true);return}
+ if(b.dataset.q){const q=Q[b.dataset.q],j=+b.dataset.j;if(S.a[b.dataset.q])return;S.a[b.dataset.q]={p:j,ok:j===q.k};save();draw();return}
+ if(b.dataset.s){const s=SORT.find(x=>x[0]===b.dataset.s);S.a['s_'+s[0]]={p:b.dataset.g,ok:b.dataset.g===s[2]};save();draw();return}
+ if(b.dataset.pick){if(!S.ord.includes(b.dataset.pick))S.ord.push(b.dataset.pick);save();draw();return}
+ if(b.dataset.un){S.ord=S.ord.filter(x=>x!==b.dataset.un);save();draw();return}
+ if(b.id==='chk'){const sc=S.ord.filter((id,k)=>EV[k][0]===id).length;if(S.ordFirst===undefined)S.ordFirst=sc;S.ordChk=1;S.ordShow=sc;save();draw();return}
+ if(b.id==='again'){S.ord=[];S.ordChk=0;save();draw();return}
+ if(b.id==='reset'){if(b.dataset.sure){const nm=S.name;S={name:nm,cur:0,a:{},ord:[]};save();goTo(0,true)}else{b.dataset.sure=1;b.textContent='Точно? Усі відповіді зітруться. Натисни ще раз'}return}
+});
+const nm=document.getElementById('nm');nm.value=S.name||'';
+nm.addEventListener('input',()=>{S.name=nm.value.trim();save()});
+document.getElementById('go').addEventListener('click',()=>goTo(S.cur||0,true));
+const fromHash=()=>{const m=/^#st([1-8])$/.exec(location.hash);if(m){S.cur=+m[1]-1}};
+window.addEventListener('hashchange',()=>{fromHash();draw()});
+fromHash();draw();
+}
+</script>
+</body>
+</html>

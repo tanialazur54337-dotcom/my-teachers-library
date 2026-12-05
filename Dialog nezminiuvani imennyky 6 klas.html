@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Складаємо діалог із незмінюваними іменниками · 6 клас</title>
+<style>
+  :root{
+    --bg:#fbf7f0; --card:#ffffff; --ink:#2b2a33; --muted:#6b6875;
+    --accent:#e2574c; --accent-2:#2f7d6d; --accent-3:#f2b134; --blue:#3867c7;
+    --line:#e8e1d6; --ok:#2f8f4e; --warn:#c77d0a; --bad:#c43c3c;
+    --r1:#e8f1ff; --r1b:#3867c7; --r2:#fff1e6; --r2b:#d2661f;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.55}
+  header{background:linear-gradient(135deg,#2f7d6d,#235f53);color:#fff;padding:28px 20px 70px;text-align:center}
+  header h1{margin:0 0 6px;font-size:clamp(24px,4vw,36px);letter-spacing:.2px}
+  header p{margin:0;opacity:.9}
+  nav{max-width:1000px;margin:-44px auto 0;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:0 12px;position:relative;z-index:2}
+  nav button{border:0;background:#fff;color:var(--ink);padding:12px 16px;border-radius:14px;font-size:15px;font-weight:600;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.08);display:flex;align-items:center;gap:8px}
+  nav button .n{background:var(--line);border-radius:50%;width:26px;height:26px;display:inline-grid;place-items:center;font-size:13px}
+  nav button.active{background:var(--accent);color:#fff}
+  nav button.active .n{background:rgba(255,255,255,.25)}
+  main{max-width:1000px;margin:24px auto 60px;padding:0 14px}
+  section{display:none;animation:fade .3s ease}
+  section.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 24px;margin-bottom:18px;box-shadow:0 2px 8px rgba(0,0,0,.03)}
+  h2{margin:0 0 12px;font-size:26px}
+  h3{margin:0 0 10px;font-size:20px}
+  .grid{display:grid;gap:14px}
+  .g2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+  .tip{border-left:5px solid var(--accent-3);background:#fff9ea;padding:12px 16px;border-radius:10px;margin:12px 0}
+  .rule{border-left:5px solid var(--accent-2);background:#eef7f4;padding:12px 16px;border-radius:10px;margin:12px 0}
+  .example{font-family:Georgia,"Times New Roman",serif;font-size:18px;background:#faf8f4;border:1px dashed #d9cfbf;border-radius:12px;padding:14px 18px;margin:10px 0}
+  .example p{margin:4px 0}
+  mark{background:#ffe48a;padding:0 3px;border-radius:4px}
+  .hl-z{background:#dbe8ff;border-radius:4px;padding:0 3px}
+  .hl-v{background:#ffe0cc;border-radius:4px;padding:0 3px}
+  .hl-n{background:#d7f2e2;border-radius:4px;padding:0 3px;font-weight:600}
+  .hl-p{background:#f6d9f0;border-radius:4px;padding:0 3px}
+  .legend span{display:inline-block;margin:4px 10px 4px 0;font-size:15px}
+  .pill{display:inline-block;padding:4px 10px;border-radius:999px;background:#f0ece4;margin:3px;font-size:15px}
+  .btn{border:0;border-radius:12px;padding:11px 18px;font-size:16px;font-weight:600;cursor:pointer;background:var(--accent);color:#fff;transition:transform .1s}
+  .btn:active{transform:scale(.97)}
+  .btn.sec{background:#efe9df;color:var(--ink)}
+  .btn.green{background:var(--accent-2)}
+  .btn.blue{background:var(--blue)}
+  .btn.small{padding:7px 12px;font-size:14px;border-radius:10px}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .next{display:flex;justify-content:flex-end;margin-top:8px}
+  /* quiz */
+  .q{margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+  .q:last-child{border-bottom:0}
+  .q .opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .q .opts button{border:2px solid var(--line);background:#fff;border-radius:12px;padding:9px 14px;font-size:16px;cursor:pointer;font-family:inherit}
+  .q .opts button:hover{border-color:#cfc5b5}
+  .q .opts button.right{border-color:var(--ok);background:#e6f6eb}
+  .q .opts button.wrong{border-color:var(--bad);background:#fbe9e9}
+  .q .fb{margin-top:8px;font-size:15px;min-height:1em}
+  .score{font-weight:700;font-size:18px}
+  /* topics */
+  .topic{cursor:pointer;border:3px solid transparent;transition:.15s;text-align:left;font-family:inherit;font-size:inherit;color:inherit}
+  .topic:hover{transform:translateY(-2px)}
+  .topic.sel{border-color:var(--accent)}
+  .topic .emo{font-size:46px;line-height:1}
+  .topic h3{margin:8px 0 4px}
+  /* editor */
+  label.f{display:block;font-weight:600;font-size:15px;margin-bottom:4px}
+  input[type=text],textarea,select{width:100%;font:inherit;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:#fff}
+  input[type=text]:focus,textarea:focus,select:focus{outline:none;border-color:var(--blue)}
+  .rep{display:grid;grid-template-columns:34px 150px 1fr 40px;gap:8px;align-items:start;margin-bottom:10px}
+  .rep .num{font-weight:700;color:var(--muted);padding-top:10px;text-align:right}
+  .rep textarea{min-height:48px;resize:vertical}
+  .rep .del{background:#f4eee6;border:0;border-radius:10px;height:44px;cursor:pointer;font-size:18px}
+  .rep .warn{grid-column:3/4;font-size:13px;color:var(--warn);margin-top:-4px}
+  .rep.r1 select{background:var(--r1);border-color:#c9dbff}
+  .rep.r2 select{background:var(--r2);border-color:#ffd8bb}
+  @media (max-width:640px){.rep{grid-template-columns:28px 1fr 40px}.rep textarea{grid-column:1/4}.rep .warn{grid-column:1/4}}
+  .checks li{list-style:none;margin:6px 0;padding-left:30px;position:relative}
+  .checks li::before{position:absolute;left:0;top:0;font-size:18px}
+  .checks li.ok::before{content:"✅"}
+  .checks li.no::before{content:"⬜"}
+  .checks li.wa::before{content:"⚠️"}
+  .checks{padding:0;margin:0}
+  .preview{font-family:Georgia,"Times New Roman",serif;font-size:18px;white-space:pre-wrap;background:#fffdf8;border:1px solid var(--line);border-radius:14px;padding:18px 20px;min-height:120px}
+  .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(120px);background:#2b2a33;color:#fff;padding:12px 20px;border-radius:12px;transition:.3s;z-index:20;font-weight:600}
+  .toast.show{transform:translateX(-50%) translateY(0)}
+  .words-need .pill.used{background:#d7f2e2;text-decoration:line-through;text-decoration-color:rgba(0,0,0,.3)}
+  .words-need .pill.bonus{background:#eef0ff}
+  .words-need .pill.bonus.used{background:#d7f2e2}
+  details{margin:8px 0}
+  summary{cursor:pointer;font-weight:600}
+  table{border-collapse:collapse;width:100%;font-size:16px}
+  td,th{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:#f6f1e8}
+  /* acting */
+  .stage{min-height:260px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:26px;border-radius:20px;transition:.25s}
+  .stage.r1{background:var(--r1)}
+  .stage.r2{background:var(--r2)}
+  .stage .who{font-weight:800;font-size:20px;margin-bottom:12px}
+  .stage.r1 .who{color:var(--r1b)}
+  .stage.r2 .who{color:var(--r2b)}
+  .stage .say{font-family:Georgia,serif;font-size:clamp(22px,3.4vw,32px);max-width:760px}
+  .progress{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin:14px 0}
+  .progress div{height:100%;background:var(--accent-2);width:0;transition:.3s}
+  @media print{
+    header,nav,.noprint,.toast{display:none!important}
+    section{display:none!important}
+    #printArea{display:block!important}
+    body{background:#fff}
+  }
+  #printArea{display:none;font-family:Georgia,serif;font-size:16pt;white-space:pre-wrap;padding:20px}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>💬 Складаємо й розігруємо діалог</h1>
+  <p>з незмінюваними іменниками · українська мова, 6 клас</p>
+</header>
+
+<nav id="nav">
+  <button data-s="s1" class="active"><span class="n">1</span>Пригадаймо</button>
+  <button data-s="s2"><span class="n">2</span>Секрети гарного діалогу</button>
+  <button data-s="s3"><span class="n">3</span>Тренування</button>
+  <button data-s="s4"><span class="n">4</span>Обери тему й пиши</button>
+  <button data-s="s5"><span class="n">5</span>Прочитай і надішли</button>
+</nav>
+
+<main>
+
+<!-- ============ 1 ============ -->
+<section id="s1" class="active">
+  <div class="card">
+    <h2>📖 Що таке діалог?</h2>
+    <p><b>Діалог</b> — це розмова двох або кількох осіб. Слова кожного співрозмовника називаються <b>реплікою</b>.</p>
+    <div class="rule">
+      <b>Як записують діалог:</b><br>
+      • кожну репліку пишемо <b>з нового рядка</b>;<br>
+      • на початку репліки ставимо <b>тире</b> (—);<br>
+      • лапки в діалозі <b>не ставимо</b>;<br>
+      • репліку починаємо з <b>великої літери</b>, а в кінці ставимо <b>. ! ? або …</b>
+    </div>
+    <div class="example">
+      <p>— Добрий день! Чи можна замовити таксі?</p>
+      <p>— Звичайно. Куди вам потрібно їхати?</p>
+      <p>— До ательє біля станції метро «Поштова площа».</p>
+    </div>
+    <div class="tip">💡 Добрий діалог має <b>початок</b> (привітання), <b>основну частину</b> (про що говорять) і <b>завершення</b> (подяка, прощання).</div>
+  </div>
+
+  <div class="card">
+    <h2>🧩 Незмінювані іменники</h2>
+    <p>Це іменники, які <b>не змінюються ні за відмінками, ні за числами</b>. У всіх формах вони звучать однаково — змінюються лише слова, що стоять поруч.</p>
+    <div class="example">
+      <p>Новий <span class="hl-n">таксі</span>? — Ні! <b>Нове</b> <span class="hl-n">таксі</span>, немає <span class="hl-n">таксі</span>, їду <span class="hl-n">таксі</span>, у <span class="hl-n">таксі</span>, два <span class="hl-n">таксі</span>.</p>
+      <p>Спускаюся в <span class="hl-n">метро</span> (а не «в метрі» ❌), їду <span class="hl-n">метро</span> (а не «метром» ❌).</p>
+    </div>
+    <h3>Який рід у незмінюваних іменників?</h3>
+    <table>
+      <tr><th>Група</th><th>Рід</th><th>Приклади</th></tr>
+      <tr><td>Назви неживих предметів</td><td>переважно <b>середній</b></td><td>нов<b>е</b> таксі, глибок<b>е</b> метро, модн<b>е</b> ательє, холодн<b>е</b> ескімо, стигл<b>е</b> авокадо</td></tr>
+      <tr><td>Назви тварин і птахів</td><td>переважно <b>чоловічий</b></td><td>маленьк<b>ий</b> поні, строкат<b>ий</b> какаду, велик<b>ий</b> гризлі, спритн<b>ий</b> кенгуру</td></tr>
+      <tr><td>Рід за родовим поняттям</td><td>як у загального слова</td><td>свіж<b>а</b> броколі (бо <i>капуста</i>), широк<b>а</b> авеню (бо <i>вулиця</i>)</td></tr>
+    </table>
+    <div class="tip">⚠️ Будь уважним: не кожен іменник іншомовного походження — незмінюваний. Наприклад, <b>траса</b> змінюється: <i>траси, трасою, на трасі</i>. А от <b>шосе</b> — незмінюваний: <i>на шосе, біля шосе</i>.</div>
+  </div>
+  <div class="next"><button class="btn" onclick="go('s2')">Далі: секрети гарного діалогу →</button></div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="s2">
+  <div class="card">
+    <h2>✨ Секрети гарного діалогу</h2>
+    <p>Щоб діалог був живим і ввічливим, додай до нього ці «інгредієнти»:</p>
+    <div class="legend">
+      <span class="hl-z">звертання</span>
+      <span class="hl-p">слова ввічливості</span>
+      <span class="hl-v">вставні слова</span>
+      <span class="hl-n">незмінювані іменники</span>
+    </div>
+  </div>
+
+  <div class="grid g2">
+    <div class="card">
+      <h3>1. 👋 Звертання</h3>
+      <p>Слово, яке називає того, до кого звертаються. Ставимо його в <b>кличному відмінку</b> і <b>виділяємо комами</b>.</p>
+      <div class="example">
+        <p>— <span class="hl-z">Пане водію</span>, зупиніться біля метро.</p>
+        <p>— Скажіть, <span class="hl-z">пані Олено</span>, де живе какаду?</p>
+        <p>— Дякую, <span class="hl-z">друже</span>!</p>
+      </div>
+      <p>Приклади: <span class="pill">пане водію</span><span class="pill">пані диспетчерко</span><span class="pill">шановний продавче</span><span class="pill">мамо</span><span class="pill">Андрію</span><span class="pill">Марічко</span></p>
+    </div>
+    <div class="card">
+      <h3>2. 🙏 Слова ввічливості</h3>
+      <p>Роблять розмову приємною. Обов’язково: <b>привітатися</b> на початку, <b>подякувати</b> й <b>попрощатися</b> наприкінці.</p>
+      <div class="example">
+        <p>— <span class="hl-p">Добрий день</span>! Дайте, <span class="hl-p">будь ласка</span>, одне ескімо.</p>
+        <p>— <span class="hl-p">Прошу</span>. <span class="hl-p">Гарного дня</span>!</p>
+      </div>
+      <p><span class="pill">добрий день</span><span class="pill">будь ласка</span><span class="pill">дякую</span><span class="pill">перепрошую</span><span class="pill">вибачте</span><span class="pill">прошу</span><span class="pill">до побачення</span><span class="pill">гарного дня</span></p>
+    </div>
+    <div class="card">
+      <h3>3. 🤔 Вставні слова</h3>
+      <p>Показують ставлення мовця до сказаного (упевненість, сумнів, радість, жаль, порядок думок). <b>Виділяються комами.</b></p>
+      <div class="example">
+        <p>— <span class="hl-v">На жаль</span>, усі таксі зараз зайняті.</p>
+        <p>— Поні, <span class="hl-v">мабуть</span>, любить моркву?</p>
+        <p>— <span class="hl-v">Звичайно</span>, любить!</p>
+      </div>
+      <p><span class="pill">мабуть</span><span class="pill">звичайно</span><span class="pill">на жаль</span><span class="pill">на щастя</span><span class="pill">здається</span><span class="pill">по-перше</span><span class="pill">до речі</span><span class="pill">напевно</span><span class="pill">отже</span></p>
+    </div>
+    <div class="card">
+      <h3>4. ✏️ Розділові знаки</h3>
+      <table>
+        <tr><td><b>—</b></td><td>на початку кожної репліки</td></tr>
+        <tr><td><b>,</b></td><td>звертання й вставні слова: <i>«Пане водію, на жаль, я запізнююсь»</i></td></tr>
+        <tr><td><b>?</b></td><td>у кінці запитання</td></tr>
+        <tr><td><b>!</b></td><td>при сильному почутті, привітанні, проханні</td></tr>
+        <tr><td><b>…</b></td><td>коли мовця перервали або він вагається</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🌟 Ще кілька порад</h3>
+    <p>• Використовуй незмінювані іменники <b>в різних відмінках</b>: <i>немає таксі, їду в метро, підійшов до ательє, дивлюся на поні</i>.<br>
+    • Додавай <b>прикметники</b>, щоб показати рід: <i>смачне авокадо, маленький поні</i>.<br>
+    • Репліки мають <b>відповідати одна одній</b>: запитання — відповідь.<br>
+    • Пиши так, як люди справді розмовляють: коротко, природно, з емоціями.</p>
+  </div>
+  <div class="next"><button class="btn" onclick="go('s3')">Далі: тренування →</button></div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="s3">
+  <div class="card">
+    <h2>🏋️ Тренування</h2>
+    <p>Обери правильну відповідь. Після кожної відповіді з’явиться пояснення.</p>
+    <div id="quiz"></div>
+    <p class="score" id="score"></p>
+    <button class="btn sec small" onclick="buildQuiz()">↺ Пройти ще раз</button>
+  </div>
+  <div class="next"><button class="btn" onclick="go('s4')">Далі: обираю тему →</button></div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="s4">
+  <div class="card">
+    <h2>🎯 Обери тему діалогу</h2>
+    <div class="grid g3" id="topics"></div>
+  </div>
+
+  <div id="workArea" style="display:none">
+    <div class="card" id="topicInfo"></div>
+
+    <div class="card">
+      <h3>👤 Про тебе</h3>
+      <div class="grid g2">
+        <div><label class="f" for="stName">Прізвище та ім’я</label><input type="text" id="stName" placeholder="Напр.: Коваленко Марія"></div>
+        <div><label class="f" for="stClass">Клас</label><input type="text" id="stClass" placeholder="6-А"></div>
+        <div><label class="f" for="role1">Роль 1</label><input type="text" id="role1"></div>
+        <div><label class="f" for="role2">Роль 2</label><input type="text" id="role2"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>✍️ Мій діалог <span style="font-weight:400;color:var(--muted);font-size:16px">(8–10 реплік)</span></h3>
+      <p style="color:var(--muted);font-size:15px;margin-top:0">Тире на початку репліки ставити не треба — програма додасть його сама. Обери, хто говорить, і напиши репліку.</p>
+      <div id="reps"></div>
+      <div class="row noprint">
+        <button class="btn green" onclick="addRep()">+ Додати репліку</button>
+        <button class="btn sec small" onclick="clearAll()">🗑 Почати спочатку</button>
+      </div>
+    </div>
+
+    <div class="grid g2">
+      <div class="card">
+        <h3>🔎 Автоперевірка</h3>
+        <ul class="checks" id="autoChecks"></ul>
+      </div>
+      <div class="card">
+        <h3>🧠 Перевір себе сам</h3>
+        <ul class="checks" id="selfChecks"></ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>📄 Готовий діалог</h3>
+      <div class="preview" id="preview"></div>
+      <div class="row" style="margin-top:14px">
+                <button class="btn sec" onclick="printDialog()">🖨 Друкувати</button>
+        <button class="btn green" onclick="go('s5')">Далі: прочитай і надішли →</button>
+      </div>
+      <div class="tip" style="margin-top:14px">👉 Діалог готовий? Переходь до кроку 5: прочитай його вголос за ролями й надішли вчителю.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="s5">
+  <div class="card">
+    <h2>🎙 Прочитай свій діалог за ролями</h2>
+    <p>Ти — актор (акторка) одразу двох ролей! Прочитай діалог <b>уголос</b>, змінюючи голос для кожного героя.</p>
+    <div class="grid g2">
+      <div>
+        <h3>Як читати</h3>
+        <p>1. Спочатку прочитай діалог мовчки, щоб зрозуміти зміст.<br>
+        2. Придумай, як звучить кожен герой: 🔵 один — спокійніше, 🟠 інший — веселіше чи швидше.<br>
+        3. Читай уголос, гортаючи репліки кнопкою «Далі».<br>
+        4. <b>Запитання</b> — з підвищенням голосу, <b>оклик</b> — емоційно.<br>
+        5. Де кома (звертання, вставні слова) — <b>невеличка пауза</b>.<br>
+        6. Якщо збився — прочитай ще раз. Найкращу спробу запиши!</p>
+      </div>
+      <div>
+        <h3>Поміркуй після читання</h3>
+        <p style="color:var(--muted);font-size:15px;margin-top:0">Натисни на пункт, який тобі вдався:</p>
+        <ul class="checks" id="readChecks"></ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div id="actEmpty"><p>Спочатку напиши діалог у кроці 4 — тоді тут з’являться твої репліки для читання.</p>
+      <button class="btn sec" onclick="go('s4')">← Повернутися до кроку 4</button></div>
+    <div id="actBox" style="display:none">
+      <div class="progress"><div id="actProg"></div></div>
+      <div class="stage" id="stage"><div class="who" id="who"></div><div class="say" id="say"></div></div>
+      <div class="row" style="justify-content:center;margin-top:16px">
+        <button class="btn sec" onclick="act(-1)">← Назад</button>
+        <span id="actNum" style="min-width:70px;text-align:center;font-weight:700"></span>
+        <button class="btn" onclick="act(1)">Далі →</button>
+      </div>
+      <p style="text-align:center;color:var(--muted);font-size:14px">Можна гортати клавішами ← та →</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>⏺ Запиши своє читання <span style="font-weight:400;color:var(--muted);font-size:16px">(за бажанням або якщо так сказав учитель)</span></h3>
+    <p style="margin-top:0">Натисни «Почати запис», дозволь браузеру доступ до мікрофона й прочитай діалог за ролями, гортаючи репліки вище. Потім натисни «Зупинити», прослухай і, якщо подобається, завантаж файл.</p>
+    <div class="row">
+      <button class="btn" id="recBtn" onclick="toggleRec()">⏺ Почати запис</button>
+      <span id="recStatus" style="font-weight:600"></span>
+    </div>
+    <div id="recResult" style="display:none;margin-top:12px">
+      <audio id="recAudio" controls style="width:100%;max-width:520px"></audio>
+      <div class="row" style="margin-top:8px"><a class="btn blue" id="recDl" style="text-decoration:none">⬇️ Завантажити запис</a></div>
+    </div>
+    <p id="recFallback" style="display:none;color:var(--warn)"></p>
+    <p style="color:var(--muted);font-size:14px">Якщо запис не працює, запиши голосове повідомлення на телефоні — так теж можна.</p>
+  </div>
+
+  <div class="card" style="border:3px solid var(--accent-2)">
+    <h2>📤 Надішли роботу вчителю</h2>
+    <ul class="checks" id="finalChecks"></ul>
+    <div class="row" style="margin-top:14px">
+      <button class="btn green" onclick="copyDialog()">📋 Скопіювати результат</button>
+      <button class="btn sec" onclick="downloadTxt()">⬇️ Завантажити .txt</button>
+    </div>
+    <div class="rule" style="margin-top:14px">
+      <b>Як здати роботу в Google Classroom:</b><br>
+      1. Натисни «📋 Скопіювати результат».<br>
+      2. Відкрий завдання в Google Classroom.<br>
+      3. Встав текст (Ctrl + V) у <b>приватний коментар</b> до завдання або в поле відповіді.<br>
+      4. Якщо записав(-ла) читання — натисни «Додати або створити» → «Файл» і прикріпи аудіо.<br>
+      5. Натисни «Здати». 🎉
+    </div>
+    <p style="color:var(--muted);font-size:15px">У результат автоматично потрапляють: твій діалог, бал за тренування і твоя самоперевірка.</p>
+  </div>
+</section>
+
+</main>
+
+<div id="printArea"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ---------- навігація ---------- */
+function go(id){
+  document.querySelectorAll('section').forEach(s=>s.classList.toggle('active',s.id===id));
+  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.s===id));
+  if(id==='s5') initAct();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>go(b.dataset.s));
+
+function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),2200);}
+
+/* ---------- тренування ---------- */
+const QUIZ=[
+ {q:'Знайди «зайве» слово (яке змінюється):',o:['таксі','метро','ательє','траса'],a:3,e:'Траса змінюється: траси, трасою, на трасі. А таксі, метро, ательє — незмінювані.'},
+ {q:'Як правильно?',o:['Я їду на метрі.','Я їду метром.','Я їду в метро.'],a:2,e:'Метро не змінюється за відмінками: у метро, біля метро, до метро.'},
+ {q:'Обери правильне словосполучення:',o:['смачна ескімо','смачне ескімо','смачний ескімо'],a:1,e:'Ескімо — назва предмета, середній рід: смачне ескімо.'},
+ {q:'Обери правильне словосполучення:',o:['маленьке поні','маленький поні','маленька поні'],a:1,e:'Назви тварин здебільшого чоловічого роду: маленький поні, строкатий какаду.'},
+ {q:'Якого роду слово «броколі»?',o:['чоловічого','жіночого','середнього'],a:1,e:'Броколі — це капуста, тому жіночий рід: свіжа броколі.'},
+ {q:'Де правильно поставлено коми при звертанні?',o:['Пане водію зупиніться, біля ательє.','Пане водію, зупиніться біля ательє.','Пане, водію зупиніться біля ательє.'],a:1,e:'Звертання «пане водію» виділяємо комою.'},
+ {q:'Де правильно виділено вставне слово?',o:['На жаль, какаду сьогодні не розмовляє.','На жаль какаду, сьогодні не розмовляє.','На, жаль какаду сьогодні не розмовляє.'],a:0,e:'Вставне слово «на жаль» відокремлюємо комою.'},
+ {q:'Який знак ставимо на початку кожної репліки діалогу?',o:['лапки « »','двокрапку :','тире —'],a:2,e:'Кожна репліка діалогу — з нового рядка і з тире.'},
+ {q:'Яке речення містить незмінюваний іменник у родовому відмінку?',o:['Ми побачили гризлі.','Біля гризлі стояв доглядач.','Гризлі спить.'],a:1,e:'«Біля (кого?) гризлі» — родовий відмінок. Форма та сама, змінюється лише питання!'},
+ {q:'Яка репліка найввічливіша?',o:['— Дайте авокадо.','— Авокадо!','— Дайте, будь ласка, одне авокадо.'],a:2,e:'«Будь ласка» робить прохання ввічливим.'}
+];
+let qScore=0,qDone=0;
+function buildQuiz(){
+  qScore=0;qDone=0;const box=document.getElementById('quiz');box.innerHTML='';
+  QUIZ.forEach((it,i)=>{
+    const d=document.createElement('div');d.className='q';
+    d.innerHTML=`<b>${i+1}. ${it.q}</b><div class="opts"></div><div class="fb"></div>`;
+    const opts=d.querySelector('.opts');
+    it.o.forEach((t,j)=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{
+      if(d.dataset.done)return;d.dataset.done=1;qDone++;
+      if(j===it.a){b.classList.add('right');qScore++;d.querySelector('.fb').innerHTML='✅ Правильно! '+it.e;}
+      else{b.classList.add('wrong');opts.children[it.a].classList.add('right');d.querySelector('.fb').innerHTML='❌ '+it.e;}
+      state.quiz={s:qScore,d:qDone};save();updScore();};opts.appendChild(b);});
+    box.appendChild(d);
+  });updScore();
+}
+function updScore(){document.getElementById('score').textContent=qDone?`Результат: ${qScore} з ${QUIZ.length}`+(qDone===QUIZ.length?(qScore>=8?' 🏆 Чудово!':qScore>=5?' 👍 Непогано!':' 📚 Повтори теорію.'):''):'';}
+buildQuiz();
+
+/* ---------- теми ---------- */
+const TOPICS={
+ taxi:{emo:'🚕',title:'Виклик таксі',roles:['Диспетчер','Клієнт'],
+  sit:'Ти телефонуєш до служби таксі: тобі потрібно доїхати до ательє, щоб забрати пошитий костюм. Диспетчер уточнює адресу, час і маршрут — повз станцію метро чи по трасі.',
+  need:['таксі','метро','ательє'],bonus:['шосе','кафе','табло','депо','кашне','пальто','радіо'],
+  bad:{'метро':['метра','метрові','метром','метрі','метрах'],'таксі':['таксею','таксів'],'ательє':['ательєю','ательєм']},
+  starters:['Добрий день! Служба таксі «…», слухаю вас.','Скажіть, будь ласка, за якою адресою подати таксі?','Перепрошую, а скільки чекати?','На жаль, біля метро зараз затор…','Дякую! До побачення!'],
+  hint:'Не забудь: таксі, метро, ательє — середнього роду: <i>зручне таксі, найближче метро, модне ательє</i>. Слово «траса» змінюється (на трасі, по трасі) — його можна вживати, але воно не незмінюване!'},
+ zoo:{emo:'🦜',title:'У зоопарку',roles:['Екскурсовод','Відвідувач'],
+  sit:'Ти разом із екскурсоводом (або з другом) гуляєш зоопарком. Ви розмовляєте про тварин: де живе поні, чи вміє какаду говорити, що їсть гризлі.',
+  need:['поні','какаду','гризлі'],bonus:['кенгуру','шимпанзе','фламінго','зебу','колібрі'],
+  bad:{'поні':['поня','понею','поням'],'какаду':['какадою','какадів'],'гризлі':['гризлем','гризлів']},
+  starters:['Доброго ранку! Ласкаво просимо до зоопарку!','Скажіть, будь ласка, а що їсть гризлі?','Звичайно, какаду вміє повторювати слова!','Мабуть, поні вже втомився.','Дякуємо за цікаву екскурсію!'],
+  hint:'Назви тварин — чоловічого роду: <i>сонний гризлі, балакучий какаду, маленький поні</i>.'},
+ shop:{emo:'🛒',title:'У магазині',roles:['Продавець','Покупець'],
+  sit:'Ти прийшов до магазину, щоб купити продукти для вечері й щось смачненьке на десерт. Розпитуєш продавця, яка броколі свіжа, чи стигле авокадо і яке ескімо найсмачніше.',
+  need:['броколі','ескімо','авокадо'],bonus:['какао','манго','пюре','желе','рагу','суші'],
+  bad:{'ескімо':['ескіма','ескімом','ескімі'],'авокадо':['авокада','авокадом','авокаді'],'броколі':['броколею','броколів']},
+  starters:['Добрий день! Чим можу допомогти?','Підкажіть, будь ласка, чи свіжа сьогодні броколі?','На щастя, авокадо щойно привезли.','До речі, у нас нове ескімо!','Дякую за покупку! Гарного дня!'],
+  hint:'Ескімо, авокадо — середнього роду (<i>шоколадне ескімо, стигле авокадо</i>), а броколі — жіночого (<i>свіжа броколі</i>, бо це капуста).'}
+};
+let state={topic:null,name:'',cls:'',role1:'',role2:'',reps:[]};
+const LS='dialog6_state_v1';
+function save(){try{localStorage.setItem(LS,JSON.stringify(state));}catch(e){}}
+function load(){try{const s=JSON.parse(localStorage.getItem(LS)||'null');if(s&&s.reps)state=s;}catch(e){}}
+
+function renderTopics(){
+  const box=document.getElementById('topics');box.innerHTML='';
+  Object.entries(TOPICS).forEach(([k,t])=>{
+    const c=document.createElement('button');c.className='card topic'+(state.topic===k?' sel':'');
+    c.innerHTML=`<div class="emo">${t.emo}</div><h3>${t.title}</h3><div>${t.need.map(w=>`<span class="pill">${w}</span>`).join('')}</div>`;
+    c.onclick=()=>chooseTopic(k);box.appendChild(c);
+  });
+}
+function chooseTopic(k){
+  const hasText=state.reps.some(r=>r.t.trim());
+  if(state.topic&&state.topic!==k&&hasText&&!confirm('Змінити тему? Уже написані репліки залишаться.')) return;
+  const prev=state.topic;state.topic=k;
+  const t=TOPICS[k];
+  if(!prev||prev!==k){ if(!state.role1||(prev&&state.role1===TOPICS[prev].roles[0]))state.role1=t.roles[0];
+    if(!state.role2||(prev&&state.role2===TOPICS[prev].roles[1]))state.role2=t.roles[1];}
+  if(!state.reps.length){for(let i=0;i<8;i++)state.reps.push({r:i%2?2:1,t:''});}
+  save();renderTopics();renderWork();
+  document.getElementById('topicInfo').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function renderWork(){
+  if(!state.topic){document.getElementById('workArea').style.display='none';return;}
+  document.getElementById('workArea').style.display='block';
+  const t=TOPICS[state.topic];
+  document.getElementById('topicInfo').innerHTML=`
+   <h2>${t.emo} ${t.title}</h2>
+   <p><b>Ситуація:</b> ${t.sit}</p>
+   <p><b>Обов’язково використай:</b></p>
+   <div class="words-need" id="needWords"></div>
+   <p style="margin-top:10px"><b>Можна додати ще (бонус):</b></p>
+   <div class="words-need" id="bonusWords"></div>
+   <div class="rule">📝 ${t.hint}</div>
+   <details><summary>💡 Підказки — як можна почати репліки</summary>
+     <p>${t.starters.map(s=>`<span class="pill">— ${s}</span>`).join(' ')}</p>
+     <p style="font-size:15px;color:var(--muted)">Це лише ідеї: придумай свої репліки!</p>
+   </details>`;
+  ['stName','stClass','role1','role2'].forEach(id=>{
+    const el=document.getElementById(id);const key={stName:'name',stClass:'cls',role1:'role1',role2:'role2'}[id];
+    el.value=state[key]||'';el.oninput=()=>{state[key]=el.value;save();renderReps(true);update();};
+  });
+  renderReps();update();
+}
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function renderReps(onlyLabels){
+  const box=document.getElementById('reps');
+  const r1=state.role1||'Роль 1',r2=state.role2||'Роль 2';
+  if(onlyLabels){box.querySelectorAll('select').forEach(s=>{s.options[0].text=r1;s.options[1].text=r2;});return;}
+  box.innerHTML='';
+  state.reps.forEach((rep,i)=>{
+    const d=document.createElement('div');d.className='rep r'+rep.r;
+    d.innerHTML=`<div class="num">${i+1}.</div>
+      <select aria-label="Хто говорить"><option value="1">${esc(r1)}</option><option value="2">${esc(r2)}</option></select>
+      <textarea rows="1" placeholder="Напиши репліку…">${esc(rep.t)}</textarea>
+      <button class="del" title="Видалити репліку">✕</button><div class="warn"></div>`;
+    const sel=d.querySelector('select');sel.value=rep.r;
+    sel.onchange=()=>{rep.r=+sel.value;d.className='rep r'+rep.r;save();update();};
+    const ta=d.querySelector('textarea');
+    ta.oninput=()=>{rep.t=ta.value.replace(/^\s*[—–-]\s*/,'');save();update();};
+    d.querySelector('.del').onclick=()=>{state.reps.splice(i,1);save();renderReps();update();};
+    box.appendChild(d);
+  });
+}
+function addRep(){
+  if(state.reps.length>=14){toast('Достатньо реплік! Пам’ятай: 8–10.');return;}
+  const last=state.reps[state.reps.length-1];state.reps.push({r:last&&last.r===1?2:1,t:''});save();renderReps();update();
+  const tas=document.querySelectorAll('#reps textarea');tas[tas.length-1].focus();
+}
+function clearAll(){if(!confirm('Видалити всі репліки й почати спочатку?'))return;state.reps=[];for(let i=0;i<8;i++)state.reps.push({r:i%2?2:1,t:''});save();renderReps();update();}
+
+/* ---------- аналіз тексту ---------- */
+const L='а-щьюяґєіїА-ЩЬЮЯҐЄІЇ\'’ʼ';
+function rx(word,flags='giu'){return new RegExp(`(?<![${L}])${word}(?![${L}])`,flags);}
+const POLITE=['добрий день','доброго дня','добрий ранок','доброго ранку','добрий вечір','доброго вечора','вітаю','привіт','будь ласка','будьте ласкаві','дякую','дякуємо','спасибі','перепрошую','вибачте','пробачте','прошу','до побачення','на все добре','гарного дня','всього найкращого','ласкаво просимо','будь ласкавий','бувайте','до зустрічі','радий','рада','дозвольте'];
+const VSTAVNI=['мабуть','на жаль','на щастя','звичайно','звісно','безперечно','напевно','напевне','здається','по-перше','по-друге','по-третє','отже','до речі','можливо','певно','щоправда','на мою думку','як відомо','бачите','знаєте','уявіть','уявіть собі','на радість','на диво','справді','мовляв','взагалі','між іншим','крім того','по-моєму'];
+function found(list,text){return list.filter(w=>rx(w).test(text));}
+function vstavniNoComma(text,list){
+  const bad=[];
+  list.forEach(w=>{
+    const re=new RegExp(`(^|[\\s,.!?—–:;…])(${w})(?![${L}])(.?)`,'giu');let m;
+    while((m=re.exec(text))){
+      const before=text.slice(0,m.index+m[1].length).replace(/\s+$/,'');
+      const okBefore=before===''||/[,.!?—–:;…]$/.test(before);
+      const okAfter=/^[,!?.…]/.test(text.slice(m.index+m[0].length-m[3].length).replace(/^\s+/,''))||m[3]===',';
+      const after=text.slice(m.index+m[1].length+m[2].length);
+      const ok2=/^\s*[,.!?…]/.test(after);
+      if(!(okBefore&&ok2)) {bad.push(w);break;}
+    }
+  });return [...new Set(bad)];
+}
+function fullText(){return state.reps.map(r=>r.t.trim()).filter(Boolean);}
+
+function update(){
+  if(!state.topic)return;
+  const t=TOPICS[state.topic];
+  const lines=fullText();const all=lines.join('\n');
+  // слова
+  const usedNeed=t.need.filter(w=>rx(w).test(all));
+  const usedBonus=t.bonus.filter(w=>rx(w).test(all));
+  document.getElementById('needWords').innerHTML=t.need.map(w=>`<span class="pill ${usedNeed.includes(w)?'used':''}">${w}</span>`).join('');
+  document.getElementById('bonusWords').innerHTML=t.bonus.map(w=>`<span class="pill bonus ${usedBonus.includes(w)?'used':''}">${w}</span>`).join('');
+  // помилкові форми + попередження по репліках
+  const wrongForms=[];
+  document.querySelectorAll('#reps .rep').forEach((d,i)=>{
+    const txt=(state.reps[i]||{}).t||'';const w=[];const s=txt.trim();
+    if(s){
+      if(!/^[«"„(]?[А-ЩЬЮЯҐЄІЇA-Z0-9]/.test(s))w.push('Почни репліку з великої літери.');
+      if(!/[.!?…»")]$/.test(s))w.push('Постав у кінці . ! ? або …');
+      Object.entries(t.bad).forEach(([base,forms])=>forms.forEach(f=>{if(rx(f).test(s)){w.push(`«${f}» — так не можна! Слово «${base}» не змінюється.`);wrongForms.push(f);}}));
+      if(/["«»]/.test(s)&&/^["«]/.test(s))w.push('У діалозі лапки на початку репліки не ставимо.');
+    }
+    d.querySelector('.warn').textContent=w.join(' ');
+  });
+  // автоперевірка
+  const n=lines.length;
+  const polite=found(POLITE,all);const vst=found(VSTAVNI,all);const vstBad=vstavniNoComma(all,vst);
+  const hasQ=/\?/.test(all),hasEx=/!/.test(all);
+  const roles=new Set(state.reps.filter(r=>r.t.trim()).map(r=>r.r));
+  const items=[
+    [n>=8&&n<=10?'ok':(n>10?'wa':'no'),`Кількість реплік: <b>${n}</b> ${n<8?'(потрібно 8–10)':n>10?'(трохи забагато, але можна)':'👍'}`],
+    [usedNeed.length===t.need.length?'ok':'no',`Обов’язкові іменники: <b>${usedNeed.length} з ${t.need.length}</b>${usedNeed.length<t.need.length?' — бракує: '+t.need.filter(w=>!usedNeed.includes(w)).join(', '):''}`],
+    [usedBonus.length?'ok':'no',`Бонусні незмінювані іменники: ${usedBonus.length?usedBonus.join(', '):'ще немає (необов’язково)'}`],
+    [polite.length>=3?'ok':(polite.length?'wa':'no'),`Слова ввічливості: ${polite.length?polite.join(', '):'немає'} ${polite.length<3?'(бажано 3 і більше)':''}`],
+    [vst.length>=2?(vstBad.length?'wa':'ok'):(vst.length?'wa':'no'),`Вставні слова: ${vst.length?vst.join(', '):'немає'} ${vst.length<2?'(бажано 2 і більше)':''}${vstBad.length?`<br><small>Перевір коми біля: ${vstBad.join(', ')}</small>`:''}`],
+    [hasQ&&hasEx?'ok':'wa',`Є питальні (?) та окличні (!) речення ${hasQ&&hasEx?'':'— додай '+(!hasQ?'запитання ':'')+(!hasEx?'оклик':'')}`],
+    [roles.size===2?'ok':'no','Говорять обидва співрозмовники'],
+    [wrongForms.length?'wa':'ok',wrongForms.length?`Неправильні форми: ${[...new Set(wrongForms)].join(', ')}`:'Незмінювані іменники не змінено ✔']
+  ];
+  document.getElementById('autoChecks').innerHTML=items.map(([c,h])=>`<li class="${c}">${h}</li>`).join('');
+  renderSelf();renderPreview();
+}
+const SELF=['Є привітання на початку й прощання наприкінці','Є звертання, і воно виділене комами','Незмінювані іменники вжито в різних відмінках (у метро, до ательє, немає таксі…)','Біля іменників є прикметники правильного роду','Репліки відповідають одна одній, діалог має зміст','Я перечитав(-ла) діалог і виправив(-ла) помилки'];
+function renderSelf(){
+  state.self=state.self||[];
+  const ul=document.getElementById('selfChecks');
+  ul.innerHTML=SELF.map((s,i)=>`<li class="${state.self[i]?'ok':'no'}" style="cursor:pointer" data-i="${i}">${s}</li>`).join('');
+  ul.querySelectorAll('li').forEach(li=>li.onclick=()=>{const i=+li.dataset.i;state.self[i]=!state.self[i];save();renderSelf();});
+}
+function dialogText(){
+  const t=TOPICS[state.topic];const lines=state.reps.filter(r=>r.t.trim());
+  let s=`Діалог «${t.title}»\n`;
+  s+=`Учень (учениця): ${state.name||'___________'}, ${state.cls||'6'} клас\n`;
+  s+=`Дійові особи: ${state.role1||'Роль 1'}, ${state.role2||'Роль 2'}\n\n`;
+  s+=lines.map(r=>'— '+r.t.trim()).join('\n');
+  const all=lines.map(r=>r.t).join('\n');
+  const used=[...t.need,...t.bonus].filter(w=>rx(w).test(all));
+  s+=`\n\nВикористані незмінювані іменники: ${used.length?used.join(', '):'—'}`;
+  const q=state.quiz;
+  s+=`\nТренування: ${q&&q.d?`${q.s} з ${QUIZ.length}`+(q.d<QUIZ.length?` (відповів(-ла) на ${q.d})`:''):'не виконано'}`;
+  const sc=state.self||[],rc=state.read||[];
+  s+=`\n\nСамоперевірка діалогу:\n`+SELF.map((x,i)=>(sc[i]?'[✓] ':'[ ] ')+x).join('\n');
+  s+=`\n\nЧитання за ролями:\n`+READ.map((x,i)=>(rc[i]?'[✓] ':'[ ] ')+x).join('\n');
+  if(state.recorded) s+=`\n\nАудіозапис читання: зроблено (прикріплю файл)`;
+  return s;
+}
+function renderPreview(){document.getElementById('preview').textContent=dialogText();}
+
+/* ---------- копіювання / друк ---------- */
+function copyDialog(){
+  const n=fullText().length;
+  if(n<2){toast('Спочатку напиши діалог 🙂');return;}
+  const txt=dialogText();
+  const fallback=()=>{const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('Скопійовано! Встав у Classroom (Ctrl+V)');}catch(e){toast('Виділи текст вручну й скопіюй');}ta.remove();};
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(txt).then(()=>toast('Скопійовано! Встав у Classroom (Ctrl+V)'),fallback);}else fallback();
+}
+function downloadTxt(){
+  const blob=new Blob([dialogText()],{type:'text/plain;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download=`Діалог ${TOPICS[state.topic].title} ${state.name||''}.txt`.replace(/[\\/:*?"<>|«»]/g,'').trim();
+  document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);
+}
+function printDialog(){document.getElementById('printArea').textContent=dialogText();window.print();}
+
+/* ---------- розігрування ---------- */
+let actIdx=0,actLines=[],actRoles=['',''];
+const SAMPLE={roles:['Диспетчерка','Клієнт'],lines:[
+ [1,'Добрий день! Служба таксі «Швидко», слухаю вас.'],
+ [2,'Доброго дня! Мені потрібне таксі, будь ласка.'],
+ [1,'Звичайно. Скажіть, будь ласка, вашу адресу.'],
+ [2,'Вулиця Садова, п’ять. Це біля станції метро «Університет».'],
+ [1,'Куди поїдете?'],
+ [2,'До ательє «Голка». Мені, на жаль, треба встигнути до шостої години.'],
+ [1,'Пане клієнте, по трасі зараз затор. Мабуть, водій поїде через центр.'],
+ [2,'Добре! А скільки чекати на таксі?'],
+ [1,'Біле таксі під’їде за сім хвилин. Номер ви отримаєте в повідомленні.'],
+ [2,'Щиро дякую! До побачення!']]};
+function initAct(){
+  renderRead();renderFinal();
+  const lines=state.reps.filter(r=>r.t.trim());
+  if(lines.length>=2&&state.topic){actLines=lines.map(r=>[r.r,r.t.trim()]);actRoles=[state.role1||'Роль 1',state.role2||'Роль 2'];showAct();}
+  else if(!actLines.length){document.getElementById('actEmpty').style.display='block';document.getElementById('actBox').style.display='none';}
+}
+const READ=['Я прочитав(-ла) діалог уголос від початку до кінця','Я змінював(-ла) голос для різних героїв','Я робив(-ла) паузи на місці ком (звертання, вставні слова)','Запитання й оклики прочитав(-ла) з правильною інтонацією','Незмінювані іменники вимовив(-ла) правильно (у метро, а не «у метрі»)'];
+function renderRead(){
+  state.read=state.read||[];const ul=document.getElementById('readChecks');
+  ul.innerHTML=READ.map((s,i)=>`<li class="${state.read[i]?'ok':'no'}" style="cursor:pointer" data-i="${i}">${s}</li>`).join('');
+  ul.querySelectorAll('li').forEach(li=>li.onclick=()=>{const i=+li.dataset.i;state.read[i]=!state.read[i];save();renderRead();renderFinal();});
+}
+function renderFinal(){
+  const n=fullText().length;const t=state.topic&&TOPICS[state.topic];
+  const all=fullText().join('\n');const need=t?t.need.filter(w=>rx(w).test(all)).length:0;
+  const q=state.quiz;const rd=(state.read||[]).filter(Boolean).length;
+  const it=[
+    [state.name&&state.name.trim()?'ok':'no','Вказано прізвище та ім’я'+(state.name&&state.name.trim()?'':' (крок 4)')],
+    [q&&q.d===QUIZ.length?'ok':'no','Тренування: '+(q&&q.d?`${q.s} з ${QUIZ.length}`:'ще не виконано (крок 3)')],
+    [n>=8?'ok':'no',`Діалог: ${n} реплік`+(n<8?' (потрібно 8–10)':'')],
+    [t&&need===t.need.length?'ok':'no',`Обов’язкові незмінювані іменники: ${need} з 3`],
+    [rd>=3?'ok':'no',`Читання за ролями: відзначено ${rd} з ${READ.length}`],
+    [state.recorded?'ok':'no','Аудіозапис (за бажанням)']
+  ];
+  document.getElementById('finalChecks').innerHTML=it.map(([c,h])=>`<li class="${c}">${h}</li>`).join('');
+}
+let rec=null,chunks=[];
+async function toggleRec(){
+  const btn=document.getElementById('recBtn'),st=document.getElementById('recStatus');
+  if(rec&&rec.state==='recording'){rec.stop();return;}
+  try{
+    const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    chunks=[];rec=new MediaRecorder(stream);
+    rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};
+    rec.onstop=()=>{
+      stream.getTracks().forEach(t=>t.stop());
+      const type=rec.mimeType||'audio/webm';const blob=new Blob(chunks,{type});
+      const url=URL.createObjectURL(blob);const ext=type.includes('mp4')?'m4a':type.includes('ogg')?'ogg':'webm';
+      document.getElementById('recAudio').src=url;
+      const a=document.getElementById('recDl');a.href=url;
+      a.download=`Читання діалогу ${state.name||''}.${ext}`.replace(/[\\/:*?"<>|«»]/g,'').replace(/\s+\./,'.');
+      document.getElementById('recResult').style.display='block';
+      btn.textContent='⏺ Записати ще раз';btn.style.background='';st.textContent='✅ Запис готовий';
+      state.recorded=true;save();renderFinal();
+    };
+    rec.start();btn.textContent='⏹ Зупинити';btn.style.background='#c43c3c';st.textContent='🔴 Іде запис…';
+    if(!actLines.length)initAct();actIdx=0;if(actLines.length)showAct();
+  }catch(e){
+    const fb=document.getElementById('recFallback');fb.style.display='block';
+    fb.textContent='Не вдалося увімкнути мікрофон. Перевір, чи дозволено доступ до мікрофона в браузері, або запиши голосове на телефоні.';
+  }
+}
+function loadSample(){actLines=SAMPLE.lines;actRoles=SAMPLE.roles;actIdx=0;showAct();}
+function showAct(){
+  document.getElementById('actEmpty').style.display='none';document.getElementById('actBox').style.display='block';
+  actIdx=Math.max(0,Math.min(actIdx,actLines.length-1));
+  const [r,t]=actLines[actIdx];
+  const st=document.getElementById('stage');st.className='stage r'+r;
+  document.getElementById('who').textContent=(r===1?'🔵 ':'🟠 ')+actRoles[r-1];
+  document.getElementById('say').textContent='— '+t;
+  document.getElementById('actNum').textContent=`${actIdx+1} / ${actLines.length}`;
+  document.getElementById('actProg').style.width=((actIdx+1)/actLines.length*100)+'%';
+}
+function act(d){if(!actLines.length)return;actIdx+=d;showAct();}
+document.addEventListener('keydown',e=>{
+  if(!document.getElementById('s5').classList.contains('active'))return;
+  if(e.key==='ArrowRight')act(1);if(e.key==='ArrowLeft')act(-1);
+});
+
+/* ---------- старт ---------- */
+load();renderTopics();renderWork();
+</script>
+</body>
+</html>

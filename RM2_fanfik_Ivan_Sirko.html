@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>РМ №2. Фанфік до повісті М. Морозенко «Іван Сірко — великий характерник»</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ruslan+Display&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f4e7c9; --paper2:#ead8b0; --ink:#2b1d12; --ink2:#5a4330;
+    --red:#8e1f1f; --red2:#b23a2b; --gold:#b8892b; --blue:#1f3a5f; --green:#3d5a2a;
+    --shadow:0 6px 18px rgba(43,29,18,.18);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; color:var(--ink); font-family:"PT Serif", Georgia, "Times New Roman", serif; font-size:18px; line-height:1.55;
+    background:#3a2a1c;
+    background-image:radial-gradient(circle at 20% 10%, #4a3524 0, transparent 50%), radial-gradient(circle at 80% 90%, #2c1f14 0, transparent 55%);
+    min-height:100vh;
+  }
+  .sheet{
+    max-width:980px; margin:24px auto; padding:0 0 40px; background:var(--paper);
+    background-image:radial-gradient(ellipse at top left, rgba(255,255,255,.45), transparent 60%), radial-gradient(ellipse at bottom right, rgba(160,110,50,.18), transparent 60%);
+    border-radius:6px; box-shadow:0 20px 60px rgba(0,0,0,.5); overflow:hidden;
+  }
+  /* орнамент-вишиванка */
+  .ornament{
+    height:18px;
+    background:
+      linear-gradient(45deg, var(--red) 25%, transparent 25%) 0 0/18px 18px,
+      linear-gradient(-45deg, var(--red) 25%, transparent 25%) 0 0/18px 18px,
+      linear-gradient(45deg, transparent 75%, var(--ink) 75%) 0 0/18px 18px,
+      linear-gradient(-45deg, transparent 75%, var(--ink) 75%) 0 0/18px 18px,
+      var(--paper2);
+  }
+  header.top{ text-align:center; padding:26px 22px 10px; }
+  .rm{ display:inline-block; font-size:14px; letter-spacing:.12em; text-transform:uppercase; color:var(--paper); background:var(--red); padding:4px 14px; border-radius:3px; }
+  h1,h2,h3{ font-family:"Ruslan Display", "PT Serif", Georgia, serif; font-weight:400; color:var(--red); letter-spacing:.02em; }
+  h1{ font-size:clamp(28px,5vw,44px); margin:14px 0 6px; line-height:1.15; }
+  h2{ font-size:clamp(24px,4vw,34px); margin:6px 0 10px; line-height:1.2; }
+  h3{ font-size:22px; margin:18px 0 8px; color:var(--blue); }
+  .subtitle{ font-style:italic; color:var(--ink2); margin:0 0 6px; }
+  .sabres{ width:120px; height:60px; margin:4px auto 0; display:block; }
+
+  /* маршрут */
+  nav.route{ position:sticky; top:0; z-index:20; background:var(--paper2); border-top:2px solid var(--ink); border-bottom:2px solid var(--ink); padding:10px 8px 8px; }
+  .track{ display:flex; justify-content:space-between; align-items:flex-start; position:relative; max-width:860px; margin:0 auto; }
+  .track::before{ content:""; position:absolute; top:19px; left:6%; right:6%; border-top:3px dashed var(--ink2); }
+  .stop{ position:relative; flex:1; text-align:center; background:none; border:0; cursor:pointer; font:inherit; color:var(--ink); padding:0 2px; }
+  .stop .dot{ width:40px; height:40px; margin:0 auto 4px; border-radius:50%; background:var(--paper); border:3px solid var(--ink2); display:flex; align-items:center; justify-content:center; font-family:"Ruslan Display",serif; font-size:18px; transition:.2s; }
+  .stop .lbl{ font-size:13px; line-height:1.2; display:block; }
+  .stop .place{ font-size:11px; color:var(--ink2); font-style:italic; display:block; }
+  .stop.done .dot{ background:var(--gold); border-color:var(--ink); }
+  .stop.active .dot{ background:var(--red); color:var(--paper); border-color:var(--ink); transform:scale(1.12); }
+  @media (max-width:600px){ .stop .place{display:none} .stop .lbl{font-size:11px} .stop .dot{width:34px;height:34px;font-size:15px} .track::before{top:16px} }
+
+  main{ padding:10px clamp(16px,4vw,44px) 0; }
+  section.station{ display:none; animation:fade .35s ease; }
+  section.station.show{ display:block; }
+  @keyframes fade{ from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none} }
+  .kicker{ font-size:14px; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); font-weight:700; margin-top:18px; }
+  .task{ background:#fff8e6; border-left:6px solid var(--red); padding:12px 16px; margin:12px 0 18px; border-radius:0 6px 6px 0; box-shadow:var(--shadow); }
+  .task b{ color:var(--red); }
+  .note{ background:rgba(31,58,95,.08); border:1px dashed var(--blue); padding:10px 14px; border-radius:6px; margin:14px 0; font-size:16px; }
+
+  /* форма учня */
+  .who{ display:grid; grid-template-columns:2fr 1fr; gap:12px; margin:14px 0; }
+  @media (max-width:600px){ .who{grid-template-columns:1fr} }
+  label{ font-weight:700; font-size:15px; display:block; margin-bottom:4px; color:var(--ink2); }
+  input[type=text], select, textarea{
+    width:100%; font:inherit; font-size:17px; color:var(--ink); background:#fffaf0; border:2px solid var(--ink2); border-radius:6px; padding:9px 11px;
+  }
+  input:focus, select:focus, textarea:focus{ outline:3px solid var(--gold); outline-offset:1px; }
+
+  /* кнопки */
+  .btn{ font-family:"PT Serif",serif; font-weight:700; font-size:17px; border:2px solid var(--ink); background:var(--red); color:#fff7e6; padding:10px 20px; border-radius:6px; cursor:pointer; box-shadow:0 3px 0 var(--ink); transition:.15s; }
+  .btn:hover{ background:var(--red2); }
+  .btn:active{ transform:translateY(2px); box-shadow:0 1px 0 var(--ink); }
+  .btn.alt{ background:var(--blue); }
+  .btn.ghost{ background:var(--paper); color:var(--ink); }
+  .btn.gold{ background:var(--gold); color:var(--ink); }
+  .nextrow{ display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; margin:26px 0 10px; }
+
+  /* хроніка (картки-перевертні) */
+  .chron{ display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:14px; }
+  .flip{ perspective:900px; height:260px; cursor:pointer; }
+  .flip .in{ position:relative; width:100%; height:100%; transition:transform .55s; transform-style:preserve-3d; }
+  .flip.open .in{ transform:rotateY(180deg); }
+  .face{ position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden; border-radius:8px; border:2px solid var(--ink); padding:12px; box-shadow:var(--shadow); display:flex; flex-direction:column; }
+  .front{ background:var(--paper2); align-items:center; justify-content:center; text-align:center; }
+  .front .num{ font-family:"Ruslan Display",serif; font-size:34px; color:var(--red); line-height:1; }
+  .front .ttl{ font-weight:700; font-size:18px; margin-top:6px; }
+  .front .ico{ font-size:34px; margin-bottom:6px; }
+  .front .hint{ font-size:12px; color:var(--ink2); margin-top:8px; font-style:italic; }
+  .back{ background:#fffaf0; transform:rotateY(180deg); font-size:14.5px; line-height:1.4; overflow:auto; }
+  .back b{ color:var(--red); }
+  .counter{ font-size:15px; color:var(--ink2); margin:8px 0 14px; }
+
+  /* герої */
+  .tabs{ display:flex; gap:8px; flex-wrap:wrap; margin:10px 0 14px; }
+  .tab{ border:2px solid var(--ink); background:var(--paper); padding:6px 14px; border-radius:20px; cursor:pointer; font:inherit; font-size:16px; }
+  .tab.on{ background:var(--blue); color:#fff; }
+  .cards{ display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:14px; }
+  .card{ background:#fffaf0; border:2px solid var(--ink2); border-radius:8px; padding:12px 14px; box-shadow:var(--shadow); }
+  .card h4{ margin:0 0 4px; font-size:19px; color:var(--red); }
+  .card .tag{ font-size:13px; color:var(--blue); font-style:italic; }
+  .card p{ margin:6px 0 0; font-size:15.5px; line-height:1.45; }
+  .card .idea{ margin-top:8px; font-size:14.5px; background:rgba(184,137,43,.15); padding:6px 8px; border-radius:5px; }
+  .hidden{ display:none !important; }
+
+  /* фанфік */
+  .scroll{ background:#fffaf0; border:2px solid var(--ink); border-radius:8px; padding:16px 18px; box-shadow:var(--shadow); position:relative; }
+  .scroll::before, .scroll::after{ content:""; position:absolute; left:-6px; right:-6px; height:10px; background:var(--paper2); border:2px solid var(--ink); border-radius:6px; }
+  .scroll::before{ top:-8px } .scroll::after{ bottom:-8px }
+  .types{ display:grid; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); gap:12px; margin-top:10px; }
+  .type{ border:2px solid var(--ink2); border-radius:8px; padding:10px 12px; background:var(--paper); }
+  .type .t{ font-weight:700; color:var(--red); }
+  .type .ex{ font-size:14.5px; font-style:italic; color:var(--ink2); margin-top:4px; }
+  .sample{ font-style:italic; background:rgba(61,90,42,.08); border-left:4px solid var(--green); padding:10px 14px; margin:10px 0; border-radius:0 6px 6px 0; }
+
+  /* кроки */
+  .steps{ counter-reset:s; list-style:none; padding:0; margin:10px 0; }
+  .steps li{ counter-increment:s; position:relative; padding:10px 12px 10px 58px; margin:10px 0; background:#fffaf0; border:2px solid var(--ink2); border-radius:8px; }
+  .steps li::before{ content:counter(s); position:absolute; left:10px; top:50%; transform:translateY(-50%); width:36px; height:36px; border-radius:50%; background:var(--red); color:#fff; font-family:"Ruslan Display",serif; display:flex; align-items:center; justify-content:center; font-size:18px; }
+  .dict{ display:flex; flex-wrap:wrap; gap:8px; margin:8px 0; }
+  .word{ background:var(--paper2); border:1px solid var(--ink2); border-radius:14px; padding:3px 11px; font-size:15px; cursor:help; position:relative; }
+  .word:hover::after, .word:focus::after{ content:attr(data-m); position:absolute; left:0; top:110%; z-index:5; width:220px; background:var(--ink); color:var(--paper); padding:6px 9px; border-radius:6px; font-size:13.5px; line-height:1.35; }
+
+  /* жереб */
+  .lot{ text-align:center; margin:14px 0; }
+  .lotbox{ min-height:96px; margin:12px auto; max-width:640px; display:flex; align-items:center; justify-content:center; text-align:center; padding:14px 18px; border:3px double var(--red); border-radius:10px; background:#fffaf0; font-size:18px; }
+  .lotbox .lt{ display:block; font-size:13px; color:var(--blue); letter-spacing:.08em; text-transform:uppercase; font-weight:700; margin-bottom:4px; }
+  .spin{ animation:shake .5s; }
+  @keyframes shake{ 0%,100%{transform:rotate(0)} 25%{transform:rotate(-2deg)} 75%{transform:rotate(2deg)} }
+
+  /* письмо */
+  .plan{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  @media (max-width:700px){ .plan{grid-template-columns:1fr} }
+  textarea#story{ min-height:360px; line-height:1.6; resize:vertical; background:#fffdf6;
+    background-image:repeating-linear-gradient(to bottom, transparent 0, transparent 28.4px, rgba(142,31,31,.12) 28.8px); background-attachment:local; }
+  .meter{ display:flex; align-items:center; gap:10px; margin:8px 0; font-size:15px; }
+  .bar{ flex:1; height:12px; background:var(--paper2); border:1px solid var(--ink2); border-radius:6px; overflow:hidden; }
+  .bar i{ display:block; height:100%; width:0; background:linear-gradient(90deg,var(--gold),var(--red)); transition:width .3s; }
+  .check{ list-style:none; padding:0; margin:8px 0; columns:2; column-gap:20px; }
+  @media (max-width:700px){ .check{columns:1} }
+  .check li{ break-inside:avoid; margin:4px 0; font-size:16px; }
+  .check input{ width:18px; height:18px; vertical-align:-3px; margin-right:6px; accent-color:var(--red); }
+  .actions{ display:flex; gap:10px; flex-wrap:wrap; margin:16px 0; }
+  .toast{ position:fixed; left:50%; bottom:24px; transform:translateX(-50%) translateY(120px); background:var(--ink); color:var(--paper); padding:12px 20px; border-radius:8px; box-shadow:var(--shadow); transition:.3s; z-index:50; max-width:90vw; text-align:center; }
+  .toast.on{ transform:translateX(-50%) translateY(0); }
+  .seal{ display:none; text-align:center; margin:20px auto; padding:16px; border:3px double var(--gold); border-radius:10px; background:rgba(184,137,43,.12); }
+  .seal.on{ display:block; animation:fade .5s; }
+  .seal .big{ font-family:"Ruslan Display",serif; font-size:28px; color:var(--red); }
+  .classroom{ counter-reset:c; list-style:none; padding:0; }
+  .classroom li{ counter-increment:c; margin:6px 0; padding-left:34px; position:relative; }
+  .classroom li::before{ content:counter(c); position:absolute; left:0; top:1px; width:24px; height:24px; border-radius:50%; background:var(--blue); color:#fff; font-size:14px; display:flex; align-items:center; justify-content:center; font-weight:700; }
+  footer{ text-align:center; font-size:13px; color:var(--ink2); padding:18px 10px 0; }
+  .sr{ position:absolute; left:-9999px; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="ornament"></div>
+  <header class="top">
+    <span class="rm">Розвиток мовлення № 2 · 8 клас</span>
+    <svg class="sabres" viewBox="0 0 120 60" aria-hidden="true">
+      <g fill="none" stroke="#2b1d12" stroke-width="3" stroke-linecap="round">
+        <path d="M18 52 Q55 30 102 6"/><path d="M102 52 Q65 30 18 6"/>
+        <path d="M24 42 l10 10" stroke="#8e1f1f" stroke-width="5"/><path d="M96 42 l-10 10" stroke="#8e1f1f" stroke-width="5"/>
+      </g>
+      <circle cx="60" cy="30" r="7" fill="#b8892b" stroke="#2b1d12" stroke-width="2"/>
+    </svg>
+    <h1>Маршрутний лист козака-оповідача</h1>
+    <p class="subtitle">Написання фанфіку до повісті Марії Морозенко «Іван Сірко — великий характерник»</p>
+  </header>
+
+  <nav class="route" aria-label="Маршрут уроку">
+    <div class="track" id="track"></div>
+  </nav>
+
+  <main>
+    <!-- 0. СТАРТ -->
+    <section class="station show" data-st="0">
+      <div class="kicker">Козацька грамота</div>
+      <h2>Пугу-пугу! Вирушаємо в дорогу</h2>
+      <p>Колись малий Іван Половець сам подолав шлях від рідної Мерефи до Січі. Сьогодні ти пройдеш свій шлях — від Мерефи до Січі — і на кожній заставі збереш те, що знадобиться для власної історії. А на Січі напишеш <b>фанфік</b> — свою оповідь про світ Івана Сірка.</p>
+      <div class="task"><b>Як працювати.</b> Ти працюєш самостійно, у своєму темпі. Пройди 5 застав по черзі. Писати будеш просто тут, на останній заставі; текст зберігається у браузері автоматично. Наприкінці натисни <b>«Скопіювати»</b> і встав свою роботу в Google Classroom.</div>
+      <div class="who">
+        <div><label for="sname">Прізвище та ім’я</label><input type="text" id="sname" placeholder="Напр.: Коваленко Оксана" autocomplete="name"></div>
+        <div><label for="sclass">Клас</label><input type="text" id="sclass" placeholder="8-А"></div>
+      </div>
+      <h3>Твій маршрут</h3>
+      <ol class="classroom">
+        <li><b>Мерефа</b> — пригадай, що сталося в повісті.</li>
+        <li><b>Дніпрові пороги</b> — герої та чари, які можна взяти у свою історію.</li>
+        <li><b>Хортиця</b> — що таке фанфік і якими вони бувають.</li>
+        <li><b>Перевозькі хутори</b> — лайфхак характерника: як написати фанфік.</li>
+        <li><b>Запорозька Січ</b> — пишемо, перевіряємо, надсилаємо вчителеві.</li>
+      </ol>
+      <div class="nextrow"><span></span><button class="btn" data-go="1">У дорогу! →</button></div>
+    </section>
+
+    <!-- 1. МЕРЕФА -->
+    <section class="station" data-st="1">
+      <div class="kicker">Застава I · Мерефа</div>
+      <h2>Пригадай шлях Івана</h2>
+      <div class="task"><b>Завдання.</b> Перед тобою 12 розділів повісті. Спершу спробуй сам пригадати, що сталося в кожному, а тоді натисни на картку й перевір себе. Відкрий усі картки.</div>
+      <div class="counter" id="chronCount">Відкрито: 0 з 12</div>
+      <div class="chron" id="chron"></div>
+      <div class="nextrow"><button class="btn ghost" data-go="0">← Назад</button><button class="btn" data-go="2">До порогів →</button></div>
+    </section>
+
+    <!-- 2. ПОРОГИ -->
+    <section class="station" data-st="2">
+      <div class="kicker">Застава II · Дніпрові пороги</div>
+      <h2>Герої та чари повісті</h2>
+      <div class="task"><b>Завдання.</b> Переглянь картки. Зверни увагу на <i>жовті підказки</i> — це «двері», через які можна увійти у власну історію. Подумки обери <b>одного героя</b> й <b>одне диво</b>, які тобі найцікавіші.</div>
+      <div class="tabs" role="tablist">
+        <button class="tab on" data-f="hero">Герої</button>
+        <button class="tab" data-f="magic">Чари й дива</button>
+        <button class="tab" data-f="place">Місця</button>
+      </div>
+      <div class="cards" id="cards"></div>
+      <div class="note"><b>Пам’ятай:</b> повість — це <i>історичне фентезі</i>. Тут поряд реальна історія (Мерефа, Хортиця, Січ, гетьман Дорошенко, похід на Кафу 1624 року) і магія (цвіт папороті, волхвиня Рода, вовк-побратим). Твій фанфік теж може поєднувати і те, і те.</div>
+      <div class="nextrow"><button class="btn ghost" data-go="1">← Назад</button><button class="btn" data-go="3">На Хортицю →</button></div>
+    </section>
+
+    <!-- 3. ХОРТИЦЯ -->
+    <section class="station" data-st="3">
+      <div class="kicker">Застава III · Хортиця</div>
+      <h2>Що таке фанфік?</h2>
+      <div class="scroll">
+        <p style="margin-top:4px"><b>Фанфік</b> (від англ. <i>fan fiction</i> — «фанатська проза») — це власний твір читача за мотивами відомого твору: у ньому використано його героїв, світ або події, але історію вигадує вже новий автор.</p>
+        <p style="margin-bottom:4px"><b>Канон</b> — це оригінальний твір і все, що в ньому «точно було». Фанфік не переписує канон, а <i>доповнює</i> його: показує те, про що письменниця промовчала.</p>
+      </div>
+      <h3>Якими бувають фанфіки</h3>
+      <div class="types">
+        <div class="type"><div class="t">⏪ Приквел — «що було раніше»</div>Події <i>до</i> початку твору.<div class="ex">Як Дмитро Половець уперше потрапив на Січ і навчився тримати шаблю.</div></div>
+        <div class="type"><div class="t">⏩ Сиквел — «що було далі»</div>Події <i>після</i> фіналу.<div class="ex">Перший похід Івана Сірка після весілля. Чи пише він Софії?</div></div>
+        <div class="type"><div class="t">🧩 Пропущена сцена</div>Те, що в повісті сталося «за кадром».<div class="ex">Як Іван сам долав дев’ять порогів на плоту із Сірим.</div></div>
+        <div class="type"><div class="t">👁 Інший погляд</div>Відомі події очима іншого героя.<div class="ex">Купальська ніч очима вовченяти. Або Марія Половчиха три дні шукає сина.</div></div>
+        <div class="type"><div class="t">❓ «А що, якби…?»</div>Одна подія змінюється — і все йде інакше.<div class="ex">А що, якби Іван не кинув ніж у кущі й Сірий залишився живим?</div></div>
+      </div>
+      <h3>Як це може звучати</h3>
+      <p>Ось початок фанфіку типу «Інший погляд» (купальська ніч очима вовченяти):</p>
+      <div class="sample">Я пам’ятаю тільки холод і запах мами. А потім — запах людини. Він був гострий, як дим від купальської ватри, і пахнув кров’ю. Стара волхвиня тримала мене за шкірку, а я скімлив, бо знав: там, на галявині, мама вже не підведеться.<br>— Тримай, це тобі винагорода, — сказала стара.<br>Хлопчик простягнув до мене руки. Вони тремтіли. «Він теж боїться», — зрозумів я. І чомусь перестав скімлити.</div>
+      <p style="font-size:16px">Бачиш? Події з повісті ті самі, але ми дізнаємося нове: що відчував Сірий. Саме це й робить фанфік цікавим.</p>
+      <div class="nextrow"><button class="btn ghost" data-go="2">← Назад</button><button class="btn" data-go="4">До волхвині Роди →</button></div>
+    </section>
+
+    <!-- 4. ПЕРЕВОЗЬКІ ХУТОРИ -->
+    <section class="station" data-st="4">
+      <div class="kicker">Застава IV · Перевозькі хутори</div>
+      <h2>Лайфхак характерника: фанфік за 5 кроків</h2>
+      <ol class="steps">
+        <li><b>Обери «двері» в історію.</b> Тип фанфіку + головний герой. Не бери все одразу: одна сцена, один момент — цього досить.</li>
+        <li><b>Не ламай героїв.</b> Іван — упертий і безстрашний, Рода — мудра й трохи глузлива, дяк — заздрісний. Якщо герой поводиться «не як у книжці», поясни, чому.</li>
+        <li><b>Почни з дії або звуку, а не з «Жив-був…».</b> «Вода біля п’ятого порога ревла так, що Сірий притиснув вуха…» — і читач уже в човні.</li>
+        <li><b>Додай козацький дух і трохи чарів.</b> 2–3 слова з епохи (див. словничок нижче), діалог і одне диво: сон, голос, знак, мова звірів.</li>
+        <li><b>Дай історії фінал.</b> Герой щось зрозумів, змінився, зробив вибір. Останнє речення — як постріл: коротке й сильне.</li>
+      </ol>
+      <h3>Козацький словничок <span style="font-size:15px;color:var(--ink2);font-family:'PT Serif',serif">(наведи або торкнися слова)</span></h3>
+      <div class="dict" id="dict"></div>
+      <h3>Не знаєш, про що писати? Кинь жереб!</h3>
+      <div class="lot">
+        <div class="lotbox" id="lotbox"><span><span class="lt">Тут з’явиться ідея</span>Натисни кнопку — і доля підкаже тему.</span></div>
+        <button class="btn gold" id="lotBtn">🎲 Кинути жереб</button>
+        <button class="btn alt" id="lotTake" disabled>Беру цю ідею!</button>
+      </div>
+      <p style="font-size:16px;text-align:center;color:var(--ink2)">Можна кидати скільки завгодно разів — або вигадати свою тему.</p>
+      <div class="nextrow"><button class="btn ghost" data-go="3">← Назад</button><button class="btn" data-go="5">На Січ — писати! →</button></div>
+    </section>
+
+    <!-- 5. СІЧ -->
+    <section class="station" data-st="5">
+      <div class="kicker">Застава V · Запорозька Січ</div>
+      <h2>Пиши свій фанфік</h2>
+      <div class="task"><b>Завдання.</b> Напиши фанфік до повісті «Іван Сірко — великий характерник». Обсяг — <b>150–350 слів</b> (приблизно 1–1,5 сторінки зошита). Спершу заповни короткий план — так писати буде легше.</div>
+      <h3>План-«мапа»</h3>
+      <div class="plan">
+        <div><label for="pType">Тип фанфіку</label>
+          <select id="pType">
+            <option value="">— обери —</option>
+            <option>Приквел (що було раніше)</option>
+            <option>Сиквел (що було далі)</option>
+            <option>Пропущена сцена</option>
+            <option>Інший погляд</option>
+            <option>«А що, якби…?»</option>
+          </select></div>
+        <div><label for="pHero">Головний герой (чиїми очима)</label><input type="text" id="pHero" placeholder="Напр.: вовк Сірий"></div>
+        <div><label for="pWhen">Де й коли?</label><input type="text" id="pWhen" placeholder="Напр.: старий ліс, купальська ніч"></div>
+        <div><label for="pMagic">Яке диво чи чари?</label><input type="text" id="pMagic" placeholder="Напр.: цвіт папороті, мова звірів"></div>
+        <div style="grid-column:1/-1"><label for="pIdea">Що відбувається? (1–2 речення)</label><input type="text" id="pIdea" placeholder="Головна подія або проблема твоєї історії"></div>
+      </div>
+
+      <h3>Твоя історія</h3>
+      <div><label for="sTitle">Назва фанфіку</label><input type="text" id="sTitle" placeholder="Придумай влучну назву"></div>
+      <div style="margin-top:12px"><label for="story">Текст</label>
+        <textarea id="story" placeholder="Почни з дії, звуку чи запаху…"></textarea></div>
+      <div class="meter"><span id="wc">0 слів</span><div class="bar"><i id="wbar"></i></div><span id="wmsg">мета: 150–350</span></div>
+      <div style="font-size:14px;color:var(--ink2)" id="saved">Текст зберігається автоматично в цьому браузері.</div>
+
+      <h3>Самоперевірка козака-оповідача</h3>
+      <ul class="check" id="check">
+        <li><label style="font-weight:400;display:inline"><input type="checkbox"> У фанфіку є назва</label></li>
+        <li><label style="font-weight:400;display:inline"><input type="checkbox"> Герої поводяться, як у повісті</label></li>
+        <li><label style="font-weight:400;display:inline"><input type="checkbox"> Початок — із дії, звуку чи запаху</label></li>
+        <li><label style="font-weight:400;display:inline"><input type="checkbox"> Є діалог (хоча б 2 репліки)</label></li>
+        <li><label style="font-weight:400;display:inline"><input type="checkbox"> Є 2–3 козацькі слова</label></li>
+        <li><label style="font-weight:400;display:inline"><input type="checkbox"> Є диво або чари</label></li>
+        <li><label style="font-weight:400;display:inline"><input type="checkbox"> У історії є фінал</label></li>
+        <li><label style="font-weight:400;display:inline"><input type="checkbox"> Я перечитав(-ла) й виправив(-ла) помилки</label></li>
+      </ul>
+
+      <div class="actions">
+        <button class="btn" id="copyBtn">📜 Скопіювати роботу</button>
+        <button class="btn alt" id="dlBtn">⬇ Завантажити як файл</button>
+        <button class="btn ghost" id="clearBtn">Почати заново</button>
+      </div>
+
+      <div class="note">
+        <b>Як надіслати вчителеві в Google Classroom:</b>
+        <ol class="classroom" style="margin:8px 0 0">
+          <li>Натисни <b>«Скопіювати роботу»</b> — у буфер потрапить твоє ім’я, назва, план і текст.</li>
+          <li>Відкрий у Classroom завдання <b>«РМ №2. Фанфік»</b>.</li>
+          <li>Встав текст у <b>приватний коментар</b> або в новий Google-документ (<i>Додати або створити → Документи</i>): <b>Ctrl+V</b> на комп’ютері або довге натискання → «Вставити» на телефоні.</li>
+          <li>Натисни <b>«Здати»</b>.</li>
+        </ol>
+        <p style="margin:8px 0 0;font-size:15px">Якщо копіювання не спрацювало — натисни «Завантажити як файл» і прикріпи цей файл до завдання.</p>
+      </div>
+
+      <div class="seal" id="seal">
+        <div class="big">Слава козакові-оповідачу!</div>
+        <p style="margin:6px 0 0">Ти пройшов(-ла) увесь шлях від Мерефи до Січі. Не забудь здати роботу в Classroom!</p>
+      </div>
+
+      <div class="nextrow"><button class="btn ghost" data-go="4">← Назад</button><span></span></div>
+    </section>
+  </main>
+  <footer>Українська література · 8 клас · за підручником О. Авраменка (2025), § 19–20</footer>
+  <div class="ornament" style="margin-top:18px"></div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  // ---------- сховище (безпечне) ----------
+  var KEY = "rm2_sirko_fanfic_v1";
+  var store = {};
+  try { store = JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e){ store = {}; }
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(store)); } catch(e){} }
+  function $(id){ return document.getElementById(id); }
+  function toast(msg){ var t=$("toast"); t.textContent=msg; t.classList.add("on"); clearTimeout(t._h); t._h=setTimeout(function(){t.classList.remove("on")},2800); }
+
+  // ---------- маршрут ----------
+  var stops = [
+    {n:"★", l:"Старт", p:"грамота"},
+    {n:"I", l:"Пригадай", p:"Мерефа"},
+    {n:"II", l:"Герої", p:"пороги"},
+    {n:"III", l:"Фанфік", p:"Хортиця"},
+    {n:"IV", l:"Лайфхак", p:"хутори"},
+    {n:"V", l:"Пиши", p:"Січ"}
+  ];
+  var track = $("track");
+  stops.forEach(function(s,i){
+    var b=document.createElement("button"); b.className="stop"; b.setAttribute("data-go",i);
+    b.innerHTML='<span class="dot">'+s.n+'</span><span class="lbl">'+s.l+'</span><span class="place">'+s.p+'</span>';
+    track.appendChild(b);
+  });
+  var visited = store.visited || [0];
+  function go(i){
+    i = +i;
+    document.querySelectorAll(".station").forEach(function(s){ s.classList.toggle("show", +s.dataset.st===i); });
+    if(visited.indexOf(i)<0) visited.push(i);
+    store.visited = visited; store.cur = i; save();
+    document.querySelectorAll(".stop").forEach(function(b){
+      var k=+b.dataset.go; b.classList.toggle("active",k===i); b.classList.toggle("done", visited.indexOf(k)>=0 && k!==i);
+    });
+    window.scrollTo({top: document.querySelector(".route").offsetTop, behavior:"smooth"});
+  }
+  document.addEventListener("click", function(e){
+    var g = e.target.closest("[data-go]"); if(g) go(g.dataset.go);
+  });
+
+  // ---------- 1. хроніка ----------
+  var chron = [
+    ["👶","Життя і смерть","<b>13 серпня 1610 р.</b> У родині козака Дмитра Половця народжується хлопчик із родимою плямою біля губи — і вже із зубами. Стара повитуха Килина встигає мовити «Це буде славний ко…» і помирає. Дяк охрестив немовля «диявольським отродієм»."],
+    ["⚖️","Помилування","Громада на чолі з дяком приходить «позбутися проклятого» дитяти. Батько дає відсіч: родима пляма — <b>Божий знак</b>, а зубами син рватиме ворогів. Михайло Діброва стає хрещеним, хлопчика називають <b>Іваном</b>."],
+    ["🌿","Цвіт папороті","Минає сім років. На <b>Івана Купала</b> Тарас Чорнопліт ставить Іванові підніжку біля ватри. Хлопець тікає від його ватаги в старий ліс і знаходить <b>цвіт папороті</b>. Таємничий голос наказує сховати квітку в розрізаний мізинець — і вона «проростає в серці»."],
+    ["🐺","Народжений удруге","Без жодного страху Іван долає великого вовка <b>срібним ножем</b>. Стара волхвиня дарує йому вовченя й розповідає легенду про Дану, доньку волхва Богодара, яку врятував від хозарського кагана <b>князь Святослав</b>."],
+    ["🏡","Сірий побратим","Мати три дні шукає сина. Батько повертається з Січі й дарує Іванові козацьку шапку. Батьки неохоче дозволяють залишити вовченя. Іван називає його <b>Сірим</b> і вчить «просити» на задніх лапах."],
+    ["🐎","Запорозькі посланці","Люди цураються «малого перевертня», дяк пускає плітки. До Мерефи прибувають запорожці на чолі з <b>Іваном Дубом</b>. Іван проситься на Січ, а Дуб глузує: діставайся сам — через <b>дев’ять порогів</b>."],
+    ["🛶","Хортиця","Іван сплітає <b>пліт із верболозу</b> й разом із Сірим долає пороги. Біля п’ятого вовк витягає його з води за сорочку. Козаки дивуються сміливцеві й залишають його на Січі."],
+    ["🔮","Перевозькі хутори","Гетьман Дорошенко віддає Івана в науку до волхвині <b>Роди</b>. Із зав’язаними очима хлопець знаходить її — це та сама баба з купальської ночі. Рода вчить: «Станеш великим воїном, коли зречешся малих потреб»."],
+    ["⚔️","Школа характерництва","<b>Сім років</b> науки: ловити тінь, битися лівою рукою, ходити босоніж по камінню, лікувати травами, розуміти мову птахів і звірів, скеровувати блискавицю."],
+    ["💔","Утрата сірого побратима","Після випробувань водою, сонцем і силою дуба Іван сам долає <b>12 яничарів</b>. Почувши тріск у кущах, кидає ніж — і випадково вбиває <b>Сірого</b>. Від горя Іван ледь не помирає."],
+    ["🏜️","Народжений утретє","Останнє випробування: знайти в <b>Олешківській пустелі</b> секрет безсмертя. Знесиленого Івана веде дух Сірого до цілющого корінця. У ту мить народжується <b>Іван Сірко</b>."],
+    ["💍","Поцілений у серце","Сірко зустрічає зеленооку <b>Софію</b>. Рода вінчає їх за давнім звичаєм: вінки, вивернутий кожух, коровай із медом. Софія їде до Мерефи, а Сірко — на Січ: він народжений «задля більшого»."]
+  ];
+  var opened = store.opened || [];
+  var cbox = $("chron");
+  chron.forEach(function(c,i){
+    var d=document.createElement("div"); d.className="flip"+(opened.indexOf(i)>=0?" open":""); d.tabIndex=0; d.setAttribute("role","button");
+    d.setAttribute("aria-label","Розділ "+(i+1)+": "+c[1]);
+    d.innerHTML='<div class="in"><div class="face front"><div class="ico">'+c[0]+'</div><div class="num">'+(i+1)+'</div><div class="ttl">'+c[1]+'</div><div class="hint">Пригадай → натисни</div></div><div class="face back"><div><b>'+c[1]+'.</b> '+c[2]+'</div></div></div>';
+    function t(){ d.classList.toggle("open"); if(opened.indexOf(i)<0){opened.push(i); store.opened=opened; save(); upd();} }
+    d.addEventListener("click",t); d.addEventListener("keydown",function(e){ if(e.key==="Enter"||e.key===" "){e.preventDefault();t();} });
+    cbox.appendChild(d);
+  });
+  function upd(){ $("chronCount").textContent="Відкрито: "+opened.length+" з 12"+(opened.length===12?" — молодець, шлях пригадано! 🏅":""); }
+  upd();
+
+  // ---------- 2. герої / чари / місця ----------
+  var cards = [
+    ["hero","Іван Половець (Сірко)","головний герой","Упертий, безстрашний, не відступає перед перешкодами. Вірний другові, мріє стати козаком, як князь Святослав. Люди вважають його дивним, «малим перевертнем».","Що Іван відчував, коли все село зачиняло перед ним ворота?"],
+    ["hero","Сірий","вовк-побратим","Вірний друг Івана, врятував його на порогах, загинув від його ж ножа, а потім вивів хазяїна з пустелі.","Розкажи будь-яку подію очима Сірого."],
+    ["hero","Волхвиня Рода","провидиця, наставниця","Остання волхвиня з роду Богодара. Мудра, загадкова, полюбляє пожартувати. Ніхто не знає, скільки їй років.","А може, Рода — це і є Дана? Що вона пам’ятає?"],
+    ["hero","Дмитро Половець","батько","Славний запорозький козак. Гнівно захистив сина від громади, вірить, що той прославить рід.","Як батько дізнався, що син утік на Січ?"],
+    ["hero","Марія Половчиха","мати","Ніжна й любляча, три дні шукала сина лісами та ярами, носила дарунки дячисі, щоб захистити Івана від пліток.","Лист матері до сина на Січ."],
+    ["hero","Михайло Діброва","хрещений","Старий козак, єдиний друг Івана в Мерефі. Навчив його плести з лози, їздити верхи, розкладати ватру; розповідав про козацьку славу.","Остання розмова хресного з Іваном перед утечею."],
+    ["hero","Іван Дуб","козацький ватажок","Молодий запорожець, який посміявся з малого Івана й сказав: «Якщо втрапиш на Січ — питай Івана Дуба».","Що подумав Дуб, побачивши Івана на Хортиці?"],
+    ["hero","Дяк і Тарас Чорнопліт","кривдники","П’яничка-дяк назвав немовля «отродієм» і розпускав плітки. Тарас Чорнопліт зі своєю ватагою цькував Івана.","Через багато років Тарас зустрічає славетного Сірка…"],
+    ["hero","Дана й князь Святослав","герої легенди","Донька волхва, що розуміла мову звірів, і князь-воїн, який урятував її від хозарського кагана.","Іванові сниться князь Святослав і дає пораду."],
+    ["hero","Софія","наречена","Зеленоока дівчина з Перевозького хутора. Після весілля поїхала до Мерефи чекати на чоловіка.","Як Софія живе в Мерефі й чекає Сірка?"],
+    ["magic","Цвіт папороті","купальське диво","Квітне лише мить у купальську ніч. Той, хто його здобуде, матиме велику силу. Іван «сховав» квітку в мізинці.","А що, якби цвіт папороті знайшов хтось інший?"],
+    ["magic","Срібний ніж","оберіг і зброя","З ним Іван здолав вовка, сплітав пліт і з ним же випадково вбив Сірого.","Історія срібного ножа: звідки він у Івана?"],
+    ["magic","Характерництво","таємна наука","Ловити тінь, лікувати травами, розуміти мову звірів, керувати блискавицею, переходити простір і час.","Перший день у школі характерників."],
+    ["magic","Мова звірів і птахів","дар волхвів","Цей дар мала Дана, а тепер — Іван. Саме так він зрозумів, що вовченя хоче пити.","Про що Іванові розповіли птахи над Дніпром?"],
+    ["magic","Сила води, сонця й дуба","випробування","Іван сидів під джерельною водою, під пекучим сонцем і набирався сили столітнього дуба.","Що відчував Іван, коли сила дерева вливалася в нього?"],
+    ["magic","Три народження","головне диво повісті","Народився в Мерефі; удруге — купальської ночі; утретє — в Олешківській пустелі, коли став Сірком.","Чи буде четверте «народження»?"],
+    ["place","Мерефа","рідне село","Слобода на Слобожанщині, де Іван народився 1610 р. Тут його не розуміли й боялися.","Мерефа через 10 років: що говорять люди про Сірка?"],
+    ["place","Дніпрові пороги","небезпечна дорога","Дев’ять порогів, де вирує вода й стугонить каміння. Долають їх тільки одиниці.","Пропущена сцена: ніч біля одного з порогів."],
+    ["place","Хортиця, Січ","козацька фортеця","Острів на Дніпрі: скелі, плавні, курені з лози, гармати на вежах. Звідси вирушали в похід козацькі чайки.","Перший день малого Івана серед козаків."],
+    ["place","Старий ліс і капище","місце чарів","Тут на Купала Іван знайшов цвіт папороті й переміг вовка. На горбі колись було капище волхва Богодара.","Що ховає старий ліс уночі?"],
+    ["place","Олешківська пустеля","останнє випробування","Пекучі піски, де Іван тиждень блукав без їжі та води й ледь не загинув.","Що, якби Сірий не з’явився в пустелі?"]
+  ];
+  var cwrap = $("cards");
+  cards.forEach(function(c){
+    var d=document.createElement("div"); d.className="card"; d.dataset.f=c[0];
+    d.innerHTML='<h4>'+c[1]+'</h4><div class="tag">'+c[2]+'</div><p>'+c[3]+'</p><div class="idea">💡 '+c[4]+'</div>';
+    cwrap.appendChild(d);
+  });
+  function filt(f){
+    document.querySelectorAll(".tab").forEach(function(t){ t.classList.toggle("on", t.dataset.f===f); });
+    document.querySelectorAll("#cards .card").forEach(function(c){ c.classList.toggle("hidden", c.dataset.f!==f); });
+  }
+  document.querySelectorAll(".tab").forEach(function(t){ t.addEventListener("click",function(){ filt(t.dataset.f); }); });
+  filt("hero");
+
+  // ---------- 4. словничок і жереб ----------
+  var dict = [
+    ["Січ","укріплений табір запорозьких козаків"],["кіш","козацьке військо; табір"],["кошовий","обраний ватажок Запорозької Січі"],
+    ["курінь","козацький підрозділ і житло, сплетене з лози"],["побратим","названий брат, вірний друг"],["характерник","козак із надприродними здібностями"],
+    ["волхвиня","жінка-віщунка, хранителька давньої віри"],["чайка","легкий козацький човен для походів морем"],["ватра","багаття"],
+    ["шабля","вигнутий меч козака"],["жупан","верхній козацький одяг"],["люлька","козацька курильна трубка"],
+    ["яничари","турецька піхота"],["бусурмени","так козаки називали ворогів-іновірців"],["плавні","зарослі очеретом заливні береги Дніпра"],
+    ["пороги","кам’яні гряди впоперек Дніпра, де вирує вода"],["отаман","ватажок козацького загону"],["«Пугу-пугу!»","козацький клич-пароль; відповідь: «Козак з Лугу!»"]
+  ];
+  var dw=$("dict");
+  dict.forEach(function(w){ var s=document.createElement("span"); s.className="word"; s.tabIndex=0; s.textContent=w[0]; s.setAttribute("data-m",w[1]); s.title=w[1]; dw.appendChild(s); });
+
+  var ideas = [
+    ["Інший погляд","Сірий","Купальська ніч очима вовченяти: як він став Івановим побратимом.","старий ліс, купальська ніч","мова звірів"],
+    ["Інший погляд","Марія Половчиха","Три дні мати шукає сина після купальської ночі.","Мерефа, ліс, яри","передчуття матері"],
+    ["Пропущена сцена","Іван і Сірий","Як Іван на плоту долав дев’ять порогів — і що сталося біля п’ятого.","Дніпрові пороги","вовк рятує з води"],
+    ["Пропущена сцена","Іван Половець","Перша ніч малого Івана на Хортиці серед козаків.","Січ, курінь біля ватри","віщий сон"],
+    ["Пропущена сцена","Іван і Михайло Діброва","Остання розмова з хресним перед утечею на Січ.","Мерефа, вечір","срібний ніж"],
+    ["«А що, якби…?»","Іван і Сірий","А що, якби Іван не кинув ніж у кущі й Сірий залишився живим?","ліс біля Перевозьких хуторів","сила дуба"],
+    ["«А що, якби…?»","Тарас Чорнопліт","А що, якби цвіт папороті знайшов Тарас Чорнопліт?","старий ліс, Купала","цвіт папороті"],
+    ["Приквел","Дмитро Половець","Як молодий Дмитро Половець уперше потрапив на Січ.","Хортиця, давніше","козацький оберіг"],
+    ["Приквел","Рода","Як Рода стала останньою волхвинею й заховалася в лісах.","давні ліси","безсмертя волхвині"],
+    ["Сиквел","Софія","Софія в Мерефі чекає на чоловіка й отримує дивну звістку.","Мерефа","вісточка від птаха"],
+    ["Сиквел","Іван Сірко","Перший похід Сірка після весілля: вороги чують вовче виття.","степ, татарський табір","перекидання на вовка"],
+    ["Сиквел","Іван Сірко і Тарас Чорнопліт","Через роки славетний Сірко зустрічає свого кривдника Тараса.","Мерефа або Січ","погляд характерника"],
+    ["Інший погляд","Іван Дуб","Що відчув Іван Дуб, коли побачив малого Половця на Хортиці.","Січ","—"],
+    ["Пропущена сцена","Іван Сірко","Іванові сниться князь Святослав і дає йому пораду.","сон у пустелі або на Січі","віщий сон"]
+  ];
+  var cur = null;
+  $("lotBtn").addEventListener("click",function(){
+    var i; do { i=Math.floor(Math.random()*ideas.length); } while(cur && ideas[i]===cur && ideas.length>1);
+    cur = ideas[i];
+    var b=$("lotbox"); b.classList.remove("spin"); void b.offsetWidth; b.classList.add("spin");
+    b.innerHTML='<span><span class="lt">'+cur[0]+' · герой: '+cur[1]+'</span>'+cur[2]+'</span>';
+    $("lotTake").disabled=false;
+  });
+  $("lotTake").addEventListener("click",function(){
+    if(!cur) return;
+    var map={"Інший погляд":"Інший погляд","Пропущена сцена":"Пропущена сцена","«А що, якби…?»":"«А що, якби…?»","Приквел":"Приквел (що було раніше)","Сиквел":"Сиквел (що було далі)"};
+    $("pType").value = map[cur[0]]; $("pHero").value = cur[1]; $("pWhen").value = cur[3];
+    $("pMagic").value = cur[4]==="—" ? "" : cur[4]; $("pIdea").value = cur[2];
+    persist(); go(5); toast("Ідею перенесено в план. Можеш її змінити!");
+  });
+
+  // ---------- 5. письмо ----------
+  var fields = ["sname","sclass","pType","pHero","pWhen","pMagic","pIdea","sTitle","story"];
+  fields.forEach(function(id){
+    var el=$(id); if(store.f && store.f[id]!=null) el.value=store.f[id];
+    el.addEventListener("input",function(){ persist(); if(id==="story") count(); });
+    el.addEventListener("change",persist);
+  });
+  var checks = document.querySelectorAll("#check input");
+  checks.forEach(function(c,i){ if(store.ch && store.ch[i]) c.checked=true; c.addEventListener("change",persist); });
+  var stT;
+  function persist(){
+    store.f = {}; fields.forEach(function(id){ store.f[id]=$(id).value; });
+    store.ch = Array.prototype.map.call(checks,function(c){return c.checked;});
+    save();
+    $("saved").textContent="✔ Збережено о "+new Date().toLocaleTimeString("uk-UA",{hour:"2-digit",minute:"2-digit"});
+  }
+  function words(){ var t=$("story").value.trim(); return t ? t.split(/\s+/).filter(function(w){return /[A-Za-zА-Яа-яІіЇїЄєҐґ0-9]/.test(w);}).length : 0; }
+  function count(){
+    var n=words(), m=$("wmsg");
+    $("wc").textContent = n+" "+(n%10===1&&n%100!==11?"слово":(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?"слова":"слів"));
+    $("wbar").style.width = Math.min(100, n/350*100)+"%";
+    m.textContent = n<150 ? "ще "+(150-n)+" до мінімуму" : (n<=350 ? "чудовий обсяг ✔" : "забагато? можна скоротити");
+  }
+  count();
+
+  function compose(){
+    var v=function(id){ return $(id).value.trim(); };
+    var lines=[];
+    lines.push("РМ №2. Фанфік до повісті М. Морозенко «Іван Сірко — великий характерник»");
+    lines.push("Учень/учениця: "+(v("sname")||"—")+(v("sclass")?", "+v("sclass"):""));
+    lines.push("");
+    lines.push("ПЛАН");
+    lines.push("Тип фанфіку: "+(v("pType")||"—"));
+    lines.push("Головний герой: "+(v("pHero")||"—"));
+    lines.push("Де й коли: "+(v("pWhen")||"—"));
+    lines.push("Диво/чари: "+(v("pMagic")||"—"));
+    lines.push("Головна подія: "+(v("pIdea")||"—"));
+    lines.push("");
+    lines.push("«"+(v("sTitle")||"Без назви")+"»");
+    lines.push("");
+    lines.push(v("story")||"(текст порожній)");
+    lines.push("");
+    lines.push("Кількість слів: "+words());
+    return lines.join("\n");
+  }
+  function check(){
+    if(!$("sname").value.trim()){ toast("Впиши своє прізвище та ім’я на старті (Козацька грамота)!"); go(0); setTimeout(function(){$("sname").focus();},300); return false; }
+    if(words()<20){ toast("Спершу напиши свою історію 🙂"); $("story").focus(); return false; }
+    return true;
+  }
+  function done(){ $("seal").classList.add("on"); }
+  $("copyBtn").addEventListener("click",function(){
+    if(!check()) return;
+    var text=compose();
+    function fallback(){
+      var ta=document.createElement("textarea"); ta.value=text; ta.setAttribute("readonly",""); ta.style.position="fixed"; ta.style.top="-1000px";
+      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+      var ok=false; try{ ok=document.execCommand("copy"); }catch(e){}
+      document.body.removeChild(ta);
+      if(ok){ toast("Скопійовано! Тепер встав у Google Classroom."); done(); }
+      else { toast("Не вдалося скопіювати. Натисни «Завантажити як файл»."); }
+    }
+    if(navigator.clipboard && window.isSecureContext){
+      navigator.clipboard.writeText(text).then(function(){ toast("Скопійовано! Тепер встав у Google Classroom."); done(); }, fallback);
+    } else fallback();
+  });
+  $("dlBtn").addEventListener("click",function(){
+    if(!check()) return;
+    var blob=new Blob(["﻿"+compose()],{type:"text/plain;charset=utf-8"});
+    var a=document.createElement("a"); a.href=URL.createObjectURL(blob);
+    var nm=($("sname").value.trim()||"uchen").replace(/[^A-Za-zА-Яа-яІіЇїЄєҐґ0-9 _-]/g,"").replace(/\s+/g,"_");
+    a.download="Fanfik_Sirko_"+nm+".txt"; document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },500);
+    toast("Файл завантажено. Прикріпи його до завдання в Classroom."); done();
+  });
+  $("clearBtn").addEventListener("click",function(){
+    if(!window.confirm("Стерти план і текст фанфіку? Цю дію не можна скасувати.")) return;
+    ["pType","pHero","pWhen","pMagic","pIdea","sTitle","story"].forEach(function(id){ $(id).value=""; });
+    checks.forEach(function(c){c.checked=false;}); persist(); count(); $("seal").classList.remove("on");
+    toast("Чистий аркуш. Пиши нову історію!");
+  });
+
+  go(store.cur || 0);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Вимова голосних звуків</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: весела настільна гра для 5-класника, але правила подані точно, як у підручнику
+   IDEA: мапа експедиції в Країну Голосних — станції-фішки, які заповнюються зірками
+   PICTURE: шість голосних-кульок на звуковій хвилі; [е] та [и] «підглядають» одна за одною
+   COLOUR and TYPE: кобальтово-синє поле, соняшниковий жовтий, кораловий акцент; Unbounded + Nunito
+   LAYOUT: шапка-плакат з мапою, під нею — активна станція, внизу — звіт для вчителя */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1533);--ink:light-dark(#14183a,#eef0ff);--soft:light-dark(#eef2ff,#1a2250);--line:light-dark(#d5dcf5,#2c3670);--blue:#2341c9;--sun:#ffc928;--coral:#ff5a3c;--ok:light-dark(#0b8a5f,#3fd59c);--bad:light-dark(#d2361b,#ff8a73);--mut:light-dark(#545a80,#aab1dd)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,Nunito,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1100px;margin:0 auto}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:14px}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--blue);color:#fff}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center}
+.kick{font-weight:800;color:var(--sun);margin:0 0 10px}
+.top h1{font-size:clamp(30px,5vw,50px)}
+.top p.lead{max-width:34em;margin:14px 0 18px;color:#dfe5ff}
+.who{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.who label{font-weight:800}
+.who input{font:inherit;font-size:16px;padding:10px 14px;border-radius:14px;border:0;min-width:0;flex:1 1 200px;max-width:320px;background:#fff;color:#14183a}
+.art{width:100%;height:auto;display:block}
+.art .b{animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px)}}
+.board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px;margin-top:28px;position:relative}
+.board::before{content:"";position:absolute;left:4%;right:4%;top:31px;border-top:4px dashed rgba(255,255,255,.35)}
+.tok{position:relative;background:none;border:0;color:#fff;display:flex;flex-direction:column;align-items:center;gap:6px;padding:0;text-align:center}
+.tok .c{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:#1a2f97;border:4px solid #fff;font:800 22px Unbounded,sans-serif;transition:transform .2s}
+.tok:hover .c{transform:scale(1.08)}
+.tok.on .c{background:var(--sun);color:#14183a;border-color:var(--sun)}
+.tok.done .c{background:#fff;color:var(--blue)}
+.tok .n{font-weight:800;font-size:14px;line-height:1.2}
+.tok .s{font-size:13px;color:var(--sun);letter-spacing:2px;min-height:18px}
+@media(max-width:760px){.tok .n{font-size:12px;hyphens:auto;overflow-wrap:anywhere}.tok .c{width:54px;height:54px;font-size:19px}.hero{grid-template-columns:1fr}.art{max-width:440px}.board{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:18px}.board::before{display:none}}
+</style>
+<header class="top band">
+ <div class="wrap">
+  <div class="hero">
+   <div>
+    <p class="kick">Українська мова · 5 клас · § 23</p>
+    <h1>Експедиція в Країну Голосних</h1>
+    <p class="lead">Пройди 8 станцій: вивчи правила, потренуйся вимовляти вголос і письмово перевір, коли писати <b>е</b>, а коли <b>и</b>. За кожну станцію отримаєш зірки, а в кінці — звіт для вчителя.</p>
+    <div class="who"><label for="nm">Мене звати</label><input id="nm" placeholder="Ім'я та прізвище" autocomplete="name"></div>
+   </div>
+   <svg class="art" viewBox="0 56 460 230" role="img" aria-label="Голосні звуки на звуковій хвилі">
+    <path d="M0 210 C60 150 110 270 170 210 S280 150 340 210 S430 260 460 200" fill="none" stroke="#ffc928" stroke-width="8" stroke-linecap="round" opacity=".9"/>
+    <path d="M0 240 C60 180 110 300 170 240 S280 180 340 240 S430 290 460 230" fill="none" stroke="#fff" stroke-width="3" opacity=".25"/>
+    <g font-family="Unbounded,sans-serif" font-weight="800" text-anchor="middle">
+     <g class="b" style="animation-delay:0s"><ellipse cx="45" cy="222" rx="30" ry="6" fill="#000" opacity=".18"/><circle cx="45" cy="160" r="38" fill="#fff"/><text x="45" y="174" font-size="40" fill="#2341c9">А</text></g>
+     <g class="b" style="animation-delay:.3s"><ellipse cx="120" cy="222" rx="30" ry="6" fill="#000" opacity=".18"/><circle cx="120" cy="130" r="38" fill="#fff"/><text x="120" y="144" font-size="40" fill="#2341c9">О</text><text x="146" y="100" font-size="20" fill="#ffc928">у</text></g>
+     <g class="b" style="animation-delay:.6s"><ellipse cx="195" cy="222" rx="30" ry="6" fill="#000" opacity=".18"/><circle cx="195" cy="156" r="38" fill="#fff"/><text x="195" y="170" font-size="40" fill="#2341c9">У</text></g>
+     <g class="b" style="animation-delay:.9s"><ellipse cx="270" cy="222" rx="34" ry="6" fill="#000" opacity=".18"/><circle cx="270" cy="118" r="44" fill="#ff5a3c"/><text x="270" y="134" font-size="46" fill="#fff">Е</text><text x="300" y="84" font-size="22" fill="#ffc928">и</text></g>
+     <g class="b" style="animation-delay:1.2s"><ellipse cx="350" cy="222" rx="34" ry="6" fill="#000" opacity=".18"/><circle cx="350" cy="148" r="44" fill="#ffc928"/><text x="350" y="164" font-size="46" fill="#14183a">И</text><text x="380" y="114" font-size="22" fill="#fff">е</text></g>
+     <g class="b" style="animation-delay:1.5s"><ellipse cx="422" cy="222" rx="28" ry="6" fill="#000" opacity=".18"/><circle cx="422" cy="166" r="32" fill="#fff"/><text x="422" y="179" font-size="34" fill="#2341c9">І</text></g>
+    </g>
+   </svg>
+  </div>
+  <nav class="board" id="board" aria-label="Станції"></nav>
+ </div>
+</header>
+
+<style>
+.panel h2{font-size:clamp(24px,3.4vw,34px);margin-bottom:6px}
+.task{color:var(--mut);margin:0 0 20px;max-width:46em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{background:var(--soft);border-radius:20px;padding:18px 20px}
+.card h3{font-size:17px;margin-bottom:8px}
+.card p{margin:0}.ex{display:block;margin-top:8px;font-weight:800;color:var(--blue)}
+:root[data-theme=dark] .ex{color:var(--sun)}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .ex{color:var(--sun)}}
+.sec{font-size:20px!important;margin:30px 0 14px}
+.q{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:14px 0;border-bottom:2px solid var(--line)}
+.q .p{flex:1 1 240px;font-size:19px}
+.w{font-weight:800;font-size:24px;letter-spacing:.5px}
+.gap{display:inline-block;min-width:1.1em;border-bottom:3px solid var(--coral);text-align:center;color:var(--coral)}
+.hit{color:var(--coral)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 16px;font-weight:800}
+.opt:hover{border-color:var(--blue)}
+.opt.ok{background:var(--ok);border-color:var(--ok);color:#fff}.opt.no{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt.sel{background:var(--blue);border-color:var(--blue);color:#fff}
+.x{flex-basis:100%;font-size:16px;color:var(--mut);display:none}.q.done .x{display:block}
+.x b.g{color:var(--ok)}.x b.r{color:var(--bad)}
+.tr{font-weight:800;font-size:22px;color:var(--blue)}:root[data-theme=dark] .tr{color:var(--sun)}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tr{color:var(--sun)}}
+.tr sup{font-size:.6em;color:var(--coral)}
+.btn{border:0;background:var(--blue);color:#fff;font-weight:800;padding:10px 20px}
+.btn.alt{background:var(--sun);color:#14183a}.btn.ghost{background:var(--soft);color:var(--ink)}
+.letters{display:flex;flex-wrap:wrap;gap:4px}
+.letters span,.letters button{font:800 26px Unbounded,sans-serif;min-width:44px;height:52px;display:grid;place-items:center;border-radius:12px}
+.letters button{border:2px dashed var(--line);background:var(--bg);color:var(--ink)}
+.letters button.ok{background:var(--ok);color:#fff;border-style:solid;border-color:var(--ok)}.letters button.no{background:var(--bad);color:#fff;border-style:solid;border-color:var(--bad)}
+.inp{font:inherit;font-size:16px;padding:9px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);width:200px;max-width:100%}
+textarea.inp{width:100%;min-height:110px;resize:vertical}
+.chk{display:flex;align-items:center;gap:8px;font-weight:700;cursor:pointer;min-height:44px}.chk input{width:22px;height:22px;accent-color:var(--blue)}
+.fin{margin-top:26px;background:var(--sun);color:#14183a;border-radius:22px;padding:22px 24px;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center}
+.fin .big{font:800 30px Unbounded,sans-serif}.fin .stars{font-size:34px;letter-spacing:4px}
+.note{background:var(--soft);border-left:6px solid var(--coral);border-radius:14px;padding:14px 18px;margin:18px 0}
+.rec{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.rec audio{max-width:100%}
+.ln{list-style:none;padding:0;margin:10px 0 0}.ln li{padding:4px 0}.ln li.g::before{content:"✓ ";color:var(--ok);font-weight:800}.ln li.r::before{content:"✗ ";color:var(--bad);font-weight:800}
+</style>
+<main class="band panel"><div class="wrap" id="panel" aria-live="polite"></div></main>
+
+<style>
+.rep{background:var(--soft)}
+.rep h2{font-size:clamp(22px,3vw,30px);margin-bottom:8px}
+.bars{display:grid;gap:8px;margin:16px 0}
+.bar{display:grid;grid-template-columns:150px minmax(0,1fr) 54px;gap:12px;align-items:center;font-weight:700;font-size:15px}
+.bar .t{height:14px;background:var(--line);border-radius:99px;overflow:hidden}.bar .t i{display:block;height:100%;background:var(--blue);border-radius:99px}
+.bar .v{text-align:right;white-space:nowrap}
+#rtxt{width:100%;min-height:150px;font:15px/1.5 Nunito,sans-serif;border-radius:14px;border:2px solid var(--line);padding:12px;background:var(--bg);color:var(--ink)}
+@media(max-width:600px){.bar{grid-template-columns:110px minmax(0,1fr) 48px}}
+</style>
+<section class="band rep" id="report">
+ <div class="wrap">
+  <h2>Мій звіт для вчителя</h2>
+  <p class="task">Коли пройдеш станції, натисни «Скопіювати звіт» і встав його в повідомлення вчителеві (у Classroom, Viber чи на іншу платформу, де ви спілкуєтеся). Якщо кнопка не спрацює, виділи текст у полі й скопіюй вручну.</p>
+  <div class="bars" id="bars"></div>
+  <textarea id="rtxt" readonly aria-label="Текст звіту"></textarea>
+  <p><button class="btn" id="copy">Скопіювати звіт</button> <span id="cmsg"></span></p>
+ </div>
+</section>
+
+<script>
+{
+const V='аеєиіїоуюя';
+const RULE={A:'Перевір наголосом',B:'Група -ере-, -еле-',C:'[е] випадає',D:'[е] чергується з [і]',E:'-ри-, -ли- у відкритому складі',F:'Дієслово з наголошеним суфіксом -а-',G:'Словникове слово'};
+const ST=[
+ {id:'rules',n:'Правила',t:'Станція 1. Вивчаємо правила'},
+ {id:'say',n:'Скажи вголос',t:'Станція 2. Скажи вголос'},
+ {id:'stress',n:'Злови наголос',t:'Станція 3. Злови наголос'},
+ {id:'o',n:'[о] чи [оу]',t:'Станція 4. Зозулина загадка: [о] чи [оу]?'},
+ {id:'ei',n:'Е чи И',t:'Станція 5. Е чи И?'},
+ {id:'sort',n:'Сортувальник',t:'Станція 6. Сортувальник правил'},
+ {id:'check',n:'Перевірне слово',t:'Станція 7. Знайди перевірне слово'},
+ {id:'write',n:'Пишемо самі',t:'Станція 8. Пишемо самі'}
+];
+const SAY=[
+ ['зима́','[зи<sup>е</sup>ма́]','Ненаголошений [и] вимовляємо з наближенням до [е].'],
+ ['зерно́','[зе<sup>и</sup>рно́]','Ненаголошений [е] вимовляємо з наближенням до [и].'],
+ ['село́','[се<sup>и</sup>ло́]','Ненаголошений [е] наближається до [и].'],
+ ['висо́ко','[ви<sup>е</sup>со́ко]','Ненаголошений [и] наближається до [е].'],
+ ['зозу́ля','[зо<sup>у</sup>зу́л′а]','[о] перед складом з наголошеним [у] звучить з наближенням до [у].'],
+ ['моту́зка','[мо<sup>у</sup>ту́зка]','Те саме: далі наголошений [у].'],
+ ['малю́нок','[мал′у́нок]','[а], [у], [і] звучать чітко навіть без наголосу.'],
+ ['о́сінь','[о́с′ін′]','Ненаголошений [і] звучить чітко.'],
+ ['мо́ре','[мо́ре]','У закінченні [е] звучить виразно, без наближення.'],
+ ['ма́ми','[ма́ми]','У закінченні [и] звучить виразно.']
+];
+const SENT=['Зозуля кувала в зеленому лісі.','Весною на селі зацвіли вишні й черешні.','Слухайтесь мене, то вас лихо не мине. (Народна творчість)'];
+const RQ=[
+ ['Усі наголошені голосні вимовляємо чітко й виразно.','т','Так, наголошені голосні завжди звучать чітко.'],
+ ['Ненаголошений [у] вимовляємо з наближенням до [о].','н','Ні: [а], [у], [і] звучать чітко й без наголосу.'],
+ ['У слові «зозуля» перший [о] вимовляємо з наближенням до [у].','т','Так: [зо<sup>у</sup>зу́л′а] — далі склад з наголошеним [у].'],
+ ['У закінченні слова «море» [е] звучить з наближенням до [и].','н','Ні: у закінченнях ненаголошені [е], [и] звучать виразно.'],
+ ['Написання слова «велосипед» треба запам\'ятати або перевірити за словником.','т','Так, це словникове слово.']
+];
+const STR=['зимА','Озеро','висОко','черЕшня','велосипЕд','мелОдія','календАр','пшенИця','держАва','черевИки'];
+const OQ=[
+ ['зозу́ля',1,'[зо<sup>у</sup>зу́л′а]: далі наголошений [у].'],
+ ['коро́ва',0,'Далі наголошений [о], а не [у] — [о] звучить чітко.'],
+ ['моту́зка',1,'[мо<sup>у</sup>ту́зка]: далі наголошений [у].'],
+ ['молоко́',0,'Наголошеного [у] тут немає.'],
+ ['кожу́х',1,'[ко<sup>у</sup>жу́х]: далі наголошений [у].'],
+ ['го́луб',0,'Тут [о] сам наголошений — звучить чітко.'],
+ ['поду́шка',1,'[по<sup>у</sup>ду́шка]: далі наголошений [у].'],
+ ['колосо́к',0,'Наголос на [о], наголошеного [у] немає.'],
+ ['голу́бка',1,'[го<sup>у</sup>лу́бка]: далі наголошений [у].']
+];
+const EI=[
+ ['с_лянин','е','A','се́ла'],['зуп_нитися','и','A','зупи́нка'],['в_чірній','е','A','ве́чір'],['т_плиця','е','A','те́пло'],
+ ['ш_рокий','и','A','ши́рше'],['ст_лити','е','A','сте́лю'],['кол_сати','и','A','коли́ска'],['л_лека','е','B','група -еле-'],
+ ['ч_решня','е','B','група -ере-'],['майст_р','е','C','майстра — [е] випадає'],['тижд_нь','е','C','тижня — [е] випадає'],
+ ['поч_кати','е','D','очі́кувати'],['дзв_нить','е','D','дзвін'],['гр_міти','и','E','гри- — відкритий склад'],
+ ['тр_вога','и','E','три-во-га — відкритий склад'],['вит_раю','и','F','витира́ти, хоч ви́терти'],['пш_ниця','е','G','перевіряємо за словником'],['ап_льсин','е','G','перевіряємо за словником']
+];
+const SO=[
+ ['оч_рет','е','B','група -ере-'],['каш_ль','е','C','кашлю'],['дол_тіти','е','D','літати'],['відд_рати','и','F','віддира́ти, хоч віддерти'],
+ ['л_вада','е','G','запам\'ятовуємо'],['шел_стіти','е','B','група -еле-'],['пал_ць','е','C','пальця'],['ч_кати','е','D','очі́кувати'],
+ ['завм_рати','и','F','завмира́ти, хоч завмерти'],['к_шеня','и','G','запам\'ятовуємо'],['ч_ревики','е','B','група -ере-'],['запл_сти','е','D','заплітати']
+];
+const CK=[
+ ['с_лянин','е',['села'],{село:'У «село́» наголос падає на [о], тож [е] знову ненаголошений. Зміни форму: багато…'},'се́ла'],
+ ['ш_рокий','и',['ширше','шир','вшир','ширити','ширить','ширшати','ширшає'],{ширина:'У «ширина́» наголос на останньому складі. Спробуй «ширше».'},'ши́рше'],
+ ['т_плиця','е',['тепло','теплий','тепла','тепле','теплі','теплу','теплим','теплого'],{},'те́пло'],
+ ['в_шневий','и',['вишня','вишні','вишню','вишнею','вишень'],{},'ви́шня'],
+ ['з_рновий','е',['зерна','зерен'],{зерно:'У «зерно́» наголос на [о]. Подумай: багато…'},'зе́рна'],
+ ['л_пневий','и',['липень','липня','липа','липи','липу','липою','лип'],{},'ли́пень'],
+ ['в_чірній','е',['вечір','вечора','вечором','вечорові'],{},'ве́чір'],
+ ['ст_повий','е',['степ','степу','степом'],{степи:'У «степи́» наголос на [и] в кінці. Спробуй однину.'},'сте́п']
+];
+const WORDS=['легендарн','величн','минул','героїчн'];
+
+let S={name:'',best:{},sent:''};
+try{const s=JSON.parse(localStorage.getItem('holosni5')||'null');if(s)S=Object.assign(S,s)}catch(e){}
+const save=()=>{try{localStorage.setItem('holosni5',JSON.stringify(S))}catch(e){}};
+let cur=0,run=null;
+const $=id=>document.getElementById(id);
+const panel=$('panel'),board=$('board'),nm=$('nm');
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const gapW=w=>w.replace('_','<span class="gap">…</span>');
+const fullW=(w,a)=>w.replace('_','<b class="hit">'+a+'</b>');
+const starsOf=(o,n)=>{const r=o/n;return r>=.9?3:r>=.7?2:1};
+const starStr=k=>'★'.repeat(k)+'☆'.repeat(3-k);
+const norm=t=>t.toLowerCase().replace(/[́ʼ’'`]/g,'').replace(/ё/g,'е').trim();
+
+function renderBoard(){
+ board.innerHTML=ST.map((s,i)=>{const b=S.best[s.id];return `<button class="tok ${i===cur?'on':''} ${b?'done':''}" data-go="${i}" aria-label="${esc(s.t)}"><span class="c">${i+1}</span><span class="n">${esc(s.n)}</span><span class="s">${b?starStr(starsOf(b[0],b[1])):''}</span></button>`}).join('');
+}
+
+function choice(items,opts){
+ run={ok:0,n:items.length,left:items.length};
+ return items.map((it,i)=>`<div class="q" data-i="${i}" data-a="${it.a}"><div class="p">${it.p}</div><div class="opts">${opts.map(o=>`<button class="opt" data-v="${o.v}">${o.l}</button>`).join('')}</div><div class="x">${it.x}</div></div>`).join('');
+}
+
+const BODY={
+ rules(){return `<p class="task">Прочитай правила уголос. Потім дай відповідь на 5 запитань унизу — так перевіриш, чи все зрозумів(ла).</p>
+ <h3 class="sec">Як вимовляємо голосні</h3>
+ <div class="grid">
+  <div class="card"><h3>Наголошені — чітко</h3><p>Усі наголошені голосні вимовляємо чітко й виразно.</p></div>
+  <div class="card"><h3>[а], [у], [і] — завжди чітко</h3><p>Навіть у ненаголошених складах.<span class="ex">[мал′у́нок], [о́с′ін′], [ме́ду]</span></p></div>
+  <div class="card"><h3>[о] → [о<sup>у</sup>]</h3><p>Ненаголошений [о] перед складом з наголошеним [у] наближається до [у].<span class="ex">[зо<sup>у</sup>зу́л′а], [мо<sup>у</sup>ту́зка]</span></p></div>
+  <div class="card"><h3>[е] → [е<sup>и</sup>]</h3><p>Ненаголошений [е] вимовляємо з наближенням до [и].<span class="ex">[зе<sup>и</sup>рно́]</span></p></div>
+  <div class="card"><h3>[и] → [и<sup>е</sup>]</h3><p>Ненаголошений [и] вимовляємо з наближенням до [е].<span class="ex">[зи<sup>е</sup>ма́]</span></p></div>
+  <div class="card"><h3>Закінчення — виразно</h3><p>У закінченнях ненаголошені [е], [и] звучать чітко.<span class="ex">[мо́ре], [ма́ми]</span></p></div>
+ </div>
+ <h3 class="sec">Коли в корені пишемо е, а коли и</h3>
+ <div class="grid">
+  <div class="card"><h3>1. Перевір наголосом</h3><p>Зміни слово або добери спільнокореневе, щоб сумнівний звук став наголошеним.<span class="ex">великий — ве́лич</span></p></div>
+  <div class="card"><h3>Пишемо Е: -ере-, -еле-</h3><p>У групах -ере-, -еле-.<span class="ex">очерет, лелека, шелест</span></p></div>
+  <div class="card"><h3>Пишемо Е: звук випадає</h3><p>Якщо в разі зміни слова сумнівний звук зникає.<span class="ex">вітер — вітру</span></p></div>
+  <div class="card"><h3>Пишемо Е: чергування з [і]</h3><p>Якщо в іншій формі на його місці [і].<span class="ex">осені — осінь; чекати — очікувати</span></p></div>
+  <div class="card"><h3>Пишемо И: -ри-, -ли-</h3><p>У групах -ри-, -ли- у відкритих складах.<span class="ex">гриміти, глитати</span></p></div>
+  <div class="card"><h3>Пишемо И: суфікс -а-</h3><p>У деяких дієсловах перед р, л, якщо далі наголошений суфікс -а-.<span class="ex">стира́ти, хоч стерти; застила́ти, хоч стелиш</span></p></div>
+  <div class="card"><h3>Запам'ятай!</h3><p><b>Е:</b> апельсин, бензин, ведмідь, велосипед, держава, календар, легенда, мелодія, метро, пшениця, секунда, чемпіонат…<br><b>И:</b> абрикоса, вулиця, директор, кишеня, коридор, лимон, минулий, мистецтво, пиріг…</p></div>
+ </div>
+ <h3 class="sec">Перевір себе: так чи ні?</h3>
+ ${choice(RQ.map(r=>({p:r[0],a:r[1],x:r[2]})),[{v:'т',l:'Так'},{v:'н',l:'Ні'}])}`},
+
+ say(){run={ok:0,n:SAY.length+SENT.length,left:-1};
+ return `<p class="task">Читай кожне слово вголос, повільно, як диктор. Потім натисни «Показати вимову» і порівняй. Якщо вимовив(ла) правильно — постав позначку. Поруч є кнопка, щоб послухати слово (працює, якщо в браузері є український голос).</p>
+ ${SAY.map((s,i)=>`<div class="q" data-i="${i}"><div class="p"><span class="w">${s[0]}</span></div><div class="opts"><button class="opt" data-show>Показати вимову</button><button class="opt tts" data-say="${s[0].replace(/́/g,'')}">Послухати</button><label class="chk"><input type="checkbox" data-c> Вимовив(ла)</label></div><div class="x"><span class="tr">${s[1]}</span> — ${s[2]}</div></div>`).join('')}
+ <h3 class="sec">Прочитай речення</h3>
+ ${SENT.map((s,i)=>`<div class="q"><div class="p">${esc(s)}</div><label class="chk"><input type="checkbox" data-c> Прочитав(ла) чітко</label></div>`).join('')}
+ <div class="note"><b>Запиши себе.</b> На телефоні кнопка нижче відкриє диктофон. Прочитай усі 10 слів і 3 речення, а потім послухай себе: чи чути [е<sup>и</sup>], [и<sup>е</sup>], [о<sup>у</sup>] там, де треба? Цей запис можна надіслати вчителеві.
+ <div class="rec" style="margin-top:12px"><label class="btn alt" style="display:inline-grid;place-items:center;border-radius:14px;padding:10px 20px;cursor:pointer">Записати / вибрати аудіо<input id="au" type="file" accept="audio/*" capture style="display:none"></label><span id="aup"></span></div></div>
+ <p><button class="btn" data-finish>Готово, рахувати зірки</button></p>`},
+
+ stress(){run={ok:0,n:STR.length,left:STR.length};
+ return `<p class="task">Скажи слово вголос і натисни на голосну, яка звучить найсильніше, — наголошену. Пам'ятай: ненаголошені [е], [и] звучать невиразно, тому важливо знати, де наголос.</p>
+ ${STR.map((w,i)=>{const k=[...w].findIndex(c=>c!==c.toLowerCase());return `<div class="q" data-i="${i}" data-k="${k}"><div class="letters">${[...w.toLowerCase()].map((c,j)=>V.includes(c)?`<button data-l="${j}" aria-label="Буква ${c}">${c}</button>`:`<span>${c}</span>`).join('')}</div><div class="x"></div></div>`}).join('')}`},
+
+ o(){return `<p class="task">Як звучить <b>перший</b> [о] у слові: чітко чи з наближенням до [у]? Підказка: шукай, чи стоїть далі склад з наголошеним [у].</p>
+ ${choice(OQ.map(q=>({p:`<span class="w">${q[0]}</span>`,a:q[1],x:q[2]})),[{v:0,l:'Чітко [о]'},{v:1,l:'[о<sup>у</sup>]'}])}`},
+
+ ei(){return `<p class="task">Устав пропущену букву. Після відповіді побачиш, яке правило тут працює. Спочатку пробуй перевірити наголосом!</p>
+ ${choice(EI.map(e=>({p:`<span class="w">${gapW(e[0])}</span>`,a:e[1],x:`<span class="w">${fullW(e[0],e[1])}</span> — <b>${RULE[e[2]]}</b>: ${e[3]}`})),[{v:'е',l:'е'},{v:'и',l:'и'}])}`},
+
+ sort(){return `<p class="task">До якого правила належить слово? Скажи його вголос, подумай, яку букву вставити, і обери правило.</p>
+ ${choice(SO.map(e=>({p:`<span class="w">${gapW(e[0])}</span>`,a:e[2],x:`<span class="w">${fullW(e[0],e[1])}</span> — ${e[3]}`})),['B','C','D','F','G'].map(k=>({v:k,l:RULE[k]})))}`},
+
+ check(){run={ok:0,n:CK.length,left:CK.length};
+ return `<p class="task">Обери букву, а потім напиши перевірне слово — таке, у якому сумнівний звук стає наголошеним. Зразок: <b>медовий — мед</b>.</p>
+ <div class="note"><b>І таке буває.</b> Світлана розповіла, що біля школи посадили «клинок». А хотіла сказати «кленок» — маленький клен. Клинок же — знаряддя, яким ріжуть. Перевірне слово «клен» допомогло б не помилитися!</div>
+ ${CK.map((c,i)=>`<div class="q" data-i="${i}"><div class="p"><span class="w">${gapW(c[0])}</span></div><div class="opts"><button class="opt" data-ltr="е">е</button><button class="opt" data-ltr="и">и</button><input class="inp" data-w placeholder="перевірне слово" aria-label="Перевірне слово до ${c[0].replace('_','..')}"><button class="btn" data-ck>Перевірити</button></div><div class="x"></div></div>`).join('')}`},
+
+ write(){run={ok:0,n:1,left:1};
+ return `<p class="task">Склади й запиши речення про героїчне минуле українського народу, використавши одне зі слів: <b>легендарний, величний, минулий, героїчний</b>. Слово можна змінювати (легендарні, величного, минулому…). Потім вимов речення вголос і стеж за ненаголошеними [е], [и].</p>
+ <textarea class="inp" id="sent" placeholder="Напиши своє речення тут…">${esc(S.sent||'')}</textarea>
+ <p><button class="btn" id="wck">Перевірити речення</button></p><ul class="ln" id="wres"></ul>`}
+};
+
+function goSt(i,scroll){
+ cur=i;run=null;renderBoard();
+ const s=ST[i];
+ panel.innerHTML=`<h2>${esc(s.t)}</h2>`+BODY[s.id]()+`<div id="fin"></div>`;
+ if(s.id==='say')prepTTS();
+ if(scroll)panel.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function finish(){
+ const s=ST[cur],o=run.ok,n=run.n,k=starsOf(o,n);
+ const prev=S.best[s.id];if(!prev||o/n>=prev[0]/prev[1])S.best[s.id]=[o,n];
+ save();renderBoard();renderReport();
+ const nx=cur<ST.length-1;
+ $('fin').innerHTML=`<div class="fin"><span class="stars" aria-label="${k} з 3 зірок">${starStr(k)}</span><span class="big">${o} з ${n}</span><span>${k===3?'Чудово! Ти справжній знавець голосних.':k===2?'Добре! Переглянь пояснення до помилок.':'Повтори правила на станції 1 і спробуй ще раз.'}</span><span style="flex:1"></span><button class="btn ghost" data-again>Ще раз</button>${nx?`<button class="btn" data-go="${cur+1}">Наступна станція →</button>`:`<a class="btn" href="#report" style="display:inline-grid;place-items:center;border-radius:14px;text-decoration:none">До звіту ↓</a>`}</div>`;
+}
+
+function prepTTS(){
+ let ok=false;try{ok=speechSynthesis.getVoices().some(v=>/^uk/i.test(v.lang))}catch(e){}
+ if(!ok)try{speechSynthesis.onvoiceschanged=()=>{if(speechSynthesis.getVoices().some(v=>/^uk/i.test(v.lang)))document.querySelectorAll('.tts').forEach(b=>b.hidden=false)}}catch(e){}
+ document.querySelectorAll('.tts').forEach(b=>b.hidden=!ok);
+}
+
+board.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)goSt(+b.dataset.go,true)});
+
+panel.addEventListener('click',e=>{
+ const t=e.target;
+ const go=t.closest('[data-go]');if(go){goSt(+go.dataset.go,true);return}
+ if(t.closest('[data-again]')){goSt(cur,false);return}
+ const q=t.closest('.q');
+ // generic choice
+ const op=t.closest('.opt[data-v]');
+ if(op&&q&&!q.classList.contains('done')&&run){
+  q.classList.add('done');const good=op.dataset.v===q.dataset.a;
+  op.classList.add(good?'ok':'no');
+  if(!good)q.querySelector(`.opt[data-v="${q.dataset.a}"]`).classList.add('ok');
+  q.querySelectorAll('.opt').forEach(b=>b.disabled=true);
+  if(good)run.ok++;if(--run.left===0)finish();return;
+ }
+ // stress
+ const lb=t.closest('.letters button');
+ if(lb&&q&&!q.classList.contains('done')){
+  q.classList.add('done');const k=+q.dataset.k,good=+lb.dataset.l===k;
+  lb.classList.add(good?'ok':'no');if(!good)q.querySelector(`[data-l="${k}"]`).classList.add('ok');
+  const w=STR[+q.dataset.i].toLowerCase(),wd=w.slice(0,k+1)+'́'+w.slice(k+1);
+  q.querySelector('.x').innerHTML=(good?'<b class="g">Так!</b> ':'<b class="r">Ні.</b> ')+`Правильно: <span class="w">${wd}</span>`;
+  if(good)run.ok++;if(--run.left===0)finish();return;
+ }
+ // say
+ if(t.closest('[data-show]')&&q){q.classList.add('done');return}
+ const sy=t.closest('[data-say]');
+ if(sy){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(sy.dataset.say);u.lang='uk-UA';u.rate=.8;const v=speechSynthesis.getVoices().find(v=>/^uk/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(err){}return}
+ if(t.closest('[data-finish]')){run.ok=panel.querySelectorAll('[data-c]:checked').length;finish();return}
+ // check word
+ const lt=t.closest('[data-ltr]');
+ if(lt&&q&&!q.classList.contains('done')){q.querySelectorAll('[data-ltr]').forEach(b=>b.classList.toggle('sel',b===lt));return}
+ if(t.closest('[data-ck]')&&q&&!q.classList.contains('done')){
+  const c=CK[+q.dataset.i],sel=q.querySelector('[data-ltr].sel'),x=q.querySelector('.x');
+  const w=norm(q.querySelector('[data-w]').value);
+  if(!sel||!w){x.style.display='block';x.innerHTML='<b class="r">Обери букву й напиши перевірне слово.</b>';return}
+  x.style.display='';q.classList.add('done');
+  const lOk=sel.dataset.ltr===c[1],wOk=c[2].includes(w);
+  q.querySelectorAll('button,input').forEach(b=>b.disabled=true);
+  sel.classList.remove('sel');sel.classList.add(lOk?'ok':'no');
+  let m=`<span class="w">${fullW(c[0],c[1])}</span> — <b>${c[4]}</b>. `;
+  m+=lOk?'<b class="g">Буква правильна.</b> ':'<b class="r">Буква інша.</b> ';
+  m+=wOk?'<b class="g">Перевірне слово підходить!</b>':(c[3][w]?'<b class="r">'+c[3][w]+'</b>':'<b class="r">Твоє слово не підходить або я його не знаю — звір зі зразком.</b>');
+  x.innerHTML=m;if(lOk&&wOk)run.ok++;if(--run.left===0)finish();return;
+ }
+ if(t.id==='wck'){
+  const v=$('sent').value.trim();S.sent=v;save();renderReport();
+  const low=v.toLowerCase(),ch=[
+   [WORDS.some(s=>low.includes(s)),'Є одне зі слів: легендарний, величний, минулий, героїчний'],
+   [/^[А-ЩЬЮЯЄІЇҐ]/.test(v),'Речення починається з великої літери'],
+   [/[.!?…]$/.test(v),'У кінці є розділовий знак (. ! ? …)'],
+   [v.split(/\s+/).filter(Boolean).length>=5,'У реченні щонайменше 5 слів']];
+  $('wres').innerHTML=ch.map(c=>`<li class="${c[0]?'g':'r'}">${c[1]}</li>`).join('');
+  run.ok=ch.every(c=>c[0])?1:0;run.n=1;
+  if(run.ok)finish();else $('fin').innerHTML='';
+ }
+});
+
+panel.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('[data-w]')){const b=e.target.closest('.q').querySelector('[data-ck]');if(b)b.click()}});
+panel.addEventListener('change',e=>{
+ if(e.target.id==='au'){const f=e.target.files[0];if(!f)return;const a=document.createElement('audio');a.controls=true;a.src=URL.createObjectURL(f);const p=$('aup');p.innerHTML='';p.appendChild(a)}
+});
+
+function renderReport(){
+ const tot=ST.reduce((a,s)=>{const b=S.best[s.id];return b?[a[0]+b[0],a[1]+b[1]]:a},[0,0]);
+ $('bars').innerHTML=ST.map(s=>{const b=S.best[s.id],p=b?Math.round(b[0]/b[1]*100):0;return `<div class="bar"><span>${esc(s.n)}</span><span class="t"><i style="width:${p}%"></i></span><span class="v">${b?b[0]+'/'+b[1]:'—'}</span></div>`}).join('');
+ const d=new Date(),ds=`${String(d.getDate()).padStart(2,'0')}.${String(d.getMonth()+1).padStart(2,'0')}.${d.getFullYear()}`;
+ $('rtxt').value=['Тема: Вимова голосних звуків (5 клас)','Учень/учениця: '+(S.name||'(вкажи ім\'я вгорі сторінки)'),'Дата: '+ds,'',
+  ...ST.map((s,i)=>{const b=S.best[s.id];return `${i+1}. ${s.n}: ${b?b[0]+' з '+b[1]+' '+starStr(starsOf(b[0],b[1])):'не пройдено'}`}),'',
+  `Разом: ${tot[0]} з ${tot[1]} (пройдено станцій: ${Object.keys(S.best).length} з ${ST.length})`,
+  'Моє речення: '+(S.sent||'—')].join('\n');
+}
+
+nm.value=S.name||'';
+nm.addEventListener('input',()=>{S.name=nm.value.trim();save();renderReport()});
+$('copy').addEventListener('click',async()=>{const m=$('cmsg');try{await navigator.clipboard.writeText($('rtxt').value);m.textContent='Скопійовано! Тепер встав у повідомлення вчителеві.'}catch(e){$('rtxt').select();m.textContent='Текст виділено — натисни Ctrl+C (або «Копіювати» на телефоні).'}});
+
+const first=ST.findIndex(s=>!S.best[s.id]);
+goSt(first<0?0:first,false);renderReport();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Шпаргалка: ненаголошені Е та И</title>
+<style>
+:root{--ink:#203047;--muted:#607086;--blue:#245b9e;--pale:#eef5ff;--gold:#f2c66d;--green:#e9f6ef;--pink:#fff1ed}
+*{box-sizing:border-box}
+body{margin:0;background:#edf2f8;color:var(--ink);font:16px/1.45 "Segoe UI",Arial,sans-serif}
+header{background:linear-gradient(120deg,#173b68,#3476b8);color:white;padding:22px 4vw 20px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+h1{font-size:clamp(25px,3vw,42px);line-height:1.1;margin:0 0 8px}
+.sub{opacity:.9;margin:0}
+button{border:0;border-radius:12px;padding:11px 16px;font-weight:700;cursor:pointer;background:white;color:#173b68}
+main{max-width:1500px;margin:auto;padding:22px 3vw 40px}
+.lead{background:white;border-radius:18px;padding:17px 20px;margin-bottom:18px;box-shadow:0 4px 18px #1b365014}
+.lead strong{color:#174f8b}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.panel{background:white;border-radius:18px;padding:20px 22px;box-shadow:0 4px 18px #1b365014}
+.panel h2{margin:0 0 14px;font-size:clamp(21px,2vw,28px)}
+h3{margin:16px 0 7px;font-size:18px}
+.rule{padding:12px 14px;border-radius:13px;margin:9px 0;background:#f4f7fb}
+.rule.e{border-left:6px solid #e4a72d}.rule.i{border-left:6px solid #398b69}
+.tag{font-weight:800;display:inline-block;border-radius:8px;padding:3px 9px;margin-right:6px}
+.tag.e{background:#fff0cc;color:#815300}.tag.i{background:#dff3e8;color:#17613e}
+.example{font-size:1.08em;font-weight:650;color:#173b68}
+.small{font-size:14px;color:var(--muted)}
+.memory{background:#fff8e8;border:1px solid #f1d99c;border-radius:14px;padding:14px 16px;margin-top:12px}
+.words{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.words div{background:#f7f9fc;padding:12px;border-radius:12px}
+.words b{display:block;font-size:18px;margin-bottom:4px}
+.footer{margin-top:18px;color:var(--muted);font-size:13px;text-align:center}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.words{grid-template-columns:1fr}main{padding:14px}}
+body.fullscreen main{max-width:none;padding:24px 3vw}
+body.fullscreen .panel{padding:25px 28px}
+body.fullscreen{font-size:clamp(16px,1.2vw,21px)}
+body.fullscreen h1{font-size:clamp(32px,3.5vw,54px)}
+body.fullscreen .panel h2{font-size:clamp(26px,2.4vw,36px)}
+@media print{header button{display:none}body{background:white}.panel,.lead{box-shadow:none;border:1px solid #ddd}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top">
+  <div><h1>Ненаголошені Е та И в коренях слів</h1><p class="sub">Українська мова · 5 клас · Картка-шпаргалка</p></div>
+  <button onclick="toggleFull()">⛶ Розгорнути на весь екран</button>
+ </div>
+</header>
+<main>
+ <section class="lead">
+  <strong>Головне правило.</strong> Щоб перевірити написання букв <b>е, и</b> в корені, зміни слово або добери спільнокореневе так, щоб сумнівний ненаголошений звук став наголошеним.
+  <div class="example">великий — велич; медовий — мед.</div>
+ </section>
+ <div class="grid">
+  <section class="panel">
+   <h2><span class="tag e">Е</span> Коли пишемо Е?</h2>
+   <div class="rule e"><b>1. Якщо сумнівний звук випадає під час зміни слова.</b><br><span class="example">вітер — вітру</span></div>
+   <div class="rule e"><b>2. Якщо сумнівний звук чергується з [і].</b><br><span class="example">осені — осінь; чекати — очікувати</span></div>
+   <div class="rule e"><b>3. У групах -ЕРЕ-, -ЕЛЕ-.</b><br><span class="example">очерет, лелека, шелест</span></div>
+  </section>
+  <section class="panel">
+   <h2><span class="tag i">И</span> Коли пишемо И?</h2>
+   <div class="rule i"><b>1. У групах -РИ-, -ЛИ- у відкритих складах.</b><br><span class="example">гриміти, глитати</span></div>
+   <div class="rule i"><b>2. У деяких дієсловах перед р, л, якщо далі є наголошений суфікс -а-.</b><br><span class="example">стирати (хоч стерти); застилати (хоч стелиш)</span></div>
+  </section>
+ </div>
+ <section class="panel" style="margin-top:18px">
+  <h2>Якщо перевірити не вдається — запам’ятай</h2>
+  <p>Правопис ненаголошених <b>е, и</b> не завжди можна пояснити правилом. У таких випадках написання перевіряємо за словником і запам’ятовуємо.</p>
+  <div class="words">
+   <div><b><span class="tag e">Е</span></b>апельсин, бензин, ведмідь, велосипед, галерея, держава, експеримент, календар, колектив, левада, легенда, мелодія, металевий, метро, меценат, плекати, президент, прем’єра, пшениця, секунда, територія, чемпіонат, чепурний.</div>
+   <div><b><span class="tag i">И</span></b>абрикоса, вулиця, директор, кишеня, коридор, лимон, минулий, мистецтво, пиріг.</div>
+  </div>
+  <div class="memory"><b>Пам’ятай!</b> Ненаголошені [е] та [и] у вимові можуть наближатися один до одного. Тому не покладайся лише на слух: перевір слово наголосом або скористайся правилом чи словником.</div>
+ </section>
+ <div class="footer">За підручником української мови для 5 класу, § 23, с. 96–98.</div>
+</main>
+<script>
+function toggleFull(){
+ if(!document.fullscreenElement){document.documentElement.requestFullscreen?.();document.body.classList.add('fullscreen')}
+ else{document.exitFullscreen?.();document.body.classList.remove('fullscreen')}
+}
+document.addEventListener('fullscreenchange',()=>document.body.classList.toggle('fullscreen',!!document.fullscreenElement));
+</script>
+</body></html>

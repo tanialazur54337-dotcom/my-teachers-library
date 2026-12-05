@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Маршрутний лист Жиленко</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Nunito:ital,wght@0,400;0,600;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning for 11–12-year-olds: warm, colourful, calm enough to write in
+   IDEA a winter route map through Zhylenko's coloured snow, stations like stops on a sled trip
+   PICTURE night band with green, pink and violet snow, a golden horseshoe moon and the route of 8 stops
+   COLOUR night violet #2b1a47, snow-paper #fbf8ff, gold #f0b429, snow green #2f9e6e, pink #d9467f, violet #6d4fc2
+   TYPE Comfortaa for titles, Nunito for text (both Cyrillic)
+   LAYOUT band with title + route on top; one station card below with prev/next; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#fbf8ff,#150d24);--ink:light-dark(#21163a,#efe9fb);--soft:light-dark(#5d5278,#b9aed3);--card:light-dark(#ffffff,#21173a);--line:light-dark(#e3dbf3,#3a2d5a);--night:#2b1a47;--gold:#f0b429;--green:light-dark(#2f9e6e,#5fd3a0);--pink:light-dark(#d9467f,#ff86b4);--violet:light-dark(#6d4fc2,#a891ff);--tint:light-dark(#f3eefc,#2a1f47)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Comfortaa,Nunito,sans-serif;line-height:1.1;letter-spacing:-.01em;text-wrap:balance;margin:0}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:relative;background:var(--night);color:#fff;overflow:hidden;padding:28px max(5vw,16px) 22px}
+.scene{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.fall{animation:fall 14s linear infinite}
+@keyframes fall{from{transform:translateY(-200px)}to{transform:translateY(0)}}
+.tin{position:relative;max-width:1180px;margin:0 auto}
+.kick{font-size:15px;color:#d9cdf5;margin:0 0 8px}
+.top h1{font-size:clamp(30px,4.6vw,48px);max-width:16ch}
+.sub{max-width:58ch;color:#ece5ff;margin:12px 0 18px}
+.who{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.who label{font-size:15px;color:#d9cdf5}
+.who input{background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.35);border-radius:10px;padding:9px 12px;font-size:16px;color:#fff;width:min(320px,100%)}
+.route{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));margin-top:26px;position:relative}
+.route::before{content:"";position:absolute;left:6%;right:6%;top:23px;border-top:3px dashed rgba(255,255,255,.35)}
+.stop{position:relative;background:none;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;padding:0 2px;color:#e7defd}
+.dot{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font:700 18px Comfortaa,sans-serif;background:#3d2a63;border:3px solid rgba(255,255,255,.4);transition:transform .2s}
+.stop .nm{font-size:13px;line-height:1.2;text-align:center}
+.stop.done .dot{background:var(--green);border-color:#bff0d7}
+.stop.on .dot{background:var(--gold);color:#2b1a47;border-color:#fff;transform:scale(1.12)}
+.stop.on .nm{color:#fff;font-weight:800}
+.bar{height:8px;background:rgba(255,255,255,.15);border-radius:6px;margin-top:18px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),#ffd98a);width:0;transition:width .4s}
+@media(max-width:600px){.stop .nm{display:none}.dot{width:36px;height:36px;font-size:15px}.route::before{top:17px}}
+</style>
+<header class="top">
+  <svg class="scene" id="scene" aria-hidden="true"></svg>
+  <div class="tin">
+    <p class="kick">Українська література · 6 клас · Урок розвитку зв'язного мовлення (письмово)</p>
+    <h1>Маршрутний лист «Ключі до щастя»</h1>
+    <p class="sub">Подорожуй разом із віршами Ірини Жиленко «Жар-птиця», «Підкова» та «Гном у буфеті». На кожній станції пригадай, поміркуй, запиши свої думки, а на фініші склади власне есе про красу, доброту, дружбу та щастя.</p>
+    <div class="who"><label for="nm">Мандрівник / мандрівниця:</label><input id="nm" placeholder="Ім'я та прізвище" autocomplete="off"></div>
+    <nav class="route" id="route" aria-label="Станції маршруту"></nav>
+    <div class="bar" aria-hidden="true"><i id="prog"></i></div>
+  </div>
+</header>
+
+<style>
+main{max-width:1180px;margin:0 auto;padding:26px max(5vw,16px) 60px}
+.st{display:none}
+.st.on{display:block}
+.head{display:flex;gap:16px;align-items:flex-start;margin-bottom:18px}
+.badge{flex:none;width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font:700 22px Comfortaa,sans-serif;color:#fff}
+.head h2{font-size:clamp(26px,3.4vw,36px)}
+.head p{margin:6px 0 0;color:var(--soft);max-width:62ch}
+.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:20px}
+.card h3{font-size:19px;margin-bottom:10px}
+.card+.card{margin-top:18px}
+.note{background:var(--tint);border-radius:14px;padding:14px 16px;font-size:16px}
+.note b{color:var(--violet)}
+ol.q{padding-left:22px;margin:8px 0}
+ol.q li{margin:6px 0}
+textarea{width:100%;min-height:110px;resize:vertical;border:1.5px solid var(--line);border-radius:12px;padding:12px;font-size:16px;line-height:1.5;background:var(--bg)}
+textarea:focus{border-color:var(--violet)}
+.lab{display:block;font-weight:800;margin:14px 0 6px}
+.hint{font-size:14px;color:var(--soft);margin:4px 0 0}
+.btn{min-height:44px;border-radius:12px;border:2px solid var(--violet);background:var(--violet);color:#fff;font-weight:800;padding:8px 18px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--violet)}
+.btn:hover{filter:brightness(1.08)}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:26px;flex-wrap:wrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;border-radius:22px;border:1.5px solid var(--line);background:var(--card);padding:8px 14px;cursor:pointer;font-size:16px}
+.chip.a{background:color-mix(in srgb,var(--gold) 30%,var(--card));border-color:var(--gold)}
+.chip.b{background:color-mix(in srgb,var(--soft) 22%,var(--card));border-color:var(--soft)}
+.chip.ok{box-shadow:0 0 0 3px var(--green)}
+.chip.bad{box-shadow:0 0 0 3px var(--pink)}
+.chip.sel{background:color-mix(in srgb,var(--green) 20%,var(--card));border-color:var(--green);font-weight:700}
+.fb{min-height:24px;font-weight:700;margin-top:10px}
+.fb.good{color:var(--green)}.fb.warn{color:var(--pink)}
+</style>
+<main id="main">
+
+<!-- 1 -->
+<section class="st" data-s="0">
+  <div class="head"><div class="badge" style="background:var(--violet)">1</div><div><h2>Станція «Пригадую»</h2><p>Хто живе у віршах Ірини Жиленко? До кожного героя обери вірш, з якого він прийшов. Помилився? Спробуй ще раз.</p></div></div>
+  <div class="grid">
+    <div class="card"><h3>Хто з якого вірша?</h3><div id="match"></div><div class="fb" id="mfb"></div></div>
+    <div>
+      <div class="card"><h3>Про поетесу</h3><p class="note">Дитинство <b>Ірини Жиленко</b> (1941–2013) припало на війну, але її вірші найбарвистіші в українській поезії: у збірках назви кольорів ужито понад тисячу разів. У її творах живуть гноми, жар-птиці, трьохсотлітні ґави, а сніг буває зеленим, рожевим і фіалковим.</p></div>
+      <div class="card"><h3>Розминка думки</h3><label class="lab" for="t_warm">Який вірш сподобався тобі найбільше і чому? Яка картинка з нього запам'яталася?</label><textarea id="t_warm" data-k="warm" placeholder="Мені найбільше сподобався вірш… бо…"></textarea></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="st" data-s="1">
+  <div class="head"><div class="badge" style="background:var(--gold);color:#2b1a47">2</div><div><h2>«Жар-птиця»: краса, що світить усім</h2><p>Пригадай, як Жар-птиця вирвалася з клітки і що сталося з містом і людьми.</p></div></div>
+  <div class="grid">
+    <div class="card"><h3>Кому належать ці слова?</h3><p class="hint">Натискай на слово: перший раз — Жар-птиця (золотий), другий — ґави (сірий), третій — скасувати. Потім натисни «Перевірити».</p>
+      <div class="chips" id="sort" style="margin-top:12px"></div>
+      <div style="margin-top:14px"><button class="btn ghost" id="chk">Перевірити</button></div><div class="fb" id="sfb"></div>
+      <div class="note" style="margin-top:12px">Ґави назвали Жар-птицю «нескромною» лише тому, що вона <b>не схожа на них</b>. А люди, побачивши її, стали світлішими й радіснішими.</div>
+    </div>
+    <div class="card"><h3>Поміркуй і запиши</h3>
+      <ol class="q"><li>Як змінилися люди, коли над столицею полетіла Жар-птиця?</li><li>Чому стара ґава, яка називала себе Павою, хотіла замкнути її в клітці?</li><li>Що, на твою думку, справжня краса: яскраве пір'я чи те світло, яке отримують від неї інші?</li></ol>
+      <label class="lab" for="t_beauty">Моя думка про красу</label><textarea id="t_beauty" data-k="beauty" placeholder="Справжня краса — це… Жар-птиця показує, що…"></textarea>
+      <label class="lab" for="t_beauty2">Приклад із життя: де я бачив(-ла) красу, яка робить світ світлішим?</label><textarea id="t_beauty2" data-k="beauty2" style="min-height:80px"></textarea>
+    </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="st" data-s="2">
+  <div class="head"><div class="badge" style="background:var(--green)">3</div><div><h2>«Підкова»: щастя, яким діляться</h2><p>Лірична героїня знайшла золоту підкову Діда Мороза. Здавна вірять, що знайдена підкова приносить щастя.</p></div></div>
+  <div class="grid">
+    <div class="card"><h3>Поміркуй над вчинками</h3>
+      <ol class="q"><li>Про що героїня попросила підкову, поставивши її на вікно?</li><li>Чому вона вирішила відвезти підкову в Лапландію і віддати Дідові, хоч «трішки і шкода»?</li><li>Сімсот роззяв стояли й дивилися на чудо. Чим героїня відрізняється від них?</li></ol>
+      <label class="lab" for="t_happy">Що б зробив(-ла) я, якби знайшов(-ла) таку підкову? Чому?</label><textarea id="t_happy" data-k="happy" placeholder="Якби я знайшов(-ла) золоту підкову, я б…"></textarea>
+    </div>
+    <div class="card"><h3>Щастя — це…</h3><p class="hint">Обери все, з чим ти згоден/згодна. Правильних і неправильних відповідей тут немає — це твоя думка.</p>
+      <div class="chips" id="hap" style="margin-top:12px"></div>
+      <label class="lab" for="t_hap2">Моє власне продовження: «Щастя — це…»</label><textarea id="t_hap2" data-k="hap2" style="min-height:80px"></textarea>
+    </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="st" data-s="3">
+  <div class="head"><div class="badge" style="background:var(--pink)">4</div><div><h2>«Гном у буфеті»: доброта і дружба поруч</h2><p>Старенький гном живе в буфеті кілька століть. Він знав дідуся ще хлопчиком, а маму — дівчинкою.</p></div></div>
+  <div class="grid">
+    <div class="card"><h3>Що робить добрий гном?</h3><p class="hint">Познач лише те, що справді є у вірші, і натисни «Перевірити».</p>
+      <div class="chips" id="gnom" style="margin-top:12px"></div>
+      <div style="margin-top:14px"><button class="btn ghost" id="chk2">Перевірити</button></div><div class="fb" id="gfb"></div>
+      <div class="note" style="margin-top:12px">Друзі гнома — <b>маркіза з фарфору</b> і <b>цвіркун-музикант</b>. Маркіза навчила його чемних манер і сказала, що тепер із ним дружити не сором.</div>
+    </div>
+    <div class="card"><h3>Поміркуй і запиши</h3>
+      <ol class="q"><li>Чому гнома можна назвати добрим? Наведи два приклади з вірша.</li><li>Як ти розумієш слова маркізи? Чи треба «заслуговувати» на дружбу?</li><li>Хто в твоєму домі чи житті схожий на доброго гнома: оберігає, дарує тепло, розповідає казки?</li></ol>
+      <label class="lab" for="t_kind">Доброта і дружба для мене — це…</label><textarea id="t_kind" data-k="kind"></textarea>
+      <label class="lab" for="t_kind2">Мій «добрий гном» (людина, яка дарує мені тепло)</label><textarea id="t_kind2" data-k="kind2" style="min-height:80px"></textarea>
+    </div>
+  </div>
+</section>
+
+<!-- 5 -->
+<style>
+.topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.tp{text-align:left;border:2px solid var(--line);background:var(--card);border-radius:16px;padding:16px;cursor:pointer;display:flex;flex-direction:column;gap:6px;min-height:150px}
+.tp b{font:700 18px/1.2 Comfortaa,sans-serif}
+.tp span{font-size:15px;color:var(--soft)}
+.tp em{font-style:normal;font-size:13px;font-weight:800;color:var(--green)}
+.tp.sel{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 14%,var(--card));box-shadow:0 0 0 2px var(--gold)}
+.own{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.own input,.ttl{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font-size:16px;background:var(--bg);width:min(460px,100%)}
+</style>
+<section class="st" data-s="4">
+  <div class="head"><div class="badge" style="background:var(--violet)">5</div><div><h2>Станція «Обираю тему»</h2><p>Обери одну тему, яка тобі найближча. Можна вигадати свою, але вона має бути пов'язана з віршами Ірини Жиленко.</p></div></div>
+  <div class="topics" id="topics"></div>
+  <div class="own"><label for="ownT" style="font-weight:800">Або моя тема:</label><input id="ownT" placeholder="Наприклад: «Сніг, що світить різними кольорами»"></div>
+  <div class="card" style="margin-top:20px"><h3>Пам'ятка: що таке есе</h3>
+    <p style="margin:0 0 8px"><b>Есе</b> — невеликий твір, у якому автор вільно ділиться власними думками й почуттями на певну тему. Головне в есе — <b>твоя думка</b>, підтверджена прикладами.</p>
+    <div class="topics" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+      <div class="note"><b>Вступ</b> (2–3 речення). Почни із запитання, спогаду чи цікавого образу.</div>
+      <div class="note"><b>Основна частина</b>. Твоя думка + приклад із вірша + приклад із життя.</div>
+      <div class="note"><b>Висновок</b> (2–3 речення). Підсумуй: що ти зрозумів(-ла), чого бажаєш собі й іншим.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="st" data-s="5">
+  <div class="head"><div class="badge" style="background:var(--gold);color:#2b1a47">6</div><div><h2>Скарбничка слів</h2><p>Збери слова й вислови, які прикрасять твоє есе. Натисни на вислів — він потрапить до твоєї скарбнички, а на станції «Пишу» його можна вставити в текст.</p></div></div>
+  <div class="grid">
+    <div>
+      <div class="card"><h3>Образи з віршів</h3><div class="chips" data-bank="img"></div></div>
+      <div class="card"><h3>Ключові слова</h3><div class="chips" data-bank="key"></div></div>
+    </div>
+    <div>
+      <div class="card"><h3>Як почати і як поєднати думки</h3><div class="chips" data-bank="link"></div></div>
+      <div class="card"><h3>Моя скарбничка</h3><div class="chips" id="mybank"></div><p class="hint" id="bankEmpty">Поки що порожньо — обери вислови ліворуч і вгорі.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 -->
+<style>
+.wr{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:820px){.wr{grid-template-columns:minmax(0,1fr)}}
+.side{position:sticky;top:12px}
+.cnt{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.big{font:700 clamp(34px,5vw,46px)/1 Comfortaa,sans-serif;color:var(--violet)}
+.meter{height:12px;border-radius:8px;background:var(--tint);overflow:hidden;margin:10px 0 4px}
+.meter i{display:block;height:100%;width:0;background:var(--green);transition:width .3s}
+.mini{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.mini button{min-height:36px;border-radius:18px;border:1.5px solid var(--line);background:var(--bg);padding:4px 12px;font-size:14px;cursor:pointer}
+.tsel{font:700 20px/1.25 Comfortaa,sans-serif;color:var(--violet);margin:0 0 6px}
+</style>
+<section class="st" data-s="6">
+  <div class="head"><div class="badge" style="background:var(--green)">7</div><div><h2>Станція «Пишу есе»</h2><p>Використай записи з попередніх станцій. Пиши своїми словами — так, як думаєш і відчуваєш.</p></div></div>
+  <div class="wr">
+    <div class="card">
+      <p class="tsel" id="tsel">Тему ще не обрано — повернись до станції 5.</p>
+      <label class="lab" for="ttl">Заголовок мого есе</label><input class="ttl" id="ttl" placeholder="Можна залишити тему або придумати свій заголовок">
+      <label class="lab" for="w1">Вступ</label><p class="hint">Запитання до читача, спогад або яскравий образ. Наприклад: «Чи бачили ви коли-небудь зелений сніг?»</p><textarea id="w1" data-k="w1" style="min-height:100px"></textarea>
+      <label class="lab" for="w2">Основна частина</label><p class="hint">Твоя думка → приклад із вірша Жиленко → приклад із життя. Можна два-три абзаци.</p><textarea id="w2" data-k="w2" style="min-height:200px"></textarea>
+      <label class="lab" for="w3">Висновок</label><p class="hint">Що ти зрозумів(-ла)? Чого бажаєш собі та іншим?</p><textarea id="w3" data-k="w3" style="min-height:100px"></textarea>
+    </div>
+    <div class="side">
+      <div class="card"><div class="cnt"><span>Слів у есе</span><span class="big" id="wc">0</span></div><div class="meter"><i id="wm"></i></div><p class="hint" id="wh">Орієнтовний обсяг: 100–150 слів.</p></div>
+      <div class="card"><h3>Вставити з моїх записів</h3><p class="hint">Постав курсор у потрібне поле й натисни кнопку.</p><div class="mini" id="ins"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 -->
+<style>
+.chk label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.chk input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--green)}
+.stars{display:flex;gap:6px}
+.stars button{width:46px;height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-size:24px;cursor:pointer;color:var(--soft)}
+.stars button.on{background:var(--gold);border-color:var(--gold);color:#2b1a47}
+.paper{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:24px;white-space:pre-wrap;font-size:17px;line-height:1.7}
+.paper h3{font-size:22px;margin-bottom:4px;white-space:normal}
+.by{color:var(--soft);font-size:15px;margin:0 0 14px;white-space:normal}
+</style>
+<section class="st" data-s="7">
+  <div class="head"><div class="badge" style="background:var(--pink)">8</div><div><h2>Фініш: перевіряю себе</h2><p>Перечитай есе, познач, що вдалося, і віддай роботу вчителеві.</p></div></div>
+  <div class="grid">
+    <div><div class="paper" id="paper"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button class="btn" id="copy">Скопіювати есе</button><span class="fb" id="cfb" style="margin:0;align-self:center"></span></div></div>
+    <div>
+      <div class="card chk"><h3>Моє есе…</h3><div id="chk"></div></div>
+      <div class="card"><h3>Як я оцінюю свою роботу</h3><div class="stars" id="stars"></div>
+        <label class="lab" for="t_refl">Що нового я відкрив(-ла) для себе на цьому уроці?</label><textarea id="t_refl" data-k="refl" style="min-height:80px"></textarea></div>
+    </div>
+  </div>
+</section>
+
+<div class="nav"><button class="btn ghost" id="prev">← Назад</button><button class="btn" id="next">Далі →</button></div>
+
+<details class="card" style="margin-top:34px"><summary style="cursor:pointer;font-weight:800">Для вчителя</summary>
+  <p><b>Мета:</b> навчити шестикласників створювати власне висловлення (есе) на основі прочитаних поезій І. Жиленко, висловлювати власну думку й підтверджувати її прикладами з тексту та життя.</p>
+  <p><b>Пропонована загальна тема уроку:</b> «Ключі до щастя: краса, доброта і дружба у віршах Ірини Жиленко». Учні обирають одну з тем на станції 5. Тема «Що таке щастя?» збігається із завданням 9 у підручнику О. Авраменка (с. 59).</p>
+  <p><b>Хід:</b> станції 1–4 — пригадування й осмислення (≈15 хв), 5–6 — вибір теми та добір мовних засобів (≈5 хв), 7 — написання (≈20 хв), 8 — самоперевірка (≈5 хв). Записи зберігаються в браузері учня; готове есе можна скопіювати й надіслати вчителеві.</p>
+</details>
+</main>
+
+<script>
+{
+const S={nm:'',cur:0,seen:[0],t:{},sort:{},hap:[],gn:[],topic:'',own:'',ttl:'',bank:[],ck:[],stars:0,match:{}};
+let st;
+try{st=JSON.parse(localStorage.getItem('zh-route')||'null')}catch(e){st=null}
+const hotD=window.claude?.hot?.data;
+Object.assign(S,(hotD&&hotD.cur!==undefined)?hotD:(st||{}));
+const save=()=>{try{localStorage.setItem('zh-route',JSON.stringify(S))}catch(e){}};
+window.claude?.hot?.snapshot?.(()=>S);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const NAMES=['Пригадую','Жар-птиця','Підкова','Гном у буфеті','Обираю тему','Скарбничка','Пишу есе','Фініш'];
+const secs=[...document.querySelectorAll('.st')];
+
+/* snow scene */
+const sc=$('scene');
+const drawScene=()=>{const W=sc.clientWidth,H=sc.clientHeight;let s=7,r=()=>(s=s*16807%2147483647)/2147483647;const cols=['#5fd3a0','#ff86b4','#a891ff','#ffffff','#9fd8ff'];let f='';
+for(let i=0;i<90;i++){const x=r()*W,y=r()*(H+200)-200,rad=1.5+r()*3.5;f+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rad.toFixed(1)}" fill="${cols[i%5]}" opacity="${(.35+r()*.5).toFixed(2)}"/>`}
+const mx=W-Math.min(130,W*.18),my=Math.min(70,H*.22);
+sc.innerHTML=`<defs><radialGradient id="gl"><stop offset="0" stop-color="#ffd76a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd76a" stop-opacity="0"/></radialGradient></defs>
+<circle cx="${mx}" cy="${my}" r="110" fill="url(#gl)"/>
+<g transform="translate(${mx} ${my}) rotate(-25)"><path d="M-34 -6 A36 36 0 1 0 34 -6 L22 -6 A24 24 0 1 1 -22 -6 Z" fill="#f0b429"/><path d="M-30 4 A32 32 0 0 0 30 4" fill="none" stroke="#fff3c4" stroke-width="2" opacity=".7"/>${[-26,-14,14,26].map(a=>`<circle cx="${a}" cy="${a<0?12+Math.abs(a)/4:12+a/4}" r="2.4" fill="#2b1a47"/>`).join('')}</g>
+<g class="fall">${f}</g><g class="fall" transform="translate(0 0)" style="animation-delay:-7s">${f}</g>`};
+const ro=new ResizeObserver(drawScene);ro.observe(sc);
+
+/* route */
+const renderRoute=()=>{$('route').innerHTML=NAMES.map((n,i)=>`<button class="stop ${i===S.cur?'on':''} ${S.seen.includes(i)&&i!==S.cur?'done':''}" data-i="${i}" aria-label="Станція ${i+1}: ${n}"><span class="dot">${S.seen.includes(i)&&i!==S.cur?'✓':i+1}</span><span class="nm">${n}</span></button>`).join('');
+$('prog').style.width=(S.seen.length/8*100)+'%'};
+const go=i=>{S.cur=Math.max(0,Math.min(7,i));if(!S.seen.includes(S.cur))S.seen.push(S.cur);secs.forEach((s,k)=>s.classList.toggle('on',k===S.cur));
+$('prev').style.visibility=S.cur?'visible':'hidden';$('next').textContent=S.cur===7?'На початок ↺':'Далі: '+NAMES[S.cur+1]+' →';
+renderRoute();if(S.cur===6)renderWrite();if(S.cur===7)renderPaper();save();};
+$('route').addEventListener('click',e=>{const b=e.target.closest('.stop');if(b){go(+b.dataset.i);$('main').scrollIntoView({behavior:'smooth'})}});
+$('prev').onclick=()=>{go(S.cur-1);$('main').scrollIntoView({behavior:'smooth'})};
+$('next').onclick=()=>{go(S.cur===7?0:S.cur+1);$('main').scrollIntoView({behavior:'smooth'})};
+$('nm').value=S.nm||'';$('nm').oninput=e=>{S.nm=e.target.value;save()};
+
+/* textareas */
+let lastTA=null;
+document.querySelectorAll('textarea[data-k]').forEach(t=>{t.value=S.t[t.dataset.k]||'';t.addEventListener('input',()=>{S.t[t.dataset.k]=t.value;save();if(/^w\d$/.test(t.dataset.k))count()});t.addEventListener('focus',()=>{lastTA=t})});
+
+/* 1 match */
+const POEMS=['Жар-птиця','Підкова','Гном у буфеті'];
+const HEROES=[['Сусідка-чарівниця',0],['Трьохсотлітня ґава, що звала себе Павою',0],['Дідусь Мороз на коні',1],['Сімсот роззяв',1],['Маркіза з фарфору',2],['Цвіркун-музикант',2],['Героїня, яка збирається в Лапландію',1],['Той, хто нашіптує дітям казки',2]];
+const renderMatch=()=>{$('match').innerHTML=HEROES.map((h,i)=>{const m=S.match[i];return `<div style="padding:10px 0;border-bottom:1px solid var(--line)"><div style="font-weight:700;margin-bottom:6px">${h[0]}</div><div class="chips">${POEMS.map((p,j)=>`<button class="chip ${m===j?(j===h[1]?'ok sel':'bad'):''}" data-h="${i}" data-p="${j}">${p}</button>`).join('')}</div></div>`}).join('');
+const ok=HEROES.filter((h,i)=>S.match[i]===h[1]).length;$('mfb').className='fb '+(ok===8?'good':'');$('mfb').textContent=ok===8?'Чудово! Усіх героїв знайдено — можна рушати далі.':`Правильно: ${ok} з 8`};
+$('match').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(!b)return;S.match[b.dataset.h]=+b.dataset.p;renderMatch();save()});
+
+/* 2 sort */
+const WORDS=[['золота','a'],['чудесна','a'],['вільна','a'],['з очима-намистинками','a'],['екзотична, південна','a'],['старезна','b'],['без ока','b'],['кульгава','b'],['лиха','b'],['зчинила люту стрекотняву','b']];
+const order=[3,7,0,5,9,1,6,4,8,2];
+const renderSort=(check)=>{$('sort').innerHTML=order.map(i=>{const w=WORDS[i],v=S.sort[i]||'';return `<button class="chip ${v} ${check&&v?(v===w[1]?'ok':'bad'):''}" data-w="${i}">${w[0]}</button>`}).join('')};
+$('sort').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b)return;const i=b.dataset.w,v=S.sort[i]||'';S.sort[i]=v===''?'a':v==='a'?'b':'';renderSort(false);$('sfb').textContent='';save()});
+$('chk').onclick=()=>{renderSort(true);const ok=WORDS.filter((w,i)=>S.sort[i]===w[1]).length;$('sfb').className='fb '+(ok===10?'good':'warn');$('sfb').textContent=ok===10?'Усе правильно! Жар-птиця — світла й вільна, а ґави — старі й заздрісні.':`Правильно ${ok} з 10. Червона рамка — подумай ще.`};
+
+/* 3 happiness */
+const HAP=['мати багато речей','ділитися радістю з іншими','коли поруч рідні','здійснити мрію','бути вільним','мати справжнього друга','коли тобі заздрять','робити добро','бачити красу навколо','отримати все, що хочеш'];
+const renderHap=()=>{$('hap').innerHTML=HAP.map((h,i)=>`<button class="chip ${S.hap.includes(i)?'sel':''}" data-i="${i}" aria-pressed="${S.hap.includes(i)}">${h}</button>`).join('')};
+$('hap').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;const i=+b.dataset.i;S.hap=S.hap.includes(i)?S.hap.filter(x=>x!==i):[...S.hap,i];renderHap();save()});
+
+/* 4 gnome */
+const GN=[['дає слухняним дітям шоколадки',1],['золотить на свята сервізи',1],['нашіптує дітям казки',1],['гукає пустунам «Ай-яй!»',1],['дружить з маркізою та цвіркуном',1],['ховає від дітей іграшки',0],['сварить дідуся',0],['б\'є посуд у буфеті',0]];
+const gorder=[5,0,3,6,1,4,7,2];
+const renderGn=(check)=>{$('gnom').innerHTML=gorder.map(i=>{const on=S.gn.includes(i);return `<button class="chip ${on?'sel':''} ${check&&on!==!!GN[i][1]?'bad':''} ${check&&on&&GN[i][1]?'ok':''}" data-i="${i}" aria-pressed="${on}">${GN[i][0]}</button>`}).join('')};
+$('gnom').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;const i=+b.dataset.i;S.gn=S.gn.includes(i)?S.gn.filter(x=>x!==i):[...S.gn,i];renderGn(false);$('gfb').textContent='';save()});
+$('chk2').onclick=()=>{renderGn(true);const ok=GN.every((g,i)=>S.gn.includes(i)===!!g[1]);$('gfb').className='fb '+(ok?'good':'warn');$('gfb').textContent=ok?'Так! Гном турботливий, щедрий і вміє дружити.':'Ще не все: червоним позначено те, що треба змінити.'};
+
+/* 5 topics */
+const TOPICS=[['Що таке щастя?','Завдання з підручника. Що робить людину щасливою — за віршами «Підкова» і «Жар-птиця» та за твоїм досвідом.','Рекомендована'],['Світи для інших','Щастя, яким діляться: чому героїня «Підкови» віддала свою знахідку.',''],['Не замикайте Жар-птицю!','Про красу, свободу й несхожість на інших. Чому світу потрібні «жар-птиці».',''],['Добрий гном живе поруч','Про доброту, дружбу й родинне тепло, яке передається від дідуся до онуків.','']];
+const renderTopics=()=>{$('topics').innerHTML=TOPICS.map((t,i)=>`<button class="tp ${S.topic===String(i)?'sel':''}" data-i="${i}" aria-pressed="${S.topic===String(i)}">${t[2]?`<em>${t[2]}</em>`:''}<b>«${t[0]}»</b><span>${t[1]}</span></button>`).join('')};
+$('topics').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;S.topic=b.dataset.i;S.own='';$('ownT').value='';renderTopics();save()});
+$('ownT').value=S.own||'';$('ownT').oninput=e=>{S.own=e.target.value;if(S.own)S.topic='own';renderTopics();save()};
+const topicName=()=>S.topic==='own'&&S.own?S.own:(TOPICS[S.topic]?TOPICS[S.topic][0]:'');
+
+/* 6 bank */
+const BANK={img:['сонце Жар-птиці','золота підкова, схожа на місяць','зелений, рожевий, фіалковий сніг','чарівниця-сусідка','старенький буфетний гном','цвіркун-музикант','засніжені ночі','казково освітилась столиця'],
+key:['щастя','радість','доброта','щедрість','дружба','турбота','краса','свобода','мрія','світло','заздрість','байдужість','тепло родини'],
+link:['Чи замислювалися ви колись, …','Мені здається, що…','На мою думку,…','Ірина Жиленко у вірші «…» показує, що…','Наприклад,…','Я пригадую випадок, коли…','Отже,…','Тож бажаю собі та всім…','Як і героїня вірша, я…']};
+const renderBank=()=>{document.querySelectorAll('[data-bank]').forEach(d=>{d.innerHTML=BANK[d.dataset.bank].map(w=>`<button class="chip ${S.bank.includes(w)?'sel':''}" data-w="${esc(w)}">${esc(w)}</button>`).join('')});
+$('mybank').innerHTML=S.bank.map(w=>`<button class="chip sel" data-w="${esc(w)}" title="Прибрати">${esc(w)} ✕</button>`).join('');$('bankEmpty').style.display=S.bank.length?'none':'block'};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-bank] [data-w], #mybank [data-w]');if(!b)return;const w=b.dataset.w;S.bank=S.bank.includes(w)?S.bank.filter(x=>x!==w):[...S.bank,w];renderBank();save()});
+
+/* 7 write */
+const words=s=>(s.match(/[A-Za-zА-Яа-яІіЇїЄєҐґ'’\-]+/g)||[]).length;
+const count=()=>{const n=['w1','w2','w3'].reduce((a,k)=>a+words(S.t[k]||''),0);$('wc').textContent=n;$('wm').style.width=Math.min(100,n/150*100)+'%';
+$('wh').textContent=n<60?'Орієнтовний обсяг: 100–150 слів. Продовжуй!':n<100?'Добрий початок! Додай приклад із життя.':n<=180?'Чудовий обсяг для есе.':'Есе вже велике — перевір, чи немає повторів.'};
+const NOTES=[['warm','Розминка'],['beauty','Про красу'],['beauty2','Приклад краси'],['happy','Про підкову'],['hap2','Щастя — це'],['kind','Доброта і дружба'],['kind2','Мій добрий гном']];
+const renderWrite=()=>{$('tsel').textContent=topicName()?'Тема: «'+topicName()+'»':'Тему ще не обрано — повернись до станції 5.';$('ttl').value=S.ttl||'';
+const items=[...NOTES.filter(n=>(S.t[n[0]]||'').trim()).map(n=>({l:n[1],v:S.t[n[0]].trim()})),...(S.hap.length?[{l:'Мій вибір про щастя',v:'Щастя — це '+S.hap.map(i=>HAP[i]).join(', ')+'.'}]:[]),...S.bank.map(w=>({l:w,v:w}))];
+$('ins').innerHTML=items.length?items.map((it,i)=>`<button data-x="${i}" title="${esc(it.v)}">${esc(it.l)}</button>`).join(''):'<span class="hint">Тут з\'являться твої записи зі станцій 1–6.</span>';$('ins')._items=items;count()};
+$('ins').addEventListener('mousedown',e=>e.preventDefault());
+$('ins').addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;const t=(lastTA&&/^w\d$/.test(lastTA.dataset.k))?lastTA:$('w2');const v=$('ins')._items[b.dataset.x].v;const a=t.selectionStart??t.value.length,z=t.selectionEnd??a;const pre=t.value.slice(0,a),sp=pre&&!/\s$/.test(pre)?' ':'';t.value=pre+sp+v+t.value.slice(z);t.focus();const p=(pre+sp+v).length;t.setSelectionRange(p,p);S.t[t.dataset.k]=t.value;save();count()});
+$('ttl').oninput=e=>{S.ttl=e.target.value;save()};
+
+/* 8 finish */
+const CK=['має заголовок, що відповідає темі','складається зі вступу, основної частини й висновку','містить мою власну думку','має приклад із вірша Ірини Жиленко','має приклад із мого життя','написане без повторів і зайвих слів','перевірене на помилки'];
+const renderPaper=()=>{const title=S.ttl||topicName()||'Моє есе';const body=['w1','w2','w3'].map(k=>(S.t[k]||'').trim()).filter(Boolean).join('\n\n');
+$('paper').innerHTML=`<h3>${esc(title)}</h3><p class="by">${esc(S.nm||'Автор: ____________')} · за творами Ірини Жиленко</p>${body?esc(body):'<span class="hint">Тут з\'явиться твоє есе, коли ти напишеш його на станції 7.</span>'}`};
+$('chk').innerHTML=CK.map((c,i)=>`<label><input type="checkbox" id="ck${i}" ${S.ck.includes(i)?'checked':''}> <span>${c}</span></label>`).join('');
+$('chk').addEventListener('change',e=>{const i=+e.target.id.slice(2);S.ck=e.target.checked?[...S.ck,i]:S.ck.filter(x=>x!==i);save()});
+const renderStars=()=>{$('stars').innerHTML=[1,2,3,4,5].map(n=>`<button class="${n<=S.stars?'on':''}" data-n="${n}" aria-label="${n} з 5">★</button>`).join('')};
+$('stars').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b)return;S.stars=+b.dataset.n;renderStars();save()});
+$('copy').onclick=async()=>{const title=S.ttl||topicName()||'Моє есе';const txt=title+'\n'+(S.nm||'')+'\n\n'+['w1','w2','w3'].map(k=>(S.t[k]||'').trim()).filter(Boolean).join('\n\n');
+try{await navigator.clipboard.writeText(txt);$('cfb').className='fb good';$('cfb').textContent='Скопійовано! Встав у зошит, документ або повідомлення вчителеві.'}catch(err){$('cfb').className='fb warn';$('cfb').textContent='Не вдалося скопіювати — виділи текст вручну.'}};
+
+renderMatch();renderSort(false);renderHap();renderGn(false);renderTopics();renderBank();renderStars();
+const start=()=>go(S.cur||0);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start();
+}
+</script>
+</body>
+</html>

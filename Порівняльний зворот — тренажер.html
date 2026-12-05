@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Порівняльний зворот — тренажер</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: дружній робочий зошит для 8 класу, спокійний і чіткий
+   IDEA: аркуш тренувальних вправ із підручника — номери вправ, позначка ★ «підвищеної складності»
+   PICTURE: сам тренажер — активна вправа на першому екрані
+   COLOUR+TYPE: небесно-синій підручника, сонячно-жовтий для ★, темне чорнило; Rubik + Nunito
+   LAYOUT: шапка з рахунком, стрічка номерів вправ, одна вправа в центрі */
+:root{color-scheme:light dark;--bg:light-dark(#f4f9fd,#0c1824);--card:light-dark(#fff,#13263a);--ink:light-dark(#10243a,#e8f1fa);--mute:light-dark(#566a80,#9fb3c8);--blue:light-dark(#1b7fc4,#4fb0f0);--blue2:light-dark(#e3f1fb,#173350);--sun:#ffc928;--sun2:light-dark(#fff4cc,#3a3214);--ok:light-dark(#1d8a4c,#4cd08a);--ok2:light-dark(#e2f6ea,#123524);--bad:light-dark(#c93838,#ff7a7a);--bad2:light-dark(#fde7e7,#3d1a1d);--line:light-dark(#d3e2ee,#244058)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Rubik,system-ui,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--blue);color:#fff;padding:14px max(4vw,16px);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.top h1{font-size:clamp(20px,3vw,26px);font-weight:800;flex:1 1 260px}
+.top small{display:block;font:600 14px Nunito,sans-serif;opacity:.85;margin-top:3px}
+.score{background:rgba(255,255,255,.16);border-radius:14px;padding:6px 14px;text-align:right;white-space:nowrap}
+.score b{font:800 22px Rubik,sans-serif}
+.tbtn{background:#fff;color:#10243a;border:0;border-radius:12px;padding:10px 14px;font-weight:700;min-height:44px}
+</style>
+<header class="top">
+  <h1>Порівняльний зворот<small>Українська мова · 8 клас · тренувальні вправи</small></h1>
+  <div class="score" id="scoreBox"><b id="scoreNow">0</b> / 100 балів<br><span id="gradeNow" style="font-size:14px">оцінка: —</span></div>
+  <button class="tbtn" id="openTheory" type="button">Шпаргалка</button>
+</header>
+
+<style>
+.wrap{max-width:980px;margin:0 auto;padding:22px max(4vw,16px) 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,32px);box-shadow:0 6px 24px rgba(16,36,58,.06)}
+.start h2{font-size:clamp(26px,4vw,38px);margin-bottom:10px}
+.lead{color:var(--mute);max-width:62ch}
+.row{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:14px;margin:20px 0}
+label.f{display:block;font-weight:700;font-size:15px}
+label.f input{display:block;width:100%;margin-top:6px;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);font-size:17px}
+.levels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:6px 0 22px}
+.lv{border-radius:16px;padding:16px;background:var(--blue2)}
+.lv.s{background:var(--sun2)}
+.lv h3{font-size:18px;margin-bottom:6px}
+.btn{border:0;border-radius:14px;padding:12px 22px;min-height:48px;font-weight:700;background:var(--blue);color:#fff}
+.btn.sec{background:var(--blue2);color:var(--ink)}
+.btn.star{background:var(--sun);color:#10243a}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.err{color:var(--bad);font-weight:700;margin-top:8px}
+@media(max-width:600px){.row,.levels{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main class="wrap">
+  <section class="card start" id="startView">
+    <h2>Вітаю! Тут ти потренуєшся знаходити порівняльні звороти й правильно ставити коми</h2>
+    <p class="lead">Працюй самостійно, без зошита. Після кожної вправи натисни «Перевірити» — побачиш свої бали й пояснення. Відповідь після перевірки змінити не можна, тож не поспішай. У кінці скопіюй результат і надішли вчителю в Classroom.</p>
+    <div class="row">
+      <label class="f">Прізвище та ім’я<input id="inName" autocomplete="name" placeholder="Напр., Коваленко Марія"></label>
+      <label class="f">Клас<input id="inClass" placeholder="8-А"></label>
+    </div>
+    <div class="levels">
+      <div class="lv"><h3>Вправи 1–6 · основні</h3>До <b>75 балів</b>. Якщо виконаєш їх без помилок — це до <b>9 балів</b> за 12-бальною шкалою.</div>
+      <div class="lv s"><h3>★ Вправи 7–10 · з зірочкою</h3>Ще до <b>25 балів</b>. Їх можна пропустити, але тільки з ними можна отримати <b>10–12</b>.</div>
+    </div>
+    <button class="btn" id="startBtn" type="button">Почати вправи</button>
+    <div class="err hide" id="startErr">Впиши, будь ласка, своє прізвище та ім’я — без них учитель не знатиме, чия це робота.</div>
+  </section>
+
+<style>
+.strip{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;margin-bottom:8px}
+.chip{flex:none;width:48px;height:48px;border-radius:14px;border:2px solid var(--line);background:var(--card);font:700 17px Rubik,sans-serif;position:relative}
+.chip.st{border-color:var(--sun)}
+.chip.st::after{content:"★";position:absolute;top:-9px;right:-6px;color:#d9a300;font-size:15px}
+.chip.done{background:var(--ok2);border-color:var(--ok);color:var(--ink)}
+.chip.part{background:var(--sun2)}
+.chip.skip{opacity:.55;border-style:dashed}
+.chip.cur{background:var(--blue);color:#fff;border-color:var(--blue);opacity:1}
+.chip.fin{width:auto;padding:0 14px;font-size:15px}
+.thead{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap;margin-bottom:8px}
+.num{flex:none;background:var(--blue);color:#fff;font:800 18px Rubik,sans-serif;border-radius:12px;padding:6px 12px}
+.num.st{background:var(--sun);color:#10243a}
+.thead h2{font-size:clamp(22px,3vw,28px);flex:1 1 240px;padding-top:4px}
+.pts{color:var(--mute);font-weight:700;white-space:nowrap;padding-top:8px}
+.instr{margin:6px 0 16px;max-width:70ch}
+.hint{background:var(--blue2);border-radius:14px;padding:12px 16px;margin-bottom:16px;font-size:16px}
+.linkb{background:none;border:0;color:var(--blue);font-weight:700;padding:6px 0;min-height:36px;text-decoration:underline}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;align-items:center}
+.res{margin-top:18px;border-radius:14px;padding:14px 18px;font-weight:700}
+.res.g{background:var(--ok2);color:var(--ok)}.res.m{background:var(--sun2)}.res.b{background:var(--bad2);color:var(--bad)}
+</style>
+  <section id="taskView" class="hide">
+    <nav class="strip" id="strip" aria-label="Вправи"></nav>
+    <article class="card" id="taskCard"></article>
+  </section>
+
+<style>
+.items{display:grid;gap:12px}
+.it{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--bg)}
+.it.ok{border-color:var(--ok);background:var(--ok2)}
+.it.no{border-color:var(--bad);background:var(--bad2)}
+.it .n{font-weight:800;color:var(--blue);margin-right:6px}
+.why{font-size:15px;margin-top:6px;color:var(--mute)}
+.it.ok .why,.it.no .why{color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.pill{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:8px 18px;min-height:44px;font-weight:700}
+.pill.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.pill.right{background:var(--ok);border-color:var(--ok);color:#fff}
+.pill.wrong{background:var(--bad);border-color:var(--bad);color:#fff}
+.pill.missed{border-color:var(--ok);border-style:dashed;color:var(--ok)}
+.tok{border:0;background:none;padding:4px 3px;border-radius:8px;font-size:18px;min-height:40px}
+.tok.on{background:var(--sun);color:#10243a}
+.tok.ans{box-shadow:inset 0 -3px 0 var(--ok)}
+.sent{line-height:2.3}
+.gap{border:1.5px dashed var(--line);background:none;width:22px;height:34px;border-radius:7px;vertical-align:middle;padding:0;font:800 22px Rubik;color:var(--blue);margin:0 1px}
+.gap.on{border-style:solid;border-color:var(--blue);background:var(--blue2)}
+.gap.miss{border-color:var(--ok);color:var(--ok)}
+.gap.extra{border-color:var(--bad);color:var(--bad);background:var(--bad2)}
+.seg{display:inline-flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+select{padding:8px 10px;border:2px solid var(--line);border-radius:10px;background:var(--card);min-height:44px;max-width:100%;font-size:16px}
+.para{line-height:2.4;font-size:18px}
+.word{font:800 clamp(30px,6vw,46px) Rubik,sans-serif;letter-spacing:.2em;color:var(--blue);min-height:56px;margin:4px 0 12px}
+textarea{width:100%;min-height:190px;padding:14px;border:2px solid var(--line);border-radius:14px;background:var(--bg);font-size:17px;line-height:1.6;resize:vertical}
+.meter{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;font-size:15px}
+.meter span{background:var(--blue2);border-radius:999px;padding:4px 12px}
+.meter span.y{background:var(--ok2);color:var(--ok);font-weight:700}
+</style>
+
+<style>
+.big{display:flex;gap:24px;align-items:center;flex-wrap:wrap;margin:14px 0 20px}
+.grade{background:var(--blue);color:#fff;border-radius:22px;padding:16px 26px;text-align:center}
+.grade b{display:block;font:800 clamp(44px,8vw,64px)/1 Rubik,sans-serif}
+.tbl{width:100%;border-collapse:collapse;font-size:16px;margin:10px 0 20px}
+.tbl td,.tbl th{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left}
+.tbl td:last-child,.tbl th:last-child{text-align:right;white-space:nowrap}
+#outTxt{min-height:240px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace}
+.steps{background:var(--sun2);border-radius:14px;padding:14px 18px 14px 36px;margin:14px 0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#10243a;color:#fff;padding:12px 20px;border-radius:12px;font-weight:700;z-index:30}
+</style>
+  <section class="card hide" id="finalView"></section>
+</main>
+
+<style>
+.ov{position:fixed;inset:0;background:rgba(8,20,32,.55);display:flex;align-items:flex-start;justify-content:center;padding:4vh 12px;z-index:20;overflow-y:auto}
+.ovc{background:var(--card);border-radius:20px;max-width:760px;width:100%;padding:clamp(18px,3vw,30px)}
+.ovc h2{font-size:26px;margin-bottom:12px}
+.ovc h3{font-size:18px;margin:16px 0 6px;color:var(--blue)}
+.ovc ul{margin:6px 0;padding-left:22px}
+.ex{font-style:italic}
+</style>
+<div class="ov hide" id="theory" role="dialog" aria-modal="true" aria-label="Шпаргалка">
+  <div class="ovc">
+    <h2>Шпаргалка: порівняльний зворот</h2>
+    <p><b>Порівняльний зворот</b> образно характеризує предмет, дію чи ознаку, порівнюючи їх з іншим предметом, дією чи ознакою. Він не має власної граматичної основи.</p>
+    <h3>Сполучники</h3>
+    <p>як, мов, мовби, немов, немовби, ніби, нібито, наче, неначе, неначебто, буцім</p>
+    <h3>Яким членом речення буває</h3>
+    <ul>
+      <li><b>обставина</b> (до дієслова): <span class="ex">Хлопчик біг, як вітер.</span></li>
+      <li><b>означення</b> (до іменника): <span class="ex">Осокори старі, мов дідугани.</span></li>
+      <li><b>частина складеного присудка</b>: <span class="ex">Ніч — мов чорний оксамит.</span></li>
+    </ul>
+    <h3>Виділяємо комами</h3>
+    <p>Зазвичай зворот виділяємо комою; якщо він у середині речення — комами з обох боків: <span class="ex">Дивився великими, як блюдця, очима.</span></p>
+    <h3>НЕ виділяємо комами, якщо зворот…</h3>
+    <ul>
+      <li>є частиною складеного присудка: <span class="ex">Вежа була як свічка.</span> Між підметом і присудком можна поставити тире: <span class="ex">Дівчина — мов маківка.</span></li>
+      <li>має перед собою слова <b>майже, зовсім, точно</b>: <span class="ex">Сонце припікає майже як улітку.</span></li>
+      <li>є усталеним порівнянням: <span class="ex">білий як сніг, голодний як вовк, мокрий як хлющ, ллє як із відра, стати як укопаний, берегти як зіницю ока, почуватися як риба у воді.</span></li>
+    </ul>
+    <h3>Увага!</h3>
+    <p>Якщо після <i>як, мов, ніби, наче</i> є своя граматична основа (підмет + присудок), це вже <b>частина складного речення</b>, а не зворот: <span class="ex">Листя падало, як падають сльози.</span></p>
+    <div class="acts"><button class="btn" id="closeTheory" type="button">Зрозуміло, закрити</button></div>
+  </div>
+</div>
+
+<div class="ov hide" id="confirmBox" role="dialog" aria-modal="true">
+  <div class="ovc"><h2 id="cfTitle"></h2><p id="cfText"></p>
+    <div class="acts"><button class="btn" id="cfYes" type="button">Так</button><button class="btn sec" id="cfNo" type="button">Скасувати</button></div></div>
+</div>
+
+<script>
+{
+const CONJ='як|мов|мовби|немов|немовби|ніби|нібито|наче|неначе|неначебто|буцім';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* ---------- ВПРАВИ ---------- */
+const TASKS=[
+{id:'t1',title:'Сполучники порівняння',max:10,type:'chips',
+ instr:'Познач усі сполучники, за допомогою яких вводимо в речення порівняльний зворот.',
+ hint:'Пригадай: як, мов, ніби, наче… А ще є їхні «довші родичі».',
+ words:['як','але','мов','бо','ніби','щоб','наче','коли','неначе','хоча','немов','тому що','мовби','і','нібито','буцім'],
+ right:['як','мов','ніби','наче','неначе','немов','мовби','нібито','буцім']},
+{id:'t2',title:'Знайди порівняльний зворот',max:15,type:'pick',
+ instr:'Натискай на слова, щоб виділити весь порівняльний зворот (сполучник і всі слова, що до нього належать).',
+ hint:'Зворот починається зі сполучника порівняння й закінчується там, де закінчується образ.',
+ items:['Річка блищала на сонці, [як срібна стрічка].','Кленове листя, [мов золоті монети], вкрило стежку.','[Ніби птах], полетіла наша пісня над полями.','Хмари пливли повільно, [наче білі кораблі].','Сніг, [неначе пухова ковдра], вкрив поля й городи.']},
+{id:'t3',title:'Кома потрібна чи ні?',max:15,type:'binary',
+ instr:'Прочитай речення (коми в них прибрано). Визнач, чи потрібно виділяти порівняльний зворот комою.',
+ hint:'Перевір три «пастки»: зворот — частина присудка? є слова майже / зовсім / точно? це усталений вислів?',
+ opts:['Кома потрібна','Кома не потрібна'],
+ items:[
+  {t:'Дощ лив як із відра.',a:1,why:'«Лити як із відра» — усталене порівняння, комою не виділяємо.'},
+  {t:'Озеро виблискувало як дзеркало.',a:0,why:'Зворот — обставина до дієслова: «Озеро виблискувало, як дзеркало».'},
+  {t:'Сестричка мов квіточка.',a:1,why:'Зворот — частина складеного присудка. Можна поставити тире: «Сестричка — мов квіточка».'},
+  {t:'Вітер завивав ніби вовк у лісі.',a:0,why:'Звичайний зворот-обставина: «Вітер завивав, ніби вовк у лісі».'},
+  {t:'Хлопець стояв як укопаний.',a:1,why:'«Стояти як укопаний» — усталене порівняння.'},
+  {t:'Сонце гріло майже як улітку.',a:1,why:'Перед зворотом стоїть слово «майже» — кому не ставимо.'}]},
+{id:'t4',title:'Розстав коми',max:15,type:'commas',
+ instr:'Натискай на пропуски між словами, щоб поставити кому (ще раз — щоб прибрати). Пам’ятай: інколи коми не потрібні зовсім.',
+ hint:'Зворот у середині речення виділяємо комами з обох боків.',
+ items:[
+  {t:'Зорі мерехтіли на небі, як діаманти.',why:'Одна кома перед зворотом у кінці речення.'},
+  {t:'Тополі, високі, мов свічки, стояли вздовж дороги.',why:'«Високі, мов свічки» — відокремлене означення зі зворотом, виділяємо з обох боків.'},
+  {t:'Як білий птах, човен плив по озеру.',why:'Зворот на початку речення — кома після нього.'},
+  {t:'Ліс мов зачарований замок.',why:'Зворот — частина присудка, коми не потрібні (можна тире: «Ліс — мов зачарований замок»).'},
+  {t:'Дорога тяглася вдалину, немов нескінченна стрічка.',why:'Одна кома перед зворотом.'}]},
+{id:'t5',title:'Усталені порівняння',max:10,type:'selects',
+ instr:'Доповни усталені порівняння. Зверни увагу: такі звороти комами не виділяємо.',
+ hint:'Ці вислови ти точно чув від дорослих — вони означають «дуже»: дуже білий, дуже голодний…',
+ shared:['сніг','вовк','хлющ','зіницю ока','риба у воді'],
+ items:[{t:'білий як ___',a:'сніг'},{t:'голодний як ___',a:'вовк'},{t:'мокрий як ___',a:'хлющ'},{t:'берегти як ___',a:'зіницю ока'},{t:'почуватися як ___',a:'риба у воді'}]},
+{id:'t6',title:'Встав зворот у текст',max:10,type:'selects',para:true,
+ instr:'Обери порівняльний зворот, який найкраще пасує до кожного пропуску. Поміркуй, яку ознаку він образно характеризує.',
+ hint:'Порівнюй форму й колір: що схоже на тарілку? що вміє «мити коси»?',
+ shared:['мов дівчата, що миють коси','наче зелені тарілки','як розжарений диск','немов маленькі гелікоптери'],
+ items:[{t:'Над ставом схилилися верби, ___.',a:'мов дівчата, що миють коси'},{t:'На воді лежало листя латаття, ___.',a:'наче зелені тарілки'},{t:'Сонце, ___, повільно сідало за обрій.',a:'як розжарений диск'},{t:'Між очеретом кружляли бабки, ___.',a:'немов маленькі гелікоптери'}]},
+{id:'t7',star:1,title:'Яким членом речення є зворот?',max:6,type:'selects',
+ instr:'Визнач синтаксичну роль порівняльного звороту.',
+ hint:'Зворот до дієслова — обставина, до іменника — означення, після підмета без дієслова — частина присудка.',
+ shared:['обставина','означення','частина складеного присудка'],
+ items:[{t:'Хлопчик біг, як вітер. → ___',a:'обставина'},{t:'Осокори старі, мов дідугани. → ___',a:'означення'},{t:'Ніч — мов чорний оксамит. → ___',a:'частина складеного присудка'}]},
+{id:'t8',star:1,title:'Зворот чи частина складного речення?',max:5,type:'binary',
+ instr:'Визнач, що приєднує сполучник: порівняльний зворот чи частину складного речення.',
+ hint:'Пошукай після сполучника підмет і присудок. Є граматична основа — це вже складне речення.',
+ opts:['Порівняльний зворот','Частина складного речення'],
+ items:[
+  {t:'Листя падало, як золоті сльози.',a:0,why:'Після «як» немає граматичної основи — це зворот.'},
+  {t:'Листя падало, як падають сльози з очей.',a:1,why:'«Сльози падають» — граматична основа, тож це частина складного речення.'},
+  {t:'Він співав, ніби соловейко.',a:0,why:'Граматичної основи немає — порівняльний зворот.'},
+  {t:'Він співав, ніби весна вже прийшла.',a:1,why:'«Весна прийшла» — граматична основа.'},
+  {t:'Сміх дзвенів, мов срібний дзвіночок.',a:0,why:'Порівняльний зворот без граматичної основи.'}]},
+{id:'t9',star:1,title:'Дешифратор',max:6,type:'decoder',
+ instr:'Познач речення, у яких порівняльний зворот ПОТРІБНО виділити комою (комами). Літери позначених речень складуть слово. Яке слово вийшло?',
+ hint:'Має вийти слово з чотирьох літер, яке пов’язане з нашим уроком.',
+ items:[
+  {t:'Вода в струмку дзвеніла як кришталь.',l:'М',a:1},
+  {t:'Мій брат як скеля.',l:'К',a:0},
+  {t:'Як вогник у темряві світилося вікно.',l:'О',a:1},
+  {t:'Бабуся берегла цю вишиванку як зіницю ока.',l:'Р',a:0},
+  {t:'Над лугом стелився туман наче молоко.',l:'В',a:1},
+  {t:'Наш кіт почувається вдома як риба у воді.',l:'Т',a:0},
+  {t:'Дівчина співала мов соловейко.',l:'А',a:1}]},
+{id:'t10',star:1,title:'Твір-мініатюра',max:8,type:'write',
+ instr:'Напиши розповідь (4–5 речень) про друга, подругу чи когось із рідних. Використай щонайменше три порівняльні звороти й правильно розстав розділові знаки. Наприклад: струнка, як тополя; нестримний, як вітер; горда, мов княжна.',
+ hint:'Порівнюй риси характеру й зовнішність: голос, погляд, сміх, рухи. Не забудь про коми!'}
+];
+const BASE=75;
+
+/* ---------- СТАН ---------- */
+let S={name:'',cls:'',cur:0,ans:{},done:{},skip:{},started:false,finished:false};
+const KEY='porivn-zvorot-8-v1';
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+
+const total=()=>Object.values(S.done).reduce((a,d)=>a+d.score,0);
+const grade=p=>p<=0?1:Math.min(12,Math.max(1,Math.round(p/100*12)));
+const level=g=>g>=10?'високий':g>=7?'достатній':g>=4?'середній':'початковий';
+const r1=x=>Math.round(x*2)/2;
+function updScore(){const t=r1(total());$('scoreNow').textContent=t;$('gradeNow').textContent=Object.keys(S.done).length?'оцінка: '+grade(t)+' з 12':'оцінка: —'}
+
+/* ---------- РОЗБІР РЕЧЕНЬ ---------- */
+function parseBr(s){let inn=false;return s.split(' ').map(w=>{let st=false;if(w.startsWith('[')){inn=true;w=w.slice(1)}if(w.includes(']')){w=w.replace(']','');st=true}const o={w,in:inn};if(st)inn=false;return o})}
+function parseCommas(s){const ws=s.split(' ');const ans=[];const toks=ws.map((w,i)=>{if(w.endsWith(',')){ans.push(i);return w.slice(0,-1)}return w});return{toks,ans}}
+
+/* ---------- РЕНДЕР ВПРАВИ ---------- */
+function A(t){return S.ans[t.id]||(S.ans[t.id]={})}
+function renderStrip(){
+  $('strip').innerHTML=TASKS.map((t,i)=>{const d=S.done[t.id];let c='chip'+(t.star?' st':'')+(i===S.cur?' cur':'');if(d)c+=d.score>=t.max-0.01?' done':' part';else if(S.skip[t.id])c+=' skip';return`<button type="button" class="${c}" data-go="${i}" aria-label="Вправа ${i+1}${t.star?' з зірочкою':''}">${i+1}</button>`}).join('')+`<button type="button" class="chip fin" data-go="fin">Завершити</button>`;
+}
+function renderTask(){
+  const t=TASKS[S.cur],a=A(t),d=S.done[t.id],L=!!d;
+  let h=`<div class="thead"><span class="num${t.star?' st':''}">${t.star?'★ ':''}${S.cur+1}</span><h2>${esc(t.title)}</h2><span class="pts">${d?r1(d.score)+' з ':'до '}${t.max} б.</span></div>
+  <p class="instr">${esc(t.instr)}</p>
+  ${t.star&&!L?'<p class="hint" style="background:var(--sun2)">★ Завдання підвищеної складності. Можна пропустити, але воно додає бали до високого рівня.</p>':''}
+  <button class="linkb" type="button" id="hintBtn">Підказка</button><div class="hint hide" id="hintBox">${esc(t.hint)}</div>`;
+  h+=BODY[t.type](t,a,L);
+  if(d){const p=d.score/t.max;h+=`<div class="res ${p>=.99?'g':p>=.5?'m':'b'}">${p>=.99?'Чудово! ':p>=.5?'Непогано! ':'Варто ще повторити правило. '}Правильно: ${d.right} з ${d.of}. Бали: ${r1(d.score)} з ${t.max}.${t.type==='write'?' Це попередня оцінка — учитель може її змінити.':''}</div>`}
+  h+=`<div class="acts">${S.cur>0?'<button class="btn sec" type="button" data-nav="-1">← Назад</button>':''}
+  ${L?'':`<button class="btn${t.star?' star':''}" type="button" id="checkBtn">Перевірити</button>`}
+  ${L?`<button class="btn" type="button" data-nav="1">${S.cur<TASKS.length-1?'Далі →':'До результатів →'}</button>`:`<button class="btn sec" type="button" data-skip="1">Пропустити</button>`}</div>`;
+  $('taskCard').innerHTML=h;renderStrip();updScore();
+}
+const BODY={
+ chips(t,a,L){const sel=a.sel||[];return`<div class="chips">${t.words.map(w=>{const on=sel.includes(w),r=t.right.includes(w);let c='pill';if(L)c+=on&&r?' right':on&&!r?' wrong':r?' missed':'';else if(on)c+=' on';return`<button type="button" class="${c}" data-chip="${esc(w)}" ${L?'disabled':''}>${esc(w)}</button>`}).join('')}</div>${L?'<p class="why">Зелені — правильні; червоні — помилкові; з пунктиром — пропущені.</p>':''}`},
+ pick(t,a,L){return`<div class="items">${t.items.map((s,i)=>{const toks=parseBr(s),sel=(a['s'+i]||[]);const ok=L&&same(sel,toks.map((x,j)=>x.in?j:-1).filter(j=>j>=0));return`<div class="it${L?(ok?' ok':' no'):''}"><div class="sent"><span class="n">${i+1}.</span>${toks.map((x,j)=>`<button type="button" class="tok${sel.includes(j)?' on':''}${L&&x.in?' ans':''}" data-pick="${i}:${j}" ${L?'disabled':''}>${esc(x.w)}</button>`).join(' ')}</div>${L&&!ok?`<div class="why">Правильно: «${esc(toks.filter(x=>x.in).map(x=>x.w.replace(/[,.]$/,'')).join(' '))}»</div>`:''}</div>`}).join('')}</div>`},
+ binary(t,a,L){return`<div class="items">${t.items.map((it,i)=>{const v=a['b'+i];const ok=L&&v===it.a;return`<div class="it${L?(ok?' ok':' no'):''}"><span class="n">${i+1}.</span>${esc(it.t)}<div class="seg">${t.opts.map((o,k)=>`<button type="button" class="pill${v===k?(L?(k===it.a?' right':' wrong'):' on'):(L&&k===it.a?' missed':'')}" data-bin="${i}:${k}" ${L?'disabled':''}>${esc(o)}</button>`).join('')}</div>${L?`<div class="why">${esc(it.why)}</div>`:''}</div>`}).join('')}</div>`},
+ commas(t,a,L){return`<div class="items">${t.items.map((it,i)=>{const {toks,ans}=parseCommas(it.t);const sel=a['c'+i]||[];const ok=L&&same(sel,ans);return`<div class="it${L?(ok?' ok':' no'):''}"><div class="sent"><span class="n">${i+1}.</span>${toks.map((w,j)=>{if(j===toks.length-1)return esc(w);const on=sel.includes(j),r=ans.includes(j);let c='gap';if(L)c+=on&&r?' on':on?' extra':r?' miss':'';else if(on)c+=' on';return esc(w)+`<button type="button" class="${c}" data-gap="${i}:${j}" aria-label="кома після слова ${esc(w)}" ${L?'disabled':''}>${on||(L&&r)?',':''}</button>`}).join(' ')}</div>${L?`<div class="why">${ok?'':'Правильно: «'+esc(it.t)+'» '}${esc(it.why)}</div>`:''}</div>`}).join('')}</div>`},
+ selects(t,a,L){if(!a.order)a.order=shuffle(t.shared);const one=(it,i)=>{const v=a['s'+i]||'';const ok=L&&v===it.a;const sel=`<select data-sel="${i}" ${L?'disabled':''} aria-label="пропуск ${i+1}"><option value="">— обери —</option>${a.order.map(o=>`<option ${o===v?'selected':''}>${esc(o)}</option>`).join('')}</select>`;const parts=it.t.split('___');return{ok,html:esc(parts[0])+sel+esc(parts[1]||'')+(L&&!ok?` <span class="why">→ ${esc(it.a)}</span>`:'')}};
+  if(t.para)return`<div class="it para">${t.items.map((it,i)=>{const o=one(it,i);return`<span style="${L?'color:'+(o.ok?'var(--ok)':'var(--bad)'):''}">${o.html}</span>`}).join(' ')}</div>`;
+  return`<div class="items">${t.items.map((it,i)=>{const o=one(it,i);return`<div class="it${L?(o.ok?' ok':' no'):''}"><span class="n">${i+1}.</span>${o.html}</div>`}).join('')}</div>`},
+ decoder(t,a,L){const sel=a.sel||[];const word=t.items.map((it,i)=>sel.includes(i)?it.l:'').join('');return`<div class="word" aria-live="polite">${word?esc(word):'····'}</div><div class="items">${t.items.map((it,i)=>{const on=sel.includes(i);const ok=L&&(on===!!it.a);return`<div class="it${L?(ok?' ok':' no'):''}"><button type="button" class="pill${on?(L?(it.a?' right':' wrong'):' on'):(L&&it.a?' missed':'')}" data-dec="${i}" ${L?'disabled':''} style="margin-right:10px">${i+1} · ${it.l}</button>${esc(it.t)}${L?`<div class="why">${it.a?'Кома потрібна.':'Кома не потрібна.'}</div>`:''}</div>`}).join('')}</div>${L?'<p class="why">Правильне слово: <b>МОВА</b>.</p>':''}`},
+ write(t,a,L){const m=writeMetrics(a.text||'');return`<textarea id="wr" ${L?'readonly':''} placeholder="Моя подруга Оля струнка, як тополя…">${esc(a.text||'')}</textarea><div class="meter" id="meter">${meterHtml(m)}</div>`}
+};
+const same=(x,y)=>x.length===y.length&&x.every(v=>y.includes(v));
+function writeMetrics(s){const sent=s.split(/[.!?…]+/).filter(x=>x.trim().split(/\s+/).filter(Boolean).length>=3).length;const re=new RegExp('(^|[\\s,—–-])('+CONJ+')(?=\\s)','gi');const conj=(s.match(re)||[]).length;const commas=(s.match(new RegExp(',\\s*('+CONJ+')\\s','gi'))||[]).length;const words=s.split(/\s+/).filter(Boolean).length;return{sent,conj,commas,words}}
+function meterHtml(m){return`<span class="${m.sent>=4?'y':''}">Речень: ${m.sent} (треба 4–5)</span><span class="${m.conj>=3?'y':''}">Порівнянь: ${m.conj} (треба 3+)</span><span class="${m.commas>=2?'y':''}">Ком перед зворотом: ${m.commas}</span><span class="${m.words>=40?'y':''}">Слів: ${m.words}</span>`}
+
+/* ---------- ПЕРЕВІРКА ---------- */
+const CHECK={
+ chips(t,a){const sel=a.sel||[];const good=sel.filter(w=>t.right.includes(w)).length,bad=sel.length-good;const sc=Math.max(0,(good-bad)/t.right.length)*t.max;return{score:sc,right:Math.max(0,good-bad),of:t.right.length}},
+ pick(t,a){let r=0;t.items.forEach((s,i)=>{const toks=parseBr(s);if(same(a['s'+i]||[],toks.map((x,j)=>x.in?j:-1).filter(j=>j>=0)))r++});return{score:r/t.items.length*t.max,right:r,of:t.items.length}},
+ binary(t,a){let r=0;t.items.forEach((it,i)=>{if(a['b'+i]===it.a)r++});return{score:r/t.items.length*t.max,right:r,of:t.items.length}},
+ commas(t,a){let r=0;t.items.forEach((it,i)=>{if(same(a['c'+i]||[],parseCommas(it.t).ans))r++});return{score:r/t.items.length*t.max,right:r,of:t.items.length}},
+ selects(t,a){let r=0;t.items.forEach((it,i)=>{if(a['s'+i]===it.a)r++});return{score:r/t.items.length*t.max,right:r,of:t.items.length}},
+ decoder(t,a){const sel=a.sel||[];let r=0;t.items.forEach((it,i)=>{if(sel.includes(i)===!!it.a)r++});const need=t.items.filter(x=>x.a).length;const good=sel.filter(i=>t.items[i].a).length,bad=sel.length-good;return{score:Math.max(0,(good-bad)/need)*t.max,right:r,of:t.items.length}},
+ write(t,a){const m=writeMetrics(a.text||'');const sc=(m.sent>=4?2:m.sent>=2?1:0)+Math.min(3,m.conj)+Math.min(2,m.commas)+(m.words>=40?1:0);return{score:sc,right:sc,of:t.max}}
+};
+function unanswered(t,a){if(t.type==='write')return !(a.text||'').trim();if(t.type==='chips'||t.type==='decoder')return !(a.sel||[]).length;return !Object.keys(a).some(k=>k!=='order')}
+
+/* ---------- ПОДІЇ ---------- */
+function ask(title,text,yes){$('cfTitle').textContent=title;$('cfText').textContent=text;$('confirmBox').classList.remove('hide');$('cfYes').onclick=()=>{$('confirmBox').classList.add('hide');yes()};$('cfYes').focus()}
+$('cfNo').onclick=()=>$('confirmBox').classList.add('hide');
+$('openTheory').onclick=()=>{$('theory').classList.remove('hide');$('closeTheory').focus()};
+$('closeTheory').onclick=()=>$('theory').classList.add('hide');
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('theory').classList.add('hide');$('confirmBox').classList.add('hide')}});
+
+$('startBtn').onclick=()=>{const n=$('inName').value.trim();if(n.length<3){$('startErr').classList.remove('hide');return}S.name=n;S.cls=$('inClass').value.trim();S.started=true;save();show('task')};
+function show(v){$('startView').classList.toggle('hide',v!=='start');$('taskView').classList.toggle('hide',v!=='task');$('finalView').classList.toggle('hide',v!=='final');if(v==='task')renderTask();if(v==='final')renderFinal();window.scrollTo({top:0})}
+
+$('taskCard').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const t=TASKS[S.cur],a=A(t);
+  if(b.id==='hintBtn'){$('hintBox').classList.toggle('hide');return}
+  if(b.dataset.chip){const w=b.dataset.chip;a.sel=a.sel||[];a.sel=a.sel.includes(w)?a.sel.filter(x=>x!==w):[...a.sel,w]}
+  else if(b.dataset.pick){const[i,j]=b.dataset.pick.split(':').map(Number);const k='s'+i;a[k]=a[k]||[];a[k]=a[k].includes(j)?a[k].filter(x=>x!==j):[...a[k],j]}
+  else if(b.dataset.bin){const[i,k]=b.dataset.bin.split(':').map(Number);a['b'+i]=k}
+  else if(b.dataset.gap){const[i,j]=b.dataset.gap.split(':').map(Number);const k='c'+i;a[k]=a[k]||[];a[k]=a[k].includes(j)?a[k].filter(x=>x!==j):[...a[k],j]}
+  else if(b.dataset.dec){const i=+b.dataset.dec;a.sel=a.sel||[];a.sel=a.sel.includes(i)?a.sel.filter(x=>x!==i):[...a.sel,i].sort((x,y)=>x-y)}
+  else if(b.id==='checkBtn'){const go=()=>{S.done[t.id]=CHECK[t.type](t,a);delete S.skip[t.id];save();renderTask()};if(unanswered(t,a)){ask('Відповіді ще немає','Ти нічого не позначив(-ла). Перевірити все одно? Змінити відповідь потім не можна.',go)}else go();return}
+  else if(b.dataset.skip){S.skip[t.id]=1;next(1);return}
+  else if(b.dataset.nav){next(+b.dataset.nav);return}
+  else return;
+  save();const y=window.scrollY;renderTask();window.scrollTo({top:y});
+});
+$('taskCard').addEventListener('change',e=>{const s=e.target.closest('select');if(!s)return;const t=TASKS[S.cur];A(t)['s'+s.dataset.sel]=s.value;save()});
+$('taskCard').addEventListener('input',e=>{if(e.target.id!=='wr')return;A(TASKS[S.cur]).text=e.target.value;$('meter').innerHTML=meterHtml(writeMetrics(e.target.value));save()});
+$('strip').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;if(b.dataset.go==='fin')finish();else{S.cur=+b.dataset.go;save();show('task')}});
+function next(d){const n=S.cur+d;if(n>=TASKS.length){finish();return}S.cur=Math.max(0,n);save();show('task')}
+function finish(){const left=TASKS.filter(t=>!S.done[t.id]).length;if(left)ask('Завершити роботу?',`Неперевірених вправ: ${left}. За них ти не отримаєш балів. Завершити й побачити результат?`,()=>{S.finished=true;save();show('final')});else{S.finished=true;save();show('final')}}
+
+/* ---------- РЕЗУЛЬТАТ ---------- */
+function resultText(){
+  const t=r1(total()),g=grade(t),now=new Date();
+  const base=TASKS.filter(x=>!x.star),star=TASKS.filter(x=>x.star);
+  const sum=arr=>r1(arr.reduce((a,x)=>a+(S.done[x.id]?S.done[x.id].score:0),0));
+  let s=`ПОРІВНЯЛЬНИЙ ЗВОРОТ — тренувальні вправи (8 клас)\nУчень/учениця: ${S.name}${S.cls?'\nКлас: '+S.cls:''}\nДата: ${now.toLocaleDateString('uk-UA')} ${now.toLocaleTimeString('uk-UA',{hour:'2-digit',minute:'2-digit'})}\n\n`;
+  TASKS.forEach((x,i)=>{const d=S.done[x.id];s+=`${i+1}. ${x.star?'★ ':''}${x.title}: ${d?r1(d.score)+' з '+x.max+(x.type==='write'?' (попередня автоматична оцінка)':' (правильно '+d.right+' з '+d.of+')'):'пропущено (0 з '+x.max+')'}\n`});
+  s+=`\nОсновні вправи: ${sum(base)} з ${BASE}\nВправи з ★: ${sum(star)} з ${100-BASE}\nРАЗОМ: ${t} з 100 → оцінка ${g} з 12 (${level(g)} рівень)\n`;
+  const w=(S.ans.t10||{}).text;if(w&&w.trim())s+=`\nТвір-мініатюра (вправа 10, оцінка попередня — перевіряє вчитель):\n${w.trim()}\n`;
+  return s;
+}
+function renderFinal(){
+  const t=r1(total()),g=grade(t);
+  $('finalView').innerHTML=`<h2 style="font-size:clamp(26px,4vw,36px)">Роботу завершено, ${esc(S.name.split(' ').slice(-1)[0])}!</h2>
+  <div class="big"><div class="grade"><b>${g}</b>з 12</div><div><p style="margin:0;font-size:20px"><b>${t}</b> з 100 балів</p><p style="margin:4px 0 0" class="lead">Рівень: ${level(g)}.${g<10?' Щоб вийти на вищий рівень, спробуй вправи з ★.':''}</p></div></div>
+  <table class="tbl"><thead><tr><th>Вправа</th><th>Бали</th></tr></thead><tbody>${TASKS.map((x,i)=>{const d=S.done[x.id];return`<tr><td>${i+1}. ${x.star?'★ ':''}${esc(x.title)}</td><td>${d?r1(d.score):'—'} / ${x.max}</td></tr>`}).join('')}</tbody></table>
+  <h3 style="font-size:22px">Надішли результат учителю</h3>
+  <ol class="steps"><li>Натисни <b>«Копіювати результат»</b>.</li><li>Відкрий завдання в <b>Google Classroom</b>.</li><li>Встав текст (Ctrl+V або довге натискання → «Вставити») у <b>приватний коментар</b> або у свою відповідь і натисни «Здати».</li></ol>
+  <textarea id="outTxt" readonly>${esc(resultText())}</textarea>
+  <div class="acts"><button class="btn" type="button" id="copyBtn">Копіювати результат</button><a class="btn sec" style="text-decoration:none;display:inline-flex;align-items:center" href="https://classroom.google.com/" target="_blank" rel="noopener">Відкрити Classroom ↗</a><button class="btn sec" type="button" id="backBtn">Повернутися до вправ</button><button class="btn sec" type="button" id="resetBtn">Почати спочатку</button></div>`;
+  $('copyBtn').onclick=async()=>{const ta=$('outTxt');let ok=false;try{await navigator.clipboard.writeText(ta.value);ok=true}catch(e){try{ta.select();ok=document.execCommand('copy')}catch(e2){}}toast(ok?'Скопійовано! Тепер встав у Classroom.':'Виділи текст у полі вручну й скопіюй.')};
+  $('backBtn').onclick=()=>show('task');
+  $('resetBtn').onclick=()=>ask('Почати спочатку?','Усі відповіді й бали буде видалено.',()=>{S={name:S.name,cls:S.cls,cur:0,ans:{},done:{},skip:{},started:true,finished:false};save();show('task')});
+  updScore();
+}
+function toast(m){const d=document.createElement('div');d.className='toast';d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
+
+/* ---------- ЗАПУСК ---------- */
+$('inName').value=S.name;$('inClass').value=S.cls;
+if(S.finished)show('final');else if(S.started)show('task');else show('start');
+updScore();
+}
+</script>
+</body>
+</html>

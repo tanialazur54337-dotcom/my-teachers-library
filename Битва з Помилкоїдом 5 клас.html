@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мовний квест: Битва з Помилкоїдом. Фонетика і графіка. 5 клас</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Russo+One&family=Nunito:wght@400;700;900&display=swap">
+<style>
+html, body { margin:0; height:100%; background:#0D0820; overflow:hidden; }
+#stage { position:absolute; left:50%; top:50%; width:1920px; height:1080px; transform-origin:0 0; }
+#stage > section { position:absolute; left:0; top:0; width:1920px; height:1080px; display:none; overflow:hidden; }
+#stage > section.current { display:flex; }
+section { padding:96px 128px; background:#F4EEFF; color:#1A1033; font-family:'Nunito', Arial, sans-serif; display:flex; flex-direction:column; box-sizing:border-box; }
+section.dark { background:#1A1033; color:#FFF7FB; }
+section.pink { background:#FF4FA3; color:#1A1033; }
+
+h1 { font-family:'Russo One', Verdana, sans-serif; font-size:112px; line-height:1.0; font-weight:400; margin:0 0 32px; }
+h2 { font-family:'Russo One', Verdana, sans-serif; font-size:60px; line-height:1.1; font-weight:400; margin:0; }
+h3 { font-family:'Russo One', Verdana, sans-serif; font-size:36px; line-height:1.2; font-weight:400; margin:0 0 12px; }
+p { font-size:30px; line-height:1.4; margin:0; }
+
+.chip { display:inline-block; font-family:'Russo One', Verdana, sans-serif; font-size:28px; letter-spacing:2px; background:#FFD23F; color:#1A1033; border:4px solid #1A1033; border-radius:999px; padding:8px 28px; margin:0 0 24px; }
+.chip.cy { background:#2FD6E8; }
+.chip.pk { background:#FF4FA3; }
+.lead { font-size:38px; font-weight:700; color:#4B3A73; }
+.dark .lead { color:#D9CCFF; }
+.hi-pink { color:#FF4FA3; }
+.hi-cyan { color:#2FD6E8; }
+.dark .hi-yellow { color:#FFD23F; }
+
+.top { display:flex; justify-content:space-between; align-items:center; margin-bottom:36px; }
+.top-left { display:flex; flex-direction:column; align-items:flex-start; }
+.top-left .chip { margin-bottom:16px; }
+.bosshp { display:flex; align-items:center; gap:20px; background:#1A1033; border-radius:28px; padding:14px 28px 14px 14px; }
+.bosshp svg { width:96px; height:96px; flex:none; }
+.hpinfo p { font-family:'Russo One', Verdana, sans-serif; font-size:24px; color:#FFF7FB; margin:0 0 8px; }
+.hp { width:360px; height:30px; background:#3B2A66; border:4px solid #FFF7FB; border-radius:18px; overflow:hidden; }
+.hp-fill { height:100%; background:#FF4FA3; }
+
+.bubble { background:#FFF7FB; color:#1A1033; border:5px solid #1A1033; border-radius:32px; padding:24px 32px; box-shadow:8px 8px 0 #FF4FA3; }
+.bubble p { font-size:32px; font-weight:700; }
+.bubble .who { font-family:'Russo One', Verdana, sans-serif; font-size:22px; color:#B0207A; margin:0 0 6px; }
+
+.card { background:#FFFFFF; border:5px solid #1A1033; border-radius:28px; padding:28px 32px; box-shadow:8px 8px 0 #1A1033; display:flex; flex-direction:column; }
+.dark .card { background:#2A1A52; border-color:#FFF7FB; box-shadow:8px 8px 0 #2FD6E8; color:#FFF7FB; }
+.card.y { background:#FFF3C4; }
+.card.c { background:#D8F8FC; }
+.card.p { background:#FFE0F0; }
+.card .ex { font-size:28px; color:#4B3A73; margin-top:8px; }
+.dark .card .ex { color:#D9CCFF; }
+.icon { font-family:'Russo One', Verdana, sans-serif; font-size:64px; line-height:1; margin:0 0 12px; color:#B0207A; }
+
+.cards { display:flex; gap:32px; }
+.cards .card { flex:1; }
+.grid2 { display:grid; grid-template-columns:1fr 1fr; gap:28px 36px; }
+.grid3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:28px 36px; }
+
+.verdict { font-family:'Russo One', Verdana, sans-serif; font-size:26px; margin-top:14px; padding:10px 18px; border-radius:14px; background:#1A1033; color:#FFF7FB; }
+.verdict.lie { background:#B0207A; color:#FFF7FB; }
+.verdict.truth { background:#0E7C8A; color:#FFF7FB; }
+
+.row { display:flex; align-items:center; gap:24px; padding:14px 0; border-bottom:4px dashed #C9B8F0; }
+.row.head { border-bottom:5px solid #1A1033; padding:0 0 12px; }
+.row.head p { font-family:'Russo One', Verdana, sans-serif; font-size:24px; color:#4B3A73; }
+.c1 { width:340px; flex:none; }
+.c1 p { font-family:'Russo One', Verdana, sans-serif; font-size:40px; }
+.c2 { width:300px; flex:none; }
+.c2 p { font-size:32px; font-weight:700; color:#B0207A; }
+.c3 { flex:1; display:flex; align-items:center; gap:24px; }
+.fix { font-family:'Russo One', Verdana, sans-serif; font-size:36px; color:#0B6B77; width:200px; flex:none; }
+.why { font-size:28px; color:#4B3A73; flex:1; }
+
+.story { background:#FFFFFF; border:5px solid #1A1033; border-radius:28px; padding:40px 56px; box-shadow:10px 10px 0 #2FD6E8; }
+.story p { font-size:36px; line-height:1.6; }
+.good { background:#2FD6E8; border-radius:8px; font-weight:900; }
+.bad { color:#B0207A; font-weight:900; text-decoration:underline; }
+
+.word { font-family:'Russo One', Verdana, sans-serif; font-size:52px; line-height:1.1; }
+.boss-w { font-size:28px; color:#4B3A73; }
+.wrongv { color:#B0207A; text-decoration:underline; }
+.rightv { color:#0B6B77; text-decoration:underline; }
+
+.pills { display:flex; flex-wrap:wrap; gap:18px; }
+.pill { background:#FFFFFF; border:4px solid #1A1033; border-radius:999px; padding:10px 30px; }
+.pill p { font-family:'Russo One', Verdana, sans-serif; font-size:36px; }
+.pill.ok { background:#D8F8FC; }
+
+.ranks { display:flex; gap:20px; }
+.rank { flex:1; border-radius:22px; padding:18px 22px; border:4px solid #FFF7FB; }
+.rank p { font-size:26px; color:#FFF7FB; }
+.rank h3 { color:#FFF7FB; font-size:32px; margin:0 0 4px; }
+
+.fragment { opacity:0; }
+.fragment.visible { opacity:1; }
+
+.pop { animation:pop 0.5s cubic-bezier(.2,1.4,.4,1) both; }
+.rise { animation:rise 0.5s ease-out both; }
+.float { animation:float 3s ease-in-out infinite alternate; }
+.d1 { animation-delay:0.12s; }
+.d2 { animation-delay:0.24s; }
+.d3 { animation-delay:0.36s; }
+.d4 { animation-delay:0.48s; }
+.d5 { animation-delay:0.6s; }
+@keyframes pop { from { opacity:0; transform:scale(0.6); } to { opacity:1; transform:scale(1); } }
+@keyframes rise { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:translateY(0); } }
+@keyframes float { from { transform:translateY(0); } to { transform:translateY(-18px); } }
+.card-head { display:flex; align-items:center; gap:20px; margin:0 0 12px; }
+.card-head .icon { margin:0; font-size:56px; }
+.card-head h3 { margin:0; }
+
+#stage .fragment { opacity:0; transform:translateY(14px) scale(0.97); transition:opacity .35s ease, transform .35s cubic-bezier(.2,1.4,.4,1); pointer-events:none; }
+#stage .fragment.visible { opacity:1; transform:none; pointer-events:auto; }
+#ui { position:fixed; right:16px; bottom:14px; display:flex; gap:8px; align-items:center; z-index:10; font-family:'Nunito', Arial, sans-serif; opacity:.35; transition:opacity .2s; }
+#ui:hover { opacity:1; }
+#ui button { font:700 18px 'Nunito', Arial, sans-serif; background:#FFF7FB; color:#1A1033; border:3px solid #1A1033; border-radius:12px; padding:6px 14px; cursor:pointer; }
+#counter { color:#FFF7FB; font:700 18px 'Nunito', Arial, sans-serif; background:#1A1033; border-radius:10px; padding:6px 12px; }
+#notes { position:fixed; left:16px; right:16px; bottom:64px; max-height:30vh; overflow:auto; background:rgba(26,16,51,.95); color:#FFF7FB; font:20px/1.45 'Nunito', Arial, sans-serif; border:3px solid #2FD6E8; border-radius:16px; padding:16px 22px; display:none; z-index:9; }
+#notes.show { display:block; }
+#notes b { color:#FFD23F; }
+#help { position:fixed; left:16px; bottom:14px; color:#C9B8F0; font:16px 'Nunito', Arial, sans-serif; opacity:.5; z-index:10; }
+</style>
+</head>
+<body>
+<div id="stage">
+<section id="cover" class="dark" style="justify-content:center;">
+<svg aria-label="Фон зі швидкісними лініями та зірочками" viewBox="0 0 1920 1080" style="position:absolute; left:0; top:0; width:1920px; height:1080px;"><polygon points="1350,540 3750,540 3743,728" fill="#24164A"/><polygon points="1350,540 3690,1074 3641,1256" fill="#24164A"/><polygon points="1350,540 3512,1581 3424,1748" fill="#24164A"/><polygon points="1350,540 3226,2036 3103,2179" fill="#24164A"/><polygon points="1350,540 2846,2416 2695,2528" fill="#24164A"/><polygon points="1350,540 2391,2702 2218,2777" fill="#24164A"/><polygon points="1350,540 1884,2880 1699,2915" fill="#24164A"/><polygon points="1350,540 1350,2940 1162,2933" fill="#24164A"/><polygon points="1350,540 816,2880 634,2831" fill="#24164A"/><polygon points="1350,540 309,2702 142,2614" fill="#24164A"/><polygon points="1350,540 -146,2416 -289,2293" fill="#24164A"/><polygon points="1350,540 -526,2036 -638,1885" fill="#24164A"/><polygon points="1350,540 -812,1581 -887,1408" fill="#24164A"/><polygon points="1350,540 -990,1074 -1025,889" fill="#24164A"/><polygon points="1350,540 -1050,540 -1043,352" fill="#24164A"/><polygon points="1350,540 -990,6 -941,-176" fill="#24164A"/><polygon points="1350,540 -812,-501 -724,-668" fill="#24164A"/><polygon points="1350,540 -526,-956 -403,-1099" fill="#24164A"/><polygon points="1350,540 -146,-1336 5,-1448" fill="#24164A"/><polygon points="1350,540 309,-1622 482,-1697" fill="#24164A"/><polygon points="1350,540 816,-1800 1001,-1835" fill="#24164A"/><polygon points="1350,540 1350,-1860 1538,-1853" fill="#24164A"/><polygon points="1350,540 1884,-1800 2066,-1751" fill="#24164A"/><polygon points="1350,540 2391,-1622 2558,-1534" fill="#24164A"/><polygon points="1350,540 2846,-1336 2989,-1213" fill="#24164A"/><polygon points="1350,540 3226,-956 3338,-805" fill="#24164A"/><polygon points="1350,540 3512,-501 3587,-328" fill="#24164A"/><polygon points="1350,540 3690,6 3725,191" fill="#24164A"/><path transform="translate(180 140) scale(1.6)" d="M0 -20 L5 -5 L20 0 L5 5 L0 20 L-5 5 L-20 0 L-5 -5 Z" fill="#FFD23F"/><path transform="translate(1780 120) scale(1.2)" d="M0 -20 L5 -5 L20 0 L5 5 L0 20 L-5 5 L-20 0 L-5 -5 Z" fill="#2FD6E8"/><path transform="translate(1000 980) scale(1.4)" d="M0 -20 L5 -5 L20 0 L5 5 L0 20 L-5 5 L-20 0 L-5 -5 Z" fill="#FF4FA3"/><path transform="translate(860 110) scale(0.9)" d="M0 -20 L5 -5 L20 0 L5 5 L0 20 L-5 5 L-20 0 L-5 -5 Z" fill="#FFF7FB"/><path transform="translate(1840 900) scale(1.5)" d="M0 -20 L5 -5 L20 0 L5 5 L0 20 L-5 5 L-20 0 L-5 -5 Z" fill="#FFD23F"/><path transform="translate(90 960) scale(1.0)" d="M0 -20 L5 -5 L20 0 L5 5 L0 20 L-5 5 L-20 0 L-5 -5 Z" fill="#2FD6E8"/></svg>
+<div class="pop" style="position:absolute; left:1120px; top:200px; width:620px; height:620px;"><svg viewBox="0 0 300 300" aria-label="Помилкоїд — фіолетовий монстрик з одним великим оком і рогами" style="width:620px; height:620px;">
+<polygon points="92,78 104,18 136,62" fill="#FF4FA3" stroke="#1A1033" stroke-width="7" stroke-linejoin="round"/>
+<polygon points="164,62 196,18 208,78" fill="#FF4FA3" stroke="#1A1033" stroke-width="7" stroke-linejoin="round"/>
+<path d="M150 48 C 232 48 266 120 261 186 C 256 252 210 282 150 282 C 90 282 44 252 39 186 C 34 120 68 48 150 48 Z" fill="#8B5CF6" stroke="#1A1033" stroke-width="8"/>
+<ellipse cx="88" cy="200" rx="16" ry="10" fill="#FF8DC7"/>
+<ellipse cx="212" cy="200" rx="16" ry="10" fill="#FF8DC7"/>
+<ellipse cx="150" cy="145" rx="60" ry="64" fill="#FFF7FB" stroke="#1A1033" stroke-width="6"/>
+<ellipse cx="150" cy="154" rx="36" ry="43" fill="#2FD6E8"/>
+<ellipse cx="150" cy="160" rx="20" ry="26" fill="#1A1033"/>
+<circle cx="134" cy="136" r="12" fill="#FFF7FB"/>
+<circle cx="164" cy="172" r="5" fill="#FFF7FB"/>
+<path d="M96 64 L150 88 L204 64" fill="none" stroke="#1A1033" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M98 228 L116 244 L132 228 L150 246 L168 228 L184 244 L202 228" fill="#FFF7FB" stroke="#1A1033" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="14" y="92" width="24" height="24" fill="#2FD6E8" stroke="#1A1033" stroke-width="4"/>
+<rect x="262" y="212" width="20" height="20" fill="#FF4FA3" stroke="#1A1033" stroke-width="4"/>
+<rect x="252" y="58" width="16" height="16" fill="#FFD23F" stroke="#1A1033" stroke-width="4"/>
+</svg></div>
+<div class="bubble pop d3" style="position:absolute; left:1180px; top:830px; width:520px;"><p>Ха-ха! Я зламав усі слова!</p></div>
+<div style="width:960px;">
+<p class="chip rise">МОВНИЙ КВЕСТ · 5 КЛАС</p>
+<h1 class="rise d1">Битва з <span class="hi-pink">Помилкоїдом</span></h1>
+<p class="lead rise d2">Фонетика і графіка: знайди баги — врятуй слова!</p>
+</div>
+
+</section>
+<section id="mission" class="dark">
+<p class="chip cy">ПРАВИЛА ГРИ</p>
+<h2 style="margin-bottom:32px;">Як грати і рахувати XP</h2>
+<div class="grid2" style="margin-bottom:36px;">
+<div class="card rise"><h3><span class="hi-yellow">01</span> · Кожен грає сам, а монстра б’ємо всім класом</h3><p class="ex">Ніяких команд: одна армія проти одного Помилкоїда.</p></div>
+<div class="card rise d1"><h3><span class="hi-yellow">02</span> · На «3-2-1» усі пишуть відповідь у чат</h3><p class="ex">Одночасно — тож підглянути в сусіда не вийде.</p></div>
+<div class="card rise d2"><h3><span class="hi-yellow">03</span> · Відкриваємо відповідь і перевіряємо себе</h3><p class="ex">Правильно — рисочка +1 XP. Помилився — 0, без мінусів: просто виправ.</p></div>
+<div class="card rise d3"><h3><span class="hi-yellow">04</span> · Рисочки ставимо в «Картці героя»</h3><p class="ex">У зошиті: Рівень 1, 2, 3… У фіналі рахуємо й дізнаємося ранг.</p></div>
+</div>
+<div class="ranks">
+<div class="rank" style="background:#3B2A66;"><h3>Новачок</h3><p>0–9 XP</p></div>
+<div class="rank" style="background:#0E7C8A;"><h3>Знавець</h3><p>10–19 XP</p></div>
+<div class="rank" style="background:#8B3FD9;"><h3>Майстер</h3><p>20–29 XP</p></div>
+<div class="rank" style="background:#B0207A;"><h3>Легенда</h3><p>30+ XP</p></div>
+</div>
+
+</section>
+<section id="powerups">
+<p class="chip pk">ІНВЕНТАР ГЕРОЯ</p>
+<h2 style="margin-bottom:40px;">Твої суперсили проти Помилкоїда</h2>
+<div class="grid2">
+<div class="card y pop"><div class="card-head"><p class="icon">’</p><h3>Щит-апостроф</h3></div><p>Це не буква і не звук, а знак. Ніколи його не рахуй!</p><p class="ex">м’ята, сім’я, з’їхати</p></div>
+<div class="card c pop d1"><div class="card-head"><p class="icon">Ї · Щ</p><h3>Подвоювачі</h3></div><p>Ї — завжди два звуки [йі]. Щ — завжди два звуки [шч].</p><p class="ex">їжак: 4 букви, 5 звуків</p></div>
+<div class="card p pop d2"><div class="card-head"><p class="icon">Я Ю Є</p><h3>Перемикач</h3></div><p>Два звуки — на початку слова, після голосного, після апострофа. Один — після приголосного.</p><p class="ex">ялинка, моя, м’ята — але біля</p></div>
+<div class="card pop d3"><div class="card-head"><p class="icon">ДЖ · ДЗ</p><h3>Склейка</h3></div><p>В одній частині слова — один звук. На межі префікса й кореня — два.</p><p class="ex">джем, дзвоник — але під|живити</p></div>
+</div>
+
+</section>
+<section id="lvl1">
+<div class="top">
+<div class="top-left"><p class="chip ">РІВЕНЬ 1</p><h2>Правда чи брехня?</h2></div>
+<div class="bosshp"><svg viewBox="0 0 300 300" aria-label="Помилкоїд" >
+<polygon points="92,78 104,18 136,62" fill="#FF4FA3" stroke="#1A1033" stroke-width="7" stroke-linejoin="round"/>
+<polygon points="164,62 196,18 208,78" fill="#FF4FA3" stroke="#1A1033" stroke-width="7" stroke-linejoin="round"/>
+<path d="M150 48 C 232 48 266 120 261 186 C 256 252 210 282 150 282 C 90 282 44 252 39 186 C 34 120 68 48 150 48 Z" fill="#8B5CF6" stroke="#1A1033" stroke-width="8"/>
+<ellipse cx="88" cy="200" rx="16" ry="10" fill="#FF8DC7"/>
+<ellipse cx="212" cy="200" rx="16" ry="10" fill="#FF8DC7"/>
+<ellipse cx="150" cy="145" rx="60" ry="64" fill="#FFF7FB" stroke="#1A1033" stroke-width="6"/>
+<ellipse cx="150" cy="154" rx="36" ry="43" fill="#2FD6E8"/>
+<ellipse cx="150" cy="160" rx="20" ry="26" fill="#1A1033"/>
+<circle cx="134" cy="136" r="12" fill="#FFF7FB"/>
+<circle cx="164" cy="172" r="5" fill="#FFF7FB"/>
+<path d="M96 64 L150 88 L204 64" fill="none" stroke="#1A1033" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M98 228 L116 244 L132 228 L150 246 L168 228 L184 244 L202 228" fill="#FFF7FB" stroke="#1A1033" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="14" y="92" width="24" height="24" fill="#2FD6E8" stroke="#1A1033" stroke-width="4"/>
+<rect x="262" y="212" width="20" height="20" fill="#FF4FA3" stroke="#1A1033" stroke-width="4"/>
+<rect x="252" y="58" width="16" height="16" fill="#FFD23F" stroke="#1A1033" stroke-width="4"/>
+</svg><div class="hpinfo"><p>ПОМИЛКОЇД · 100 HP</p><div class="hp"><div class="hp-fill" style="width:100%;"></div></div></div></div>
+</div>
+<div class="grid2">
+<div class="bubble rise "><p class="who">ПОМИЛКОЇД КАЖЕ:</p><p>«Апостроф — це буква, його теж треба рахувати!»</p><p class="verdict lie fragment">БРЕХНЯ! Апостроф — знак, не буква і не звук</p></div>
+<div class="bubble rise d1"><p class="who">ПОМИЛКОЇД КАЖЕ:</p><p>«Буква Ї завжди позначає два звуки.»</p><p class="verdict truth fragment">ПРАВДА! Ї = [йі]. Помилкоїд хитрує</p></div>
+<div class="bubble rise d2"><p class="who">ПОМИЛКОЇД КАЖЕ:</p><p>«У слові “дзвоник” 7 букв і 7 звуків.»</p><p class="verdict lie fragment">БРЕХНЯ! 7 букв, але 6 звуків: ДЗ = [дз]</p></div>
+<div class="bubble rise d3"><p class="who">ПОМИЛКОЇД КАЖЕ:</p><p>«В українській абетці 33 букви.»</p><p class="verdict truth fragment">ПРАВДА! 33 букви і 38 звуків</p></div>
+</div>
+
+</section>
+<section id="lvl2">
+<div class="top">
+<div class="top-left"><p class="chip cy">РІВЕНЬ 2</p><h2>Зламаний калькулятор</h2></div>
+<div class="bosshp"><svg viewBox="0 0 300 300" aria-label="Помилкоїд" >
+<polygon points="92,78 104,18 136,62" fill="#FF4FA3" stroke="#1A1033" stroke-width="7" stroke-linejoin="round"/>
+<polygon points="164,62 196,18 208,78" fill="#FF4FA3" stroke="#1A1033" stroke-width="7" stroke-linejoin="round"/>
+<path d="M150 48 C 232 48 266 120 261 186 C 256 252 210 282 150 282 C 90 282 44 252 39 186 C 34 120 68 48 150 48 Z" fill="#8B5CF6" stroke="#1A1033" stroke-width="8"/>
+<ellipse cx="88" cy="200" rx="16" ry="10" fill="#FF8DC7"/>
+<ellipse cx="212" cy="200" rx="16" ry="10" fill="#FF8DC7"/>
+<ellipse cx="150" cy="145" rx="60" ry="64" fill="#FFF7FB" stroke="#1A1033" stroke-width="6"/>
+<ellipse cx="150" cy="154" rx="36" ry="43" fill="#2FD6E8"/>
+<ellipse cx="150" cy="160" rx="20" ry="26" fill="#1A1033"/>
+<circle cx="134" cy="136" r="12" fill="#FFF7FB"/>
+<circle cx="164" cy="172" r="5" fill="#FFF7FB"/>
+<path d="M96 64 L150 88 L204 64" fill="none" stroke="#1A1033" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M98 228 L116 244 L132 228 L150 246 L168 228 L184 244 L202 228" fill="#FFF7FB" stroke="#1A1033" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="14" y="92" width="24" height="24" fill="#2FD6E8" stroke="#1A1033" stroke-width="4"/>
+<rect x="262" y="212" width="20" height="20" fill="#FF4FA3" stroke="#1A1033" stroke-width="4"/>
+<rect x="252" y="58" width="16" height="16" fill="#FFD23F" stroke="#1A1033" stroke-width="4"/>
+</svg><div class="hpinfo"><p>ПОМИЛКОЇД · 85 HP</p><div class="hp"><div class="hp-fill" style="width:85%;"></div></div></div></div>
+</div>
+<div class="row head"><div class="c1"><p>Слово</p></div><div class="c2"><p>Помилкоїд порахував</p></div><div class="c3"><p>Правильно і чому</p></div></div>
+<div class="row"><div class="c1"><p>під’їжджати</p></div><div class="c2"><p>11 букв / 11 звуків</p></div><div class="c3 fragment"><p class="fix">10 / 10</p><p class="why">’ не рахуємо; ї = [йі]; дж = [дж]</p></div></div><div class="row"><div class="c1"><p>сім’я</p></div><div class="c2"><p>4 букви / 4 звуки</p></div><div class="c3 fragment"><p class="fix">4 / 5</p><p class="why">я після апострофа = [йа]</p></div></div><div class="row"><div class="c1"><p>м’ятою</p></div><div class="c2"><p>6 букв / 5 звуків</p></div><div class="c3 fragment"><p class="fix">5 / 7</p><p class="why">’ не буква; я = [йа], ю після о = [йу]</p></div></div><div class="row"><div class="c1"><p>джемом</p></div><div class="c2"><p>6 букв / 6 звуків</p></div><div class="c3 fragment"><p class="fix">6 / 5</p><p class="why">дж у корені = один звук</p></div></div><div class="row"><div class="c1"><p>ящірка</p></div><div class="c2"><p>6 букв / 7 звуків</p></div><div class="c3 fragment"><p class="fix">6 / 8</p><p class="why">я = [йа] і щ = [шч]</p></div></div>
+
+</section>
+<section id="lvl3">
+<div class="top">
+<div class="top-left"><p class="chip pk">РІВЕНЬ 3</p><h2>Зіпсований текст: знайди 5 багів</h2></div>
+<div class="bosshp"><svg viewBox="0 0 300 300" aria-label="Помилкоїд" >
+<polygon points="92,78 104,18 136,62" fill="#FF4FA3" stroke="#1A1033" stroke-width="7" stroke-linejoin="round"/>
+<polygon points="164,62 196,18 208,78" fill="#FF4FA3" stroke="#1A1033" stroke-width="7" stroke-linejoin="round"/>
+<path d="M150 48 C 232 48 266 120 261 186 C 256 252 210 282 150 282 C 90 282 44 252 39 186 C 34 120 68 48 150 48 Z" fill="#8B5CF6" stroke="#1A1033" stroke-width="8"/>
+<ellipse cx="88" cy="200" rx="16" ry="10" fill="#FF8DC7"/>
+<ellipse cx="212" cy="200" rx="16" ry="10" fill="#FF8DC7"/>
+<ellipse cx="150" cy="145" rx="60" ry="64" fill="#FFF7FB" stroke="#1A1033" stroke-width="6"/>
+<ellipse cx="150" cy="154" rx="36" ry="43" fill="#2FD6E8"/>
+<ellipse cx="150" cy="160" rx="20" ry="26" fill="#1A1033"/>
+<circle cx="134" cy="136" r="12" fill="#FFF7FB"/>
+<circle cx="164" cy="172" r="5" fill="#FFF7FB"/>
+<path d="M96 64 L150 88 L204 64" fill="none" stroke="#1A1033" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M98 228 L116 244 L132 228 L150 246 L168 228 L184 244 L202 228" fill="#FFF7FB" stroke="#1A1033" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="14" y="92" width="24" height="24" fill="#2FD6E8" stroke="#1A1033" stroke-width="4"/>
+<rect x="262" y="212" width="20" height="20" fill="#FF4FA3" stroke="#1A1033" stroke-width="4"/>
+<rect x="252" y="58" width="16" height="16" fill="#FFD23F" stroke="#1A1033" stroke-width="4"/>
+</svg><div class="hpinfo"><p>ПОМИЛКОЇД · 70 HP</p><div class="hp"><div class="hp-fill" style="width:70%;"></div></div></div></div>
+</div>
+<div class="story rise">
+<p>Уночі випав пухкий сніг. Уранці вся сімя вийшла на подвіря. Юрко з Яринкою ліпили сніговика біл’я ялинки, а тато розчищав доріжку. На гілках дзвеніли синички. Потім діти зїжджали з гірки на санчатах і весело сміялися. А вдома мама пригостила всіх чаєм з мьятою та смачним джемом.</p>
+</div>
+<p class="lead" style="margin-top:28px;">Пиши в чат: «було → стало». Підказка: шукай, де зник або зайвий апостроф.</p>
+
+</section>
+<section id="lvl3fix">
+<div class="top">
+<div class="top-left"><p class="chip pk">РІВЕНЬ 3 · ЛОГ ВИПРАВЛЕНЬ</p><h2>Баги знищено!</h2></div>
+<div class="bosshp"><svg viewBox="0 0 300 300" aria-label="Помилкоїд" >
+<polygon points="92,78 104,18 136,62" fill="#FF4FA3" stroke="#1A1033" stroke-width="7" stroke-linejoin="round"/>
+<polygon points="164,62 196,18 208,78" fill="#FF4FA3" stroke="#1A1033" stroke-width="7" stroke-linejoin="round"/>
+<path d="M150 48 C 232 48 266 120 261 186 C 256 252 210 282 150 282 C 90 282 44 252 39 186 C 34 120 68 48 150 48 Z" fill="#8B5CF6" stroke="#1A1033" stroke-width="8"/>
+<ellipse cx="88" cy="200" rx="16" ry="10" fill="#FF8DC7"/>
+<ellipse cx="212" cy="200" rx="16" ry="10" fill="#FF8DC7"/>
+<ellipse cx="150" cy="145" rx="60" ry="64" fill="#FFF7FB" stroke="#1A1033" stroke-width="6"/>
+<ellipse cx="150" cy="154" rx="36" ry="43" fill="#2FD6E8"/>
+<ellipse cx="150" cy="160" rx="20" ry="26" fill="#1A1033"/>
+<circle cx="134" cy="136" r="12" fill="#FFF7FB"/>
+<circle cx="164" cy="172" r="5" fill="#FFF7FB"/>
+<path d="M96 64 L150 88 L204 64" fill="none" stroke="#1A1033" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M98 228 L116 244 L132 228 L150 246 L168 228 L184 244 L202 228" fill="#FFF7FB" stroke="#1A1033" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="14" y="92" width="24" height="24" fill="#2FD6E8" stroke="#1A1033" stroke-width="4"/>
+<rect x="262" y="212" width="20" height="20" fill="#FF4FA3" stroke="#1A1033" stroke-width="4"/>
+<rect x="252" y="58" width="16" height="16" fill="#FFD23F" stroke="#1A1033" stroke-width="4"/>
+</svg><div class="hpinfo"><p>ПОМИЛКОЇД · 70 HP</p><div class="hp"><div class="hp-fill" style="width:70%;"></div></div></div></div>
+</div>
+<div class="story" style="margin-bottom:32px;">
+<p>Уночі випав пухкий сніг. Уранці вся <span class="good">сім’я</span> вийшла на <span class="good">подвір’я</span>. Юрко з Яринкою ліпили сніговика <span class="good">біля</span> ялинки, а тато розчищав доріжку. На гілках дзвеніли синички. Потім діти <span class="good">з’їжджали</span> з гірки на санчатах і весело сміялися. А вдома мама пригостила всіх чаєм з <span class="good">м’ятою</span> та смачним джемом.</p>
+</div>
+<div class="pills">
+<div class="pill"><p><span class="bad">сімя</span> → сім’я</p></div>
+<div class="pill"><p><span class="bad">подвіря</span> → подвір’я</p></div>
+<div class="pill"><p><span class="bad">біл’я</span> → біля</p></div>
+<div class="pill"><p><span class="bad">зїжджали</span> → з’їжджали</p></div>
+<div class="pill"><p><span class="bad">мьятою</span> → м’ятою</p></div>
+</div>
+
+</section>
+<section id="lvl4">
+<div class="top">
+<div class="top-left"><p class="chip cy">РІВЕНЬ 4</p><h2>Глітч наголосу</h2></div>
+<div class="bosshp"><svg viewBox="0 0 300 300" aria-label="Помилкоїд" >
+<polygon points="92,78 104,18 136,62" fill="#FF4FA3" stroke="#1A1033" stroke-width="7" stroke-linejoin="round"/>
+<polygon points="164,62 196,18 208,78" fill="#FF4FA3" stroke="#1A1033" stroke-width="7" stroke-linejoin="round"/>
+<path d="M150 48 C 232 48 266 120 261 186 C 256 252 210 282 150 282 C 90 282 44 252 39 186 C 34 120 68 48 150 48 Z" fill="#8B5CF6" stroke="#1A1033" stroke-width="8"/>
+<ellipse cx="88" cy="200" rx="16" ry="10" fill="#FF8DC7"/>
+<ellipse cx="212" cy="200" rx="16" ry="10" fill="#FF8DC7"/>
+<ellipse cx="150" cy="145" rx="60" ry="64" fill="#FFF7FB" stroke="#1A1033" stroke-width="6"/>
+<ellipse cx="150" cy="154" rx="36" ry="43" fill="#2FD6E8"/>
+<ellipse cx="150" cy="160" rx="20" ry="26" fill="#1A1033"/>
+<circle cx="134" cy="136" r="12" fill="#FFF7FB"/>
+<circle cx="164" cy="172" r="5" fill="#FFF7FB"/>
+<path d="M96 64 L150 88 L204 64" fill="none" stroke="#1A1033" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M98 228 L116 244 L132 228 L150 246 L168 228 L184 244 L202 228" fill="#FFF7FB" stroke="#1A1033" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="14" y="92" width="24" height="24" fill="#2FD6E8" stroke="#1A1033" stroke-width="4"/>
+<rect x="262" y="212" width="20" height="20" fill="#FF4FA3" stroke="#1A1033" stroke-width="4"/>
+<rect x="252" y="58" width="16" height="16" fill="#FFD23F" stroke="#1A1033" stroke-width="4"/>
+</svg><div class="hpinfo"><p>ПОМИЛКОЇД · 55 HP</p><div class="hp"><div class="hp-fill" style="width:55%;"></div></div></div></div>
+</div>
+<p class="lead" style="margin-bottom:24px;"><span class="wrongv">Рожеве</span> — так наголошує Помилкоїд. <span class="rightv">Бірюзове</span> — правильно.</p>
+<div class="grid3" style="gap:22px 32px;">
+<div class="card pop d0" style="align-items:center; text-align:center; padding:22px 24px;"><p class="word" style="font-size:44px;">ол<span class="wrongv">е</span>нь</p><p class="word fragment" style="font-size:44px; margin-top:10px;"><span class="rightv">о</span>лень</p></div><div class="card pop d1" style="align-items:center; text-align:center; padding:22px 24px;"><p class="word" style="font-size:44px;">раз<span class="wrongv">о</span>м</p><p class="word fragment" style="font-size:44px; margin-top:10px;">р<span class="rightv">а</span>зом</p></div><div class="card pop d2" style="align-items:center; text-align:center; padding:22px 24px;"><p class="word" style="font-size:44px;">вип<span class="wrongv">а</span>док</p><p class="word fragment" style="font-size:44px; margin-top:10px;">в<span class="rightv">и</span>падок</p></div><div class="card pop d3" style="align-items:center; text-align:center; padding:22px 24px;"><p class="word" style="font-size:44px;">форз<span class="wrongv">а</span>ц</p><p class="word fragment" style="font-size:44px; margin-top:10px;">ф<span class="rightv">о</span>рзац</p></div><div class="card pop d4" style="align-items:center; text-align:center; padding:22px 24px;"><p class="word" style="font-size:44px;">кроп<span class="wrongv">и</span>ва</p><p class="word fragment" style="font-size:44px; margin-top:10px;">кропив<span class="rightv">а</span></p></div><div class="card pop d5" style="align-items:center; text-align:center; padding:22px 24px;"><p class="word" style="font-size:44px;">ф<span class="wrongv">а</span>ртух</p><p class="word fragment" style="font-size:44px; margin-top:10px;">фарт<span class="rightv">у</span>х</p></div><div class="card pop d5" style="align-items:center; text-align:center; padding:22px 24px;"><p class="word" style="font-size:44px;">черг<span class="wrongv">о</span>вий</p><p class="word fragment" style="font-size:44px; margin-top:10px;">чергов<span class="rightv">и</span>й</p></div><div class="card pop d5" style="align-items:center; text-align:center; padding:22px 24px;"><p class="word" style="font-size:44px;">л<span class="wrongv">и</span>стопад</p><p class="word fragment" style="font-size:44px; margin-top:10px;">листоп<span class="rightv">а</span>д</p></div><div class="card pop d5" style="align-items:center; text-align:center; padding:22px 24px;"><p class="word" style="font-size:44px;">п<span class="wrongv">о</span>милка, і тільки так!</p><p class="word fragment" style="font-size:44px; margin-top:10px;">п<span class="rightv">о</span>милка = пом<span class="rightv">и</span>лка</p></div>
+</div>
+
+</section>
+<section id="lvl5">
+<div class="top">
+<div class="top-left"><p class="chip pk">РІВЕНЬ 5</p><h2>Розірвані слова: перенос</h2></div>
+<div class="bosshp"><svg viewBox="0 0 300 300" aria-label="Помилкоїд" >
+<polygon points="92,78 104,18 136,62" fill="#FF4FA3" stroke="#1A1033" stroke-width="7" stroke-linejoin="round"/>
+<polygon points="164,62 196,18 208,78" fill="#FF4FA3" stroke="#1A1033" stroke-width="7" stroke-linejoin="round"/>
+<path d="M150 48 C 232 48 266 120 261 186 C 256 252 210 282 150 282 C 90 282 44 252 39 186 C 34 120 68 48 150 48 Z" fill="#8B5CF6" stroke="#1A1033" stroke-width="8"/>
+<ellipse cx="88" cy="200" rx="16" ry="10" fill="#FF8DC7"/>
+<ellipse cx="212" cy="200" rx="16" ry="10" fill="#FF8DC7"/>
+<ellipse cx="150" cy="145" rx="60" ry="64" fill="#FFF7FB" stroke="#1A1033" stroke-width="6"/>
+<ellipse cx="150" cy="154" rx="36" ry="43" fill="#2FD6E8"/>
+<ellipse cx="150" cy="160" rx="20" ry="26" fill="#1A1033"/>
+<circle cx="134" cy="136" r="12" fill="#FFF7FB"/>
+<circle cx="164" cy="172" r="5" fill="#FFF7FB"/>
+<path d="M96 64 L150 88 L204 64" fill="none" stroke="#1A1033" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M98 228 L116 244 L132 228 L150 246 L168 228 L184 244 L202 228" fill="#FFF7FB" stroke="#1A1033" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="14" y="92" width="24" height="24" fill="#2FD6E8" stroke="#1A1033" stroke-width="4"/>
+<rect x="262" y="212" width="20" height="20" fill="#FF4FA3" stroke="#1A1033" stroke-width="4"/>
+<rect x="252" y="58" width="16" height="16" fill="#FFD23F" stroke="#1A1033" stroke-width="4"/>
+</svg><div class="hpinfo"><p>ПОМИЛКОЇД · 40 HP</p><div class="hp"><div class="hp-fill" style="width:40%;"></div></div></div></div>
+</div>
+<p class="lead" style="margin-bottom:24px;">Риска | — це кінець рядка. Де Помилкоїд розірвав слово неправильно?</p>
+<div class="grid3" style="gap:20px 32px;">
+<div class="card" style="padding:22px 26px;"><p class="word" style="font-size:42px; margin-bottom:10px;">бул- | ьйон</p><p class="verdict lie fragment">буль-йон · ь і йо разом</p></div><div class="card" style="padding:22px 26px;"><p class="word" style="font-size:42px; margin-bottom:10px;">кіл- | ьце</p><p class="verdict lie fragment">кіль-це · ь не відриваємо</p></div><div class="card" style="padding:22px 26px;"><p class="word" style="font-size:42px; margin-bottom:10px;">рай- | он</p><p class="verdict lie fragment">ра-йон · йо не розриваємо</p></div><div class="card" style="padding:22px 26px;"><p class="word" style="font-size:42px; margin-bottom:10px;">дав- | нього</p><p class="verdict truth fragment">Пастка! Тут усе правильно</p></div><div class="card" style="padding:22px 26px;"><p class="word" style="font-size:42px; margin-bottom:10px;">під- | ’їзд</p><p class="verdict lie fragment">під’-їзд · ’ лишається з д</p></div><div class="card" style="padding:22px 26px;"><p class="word" style="font-size:42px; margin-bottom:10px;">на- | дзвичайний</p><p class="verdict lie fragment">над-звичайний · префікс над-</p></div><div class="card" style="padding:22px 26px;"><p class="word" style="font-size:42px; margin-bottom:10px;">ход- | жу</p><p class="verdict lie fragment">хо-джу · дж = один звук</p></div><div class="card" style="padding:22px 26px;"><p class="word" style="font-size:42px; margin-bottom:10px;">під- | живити</p><p class="verdict truth fragment">Пастка! Тут усе правильно</p></div><div class="card" style="padding:22px 26px;"><p class="word" style="font-size:42px; margin-bottom:10px;">ґуд- | зик</p><p class="verdict lie fragment">ґу-дзик · дз = один звук</p></div>
+</div>
+
+</section>
+<section id="lvl6">
+<div class="top">
+<div class="top-left"><p class="chip cy">РІВЕНЬ 6</p><h2>Абетковий хаос</h2></div>
+<div class="bosshp"><svg viewBox="0 0 300 300" aria-label="Помилкоїд" >
+<polygon points="92,78 104,18 136,62" fill="#FF4FA3" stroke="#1A1033" stroke-width="7" stroke-linejoin="round"/>
+<polygon points="164,62 196,18 208,78" fill="#FF4FA3" stroke="#1A1033" stroke-width="7" stroke-linejoin="round"/>
+<path d="M150 48 C 232 48 266 120 261 186 C 256 252 210 282 150 282 C 90 282 44 252 39 186 C 34 120 68 48 150 48 Z" fill="#8B5CF6" stroke="#1A1033" stroke-width="8"/>
+<ellipse cx="88" cy="200" rx="16" ry="10" fill="#FF8DC7"/>
+<ellipse cx="212" cy="200" rx="16" ry="10" fill="#FF8DC7"/>
+<ellipse cx="150" cy="145" rx="60" ry="64" fill="#FFF7FB" stroke="#1A1033" stroke-width="6"/>
+<ellipse cx="150" cy="154" rx="36" ry="43" fill="#2FD6E8"/>
+<ellipse cx="150" cy="160" rx="20" ry="26" fill="#1A1033"/>
+<circle cx="134" cy="136" r="12" fill="#FFF7FB"/>
+<circle cx="164" cy="172" r="5" fill="#FFF7FB"/>
+<path d="M96 64 L150 88 L204 64" fill="none" stroke="#1A1033" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M98 228 L116 244 L132 228 L150 246 L168 228 L184 244 L202 228" fill="#FFF7FB" stroke="#1A1033" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="14" y="92" width="24" height="24" fill="#2FD6E8" stroke="#1A1033" stroke-width="4"/>
+<rect x="262" y="212" width="20" height="20" fill="#FF4FA3" stroke="#1A1033" stroke-width="4"/>
+<rect x="252" y="58" width="16" height="16" fill="#FFD23F" stroke="#1A1033" stroke-width="4"/>
+</svg><div class="hpinfo"><p>ПОМИЛКОЇД · 25 HP</p><div class="hp"><div class="hp-fill" style="width:25%;"></div></div></div></div>
+</div>
+<p class="lead" style="margin-bottom:28px;">Помилкоїд: «Я розставив слова за абеткою. Ідеально!» Знайди, де він збрехав.</p>
+<div class="card" style="margin-bottom:28px;">
+<h3>Ряд 1</h3>
+<div class="pills" style="margin-bottom:18px;"><div class="pill"><p>ялинка</p></div><div class="pill"><p>біля</p></div><div class="pill"><p>гірка</p></div><div class="pill"><p>дзвоник</p></div><div class="pill"><p>ґудзик</p></div></div>
+<div class="pills fragment"><div class="pill ok"><p>біля</p></div><div class="pill ok"><p>гірка</p></div><div class="pill ok"><p>ґудзик</p></div><div class="pill ok"><p>дзвоник</p></div><div class="pill ok"><p>ялинка</p></div></div>
+</div>
+<div class="card">
+<h3>Ряд 2</h3>
+<div class="pills" style="margin-bottom:18px;"><div class="pill"><p>сніг</p></div><div class="pill"><p>синички</p></div><div class="pill"><p>санчата</p></div></div>
+<div class="pills fragment"><div class="pill ok"><p>санчата</p></div><div class="pill ok"><p>синички</p></div><div class="pill ok"><p>сніг</p></div></div>
+</div>
+
+</section>
+<section id="boss" class="pink">
+<div class="pop" style="position:absolute; left:128px; top:250px; width:560px; height:560px;"><svg viewBox="0 0 300 300" aria-label="Помилкоїд — фіолетовий монстрик з одним великим оком і рогами" style="width:560px; height:560px;">
+<polygon points="92,78 104,18 136,62" fill="#FF4FA3" stroke="#1A1033" stroke-width="7" stroke-linejoin="round"/>
+<polygon points="164,62 196,18 208,78" fill="#FF4FA3" stroke="#1A1033" stroke-width="7" stroke-linejoin="round"/>
+<path d="M150 48 C 232 48 266 120 261 186 C 256 252 210 282 150 282 C 90 282 44 252 39 186 C 34 120 68 48 150 48 Z" fill="#8B5CF6" stroke="#1A1033" stroke-width="8"/>
+<ellipse cx="88" cy="200" rx="16" ry="10" fill="#FF8DC7"/>
+<ellipse cx="212" cy="200" rx="16" ry="10" fill="#FF8DC7"/>
+<ellipse cx="150" cy="145" rx="60" ry="64" fill="#FFF7FB" stroke="#1A1033" stroke-width="6"/>
+<ellipse cx="150" cy="154" rx="36" ry="43" fill="#2FD6E8"/>
+<ellipse cx="150" cy="160" rx="20" ry="26" fill="#1A1033"/>
+<circle cx="134" cy="136" r="12" fill="#FFF7FB"/>
+<circle cx="164" cy="172" r="5" fill="#FFF7FB"/>
+<path d="M96 64 L150 88 L204 64" fill="none" stroke="#1A1033" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M98 228 L116 244 L132 228 L150 246 L168 228 L184 244 L202 228" fill="#FFF7FB" stroke="#1A1033" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="14" y="92" width="24" height="24" fill="#2FD6E8" stroke="#1A1033" stroke-width="4"/>
+<rect x="262" y="212" width="20" height="20" fill="#FF4FA3" stroke="#1A1033" stroke-width="4"/>
+<rect x="252" y="58" width="16" height="16" fill="#FFD23F" stroke="#1A1033" stroke-width="4"/>
+</svg></div>
+<div style="margin-left:640px; width:1024px;">
+<p class="chip" style="background:#1A1033; color:#FFF7FB; border-color:#1A1033;">ФІНАЛЬНИЙ БІЙ · 10 HP</p>
+<h2 style="margin:0 0 36px; font-size:72px;">Останній удар!</h2>
+<div class="bubble rise d1" style="margin-bottom:32px; box-shadow:8px 8px 0 #1A1033;"><p class="who">ПОМИЛКОЇД КРИЧИТЬ:</p><p>«Ви мене не переможете! У слові “під’їзд” 7 букв і 6 звуків, а в слові “бджілка” ДЖ — це два звуки!»</p></div>
+<div class="card fragment" style="margin-bottom:24px;"><h3>Удар 1: під’їзд</h3><p>6 букв і 7 звуків: апостроф не рахуємо, Ї = [йі]</p></div>
+<div class="card fragment"><h3>Удар 2: бджілка</h3><p>ДЖ у корені — один звук [дж]: 7 букв, 6 звуків</p></div>
+</div>
+
+</section>
+<section id="victory" class="dark">
+<svg aria-label="Фон зі швидкісними лініями та зірочками" viewBox="0 0 1920 1080" style="position:absolute; left:0; top:0; width:1920px; height:1080px;"><polygon points="1350,540 3750,540 3743,728" fill="#24164A"/><polygon points="1350,540 3690,1074 3641,1256" fill="#24164A"/><polygon points="1350,540 3512,1581 3424,1748" fill="#24164A"/><polygon points="1350,540 3226,2036 3103,2179" fill="#24164A"/><polygon points="1350,540 2846,2416 2695,2528" fill="#24164A"/><polygon points="1350,540 2391,2702 2218,2777" fill="#24164A"/><polygon points="1350,540 1884,2880 1699,2915" fill="#24164A"/><polygon points="1350,540 1350,2940 1162,2933" fill="#24164A"/><polygon points="1350,540 816,2880 634,2831" fill="#24164A"/><polygon points="1350,540 309,2702 142,2614" fill="#24164A"/><polygon points="1350,540 -146,2416 -289,2293" fill="#24164A"/><polygon points="1350,540 -526,2036 -638,1885" fill="#24164A"/><polygon points="1350,540 -812,1581 -887,1408" fill="#24164A"/><polygon points="1350,540 -990,1074 -1025,889" fill="#24164A"/><polygon points="1350,540 -1050,540 -1043,352" fill="#24164A"/><polygon points="1350,540 -990,6 -941,-176" fill="#24164A"/><polygon points="1350,540 -812,-501 -724,-668" fill="#24164A"/><polygon points="1350,540 -526,-956 -403,-1099" fill="#24164A"/><polygon points="1350,540 -146,-1336 5,-1448" fill="#24164A"/><polygon points="1350,540 309,-1622 482,-1697" fill="#24164A"/><polygon points="1350,540 816,-1800 1001,-1835" fill="#24164A"/><polygon points="1350,540 1350,-1860 1538,-1853" fill="#24164A"/><polygon points="1350,540 1884,-1800 2066,-1751" fill="#24164A"/><polygon points="1350,540 2391,-1622 2558,-1534" fill="#24164A"/><polygon points="1350,540 2846,-1336 2989,-1213" fill="#24164A"/><polygon points="1350,540 3226,-956 3338,-805" fill="#24164A"/><polygon points="1350,540 3512,-501 3587,-328" fill="#24164A"/><polygon points="1350,540 3690,6 3725,191" fill="#24164A"/><path transform="translate(180 140) scale(1.6)" d="M0 -20 L5 -5 L20 0 L5 5 L0 20 L-5 5 L-20 0 L-5 -5 Z" fill="#FFD23F"/><path transform="translate(1780 120) scale(1.2)" d="M0 -20 L5 -5 L20 0 L5 5 L0 20 L-5 5 L-20 0 L-5 -5 Z" fill="#2FD6E8"/><path transform="translate(1000 980) scale(1.4)" d="M0 -20 L5 -5 L20 0 L5 5 L0 20 L-5 5 L-20 0 L-5 -5 Z" fill="#FF4FA3"/><path transform="translate(860 110) scale(0.9)" d="M0 -20 L5 -5 L20 0 L5 5 L0 20 L-5 5 L-20 0 L-5 -5 Z" fill="#FFF7FB"/><path transform="translate(1840 900) scale(1.5)" d="M0 -20 L5 -5 L20 0 L5 5 L0 20 L-5 5 L-20 0 L-5 -5 Z" fill="#FFD23F"/><path transform="translate(90 960) scale(1.0)" d="M0 -20 L5 -5 L20 0 L5 5 L0 20 L-5 5 L-20 0 L-5 -5 Z" fill="#2FD6E8"/></svg>
+<div class="pop" style="position:absolute; left:1340px; top:110px; width:420px; height:420px;"><svg viewBox="0 0 300 300" aria-label="Переможений Помилкоїд із хрестиками замість очей" style="width:420px; height:420px;">
+<polygon points="92,78 104,18 136,62" fill="#C9B8F0" stroke="#1A1033" stroke-width="7" stroke-linejoin="round"/>
+<polygon points="164,62 196,18 208,78" fill="#C9B8F0" stroke="#1A1033" stroke-width="7" stroke-linejoin="round"/>
+<path d="M150 48 C 232 48 266 120 261 186 C 256 252 210 282 150 282 C 90 282 44 252 39 186 C 34 120 68 48 150 48 Z" fill="#A98BF0" stroke="#1A1033" stroke-width="8"/>
+<ellipse cx="150" cy="145" rx="60" ry="64" fill="#FFF7FB" stroke="#1A1033" stroke-width="6"/>
+<path d="M120 115 L180 175 M180 115 L120 175" stroke="#1A1033" stroke-width="12" stroke-linecap="round"/>
+<path d="M100 238 C 115 226 130 250 150 238 C 170 226 185 250 200 238" fill="none" stroke="#1A1033" stroke-width="7" stroke-linecap="round"/>
+<path d="M60 40 L66 54 L80 60 L66 66 L60 80 L54 66 L40 60 L54 54 Z" fill="#FFD23F"/>
+<path d="M240 20 L245 32 L257 37 L245 42 L240 54 L235 42 L223 37 L235 32 Z" fill="#2FD6E8"/>
+<path d="M250 110 L254 120 L264 124 L254 128 L250 138 L246 128 L236 124 L246 120 Z" fill="#FF4FA3"/>
+</svg></div>
+<div style="width:1150px;">
+<p class="chip rise">ПОМИЛКОЇД · 0 HP</p>
+<h1 class="rise d1" style="font-size:80px;">ПЕРЕМОГА! <span class="hi-cyan">Слова врятовано</span></h1>
+</div>
+<div class="ranks rise d2" style="margin-bottom:36px; width:1150px;">
+<div class="rank" style="background:#3B2A66;"><h3>Новачок</h3><p>0–9 XP</p></div>
+<div class="rank" style="background:#0E7C8A;"><h3>Знавець</h3><p>10–19 XP</p></div>
+<div class="rank" style="background:#8B3FD9;"><h3>Майстер</h3><p>20–29 XP</p></div>
+<div class="rank" style="background:#B0207A;"><h3>Легенда</h3><p>30+ XP</p></div>
+</div>
+<div class="cards rise d3">
+<div class="card"><h3>Напиши в чат</h3><p>Свій ранг і яка пастка Помилкоїда була найхитрішою.</p></div>
+<div class="card" style="box-shadow:8px 8px 0 #FFD23F;"><h3>Домашнє завдання: стань Помилкоїдом!</h3><p>Придумай 3 слова з хитрою помилкою: у звуках, наголосі чи переносі. На наступному уроці їх виправлятимуть однокласники.</p></div>
+</div>
+
+</section>
+
+</div>
+<div id="notes"></div>
+<div id="help">→ / пробіл / клік — далі · ← — назад · N — нотатки вчителя · F — на весь екран</div>
+<div id="ui">
+<button id="prev" title="Назад">←</button>
+<span id="counter"></span>
+<button id="next" title="Далі">→</button>
+<button id="notesBtn" title="Нотатки вчителя">Нотатки</button>
+<button id="fsBtn" title="На весь екран">⛶</button>
+</div>
+<script>
+const NOTES = ["Старт гри. Розкажіть легенду: монстрик Помилкоїд пробрався в «мовну систему» й понаставляв помилок у словах. Лише справжні знавці фонетики й графіки можуть його перемогти. Можна навіть змінити голос, коли читаєте репліки Помилкоїда.", "Як рахуємо: перед грою кожен креслить у зошиті «Картку героя» — рядки Рівень 1…6 і Бос. На кожне завдання ви кажете «3-2-1!», і всі одночасно надсилають відповідь у чат. Потім клік — відкривається правильна відповідь, і кожен чесно ставить собі рисочку за кожну правильну відповідь. Помилка — це просто 0 (без мінусів), але учень виправляє її в зошиті. Ви бачите чат, тож можете вибірково перевірити чесність. Здоров’я Помилкоїда спільне: воно падає з кожним рівнем, що проходить клас. Максимум за урок — 36 XP.", "Це повторення правил у вигляді «суперсил». Попросіть кількох дітей своїми словами пояснити кожну суперсилу і навести свій приклад. Далі ці суперсили знадобляться на кожному рівні.", "Діти пишуть у чат «П» (правда) або «Б» (брехня), а для брехні — як правильно. Клік відкриває вердикт. Підкресліть: Помилкоїд іноді каже правду, щоб заплутати, тому перевіряємо кожне твердження. До 4 XP за рівень.", "Помилкоїд порахував букви і звуки — і всюди помилився! Діти пишуть у чат правильні числа. Перше слово — те саме з діагностичної роботи, тож це шанс «відігратися». Клік відкриває рядок із відповіддю. До 5 XP.", "Помилки (поки не показуйте!): сімя, подвіря, біл’я, зїжджали, мьятою. Три пропущені апострофи, один зайвий і один м’який знак замість апострофа. Наступний слайд — «лог виправлень». До 5 XP.", "Запитайте: чому в «біля» апостроф не потрібен? (я після л позначає один звук і пом’якшує л). Чому «м’ятою», а не «мьятою»? (після м перед я пишемо апостроф, а не м’який знак).", "Прочитайте кожне слово так, як Помилкоїд, — смішно й неправильно. Діти пишуть у чат слово з великою наголошеною буквою (ОлЕнь → Олень) або кажуть у мікрофон. Кожен клік відкриває одну правильну відповідь. Пастка в останній картці: у слові «помилка» правильні обидва наголоси — пОмилка і помИлка, тож Помилкоїд бреше, що «тільки так». Хто це помітив — отримує XP. До 9 XP.", "Сім слів перенесено неправильно, а два — правильно (пастки!). Діти пишуть: яке слово зламане і як його перенести. Правила: ь і апостроф не відриваємо від попередньої букви; сполучення йо та ьо не розриваємо; дж і дз, що позначають один звук, не розриваємо, а на межі префікса й кореня — розриваємо (над-звичайний, під-живити). Приймайте й інші правильні варіанти (наприклад, давньо-го). До 9 XP.", "Діти пишуть правильний порядок у чат. Пастки: Ґ іде одразу після Г; у ряду 2 всі слова на С, тож дивимося на другу букву: а, и, н. До 2 XP.", "Кульмінація! Нехай увесь клас одночасно напише відповіді в чат — «комбо-удар». Відкрийте обидва удари і переходьте до перемоги. До 2 XP.", "Підрахунок XP і рангів: діти пишуть у чат свій ранг. Домашнє завдання — продовження теми: зібрані «пастки» дітей можна використати як рівень наступного уроку."];
+const stage = document.getElementById('stage');
+const slides = Array.from(stage.children);
+let cur = 0;
+
+function fit() {
+  const s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+  stage.style.transform = `translate(-50%, -50%) scale(${s})`;
+  stage.style.transformOrigin = 'center center';
+}
+window.addEventListener('resize', fit);
+
+// групи фрагментів: однаковий data-fragment-index = один клік
+function steps(slide) {
+  const frags = Array.from(slide.querySelectorAll('.fragment'));
+  const groups = [];
+  const byIndex = {};
+  frags.forEach(f => {
+    const idx = f.dataset.fragmentIndex;
+    if (idx !== undefined) {
+      if (!byIndex[idx]) { byIndex[idx] = []; groups.push(byIndex[idx]); }
+      byIndex[idx].push(f);
+    } else groups.push([f]);
+  });
+  return groups;
+}
+
+function show(n, revealAll) {
+  if (n < 0 || n >= slides.length) return;
+  slides[cur].classList.remove('current');
+  cur = n;
+  const s = slides[cur];
+  steps(s).forEach(g => g.forEach(f => f.classList.toggle('visible', !!revealAll)));
+  // перезапуск анімацій появи
+  s.classList.remove('current'); void s.offsetWidth; s.classList.add('current');
+  document.getElementById('counter').textContent = (cur + 1) + ' / ' + slides.length;
+  document.getElementById('notes').innerHTML = '<b>Нотатки до слайда ' + (cur + 1) + ':</b> ' + NOTES[cur];
+  history.replaceState(null, '', '#' + (cur + 1));
+}
+
+function next() {
+  const g = steps(slides[cur]).find(g => !g[0].classList.contains('visible'));
+  if (g) g.forEach(f => f.classList.add('visible'));
+  else show(cur + 1, false);
+}
+function prev() {
+  const shown = steps(slides[cur]).filter(g => g[0].classList.contains('visible'));
+  if (shown.length) shown[shown.length - 1].forEach(f => f.classList.remove('visible'));
+  else show(cur - 1, true);
+}
+
+document.addEventListener('keydown', e => {
+  if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); next(); }
+  else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); prev(); }
+  else if (e.key === 'Home') show(0, false);
+  else if (e.key === 'End') show(slides.length - 1, false);
+  else if (e.key === 'n' || e.key === 'N' || e.key === 'т' || e.key === 'Т') toggleNotes();
+  else if (e.key === 'f' || e.key === 'F' || e.key === 'а' || e.key === 'А') toggleFs();
+});
+stage.addEventListener('click', next);
+document.getElementById('next').onclick = next;
+document.getElementById('prev').onclick = prev;
+function toggleNotes() { document.getElementById('notes').classList.toggle('show'); }
+function toggleFs() {
+  if (!document.fullscreenElement) document.documentElement.requestFullscreen && document.documentElement.requestFullscreen();
+  else document.exitFullscreen && document.exitFullscreen();
+}
+document.getElementById('notesBtn').onclick = toggleNotes;
+document.getElementById('fsBtn').onclick = toggleFs;
+
+fit();
+const start = parseInt((location.hash || '#1').slice(1), 10) - 1;
+show(isNaN(start) ? 0 : Math.max(0, Math.min(slides.length - 1, start)), false);
+</script>
+</body>
+</html>

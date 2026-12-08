@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Олімпіада: українська література, 8 клас</title>
+<meta name="claude:search" content="Інтерактивний посібник для підготовки до олімпіади з української літератури за програмою 8 класу. Три теми: прадавня Україна, Біблія і козацька доба; кобзарство, кримськотатарська тема та поезія ХІХ ст.; проза й драма ХІХ ст., епохи і цінності. Містить стрічку епох, картки творів, таблиці теорії, словник-картки, що перевертаються, і тест із поясненнями. Оформлено як вишитий рушник: червоне й чорне на білому.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ruslan+Display&family=Alegreya:wght@500;700&family=Alegreya+Sans:wght@400;500;700&display=swap">
+<style>
+/* VOICE  everyday: learning, calm but proud
+   IDEA   вишитий рушник і старий підручник-літопис: червоні й чорні нитки на білому полотні
+   PICTURE стрічка епох — від скіфів до ХІХ ст., кожен твір як «стібок» на своєму місці
+   COLOUR білий / чорнильний; червоний (тема 1), синій (тема 2), вохра (тема 3)
+   TYPE   Ruslan Display для назв, Alegreya для заголовків, Alegreya Sans для тексту
+   LAYOUT заголовок угорі, під ним на всю ширину стрічка епох; далі теми смугами, словник, тренажер */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15110f);--ink:light-dark(#1a1412,#f1ebe6);--mute:light-dark(#5d5450,#b9aea8);--line:light-dark(#e6dfdb,#3a302c);--panel:light-dark(#faf6f3,#1f1916);--r:light-dark(#b3141c,#ef5350);--b:light-dark(#1d4e89,#79a9e6);--o:light-dark(#9a6206,#e2a73f);--rT:light-dark(#fbe9ea,#3a1517);--bT:light-dark(#e8f0fa,#14243a);--oT:light-dark(#fbf1df,#33260e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Alegreya,Georgia,serif;line-height:1.1;letter-spacing:-.01em;text-wrap:balance;margin:0}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--r);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{padding-top:22px;padding-bottom:10px}
+.stitch{height:26px;color:var(--r)}
+.stitch svg{display:block;width:100%;height:26px}
+.hd{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-top:18px}
+.hd h1{font-family:"Ruslan Display",Alegreya,serif;font-weight:400;font-size:clamp(34px,5.2vw,56px);line-height:1.05}
+.hd p{margin:.6em 0 0;color:var(--mute);max-width:62ch}
+.meta{display:grid;gap:8px}
+.tbtn{display:flex;gap:12px;align-items:baseline;padding:10px 14px;border-radius:10px;text-decoration:none;color:var(--ink);border:1px solid var(--line);background:var(--panel)}
+.tbtn b{font-family:Alegreya,serif;font-size:20px;min-width:1.4em}
+.tbtn span{font-size:15px;line-height:1.35}
+.t1 b{color:var(--r)}.t2 b{color:var(--b)}.t3 b{color:var(--o)}
+@media(max-width:820px){.hd{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band top">
+ <div class="wrap">
+  <div class="stitch" aria-hidden="true"><svg><defs><pattern id="st" width="52" height="26" patternUnits="userSpaceOnUse"><path d="M26 2 L38 13 L26 24 L14 13Z" fill="currentColor"/><path d="M26 8 L31 13 L26 18 L21 13Z" fill="var(--bg)"/><path d="M0 13 L7 6 L7 20Z M52 13 L45 6 L45 20Z" fill="var(--ink)"/><rect x="24" y="11" width="4" height="4" fill="var(--ink)"/></pattern></defs><rect width="100%" height="26" fill="url(#st)"/></svg></div>
+  <div class="hd">
+   <div>
+    <h1>Українська література. Готуємося до олімпіади</h1>
+    <p>Посібник за підручником О. Авраменка для 8 класу (Грамота, 2025). Тут кожен твір програми з датами, сюжетом, ідеєю, художніми засобами й типовими пастками олімпіадних завдань. Наприкінці словник термінів і тренажер.</p>
+   </div>
+   <nav class="meta" aria-label="Теми">
+    <a class="tbtn t1" href="#tema1"><b>1</b><span>Прадавня Україна в дзеркалі літератури. Заповідь любові: Біблія. Література козацької України</span></a>
+    <a class="tbtn t2" href="#tema2"><b>2</b><span>На струнах кобзи, ліри та бандури. Бути українцем / українкою. Духовна свобода та самобутність</span></a>
+    <a class="tbtn t3" href="#tema3"><b>3</b><span>Ідеї та ідеали. Цінності епохи та вічні цінності</span></a>
+   </nav>
+  </div>
+ </div>
+</header>
+
+<style>
+.strip{padding-top:12px}
+.strip h2{font-size:22px;margin-bottom:4px}
+.strip .note{color:var(--mute);font-size:15px;margin:0 0 14px}
+.eras{display:grid;grid-template-columns:repeat(6,minmax(150px,1fr));gap:0;border-top:6px solid var(--ink);overflow-x:auto;padding-bottom:6px}
+.era{border-left:1px dashed var(--line);padding:10px 10px 6px}
+.era:first-child{border-left:0}
+.era h3{font-size:17px}
+.era .yr{font-size:14px;color:var(--mute);white-space:nowrap}
+.chips{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.chip{display:block;text-align:left;padding:6px 9px;border-radius:7px;border:0;border-left:4px solid;font-size:14.5px;line-height:1.3;color:var(--ink);text-decoration:none}
+.chip small{display:block;color:var(--mute);font-size:13px}
+.c1{border-color:var(--r);background:var(--rT)}.c2{border-color:var(--b);background:var(--bT)}.c3{border-color:var(--o);background:var(--oT)}
+.chip:hover{filter:brightness(.96)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin-top:10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+</style>
+<section class="band strip" aria-labelledby="stripH">
+ <div class="wrap">
+  <h2 id="stripH">Стрічка епох: коли відбуваються події творів</h2>
+  <p class="note">Натисніть на твір, щоб перейти до його картки. Під назвою вказано, коли твір створено: багато сучасних творів розповідають про давнину.</p>
+  <div class="eras" id="eras"></div>
+  <div class="legend"><span><i style="background:var(--r)"></i>Тема 1</span><span><i style="background:var(--b)"></i>Тема 2</span><span><i style="background:var(--o)"></i>Тема 3</span></div>
+ </div>
+</section>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-block:1px solid var(--line)}
+.bar .wrap{display:flex;gap:6px 14px;align-items:center;flex-wrap:wrap;padding:8px max(5vw,16px)}
+.bar a{color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;padding:6px 2px}
+.bar a:hover{color:var(--r)}
+.bar input{margin-left:auto;font:16px "Alegreya Sans",sans-serif;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:min(260px,100%)}
+.prog{font-size:14px;color:var(--mute);white-space:nowrap}
+@media(max-width:600px){.bar input{margin-left:0;width:100%}}
+</style>
+<div class="bar"><div class="wrap">
+ <a href="#tema1">Тема 1</a><a href="#tema2">Тема 2</a><a href="#tema3">Тема 3</a><a href="#slovnyk">Словник</a><a href="#trenazher">Тренажер</a><a href="#porady">Поради</a>
+ <span class="prog" id="prog"></span>
+ <input id="q" type="search" placeholder="Пошук: автор, твір, термін" aria-label="Пошук по посібнику">
+</div></div>
+
+<style>
+.theme{border-top:10px solid var(--tc)}
+.theme>.wrap>h2{font-size:clamp(30px,4vw,44px);color:var(--tc)}
+.theme .lead{max-width:75ch;color:var(--mute);margin:.5em 0 1.4em}
+.sub{font-size:26px;margin:1.6em 0 .6em;padding-bottom:6px;border-bottom:2px solid var(--tc)}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:12px 0}
+.box h4{font-size:19px;margin-bottom:6px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:820px){.grid2,.grid3{grid-template-columns:minmax(0,1fr)}}
+.box ul,.box ol{margin:.3em 0;padding-left:1.2em}
+.box li{margin:.15em 0}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{font-family:Alegreya,serif;font-size:16px}
+.tw{overflow-x:auto}
+.date{white-space:nowrap;font-weight:700;color:var(--tc)}
+.work{border:1px solid var(--line);border-left:6px solid var(--tc);border-radius:12px;padding:18px 20px;margin:16px 0;background:var(--bg)}
+.work.hide,.box.hide{display:none}
+.wh{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start}
+.work h3{font-size:clamp(22px,2.6vw,28px)}
+.auth{color:var(--mute);margin-top:4px}
+.done{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--mute);white-space:nowrap}
+.done input{width:20px;height:20px;accent-color:var(--tc)}
+.facts{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.facts span{font-size:14px;padding:3px 10px;border-radius:12px;background:var(--tT)}
+.wg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 28px}
+@media(max-width:820px){.wg{grid-template-columns:minmax(0,1fr)}}
+.wg div{padding:6px 0}
+.wg b{font-family:Alegreya,serif;color:var(--tc)}
+.wg p{margin:.2em 0}
+.trap{margin-top:10px;padding:10px 14px;border-radius:8px;background:var(--tT);font-size:16px}
+.trap b{color:var(--tc)}
+.chk{margin-top:10px}
+.chk button{border:1px solid var(--tc);color:var(--tc);background:transparent;border-radius:8px;padding:8px 14px;min-height:44px}
+.chk p{margin:.5em 0 0;display:none}
+.chk.open p{display:block}
+blockquote{margin:8px 0;padding:4px 14px;border-left:3px solid var(--tc);font-style:italic;color:var(--ink)}
+</style>
+
+<section class="band theme" id="tema1" style="--tc:var(--r);--tT:var(--rT)">
+<div class="wrap">
+ <h2>Тема 1. Прадавня Україна, Біблія, козацька доба</h2>
+ <p class="lead">Від скіфів і Русі до Святого Письма та козацького ліро-епосу. Головна думка теми: література зберігає пам'ять народу про своє коріння, віру й героїв, а сучасні письменники повертають цю пам'ять читачам.</p>
+
+ <h3 class="sub">Контекст: хто жив на наших землях</h3>
+ <div class="grid2">
+  <div class="box"><h4>Давні етноси (хронологія)</h4><div class="tw"><table>
+   <tr><th>Хто</th><th>Коли</th><th>Головне</th></tr>
+   <tr><td>Кімерійці</td><td class="date">до VII ст. до н. е.</td><td>іранські племена, кочовики; культ предків і богині-матері; першими почали використовувати залізо</td></tr>
+   <tr><td>Скіфи</td><td class="date">VII–III ст. до н. е.</td><td>про них писав Геродот; скотарство, хліборобство; золота пектораль із кургану Товста Могила (3 яруси)</td></tr>
+   <tr><td>Сармати</td><td class="date">II ст. до н. е. – IV ст. н. е.</td><td>кочовики; «звіриний поліхромно-інкрустаційний стиль»; культуру знищили гуни</td></tr>
+   <tr><td>Слов'яни (зарубинецька культура)</td><td class="date">I ст. до н. е. – I ст. н. е.</td><td>відкрив В. Хвойка 1899 р. біля с. Зарубинці (Черкащина)</td></tr>
+   <tr><td>Поляни → Русь</td><td class="date">VII ст.</td><td>центр — Київ; назва «Русь» уперше поширюється на полян</td></tr>
+  </table></div></div>
+  <div class="box"><h4>Язичницькі боги східних слов'ян</h4><div class="tw"><table>
+   <tr><td><b>Сварог</b></td><td>творча сила природи, ковальство, шлюб</td></tr>
+   <tr><td><b>Див</b></td><td>початок Всесвіту, небесне склепіння</td></tr>
+   <tr><td><b>Лада</b></td><td>гармонія в природі, любов у шлюбі</td></tr>
+   <tr><td><b>Перун</b></td><td>грім і блискавка, покровитель війська</td></tr>
+   <tr><td><b>Дажбог</b></td><td>сонце</td></tr>
+   <tr><td><b>Велес</b></td><td>достаток, торгівля, скотарство</td></tr>
+   <tr><td><b>Мокоша</b></td><td>дощ, річки, родючість</td></tr>
+   <tr><td><b>Стрибог</b></td><td>вітер</td></tr>
+   <tr><td><b>Ярило</b></td><td>любов, сила, весняна родючість</td></tr>
+  </table></div>
+  <p style="margin:.6em 0 0;font-size:15.5px">Суть давньої віри — не особисте спасіння, а збереження роду, родючість землі. Язичництво офіційно існувало до хрещення Русі князем Володимиром (<b>988 р.</b>); залишки — у колядках, щедрівках, веснянках, святі Івана Купала, Масляній.</p></div>
+ </div>
+ <div class="box"><h4>Періоди давньої української літератури (XI–XVIII ст.)</h4><div class="tw"><table>
+  <tr><th>Період</th><th>Час</th><th>Ознаки</th><th>Твори й автори</th></tr>
+  <tr><td>Монументальний стиль</td><td class="date">XI – пер. пол. XII ст.</td><td>проста будова, наприкінці повчання; мало засобів (епітети, порівняння); головне — зміст; ідея єдності Русі, християнський оптимізм</td><td>«Слово про закон і благодать» Іларіона, «Повість минулих літ» Нестора, «Повчання дітям» Мономаха, «Житіє Феодосія Печерського»</td></tr>
+  <tr><td>Орнаментальний стиль</td><td class="date">друга пол. XII – XIII ст.</td><td>складна мозаїчна будова, ліричні відступи; багато засобів, гіпербола; аскетизм, песимізм</td><td>«Слово про похід Ігорів», проповіді Кирила Турівського, Києво-Печерський патерик, Галицько-Волинський літопис</td></tr>
+  <tr><td>Ренесанс</td><td class="date">XV – поч. XVI ст.</td><td>повернення до античних зразків, увага до особистості</td><td>Павло Русин, Станіслав Оріховський</td></tr>
+  <tr><td>Бароко</td><td class="date">XVII–XVIII ст.</td><td>урочистість, пишність, контрасти, алегорії, поєднання релігійного й світського</td><td>І. Величковський, С. Величко, І. Вишенський, Г. Сковорода</td></tr>
+ </table></div>
+ <p style="margin:.5em 0 0;font-size:15.5px"><b>Правопис:</b> назву доби пишемо з великої (доба Ренесансу), назву стилю з малої (у стилі ренесансу).</p></div>
+
+ <div id="w1"></div>
+</div>
+</section>
+
+<section class="band theme" id="tema2" style="--tc:var(--b);--tT:var(--bT)">
+<div class="wrap">
+ <h2>Тема 2. На струнах кобзи, ліри та бандури. Бути українцем</h2>
+ <p class="lead">Народні співці зберігали пам'ять і гідність народу; поети ХІХ ст. продовжили їхню справу. Сусідство з кримськими татарами показує: самобутність одного народу не заперечує людяності іншого.</p>
+ <div class="grid2">
+  <div class="box"><h4>Кобзарі, бандуристи, лірники</h4>
+   <ul>
+    <li>Співці-професіонали, часто незрячі; виконували думи й пісні під кобзу, бандуру чи ліру; об'єднувались у братства, передавали досвід учням.</li>
+    <li>Були «новинарями» свого часу: розносили вісті, попереджали про напади.</li>
+    <li>Відповідники в інших народів: скальди (вікінги), кіфареди (Греція), трубадури (Франція).</li>
+    <li><b>Остап Вересай</b> — «український Гомер», імпровізатор, понад 70 років мандрував; ним захоплювався М. Лисенко; у Сокиринцях — «Вересаєве свято» (з 1988 р.).</li>
+    <li><b>Гнат Гончаренко</b> — бандурист-віртуоз, якого цінувала Леся Українка; його бандура в Музеї М. Лисенка.</li>
+    <li>Відомі творці дум: М. Кравченко, П. Ткаченко, Є. Мовчан, П. Носач, Є. Адамцевич.</li>
+    <li>Сьогодні: капела бандуристів ім. Г. Майбороди (з 1918 р.), Кобзарська школа братів Литвинів у Стрітівці, кобзар Василь Нечепа; фільм «Поводир» (2014) О. Саніна.</li>
+    <li>Шевченко назвав збірку «Кобзар» (1840) з поваги до народних співців.</li>
+   </ul></div>
+  <div class="box"><h4>Україна ХІХ ст.: дати для олімпіади</h4><div class="tw"><table>
+   <tr><td class="date">1798</td><td>«Енеїда» І. Котляревського — початок нової літератури</td></tr>
+   <tr><td class="date">1805</td><td>Харківський університет (В. Каразін)</td></tr>
+   <tr><td class="date">1833</td><td>«Руська трійця» (Шашкевич, Вагилевич, Головацький), альманах «Русалка Дністровая»</td></tr>
+   <tr><td class="date">1834</td><td>Київський університет</td></tr>
+   <tr><td class="date">1840</td><td>«Кобзар» Т. Шевченка (8 творів)</td></tr>
+   <tr><td class="date">1845–1847</td><td>Кирило-Мефодіївське братство (Костомаров, Куліш, Шевченко)</td></tr>
+   <tr><td class="date">1861</td><td>скасування кріпацтва; журнал «Основа»</td></tr>
+   <tr><td class="date">1863</td><td>Валуєвський циркуляр</td></tr>
+   <tr><td class="date">1876</td><td>Емський указ</td></tr>
+   <tr><td class="date">1882</td><td>«Театр корифеїв» М. Кропивницького (Заньковецька, Садовський, Саксаганський)</td></tr>
+   <tr><td class="date">1962</td><td>П. Попович співає в космосі «Дивлюсь я на небо...»</td></tr>
+  </table></div></div>
+ </div>
+ <div class="box"><h4>Романтизм і реалізм — два напрями ХІХ ст.</h4><div class="tw"><table>
+  <tr><th>Романтизм</th><th>Реалізм</th></tr>
+  <tr><td>кінець XVIII ст. у Західній Європі, в Україні — поч. ХІХ ст. (Харківська школа: Срезневський, Боровиковський, Гулак-Артемовський, Забіла, Петренко)</td><td>друга пол. ХІХ ст., спершу у Франції; зачинатель в Україні — пізній Шевченко</td></tr>
+  <tr><td>винятковий герой у незвичайних обставинах</td><td>типовий герой у типових обставинах</td></tr>
+  <tr><td>особистість незалежна від суспільства</td><td>людина в соціальних і побутових зв'язках; характер пояснюється походженням</td></tr>
+  <tr><td>суб'єктивність, ліризм, ідеалізація почуттів, тісний зв'язок із фольклором</td><td>прагнення до об'єктивності, правдиве всебічне зображення</td></tr>
+  <tr><td>конфлікт нерозв'язний</td><td>конфлікт розв'язується</td></tr>
+  <tr><td>пісня, романс, балада, послання</td><td>оповідання, повість, роман</td></tr>
+ </table></div></div>
+ <div class="box"><h4>Трискладові віршові розміри</h4>
+  <div class="tw"><table><tr><th>Стопа</th><th>Наголос</th><th>Схема</th><th>Назва означає</th></tr>
+  <tr><td>Дактиль</td><td>на 1-му складі</td><td>– ∪ ∪</td><td>«палець»</td></tr>
+  <tr><td>Амфібрахій</td><td>на 2-му складі</td><td>∪ – ∪</td><td>«короткий з обох боків»</td></tr>
+  <tr><td>Анапест</td><td>на 3-му складі</td><td>∪ ∪ –</td><td>«відбитий назад»</td></tr></table></div>
+  <p style="margin:.5em 0 0">Як визначити: розставте наголоси, знайдіть, через скільки складів вони повторюються (2 — ямб/хорей, 3 — трискладова стопа), і подивіться, на якому місці в стопі стоїть наголос. Приклад: «Дивлю́сь я на не́бо та й ду́мку гада́ю» = ∪–∪|∪–∪|∪–∪|∪–∪ → <b>чотиристопний амфібрахій</b>.</p></div>
+ <div id="w2"></div>
+</div>
+</section>
+
+<section class="band theme" id="tema3" style="--tc:var(--o);--tT:var(--oT)">
+<div class="wrap">
+ <h2>Тема 3. Ідеї та ідеали. Цінності епохи та вічні цінності</h2>
+ <p class="lead">«Ще не було епохи для поетів, але були поети для епох»: кожна доба має свої смаки, а добро, правда, кохання, гідність і праця лишаються вічними. На творах ХІХ ст. видно, як романтизм поступається реалізму, а комедія висміює те, що заважає людині бути справжньою.</p>
+ <div class="box"><h4>Літературно-мистецькі епохи</h4>
+  <p style="margin:0 0 .5em"><b>Літературно-мистецька епоха</b> (стиль доби) — фрагмент історичного процесу зі спільним набором мистецьких ознак, традицій, поглядів і вподобань, якими він відрізняється від попереднього й наступного.</p>
+  <div class="tw"><table>
+   <tr><th>Епоха</th><th>Час</th><th>Ознаки</th><th>Пам'ятка</th></tr>
+   <tr><td>Античність</td><td class="date">VIII ст. до н. е. – V ст. н. е.</td><td>людина як унікальне явище природи; гармонія фізичної й духовної краси</td><td>Мирон, «Дискобол»</td></tr>
+   <tr><td>Середньовіччя</td><td class="date">IV–XV ст.</td><td>центр — Візантія; іконопис, мозаїка, храми; аскетизм, релігійна тематика</td><td>Софія Київська, XI ст.</td></tr>
+   <tr><td>Відродження (Ренесанс)</td><td class="date">XIV–XVI ст.</td><td>почалося в Італії; гуманізм, інтерес до античності, земні справи</td><td>Леонардо да Вінчі, «Мона Ліза»</td></tr>
+   <tr><td>Просвітництво</td><td class="date">др. пол. XVII–XVIII ст.</td><td>за допомогою знань змінити світ; герої — науковці, реформатори, звичайна людина; напрями бароко й класицизм</td><td>Д. Веласкес, «Водонос»</td></tr>
+   <tr><td>Романтизм, реалізм, модернізм</td><td class="date">кін. XVIII – поч. XX ст.</td><td>романтики — історія, фольклор, сильна особистість; реалісти — типове, людина й середовище; модерністи — психологія, експеримент</td><td>С. Васильківський, «Чумацький Ромоданівський шлях»</td></tr>
+   <tr><td>Новітня культура</td><td class="date">XX ст.</td><td>урбанізація, масова культура, комерційний успіх</td><td>Е. Воргол, портрети Мерилін Монро</td></tr>
+  </table></div></div>
+ <div class="grid2">
+  <div class="box"><h4>Романтичний і реалістичний герой</h4>
+   <p style="margin:0"><b>Романтичний</b> — виняткова, колоритна особистість (ідеал або невдаха), з надзвичайною силою волі; може помилятися, але здатен до самокритики. Приклад: Грицько («Сорочинський ярмарок»), Тарас Бульба.</p>
+   <p><b>Реалістичний</b> — типовий герой у звичайних обставинах; вчинки зумовлені соціальним становищем; бореться за справедливість; людина конкретної праці. Приклад: Микола Джеря.</p></div>
+  <div class="box"><h4>Романтичний і реалістичний пейзаж</h4>
+   <p style="margin:0"><b>Романтичний</b> — ідеальне переважає над реальним: яскрава, екзотична, одухотворена, стихійна природа (опис літа в «Сорочинському ярмарку»).</p>
+   <p><b>Реалістичний</b> — достовірна природа з точними формами, кольорами, розташуванням, як на живописному полотні (Раставиця й Вербівка в «Миколі Джері»).</p></div>
+ </div>
+ <div class="box"><h4>Драма: що треба знати</h4>
+  <p style="margin:0">Драматичний твір призначений для сцени, дійсність показано через репліки й дії персонажів. Текст ділиться на <b>дії</b>, дії — на <b>яви</b>. Пояснення автора в дужках — <b>ремарки</b>. Українська класична драма починається з «Наталки Полтавки» І. Котляревського; далі — «Назар Стодоля» Т. Шевченка, п'єси Г. Квітки-Основ'яненка, «Театр корифеїв» (Карпенко-Карий: «Мартин Боруля», «Хазяїн», «Сто тисяч»; Старицький: «Не судилось», «Талан»). Перешкоди: Емський указ 1876 р., циркуляр 1881 р.</p></div>
+ <div id="w3"></div>
+</div>
+</section>
+
+<style>
+#slovnyk{background:var(--panel);border-top:10px solid var(--ink)}
+#slovnyk h2,#trenazher h2,#porady h2{font-size:clamp(30px,4vw,44px)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:18px}
+.card{position:relative;min-height:150px;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:14px 16px;text-align:left;color:var(--ink);display:flex;flex-direction:column;justify-content:center}
+.card .f{font-family:Alegreya,serif;font-size:22px;font-weight:700}
+.card .f small{display:block;font:14px "Alegreya Sans",sans-serif;color:var(--mute);font-weight:400;margin-top:6px}
+.card .bk{display:none;font-size:15.5px;line-height:1.45}
+.card.on .f{display:none}.card.on .bk{display:block}
+.card.on{border-color:var(--r)}
+.card.hide{display:none}
+.sl-tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.pill{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:8px 16px;min-height:44px}
+</style>
+<section class="band" id="slovnyk">
+ <div class="wrap">
+  <h2>Словник термінів</h2>
+  <p style="color:var(--mute);margin:.4em 0 0;max-width:70ch">Спробуйте пригадати визначення, а тоді натисніть на картку, щоб перевірити себе.</p>
+  <div class="sl-tools"><button class="pill" id="allOpen">Відкрити всі</button><button class="pill" id="allClose">Закрити всі</button><button class="pill" id="shuf">Перемішати</button></div>
+  <div class="cards" id="cards"></div>
+ </div>
+</section>
+
+<style>
+#trenazher{border-top:10px solid var(--r)}
+.qtools{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.qtools .pill[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.quiz{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:24px;align-items:start}
+@media(max-width:820px){.quiz{grid-template-columns:minmax(0,1fr)}}
+.qcard{border:1px solid var(--line);border-radius:14px;padding:22px;background:var(--panel)}
+.qn{font-size:14px;color:var(--mute)}
+.qq{font-family:Alegreya,serif;font-size:clamp(21px,2.4vw,26px);line-height:1.25;margin:.3em 0 .8em}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;padding:11px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px;display:flex;gap:10px}
+.opt b{font-family:Alegreya,serif;min-width:1.2em}
+.opt.ok{border-color:#2e7d32;background:color-mix(in srgb,#2e7d32 14%,var(--bg))}
+.opt.no{border-color:var(--r);background:var(--rT)}
+.expl{margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--bg);border-left:4px solid var(--ink);display:none}
+.expl.show{display:block}
+.qnav{display:flex;gap:8px;justify-content:space-between;margin-top:14px;flex-wrap:wrap}
+.qnav button{border:0;border-radius:10px;padding:10px 18px;min-height:44px;background:var(--ink);color:var(--bg)}
+.qnav button.sec{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.score{border:1px solid var(--line);border-radius:14px;padding:18px}
+.score .big{font-family:Alegreya,serif;font-size:52px;line-height:1;color:var(--r)}
+.dots{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}
+.dots i{width:16px;height:16px;border-radius:4px;background:var(--line)}
+.dots i.g{background:#2e7d32}.dots i.r{background:var(--r)}.dots i.c{outline:2px solid var(--ink)}
+</style>
+<section class="band" id="trenazher">
+ <div class="wrap">
+  <h2>Тренажер: перевір себе</h2>
+  <p style="color:var(--mute);margin:.4em 0 0;max-width:70ch">Питання в стилі олімпіадних і тестових завдань. Після відповіді з'являється пояснення.</p>
+  <div class="qtools" id="qf">
+   <button class="pill" data-t="0" aria-pressed="true">Усі теми</button><button class="pill" data-t="1" aria-pressed="false">Тема 1</button><button class="pill" data-t="2" aria-pressed="false">Тема 2</button><button class="pill" data-t="3" aria-pressed="false">Тема 3</button>
+  </div>
+  <div class="quiz">
+   <div class="qcard" aria-live="polite">
+    <div class="qn" id="qn"></div>
+    <div class="qq" id="qq"></div>
+    <div class="opts" id="opts"></div>
+    <div class="expl" id="expl"></div>
+    <div class="qnav"><button class="sec" id="prev">← Назад</button><button id="next">Далі →</button></div>
+   </div>
+   <aside class="score"><div class="big" id="sc">0</div><div id="scl" style="color:var(--mute)">правильних відповідей</div><div class="dots" id="dots"></div><button class="pill" id="reset" style="margin-top:14px">Почати знову</button></aside>
+  </div>
+ </div>
+</section>
+
+<style>
+#porady{background:var(--panel);border-top:10px solid var(--b)}
+.foot{padding-block:22px;color:var(--mute);font-size:14px}
+</style>
+<section class="band" id="porady">
+ <div class="wrap">
+  <h2>Поради для олімпіади</h2>
+  <div class="grid3" style="margin-top:16px">
+   <div class="box"><h4>План аналізу епічного твору</h4><ol><li>Автор, рік, історія написання.</li><li>Рід, жанр (доведіть ознаками).</li><li>Тема та ідея.</li><li>Сюжет: експозиція, зав'язка, розвиток дії, кульмінація, розв'язка.</li><li>Позасюжетні елементи: портрет, пейзаж, інтер'єр.</li><li>Образи головних героїв (вчинки, мова, ставлення автора).</li><li>Художні засоби, мова персонажів.</li><li>Ваше враження й актуальність.</li></ol></div>
+   <div class="box"><h4>План аналізу ліричного твору</h4><ol><li>Автор, напрям (романтизм / реалізм).</li><li>Жанр (пісня, балада, псалом, громадянська лірика).</li><li>Тема, ідея, провідний мотив.</li><li>Ліричний герой, його настрій.</li><li>Образи-символи.</li><li>Художні засоби (з цитатами!).</li><li>Віршовий розмір, рима.</li><li>Що твір говорить сучасному читачеві.</li></ol></div>
+   <div class="box"><h4>Як отримати максимум</h4><ul><li>Кожну думку підтверджуйте цитатою або фактом із тексту.</li><li>Пов'язуйте твір з епохою: напрям, історичні події, біографія.</li><li>Порівнюйте: дума й історична пісня, балада й дума, романтизм і реалізм, Квітка й Старицький.</li><li>Знайте прототипи: Сірко, Хмельницький, Морозенко, Піддубний, доньки Ярослава.</li><li>Для творчого завдання (есе, лист героєві) — чітка теза, 2–3 аргументи, висновок.</li><li>Пишіть грамотно: назви творів у лапках, Біблія та Євангеліє без лапок.</li></ul></div>
+  </div>
+ </div>
+</section>
+<footer class="band foot"><div class="wrap">Складено за підручником: О. Авраменко. Українська література: підручник для 8 класу. Київ: Грамота, 2025. Позначки «вивчено» зберігаються лише у вашому браузері.</div></footer>
+
+<script>
+{
+const W=[
+/* ТЕМА 1 */
+{t:1,id:"skify",sec:"Прадавня Україна в дзеркалі літератури",title:"«Дарунки скіфів»",auth:"Іван Білик (1930–2012), Полтавщина",era:0,when:"514–513 до н. е.",wrote:"частина роману «Золотий Ра»",
+facts:["історичне оповідання","епос","частина роману «Золотий Ра» (вільний переказ «Історії» Геродота)","Шевченківська премія"],
+theme:"Похід перського царя Дар'явауша (Дарія) на Скіфію та його ганебна поразка.",
+idea:"Волелюбний народ, що боронить рідну землю, сильніший за найбільшу армію загарбника; пиха й жадоба влади ведуть до ганьби.",
+plot:"Величезне військо персів (з полком «безсмертних») переходить Дунай мостом, який мають 60 днів стерегти греки-іонійці на чолі з Гістіеєм. Скіфи не приймають бою, відступають і випалюють землю. Дар'явауш через гінця дорікає скіфському цареві, що той тікає «зайцем»; цар відповідає: не я прийшов у твою землю, а ти в мою. Перський цар вимагає землі й води на знак покори, а скіфи надсилають «дарунки»: шуліку, мишу, жабу і кілька стріл. Дар'явауш радіє, бо бачить у них покору, але гонець переказує справжній зміст: якщо перси не шугнуть у небо шуліками, не сховаються в мишачі нори чи в болото, мов жаби, то загинуть від стріл. Голодні перси програють битву й уночі тікають до Дунаю. Князь Пугач просить греків розібрати міст, але ті, за порадою Гістіея, лише вдають це. Дарій рятується.",
+heroes:"Дар'явауш — пихатий, жорстокий (задушив гінця), жадібний до влади; Гаубарува — тверезий радник, очільник «безсмертних»; скіфський цар — гордий, мудрий полководець; князь Пугач — богатир, що зневажає зраду; Гістіей — хитрий тиран Мілета; Мільтіад — афінянин, що застерігав про загрозу Елладі.",
+art:"Історичний колорит (назви, звичаї, зброя: «безсмертні», батіг із 60 вузликами), порівняння, гіпербола (військо «як зірок на небі»), діалоги, символічні дарунки.",
+trap:"Дарунки — <b>шуліка (птах), миша, жаба й стріли</b>. Землю й воду вимагав Дар'явауш, а не дарували скіфи. Слова «Коли людина рятує голову, то перевершує хитрістю навіть саму себе» належать <b>князю Пугачу</b>. Жанр — історичне <b>оповідання</b>, бо зображено одну подію.",
+q:"Кого князь Пугач назвав «найкращими у світі рабами» і чому?",a:"Греків-іонійців: вони не захотіли скористатися нагодою визволитися з перських кайданів і врятували Дарія, лише вдавши, що розбирають міст."},
+{t:1,id:"illia",sec:"Прадавня Україна в дзеркалі літератури",title:"«Билина про Іллю Муромця та Солов'я»",auth:"Усна народна творчість (старина київського циклу)",era:1,when:"часи Русі (XII–XIII ст.)",wrote:"фольклор",
+facts:["билина (старина)","героїчний епос","виконували речитативом під гуслі"],
+theme:"Подвиг богатиря Іллі Муромця, який здолав Солов'я-розбійника.",
+idea:"Возвеличення сили, мужності й відданості захисника рідної землі; добро перемагає зло.",
+plot:"Ілля їде з міста Муромля (села Карачаєва) до Києва прямою дорогою, якою ніхто не наважувався їхати через Солов'я-розбійника, що свистом валить ліси й людей. Ілля влучає стрілою Солов'ю в око, прив'язує до стремена й привозить до князя Володимира. На вимогу князя Соловей свище — і Ілля карає його. Богатиреві співають славу «по всіх землях, по всіх ордах».",
+heroes:"Ілля Муромець — легендарний богатир (за переказом, до 30 років не ходив, потім чудесно зцілився); похований у Києво-Печерській лаврі. Соловей-розбійник — уособлення зла.",
+art:"Будова: <b>зачин</b> (місце дії), основна частина, <b>кінцівка</b>-підсумок. Гіпербола, постійні епітети (добрий молодець, чисте поле, славний город), триразові повтори.",
+trap:"Гіпербола — перебільшення, <b>літота</b> — применшення (курці по коліна). Билини виконували під <b>гуслі</b>, а думи — під кобзу, бандуру, ліру.",
+q:"Назвіть три композиційні частини билини.",a:"Зачин, основна частина (події в строгому порядку з повторами), кінцівка-висновок."},
+{t:1,id:"monomakh",sec:"Прадавня Україна в дзеркалі літератури",title:"«Повчання дітям»",auth:"Володимир Мономах (1053–1125), великий князь київський",era:1,when:"кінець життя князя (поч. XII ст.)",wrote:"давня література",
+facts:["повчання","монументальний стиль","дидактичний світський твір","частина автобіографічна"],
+theme:"Настанови князя синам щодо того, якою має бути людина й правитель.",
+idea:"Праця, наука, милосердя, вірність слову й захист держави — обов'язок людини з великої букви.",
+plot:"Дві частини: 1) конкретні поради дітям; 2) розповідь, як князь «трудився в походах і на ловах із тринадцяти років» (автобіографія).",
+heroes:"Мономах — мудрий державник, організатор походів проти половців, автор «Статуту»; засуджував міжусобиці, останнім об'єднав навколо Києва близько трьох чвертей руських земель.",
+art:"Простота викладу, звертання до дітей, повчальний тон, приклади з власного життя.",
+trap:"Поради, які варто знати: удома не ледачкувати й усе доглядати самим; на війні не покладатися на воєвод; хворого відвідати, покійника провести; не давати сильним губити людину; тримати слово.",
+q:"Що таке повчання як жанр?",a:"Жанр давньої християнської літератури: урочиста чи повчальна проповідь (слово) і вільніше за формою звернення (бесіда) до читачів."},
+{t:1,id:"yaroslavny",sec:"Прадавня Україна в дзеркалі літератури",title:"«Ярославни»",auth:"Раїса Іванченко (нар. 1934), Гуляйполе",era:1,when:"Русь доби Ярослава Мудрого (XI ст.)",wrote:"сучасна історична проза",
+facts:["історичне оповідання","реальні й вигадані події","інші твори: «Гнів Перуна», «Зрада, або Як стати володарем», «Отрута для княгині»"],
+theme:"Доля трьох доньок Ярослава Мудрого, що стали королевами європейських країн.",
+idea:"Справжнє багатство народу — духовний скарб: доньки понесли в чужі краї спокій, добро й книжну мудрість; державні інтереси переважають особисті почуття.",
+plot:"До могутнього Києва тягнуться іноземні посольства, правителі прагнуть поріднитися з Ярославом. Князь, чуйний батько, зі сльозами думає про шлюбні угоди доньок, але віддає їх заради держави.",
+heroes:"<b>Анна — королева Франції</b>, <b>Єлизавета — Норвегії</b>, <b>Анастасія — Угорщини</b>. Ярослав Мудрий — державник, меценат книжності. Анна шанує і християнську, і язичницьку віру.",
+art:"Давня лексика (гридь, гривна, амвон, праща), пейзаж, інтер'єр, портрет; мова персонажа характеризує освіту (тлумач Івор).",
+trap:"Найменше уваги в оповіданні приділено Анастасії. Роман «Гнів Перуна» — перша в українській літературі спроба художнього портрета Нестора Літописця.",
+q:"Яку думку про силу держави висловлює Ярослав?",a:"Державу можна зміцнювати не лише зброєю, а й миром, науками, книгами, бо в них — мудрість народу."},
+{t:1,id:"biblia",sec:"Заповідь любові: Біблія та українська література",title:"Біблія. Євангеліє від Матвія",auth:"Понад 40 авторів, 60 поколінь",era:0,when:"XII ст. до н. е. – II ст. н. е.",wrote:"Святе Письмо",
+facts:["Біблія — з грецьк. «книги»","Старий Заповіт: 50 книг (у православних)","Новий Заповіт: 27 книг","мови: давньоєврейська, арамейська, грецька"],
+theme:"Священна книга християн та іудеїв і пам'ятка світової літератури: створення світу, історія людства, життя й учення Ісуса Христа.",
+idea:"Дві найбільші заповіді (Мт 22:34–40): любити Бога всім серцем і ближнього свого, як самого себе. Хто допоміг нужденному — допоміг Богові (Мт 25:31–40).",
+plot:"<b>Старий Заповіт</b>: літописно-розповідні книги (П'ятикнижжя Мойсея, Книги Царств) і художні (пророки, Іов, Псалтир, Пісня Пісень). <b>Новий Заповіт</b>: 4 Євангелія (Матвій, Марко, Лука, Іван), Дії апостолів, 21 послання, Апокаліпсис. Поділ — за народженням Ісуса Христа. Євангеліє від Матвія (50-ті рр. н. е.): 28 глав; Нагірна проповідь — глави 5–7, у ній молитва «Отче наш».",
+heroes:"Матвій — митар (збирач податків), один із 12 учнів Христа. Почав Біблію Мойсей, завершили апостоли.",
+art:"Жанри: міфи, пророцтва, притчі, псалми, хроніки, послання. Біблійні фразеологізми: блудний син, вовк в овечій шкурі, Хома невірний, нести свій хрест, манна небесна, сіль землі, поцілунок Іуди.",
+trap:"Повний переклад українською почали П. Куліш та І. Пулюй, завершив І. Нечуй-Левицький; відомий також переклад І. Огієнка. Біблія, Євангеліє, Псалтир, Коран пишемо <b>без лапок</b>. П'ятикнижжя Мойсея — Старий, а не Новий Заповіт.",
+q:"Що таке послання як жанр?",a:"Твір у формі листа або звернення до конкретного адресата чи широкого загалу; найдавніші — біблійні послання апостолів Павла, Петра, Івана Богослова."},
+{t:1,id:"psalom",sec:"Заповідь любові: Біблія та українська література",title:"«Давидові псалми. Псалом 1»",auth:"Ліна Костенко (нар. 1930), Ржищів",era:0,when:"мотив псалмів царя Давида (бл. 1010–970 до н. е.)",wrote:"сучасна поезія",
+facts:["поетична версія псалма","біблійні мотиви","інші твори: «Маруся Чурай», «Берестечко»"],
+theme:"Протиставлення праведника, що живе за совістю, і грішника, який зраджує правду.",
+idea:"Блаженний той, хто не міняє совість «на харчі», не лестить ідолам і владам; правда дає людині силу, а неправда робить душу мертвою.",
+plot:"Праведник не ходить на «збіговиська облудні», не стає на шлях зради; він стоїть, як дерево над потоком, з його плодів виростають сади. Хто відступає від правди, має душу «сіру й напівмертву», яка стане «горобцем»; дощі розмиють сліди його сандалій.",
+heroes:"Ліричний герой-мудрець; образи праведника (дерево, сад, плоди, крила) і грішника (горобець, сліди, що зникають). Цар Давид — пастух, який став царем; грав на лірі; автор псалмів.",
+art:"Антитеза, порівняння, метафори, епітети, біблійна лексика; «кадити ладан» — лестити.",
+trap:"«Душа його у Бога на плечі» — про <b>блаженного</b>; «душа у нього буде горобцем» — про <b>грішника</b>. Псалми перекладали також Т. Шевченко та І. Франко.",
+q:"Що символізують дерево, сад і плоди?",a:"Праведне життя, що дає добрі наслідки для інших: діла чесної людини живуть після неї і дають нові «сади»."},
+{t:1,id:"varvara",sec:"Заповідь любові: Біблія та українська література",title:"«Мене звати Варвара»",auth:"Дзвінка Матіяш (нар. 1978), Київ",era:5,when:"наш час",wrote:"сучасна повість",
+facts:["повість","розповідь від першої особи","форма щоденника"],
+theme:"Пошук дівчинкою історії свого імені, а через нього — себе, родини, культури.",
+idea:"Ім'я поєднує людину з минулим і з іншими людьми; варто цікавитися світом, вірити в диво й шукати свого шляху.",
+plot:"Варвара Сабадаш отримує в школі завдання розповісти про своє ім'я і з 21 листопада починає вести щоденник. Тато розповідає, як перед її народженням батьки святкували Різдво у Відні й побачили там <i>Barbarazweig</i> — «гілочку Варвари»: на День святої Варвари (4 грудня) ставлять у воду гілочку черешні, і вона розквітає на Різдво. Дівчина дізнається про Варвару Великомученицю та Варвару Ханенко (донька М. Терещенка, разом із чоловіком Богданом створила музей у Києві).",
+heroes:"Варвара — допитлива, щира, з гумором; має братів-близнюків (баскетбол, географія); подруга Маргарита.",
+art:"Щоденникова форма, жива сучасна мова, гумор, вставні історії.",
+trap:"В Україні гілочку у Варварин день ставили лише дівчата — на долю; віденська Barbarazweig «для всіх».",
+q:"Хто розповів Варварі історію вибору її імені?",a:"Тато."},
+{t:1,id:"maruska",sec:"Література козацької України",title:"Дума «Маруся Богуславка»",auth:"Народна дума",era:2,when:"доба турецько-татарських набігів (XVI–XVII ст.)",wrote:"фольклор",
+facts:["історико-героїчна дума","невільничий плач","ліро-епос","речитатив під кобзу, бандуру, ліру"],
+theme:"Визволення бранкою Марусею семисот козаків із турецької неволі.",
+idea:"Звеличення самопожертви, любові до рідної землі та віри; засудження неволі.",
+plot:"У темниці на Чорному морі 30 років мучаться 700 козаків. На Великдень до них приходить Маруся, попівна з Богуслава, яка в неволі стала дружиною турецького пана. Коли пан іде до мечеті, вона бере ключі й випускає козаків. Сама залишається, бо «потурчилася, побусурменилася», і просить переказати батькові, щоб не викуповував її.",
+heroes:"Маруся — трагічна героїня: живе в розкоші, але серцем з Україною; козаки-невольники.",
+art:"Будова думи: <b>заплачка</b> (зачин), основна розповідь, <b>славословіє</b> (кінцівка з молитвою про визволення всіх невольників). Нерівноскладові рядки, дієслівна рима, повтори, ретардація, звертання.",
+trap:"Козаки сиділи в неволі <b>30 років</b>, їх було <b>700</b>. Маруся <b>не повертається</b> додому.",
+q:"Чим дума відрізняється від балади?",a:"У думі немає фантастичних елементів; балада має казково-фантастичний або легендарний зміст."},
+{t:1,id:"sirkosong",sec:"Література козацької України",title:"«Та, ой, як крикнув же козак Сірко» і «Чи не той то хміль»",auth:"Народні історичні пісні",era:2,when:"XVII ст.",wrote:"фольклор",
+facts:["історична пісня","ліро-епос","прототипи — Іван Сірко, Богдан Хмельницький"],
+theme:"Похід Сірка на Крим; перемоги Хмельницького над польською шляхтою.",
+idea:"Народна любов до захисників, віра в силу й непереможність козацтва.",
+plot:"«Сірко»: кошовий збирає козаків «до хана у гості»; люди думали, що то орли з Січі вилітають, а то військо Запорозьке на Кримський шлях виїжджає. «Хміль»: «Чи не той то хміль, що коло тичин в'ється? Ой той то Хмельницький, що з ляхами б'ється»; поразка ляхів — справедлива кара загарбникам.",
+heroes:"Іван Сірко — кошовий отаман, 65 перемог, вважався характерником; його підпис стоїть під листом запорожців до султана (картина І. Рєпіна). Богдан Хмельницький — гетьман, уперше сформулював ідею незалежної держави.",
+art:"<b>Художній паралелізм</b> (природа ↔ людина: хміль в'ється — Хмельницький б'ється; туман поле покриває — Сірко з Січі виїжджає), порівняння (Сірко — сизий орел, військо — сонечко), повтори, вигуки, пестливі слова, постійні епітети, гіпербола («сорок тисяч ляхів» — насправді 10 тис. козаків розбили 12 тис. поляків під Жовтими Водами 1648 р.).",
+trap:"Термін «історична пісня» запровадив <b>М. Гоголь</b>. Історична пісня має строфи, коротша за думу; дума — без строф. Прототип Морозенка — Станіслав-Нестор Морозовицький.",
+q:"Що таке прототип?",a:"Конкретна особа, факти чи риси якої взято за основу літературного чи фольклорного персонажа."},
+{t:1,id:"baroko",sec:"Література козацької України",title:"Барокова поезія: «Їхав козак за Дунай», курйозні вірші",auth:"Семен Климовський (1705–1785); Іван Величковський (II пол. XVII ст.)",era:2,when:"XVII–XVIII ст.",wrote:"бароко",
+facts:["бароко — з італ. «вибагливий, химерний»","любовна лірика","курйозний вірш"],
+theme:"«Їхав козак за Дунай» — прощання закоханих перед розлукою.",
+idea:"Вірність і сила кохання; ціна військового обов'язку.",
+plot:"Діалог козака й дівчини: він прощається, вона просить не їхати або взяти її з собою, він обіцяє повернутися.",
+heroes:"Климовський — козак Харківського полку; пісня здобула світову славу (мелодію використав Л. ван Бетховен).",
+art:"Постійні епітети (білі ручки, ясні очка, коник вороненький), символи (Дунай, кінь), пестливі форми, повтори, риторичні звертання — близькість до фольклору. <b>Курйозні вірші</b> Величковського: лабіринт, <b>вірш-відлуння</b> (останні склади питання — відповідь: «досада? — з сада»), <b>рак літеральний</b> (паліндром).",
+trap:"Представники бароко: Величковський, Климовський, Сковорода (поезія), С. Величко (літопис), Ф. Прокопович (драма). Нащадок курйозного вірша — <b>зорова поезія</b> (каліграма): А. Мойсієнко, М. Мірошниченко.",
+q:"Що таке рак літеральний?",a:"Вірш-паліндром, рядки якого читаються однаково зліва направо й справа наліво."},
+{t:1,id:"sirko",sec:"Література козацької України",title:"«Іван Сірко — великий характерник»",auth:"Марія Морозенко (1969–2023), Рівненщина",era:2,when:"XVII ст. (народження героя — 13 серпня 1610 р.)",wrote:"сучасна повість",
+facts:["історичне фентезі","повість-дилогія (продовження: «Іван Сірко — славетний кошовий»)"],
+theme:"Дитинство й юність Івана Сірка, його надприродний дар і шлях на Січ.",
+idea:"Справжній герой виростає з любові, віри й вірності; народ береже пам'ять про захисників у легендах.",
+plot:"Хлопчик народився із зубами й родимою плямою; повитуха Килина Морозиха померла, пророкуючи «славного ко…», а громада назвала дитя «проклятим». Батько, козак Дмитро Половець, захистив сина. Іванко дружить із вовком Сірим, переживає таємничу купальську ніч, навчається у волхвині Роди, потрапляє на Січ, де зворушує козака Івана Дуба. Утрачає побратима-вовка; з того часу його кличуть Сірком. Одружується за прадавнім обрядом.",
+heroes:"Іван (від народження — <b>Половець</b>), батьки, Рода — єдина близька людина, крім батьків, вовк Сірий, Михайло Діброва, Іван Дуб.",
+art:"Поєднання історичних фактів і магії, легенди, пейзаж, інтер'єр, портрет; народна мудрість: «Серце — у дітях, душа — у пісні, життя — у вишневих садах».",
+trap:"<b>Історичне фентезі</b> — магія співіснує з реальною історією непомітно для більшості людей. <b>Характерник</b> — козак із надприродними здібностями (міг обертатися на вовка).",
+q:"Чим історичне фентезі відрізняється від історичного оповідання?",a:"В історичному фентезі поряд із реальною історією діють магія та надприродні сили; історичне оповідання спирається лише на реальні або правдоподібні події."},
+/* ТЕМА 2 */
+{t:2,id:"fontan",sec:"Українці та кримські татари",title:"«Фонтан сліз у Бахчисарайському палаці»",auth:"Кримськотатарський переказ",era:2,when:"доба Кримського ханства (фонтан споруджено 1764 р.)",wrote:"фольклор",
+facts:["переказ","давня кримськотатарська література (з XIII ст.)"],
+theme:"Як кохання перемінило серце жорстокого хана Кирим-Гірея.",
+idea:"Любов і горе здатні зробити людяним навіть найчерствіше серце; мистецтво зберігає людські почуття через віки.",
+plot:"Хан Кирим-Гірей, що прийшов до влади «через гори трупів», на старість покохав юну невільницю Деляре. Вона зачахла в неволі. Хан звелів майстрові-іранцю Омеру зробити так, щоб камінь заплакав. Омер, у якого хан забрав батьківщину, сім'ю й честь, вклав у фонтан і ханове, і своє горе.",
+heroes:"Кирим-Гірей (серце «як клубок шерсті»), Деляре — тендітна, як квітка; Омер — мудрий митець-невільник.",
+art:"Порівняння (прекрасна, як сонце; лагідна, як голубка), метафори, символ каменю, що плаче.",
+trap:"Кримськотатарські митці: Махмуд Киримли («Юсуф і Зулейха», XIII ст.), хан-поет Гази Гірей II (Газаї; «Троянда й соловей», переклад І. Франка), сазист Ашик Омер; Джан Мухаммед «Тугай-бей» — про спільну боротьбу козаків і татар проти поляків.",
+q:"Хто такі сазисти?",a:"Мандрівні кримськотатарські поети, що виконували вірші під музичний інструмент саз."},
+{t:2,id:"dzhury",sec:"Українці та кримські татари",title:"«Джури козака Швайки» (розділ «Пастух Рашит»)",auth:"Володимир Рутківський (1937–2021), Черкащина",era:2,when:"козацька доба (XVI ст.), степ біля Дніпра",wrote:"сучасна пригодницька проза",
+facts:["пригодницький роман (тетралогія «Джури»)","«Сторожова застава» — роман-фентезі"],
+theme:"Дружба й людяність, що вищі за ворожнечу між народами.",
+idea:"«Серед татар теж є люди» — оцінюємо людину за вчинками, а не за походженням.",
+plot:"Швайка несе на руках хворого Санька, якому ввижаються дід Кудьма й вовки серед снігу. Татарин-пастух Рашит лікує хлопців зіллям і попереджає Швайку про небезпеку від людей Іслам-бека. Швайка розповідає, що дитиною потрапив у полон, його матір забили, а виховала Рашитова мати, теж родом із Воронівки, — тож вони з Рашитом названі брати. Швайка — син підстарости з Воронівки.",
+heroes:"Санько — характерник (передбачає, бачить приховане), Грицик — метикуватий, Швайка — мужній, мудрий; Рашит — щирий, вдячний друг.",
+art:"<b>Мова персонажа як засіб характеротворення</b>: Рашит говорить із помилками («Твоє слово — золотий слово»), що вказує на національну належність. Лексика: шайтан, гяур, урус, сакви.",
+trap:"Характерник у розділі — <b>Санько</b>, а не Швайка. Мова персонажа може показувати вік, національність, освіту, професію, рівень культури.",
+q:"Що пов'язує Швайку й Рашита?",a:"Вони виросли разом: Швайку в полоні прихистила мати Рашита, тому вони як брати."},
+{t:2,id:"petrenko",sec:"З поезії ХІХ століття",title:"«Дивлюсь я на небо...»",auth:"Михайло Петренко (1817–1862), Слов'янськ",era:3,when:"романтизм, 1840-ві",wrote:"",
+facts:["романтична лірика","Харківська школа романтиків","пісня літературного походження","4-стопний амфібрахій"],
+theme:"Мрія ліричного героя про волю й щастя, туга за недосяжним.",
+idea:"Прагнення людини до високого ідеалу, до злету душі над буденністю.",
+plot:"Сирота, «наймит» у долі, хоче мати крила сокола чи орла, щоб покинути землю, полетіти за хмари й шукати долі в зірок і сонця. Лише небо — його «сторона».",
+heroes:"Ліричний герой — самотній, мрійливий, але сильний духом.",
+art:"Риторичні питання («Чому мені, Боже, ти крилець не дав?»), тавтологія («чужий я у долі, чужий у людей»), метафори; символи: небо — недосяжність, сонце — велич, крила — мрія, сокіл/орел — відвага й духовний злет.",
+trap:"Музику написала Людмила Александрова. Першою піснею в космосі її виконав <b>Павло Попович 12 серпня 1962 р.</b>; улюблена пісня С. Корольова. Інші вірші: «Взяв би я бандуру», «Ходить хвиля по Осколу».",
+q:"Визначте віршовий розмір рядка «Чому я не сокіл, чому не літаю».",a:"Амфібрахій (∪–∪), чотири стопи."},
+{t:2,id:"prychynna",sec:"З поезії ХІХ століття",title:"«Причинна»",auth:"Тарас Шевченко (1814–1861), Моринці",era:3,when:"рання творчість (1837 р.)",wrote:"",
+facts:["балада","романтизм","ліро-епос","7 частин"],
+theme:"Трагічне кохання дівчини, яка збожеволіла, чекаючи козака.",
+idea:"Сила й вірність кохання, що сильніше за смерть; співчуття до скривдженої долі.",
+plot:"Бурхлива ніч над Дніпром. Причинна (зачарована, «спричинена» дівчина) блукає берегом, бо козак не повертається з походу. Русалки залоскочують її до смерті під дубом. Уранці козак повертається, знаходить кохану мертвою і розбивається об того ж дуба. Обох ховають край дороги; на могилах виростають явір (смуток, парубок) та калина (загибла дівчина).",
+heroes:"Причинна — вірна, нещасна; козак — відданий до смерті; русалки — фантастичні образи з народної демонології.",
+art:"Романтичний пейзаж-увертюра («Реве та стогне Дніпр широкий»), персоніфікація, епітети, пестливі слова, <b>алітерація</b> («Пішов шелест по діброві; шепчуть густі лози»), <b>асонанс</b> («Ух! Ух! Солом'яний дух, дух!»), вставна пісня русалок.",
+trap:"Ознаки балади: мало персонажів; загадкові події; трагічна розв'язка; похмурий колорит; ліризм; <b>метаморфоза</b>. Перша українська літературна балада — «Пісня козака Плахти» (поч. XVII ст.). «Причинна» не входила до першого «Кобзаря» (там 8 творів).",
+q:"Чому самогубців ховали край дороги?",a:"За церковними приписами самогубство вважали тяжким гріхом, тому їх не ховали на освяченому цвинтарі."},
+{t:2,id:"hrabovskyi",sec:"З поезії ХІХ століття",title:"«Швачка», «Я не співець чудовної природи...»",auth:"Павло Грабовський (1864–1902), Сумщина",era:4,when:"реалізм, кінець ХІХ ст.",wrote:"",
+facts:["реалістична поезія","громадянська лірика","«Я не співець...» — поетичний маніфест"],
+theme:"Тяжка праця й страждання знедолених; призначення поета.",
+idea:"Поезія має служити людям і боронити пригноблених: «Де плачуть, там немає вже краси!»",
+plot:"«Швачка»: дівчина день і ніч шиє, а її працю вередливе «паненя» викине на смітник. «Я не співець...»: поет не може оспівувати лише красу природи, коли бачить «люд без житнього шматка».",
+heroes:"Ліричний герой — співчутливий, непокірний борець за справедливість.",
+art:"Пестливі слова («рученьки», «віченьки»), антитеза (краса природи — горе людей), порівняння («мов ніж», «як хижий звір»), риторичні оклики.",
+trap:"Грабовський виступав проти «мистецтва для мистецтва». З 38 років життя 20 провів у неволі (Сибір). Його син Борис створив телефот — прототип телевізора.",
+q:"Чим поезія Грабовського — реалістична?",a:"Вона правдиво показує буденне життя трудящих, соціальні проблеми, пояснює страждання людини її становищем."},
+/* ТЕМА 3 */
+{t:3,id:"sorochynskyi",sec:"Проза ХІХ ст.: від романтизму до реалізму",title:"«Сорочинський ярмарок»",auth:"Микола Гоголь (1809–1852), Великі Сорочинці",era:3,when:"1831 р., збірка «Вечори на хуторі біля Диканьки»",wrote:"",
+facts:["повість","романтизм","13 розділів з епіграфами","переклад С. Перець"],
+theme:"Пригоди на ярмарку та щасливе кохання Параски й Грицька.",
+idea:"Кохання, кмітливість і веселість долають перешкоди; висміювання жадібності, сварливості, пияцтва.",
+plot:"Солопій Черевик із дочкою Параскою та дружиною (мачухою) Хіврею їде на ярмарок. Парубок Грицько закохується в Параску. Хівря проти; її невдале побачення з поповичем. Ходять чутки про <b>червону свитку</b> чорта, вигнаного з пекла, який пропив її в шинку. Грицько домовляється з циганом: той «організовує» містику, налякає ярмаркових, а Черевика схоплять як злодія своєї ж кобили. Грицько рятує його в обмін на згоду. Весілля.",
+heroes:"Грицько — романтичний герой (зухвалий, кмітливий, веселий); Параска — горда й рішуча красуня; Хівря — сварлива, пихата; Черевик — простакуватий, любить випити; циган — хитрий; кум Цибуля.",
+art:"Ознаки романтизму: фольклорні мотиви (ярмарок, чорти, мачуха, циган), <b>фальшива містика</b>, колоритні герої, екзотичні пейзажі (опис літа: «смарагди, топази, яхонти ефірних комах»).",
+trap:"Містика тут несправжня — її влаштували циган і Грицько. Гоголь — праправнук полковника Остапа Гоголя, якого оспівав у Тарасі Бульбі.",
+q:"Що таке містичне в літературі?",a:"Загадкове, таємниче, надприродне, непояснюване, пов'язане з потойбічним світом (наприклад, історія червоної свитки)."},
+{t:3,id:"dzheria",sec:"Проза ХІХ ст.: від романтизму до реалізму",title:"«Микола Джеря»",auth:"Іван Нечуй-Левицький (1838–1918), Стеблів",era:4,when:"кріпацтво до 1861 р.; написано 1878 р.",wrote:"",
+facts:["соціально-побутова повість","реалізм","присвячена М. Лисенку"],
+theme:"Життя й боротьба волелюбного кріпака проти панської сваволі.",
+idea:"Прагнення волі й гідності незнищенне; кріпацтво калічить людські долі.",
+plot:"Село Вербівка на річці Раставиці (Васильківщина). Микола одружується з Нимидорою, наймичкою в Кавунів. Пан Бжозовський посилює панщину; Микола підбурює людей іти жати до графа. Дізнавшись, що його віддадуть у москалі, він із Кавуном і товаришами тікає: працюють на сахарні в Стеблеві (провчили пана, що туди приїхав), на Черкащині (там помирає Кавун), потім ідуть у Бессарабію. Записані під прізвищем Посмітюхи, рибалять в отамана Ковбаненка; Миколу прозивають Смутком, у нього закохується отаманова дочка Мокрина й рятує від облави. Бурлак ловлять, але в суді замість вироку читають лист про волю (1861). Через 20 років сивий Микола повертається: Нимидора померла, лишилася дочка з онуками (онучка Любка). Він доживає віку пасічником.",
+heroes:"Микола — непокірний, чесний, правдолюбний (реалістичний герой); Нимидора — вірна, лагідна; пан Бжозовський — жорстокий кріпосник; осавула.",
+art:"Реалістичний пейзаж і інтер'єр, народна мова, порівняння, психологізм.",
+trap:"<b>Соціально-побутова повість</b>: родинне життя й побут на тлі соціальних обставин, якими пояснюються події. Нечуй — псевдонім; п'єсу «На Кожум'яках» переробив Старицький («За двома зайцями»). У Стеблеві — пам'ятник Нимидорі.",
+q:"Через скільки років Микола повернувся додому?",a:"Через двадцять років."},
+{t:3,id:"piddubnyi",sec:"Проза ХІХ ст.: від романтизму до реалізму",title:"«Мудрість сили»",auth:"Богдан Жолдак (1948–2018), Київ",era:4,when:"дитинство Івана Піддубного (1870–80-ті)",wrote:"сучасне оповідання",
+facts:["оповідання","епос","біографічна основа","гумор"],
+theme:"Дитинство майбутнього чемпіона світу з боротьби Івана Піддубного.",
+idea:"Сила без розуму, спритності й праці нічого не варта; справжня сила служить людям.",
+plot:"Іванко найдужчий серед однолітків, але програє в боротьбі спритнішим. Батько Максим, теж богатир, витягає вози з волами з рівчака. Хлопець тренується: носить мішки на млині, піднімає жорно, ламає дишло; на ярмарку, змагаючись, знепритомнів і розбив голову. Мати лікує його «гетьманським борщем», у якому він найбільше любить буряк. На питання, куди поділися змії, мама відповідає: тепер нові «змії» — лихварі, крутії та жмикрути.",
+heroes:"Іванко — впертий, працьовитий, мрійливий; Максим — сильний, мудрий, із гумором; мати — лагідна.",
+art:"Гумор, іронія, елементи казки (богатирі, змії), побутові деталі, діалектизми (лемішка, цебер, дишло).",
+trap:"Піддубний: шестиразовий чемпіон світу, тримав титул 25 років; у 57 визнаний найгарнішим чоловіком США; народився 1871 р. у Красенівці; помер 1949 р. у бідності. Улюблена страва Максима — <b>борщ</b>, Іванка — <b>буряк</b>.",
+q:"За родовою ознакою оповідання —",a:"Епічний твір."},
+{t:3,id:"svatannia",sec:"Драматургія ХІХ століття",title:"«Сватання на Гончарівці»",auth:"Григорій Квітка-Основ'яненко (1778–1843), Основа біля Харкова",era:3,when:"Харків, Гончарівка; написано 1835 р.",wrote:"",
+facts:["комедія з водевільною інтригою","автор назвав «малоросійська опера»","3 дії","соціально-побутовий конфлікт"],
+theme:"Боротьба закоханих Уляни й Олексія за своє щастя.",
+idea:"Справжнє кохання сильніше за гроші; щастя дітей важливіше за багатство нареченого.",
+plot:"Багатий Кандзюба сватає Уляну за свого дурнуватого сина Стецька. Мати Одарка спокушається його «худобою», батько Прокіп Шкурат вагається. Уляна кохає Олексія — кріпака-коваля, і висміює Стецька, дає йому гарбуза. Дядько Олексія, відставний солдат Осип Скорик, «знімає вроки» з Одарки, після чого вона благословляє молодих. Закінчується піснями й танцями.",
+heroes:"Уляна — смілива, дотепна; Олексій — роботящий; Стецько — нерозумний, безпорадний; Одарка — владна, марновірна; Прокіп — любить випити, мріє про «вольну»; Скорик — кмітливий, говорить мішаною мовою.",
+art:"Народні пісні, обряд сватання, танці, гумор ситуацій і мови. Квітка — «батько української прози»; також «Маруся», «Конотопська відьма», «Шельменко-денщик».",
+trap:"<b>Комедія</b> — гумор і сатира; <b>конфлікт</b> — зіткнення сил, рушій дії; <b>водевіль</b> — легка комедія з куплетами, анекдотичною ситуацією, каламбурами, танцями. Квітка почав писати лише в 40 років; у дитинстві осліп і прозрів у церкві.",
+q:"Який конфлікт покладено в основу комедії?",a:"Соціально-побутовий: батьки хочуть видати Уляну за багатого, але нерозумного Стецька, а вона кохає бідного Олексія."},
+{t:3,id:"zaitsi",sec:"Драматургія ХІХ століття",title:"«За двома зайцями»",auth:"Михайло Старицький (1839–1904), Кліщинці",era:4,when:"Київ, Подол, друга пол. ХІХ ст.; 1883 р.",wrote:"",
+facts:["комедія з ознаками водевілю","переробка п'єси І. Нечуя-Левицького «На Кожум'яках»","фільм 1961 р."],
+theme:"Афера шлюбного шахрая, що хоче одночасно здобути гроші й кохання.",
+idea:"Висміювання міщанства, зневаги до рідної мови, жадоби до грошей; «за двома зайцями поженешся — жодного не впіймаєш».",
+plot:"Цирульник Свирид Петрович Голохвостий у боргах. Щоб розбагатіти, сватається до негарної, але багатої Проні Прокопівни, доньки міщан Сірків, і водночас залицяється до бідної вродливої Галі. Обман розкривається на заручинах: Секлета Лимариха (мати Галі й рідна сестра Проніної матері!) вимагає правди, Голохвостий зрікається Галі й ображає «погану Проню», а Степан кличе кредитора з квартальним, і шахрая забирають.",
+heroes:"Голохвостий — пихатий, нікчемний «перевертень», «палікмахер»; Проня — «пенціонерка», зверхня, кривляка; Прокіп Свиридович і Євдокія Пилипівна — заможні батьки; Галя й Степан — щирі, моральні; Секлета — гостра на язик, захищає доньку; Химка — служниця Сірків.",
+art:"<b>Мова персонажів як засіб комічного</b>: суржик («Мінє так солодке обридло!»), деформовані слова (пальцини, нанаси), лайливо-зверхні слова про селян, знижені порівняння.",
+trap:"Перші виконавці: Голохвостий — П. Саксаганський, Проня — М. Садовська, Сірко — І. Карпенко-Карий. Старицький — троюрідний брат М. Лисенка; псевдонім Гетьманець; автор пісні «Ніч яка, Господи, місячна, зоряна».",
+q:"Кого протиставлено Проні й Голохвостому за моральними принципами?",a:"Галю та Степана."}
+];
+
+const ERAS=[["Давнина","до н. е. – IV ст."],["Русь","IX–XIII ст."],["Козацька доба","XV–XVIII ст."],["ХІХ ст.: романтизм","1800–1850-ті"],["ХІХ ст.: реалізм","1850–1900-ті"],["Наш час","XXI ст."]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const WROTE={psalom:"напис. Л. Костенко",yaroslavny:"напис. Р. Іванченко",sirko:"напис. М. Морозенко",dzhury:"напис. 2007",piddubnyi:"напис. Б. Жолдак"};
+document.getElementById("eras").innerHTML=ERAS.map((e,i)=>`<div class="era"><h3>${e[0]}</h3><div class="yr">${e[1]}</div><div class="chips">${W.filter(w=>w.era===i).map(w=>`<a class="chip c${w.t}" href="#${w.id}">${w.title.replace(/[«»]/g,"")}${WROTE[w.id]?`<small>${WROTE[w.id]}</small>`:""}</a>`).join("")}</div></div>`).join("");
+
+let done={};try{done=JSON.parse(localStorage.getItem("ol8done")||"{}")}catch(e){}
+const card=w=>`<article class="work" id="${w.id}" data-s="${esc((w.title+" "+w.auth+" "+w.sec+" "+w.facts.join(" ")).toLowerCase())}">
+<div class="wh"><div><h3>${w.title}</h3><div class="auth">${w.auth}</div></div><label class="done"><input type="checkbox" data-id="${w.id}" ${done[w.id]?"checked":""}> вивчено</label></div>
+<div class="facts"><span>${w.when}</span>${w.facts.map(f=>`<span>${f}</span>`).join("")}</div>
+<div class="wg"><div><b>Тема.</b><p>${w.theme}</p></div><div><b>Ідея.</b><p>${w.idea}</p></div>
+<div><b>Сюжет / зміст.</b><p>${w.plot}</p></div><div><b>Герої та образи.</b><p>${w.heroes}</p></div>
+<div style="grid-column:1/-1"><b>Художні особливості.</b><p>${w.art}</p></div></div>
+<div class="trap"><b>Олімпіадна пастка:</b> ${w.trap}</div>
+<div class="chk"><button type="button">Перевір себе: ${w.q}</button><p>${w.a}</p></div></article>`;
+[1,2,3].forEach(t=>{let last="",h="";W.filter(w=>w.t===t).forEach(w=>{if(w.sec!==last){h+=`<h3 class="sub">${w.sec}</h3>`;last=w.sec}h+=card(w)});document.getElementById("w"+t).innerHTML=h});
+
+/* dumy theory box inserted before Маруся */
+const mar=document.getElementById("maruska");
+mar.insertAdjacentHTML("beforebegin",`<div class="box"><h4>Народний героїчний ліро-епос: дума та історична пісня</h4><div class="tw"><table><tr><th></th><th>Дума</th><th>Історична пісня</th></tr>
+<tr><td>Поява</td><td>XV ст., з виникненням козацтва</td><td>XV–XVI ст.</td></tr>
+<tr><td>Зміст</td><td>героїчний або соціально-побутовий («Про сестру та брата», «Бідна мати і три сини»)</td><td>конкретні історичні події та реальні особи</td></tr>
+<tr><td>Будова</td><td>заплачка (зачин) — розповідь — славословіє; без строф; дієслівна рима</td><td>поділ на строфи, коротша</td></tr>
+<tr><td>Виконання</td><td>речитатив під кобзу, бандуру, ліру; лише професійні співці</td><td>співали всі</td></tr>
+<tr><td>Прийоми</td><td>ретардація (уповільнення повторами), урочистий стиль</td><td>паралелізм, гіпербола, повтори, пестливі слова</td></tr>
+<tr><td>Приклади</td><td>«Маруся Богуславка», «Козак Голота», «Самійло Кішка», «Утеча трьох братів з города Азова», «Хмельницький і Барабаш», «Корсунська перемога»</td><td>«Зажурилась Україна», «Ой Морозе, Морозенку», «Максим козак Залізняк», «Чи не той то хміль»</td></tr></table></div>
+<p style="margin:.5em 0 0"><b>Ліро-епос</b> поєднує ознаки епосу (події, герої, сюжет) і лірики (вірш, емоційність). Інші народи: «Іліада» й «Одіссея» (греки), саги (ісландці), «Пісня про Роланда» (французи). Освіта доби: братства (Львівське, 1585 р. — школа), Острозька академія (К. Острозький), Київська колегія 1632 р. (П. Могила).</p></div>`);
+/* Rus context before Illia */
+document.getElementById("illia").insertAdjacentHTML("beforebegin",`<div class="box"><h4>Русь і її письменство</h4><p style="margin:0">Русь — держава зі столицею в Києві, друга пол. IX – XIII ст.; культура орієнтувалася на Візантію. Писемність — кирилиця (Кирило й Мефодій). Пам'ятки: Остромирове Євангеліє, Ізборники Святослава 1073 і 1076 рр., «Слово про закон і благодать» Іларіона, «Повість минулих літ» Нестора (поч. XII ст., Києво-Печерська лавра; засуджує міжусобиці). Жанри XI–XIII ст.: літопис, житіє, проповідь, повчання, оповідання, билина.</p></div>`);
+
+const prog=()=>{const n=W.filter(w=>done[w.id]).length;document.getElementById("prog").textContent=`Вивчено: ${n} з ${W.length}`};prog();
+document.addEventListener("change",e=>{const id=e.target.dataset&&e.target.dataset.id;if(!id)return;done[id]=e.target.checked;try{localStorage.setItem("ol8done",JSON.stringify(done))}catch(err){}prog()});
+document.addEventListener("click",e=>{const b=e.target.closest(".chk button");if(b)b.parentElement.classList.toggle("open")});
+
+const T=[["Алітерація","повтор однакових або близьких приголосних для звукового образу: «Реве та стогне Дніпр широкий»"],["Асонанс","повтор однакових голосних для милозвучності: «Ух! Ух! Солом'яний дух, дух!»"],["Амфібрахій","трискладова стопа з наголосом на 2-му складі (∪–∪)"],["Анапест","трискладова стопа з наголосом на 3-му складі (∪∪–)"],["Дактиль","трискладова стопа з наголосом на 1-му складі (–∪∪)"],["Стопа","повторювана група складів: один наголошений і один-два ненаголошені"],["Балада","невеликий віршований ліро-епічний твір казково-фантастичного, легендарно-історичного чи героїчного змісту з напруженим сюжетом і сумним звучанням"],["Билини (старини)","жанр героїчного епосу, епічні пісні про часи Русі; головний герой — богатир із надлюдською силою"],["Гіпербола","навмисне перебільшення для виразності"],["Літота","применшення ознаки: «курці по коліна», «з макове зернятко»"],["Речитатив","протяжне проказування, подібне до співу, під бандуру, кобзу чи ліру"],["Дума","ліро-епічний твір героїчного або соціально-побутового змісту, виконується речитативом під кобзу, бандуру чи ліру; без фантастики"],["Народна історична пісня","ліро-епічний твір про важливі історичні події та реальних історичних осіб"],["Ліро-епос","рід, що поєднує ознаки епосу (сюжет, герої) і лірики (вірш, емоційність)"],["Ретардація","уповільнення розповіді повторенням частин тексту"],["Художній паралелізм","зіставлення явищ природи з подіями людського життя: хміль в'ється — Хмельницький б'ється"],["Прототип","реальна особа, чиї риси чи життя взято за основу персонажа"],["Історичне оповідання","невеликий епічний твір про одну історичну подію та персонажів минулого"],["Історичне фентезі","фентезі з елементами реальної історії, де магія невидимо співіснує з матеріальним світом"],["Повчання","жанр давньої християнської літератури: урочиста проповідь (слово) і звернення (бесіда) до читачів"],["Послання","твір у формі листа чи звернення до адресата або широкого загалу"],["Монументальний стиль","XI – пер. пол. XII ст.: проста будова, мало засобів, увага до змісту, ідея єдності Русі"],["Орнаментальний стиль","друга пол. XII – XIII ст.: мозаїчна будова, багато засобів, аскетизм, песимізм"],["Бароко","стиль кін. XVI – XVIII ст.: урочистість, пишність, контрасти, алегоричність, поєднання релігійного й світського"],["Курйозний вірш","вишуканий твір незвичайної форми, де зорове поєднано зі слуховим: лабіринт, вірш-відлуння, рак літеральний"],["Зорова поезія (каліграма)","текст, слова й букви якого утворюють зоровий образ"],["Романтизм","напрям кін. XVIII – поч. ХІХ ст.: незадоволення реальністю, ідеалізація почуттів, зв'язок із фольклором, емоційна мова"],["Реалізм","напрям другої пол. ХІХ ст.: правдиве зображення типових характерів у типових обставинах, об'єктивність"],["Романтичний герой","виняткова, колоритна особистість із великою силою волі, ідеал або невдаха"],["Реалістичний герой","типова людина у звичайних обставинах, вчинки якої зумовлені соціальним становищем"],["Метаморфоза","перетворення людини на рослину чи тварину"],["Містичне","загадкове, таємниче, надприродне, пов'язане з потойбічним світом"],["Соціально-побутова повість","родинне життя й побут героїв на тлі соціальних обставин, якими їх пояснено"],["Повість","великий епічний твір з однією широко розгорнутою сюжетною лінією"],["Комедія","драматичний твір, що гумором і сатирою розвінчує негативні явища"],["Конфлікт","основа драми: зіткнення протилежних сил, рушій дії"],["Водевіль","легка комедія з куплетами під музику, анекдотичною ситуацією, каламбурами й танцями"],["Літературно-мистецька епоха","фрагмент історії зі спільними мистецькими ознаками, що відрізняють його від сусідніх"]];
+const cardsEl=document.getElementById("cards");
+const drawCards=arr=>{cardsEl.innerHTML=arr.map(([k,v])=>`<button class="card" type="button" data-s="${esc((k+" "+v).toLowerCase())}"><span class="f">${k}<small>натисніть, щоб побачити визначення</small></span><span class="bk"><b>${k}</b> — ${v}</span></button>`).join("")};
+drawCards(T);
+cardsEl.addEventListener("click",e=>{const c=e.target.closest(".card");if(c)c.classList.toggle("on")});
+document.getElementById("allOpen").onclick=()=>cardsEl.querySelectorAll(".card").forEach(c=>c.classList.add("on"));
+document.getElementById("allClose").onclick=()=>cardsEl.querySelectorAll(".card").forEach(c=>c.classList.remove("on"));
+document.getElementById("shuf").onclick=()=>{const a=T.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}drawCards(a);applySearch()};
+
+const Q=[
+[1,"Найдавнішими етносами на теренах сучасної України, за підручником, були",["скіфи","кімерійці, скіфи та сармати","слов'яни","сармати й гуни"],1,"Найдавнішими етносами названо кімерійців, скіфів і сарматів; першими з них були кімерійці."],
+[1,"Золота пектораль із кургану Товста Могила — пам'ятка",["сарматів","кімерійців","скіфів","слов'ян"],2,"Її на замовлення скіфів виготовив давньогрецький майстер; вона має три яруси."],
+[1,"Зарубинецьку культуру відкрив",["Нестор Літописець","Вікентій Хвойка","Геродот","Іван Білик"],1,"В. Хвойка 1899 р., біля с. Зарубинці на Черкащині."],
+[1,"Бог грому й блискавки, покровитель війська —",["Велес","Сварог","Перун","Стрибог"],2,"Велес — достаток і скотарство, Сварог — ковальство, Стрибог — вітер."],
+[1,"Дарунки скіфів персам —",["земля і вода","шуліка, миша, жаба і стріли","меч, щит і кінь","золото й хліб"],1,"Землю і воду як знак покори вимагав Дар'явауш, але скіфи надіслали зовсім інше."],
+[1,"Хто з героїв засумнівався в тому, що дарунки скіфів означають покору?",["Дар'явауш","жрець бога Птаха","Гаубарува","Гістіей"],2,"Списоносець Гаубарува запропонував розпитати гінця, і той переказав справжній зміст дарунків."],
+[1,"До творів монументального стилю НЕ належить",["«Повість минулих літ»","«Повчання дітям»","«Слово про похід Ігорів»","«Слово про закон і благодать»"],2,"«Слово про похід Ігорів» — орнаментальний стиль (друга пол. XII ст.)."],
+[1,"Анна Ярославна стала королевою",["Угорщини","Норвегії","Польщі","Франції"],3,"Єлизавета — Норвегії, Анастасія — Угорщини."],
+[1,"До Нового Заповіту НЕ належить",["Євангеліє від Матвія","П'ятикнижжя Мойсея","послання апостолів","Апокаліпсис"],1,"П'ятикнижжя Мойсея відкриває Старий Заповіт."],
+[1,"Нагірна проповідь викладена в Євангелії від Матвія в главах",["1–2","5–7","22","26–28"],1,"Глави 5–7; у ній молитва «Отче наш»."],
+[1,"Рядок «душа його у Бога на плечі» у «Псалмі 1» Л. Костенко стосується",["грішника","блаженного","царя Давида","ідолів"],1,"Про грішника сказано: «душа у нього буде горобцем»."],
+[1,"Barbarazweig у повісті Дз. Матіяш — це",["різдвяний ярмарок","гілочка Варвари","віденська кав'ярня","щоденник"],1,"Гілочку черешні ставлять у воду на День святої Варвари, щоб вона розквітла на Різдво."],
+[1,"Скільки козаків визволила Маруся Богуславка?",["30","300","700","1000"],2,"700 козаків, що 30 років були в неволі."],
+[1,"Кінцівка думи називається",["заплачка","славословіє","зачин","рефрен"],1,"Заплачка — це зачин; славословіє — урочиста кінцівка."],
+[1,"Прийом «хміль в'ється — Хмельницький б'ється» —",["гіпербола","художній паралелізм","ретардація","алітерація"],1,"Явище природи зіставлено з подією людського життя."],
+[1,"Термін «історична пісня» в науку запровадив",["Т. Шевченко","М. Гоголь","І. Франко","М. Лисенко"],1,"Микола Гоголь."],
+[1,"Вірш-відлуння, лабіринт, рак літеральний — жанри курйозного вірша, теоретиком якого вважають",["Г. Сковороду","С. Климовського","І. Величковського","Ф. Прокоповича"],2,"Іван Величковський, друга пол. XVII ст."],
+[1,"Жанр повісті М. Морозенко «Іван Сірко — великий характерник» —",["історичне оповідання","історичне фентезі","билина","дума"],1,"Реальна історія поєднана з магією."],
+[1,"Від народження Іван Сірко мав прізвище",["Дуб","Діброва","Половець","Чорнопліт"],2,"Він син козака Дмитра Половця."],
+[2,"Характерником у розділі «Пастух Рашит» є",["Грицик","Санько","Рашит","Швайка"],1,"Санько бачить приховане й передбачає майбутнє."],
+[2,"Мова Рашита («Твоє слово — золотий слово») характеризує його",["вік","професію","національну належність","рівень освіти"],2,"Помилки в нерідній мові вказують на національність."],
+[2,"Фонтан сліз хан Кирим-Гірей замовив на згадку про",["свою матір","невільницю Деляре","загиблого сина","майстра Омера"],1,"Юна Деляре зачахла в неволі; горе відкрило ханові людське серце."],
+[2,"Вересай, Гончаренко, Кравченко — це",["поети-романтики","кобзарі й бандуристи","актори «Театру корифеїв»","члени «Руської трійці»"],1,"Остапа Вересая називали «українським Гомером»."],
+[2,"Першою піснею, виконаною в космосі, стала",["«Їхав козак за Дунай»","«Дивлюсь я на небо...»","«Ніч яка, Господи, місячна, зоряна»","«Чи не той то хміль»"],1,"П. Попович, 12 серпня 1962 р.; слова М. Петренка."],
+[2,"Вірш «Дивлюсь я на небо...» написано",["ямбом","дактилем","амфібрахієм","анапестом"],2,"Чотиристопний амфібрахій: ∪–∪."],
+[2,"Рядок «Реве та стогне Дніпр широкий» — приклад",["асонансу","алітерації","літоти","анафори"],1,"Повтор приголосних [р], [т], [д]."],
+[2,"Ознакою балади НЕ є",["метаморфоза","похмурий колорит","відсутність фантастики","трагічна розв'язка"],2,"Фантастика — якраз ознака балади; без фантастики — дума."],
+[2,"На могилах у баладі «Причинна» виростають",["тополя й верба","явір і калина","дуб і береза","калина й ялина"],1,"Явір — символ журби, парубка; калина — загиблої дівчини."],
+[2,"Поетичним маніфестом П. Грабовського є вірш",["«Швачка»","«Я не співець чудовної природи...»","«До НКС»","«Текінка»"],1,"Ключова думка — «Де плачуть, там немає вже краси!»"],
+[2,"Перша збірка Т. Шевченка «Кобзар» вийшла",["1838","1840","1847","1861"],1,"1840 р., вісім творів."],
+[3,"Епосі Відродження відповідає ознака",["аскетизм і релігійна тематика","гуманізм, інтерес до античності","знання змінять світ","масова культура"],1,"Аскетизм — Середньовіччя, знання — Просвітництво, масова культура — XX ст."],
+[3,"Червона свитка в «Сорочинському ярмарку» — символ",["багатства","вогню, крові, нещастя","кохання","козацької слави"],1,"Узято з народних повір'їв."],
+[3,"Містику на ярмарку «організували»",["Хівря й попович","циган і Грицько","Черевик і кум","чорт і шинкар"],1,"Тому містика в повісті фальшива."],
+[3,"Твір «Микола Джеря» за жанром —",["історична повість","соціально-побутова повість","пригодницьке оповідання","новела"],1,"Родинне життя на тлі соціальних обставин (кріпацтво)."],
+[3,"Пан, кріпаком якого був Микола Джеря, —",["Бжозовський","Кандзюба","Сірко","Шкурат"],0,"Кандзюба й Шкурат — із «Сватання на Гончарівці», Сірко — Прокіп Свиридович із «За двома зайцями»."],
+[3,"Улюблена страва Максима Піддубного в оповіданні «Мудрість сили» —",["буряк","куліш","борщ","каша"],2,"Борщ; а Іванко найбільше любить у ньому буряк."],
+[3,"Олексій у «Сватанні на Гончарівці» —",["відставний солдат","кріпак-коваль","син Кандзюби","обиватель із Заїківки"],1,"Відставний солдат — його дядько Скорик."],
+[3,"Комедія «За двома зайцями» — переробка твору",["Т. Шевченка","І. Котляревського","І. Нечуя-Левицького","Г. Квітки-Основ'яненка"],2,"Його п'єси «На Кожум'яках»."],
+[3,"Мовна мішанка Проні й Голохвостого — засіб",["творення комічного","романтичного піднесення","історичного колориту","ретардації"],0,"Суржик висміює їхнє прагнення бути «модними» і зневагу до рідного."],
+[3,"Різновид легкої комедії з куплетами під музику —",["драма","водевіль","трагедія","балада"],1,"Водевільна інтрига є і в Квітки, і в Старицького."]
+];
+let flt=0,list=[],cur=0,ans={};
+const qn=document.getElementById("qn"),qq=document.getElementById("qq"),opts=document.getElementById("opts"),expl=document.getElementById("expl"),dots=document.getElementById("dots"),sc=document.getElementById("sc");
+const build=()=>{list=Q.map((q,i)=>i).filter(i=>!flt||Q[i][0]===flt);cur=0;show()};
+const show=()=>{const i=list[cur],q=Q[i],a=ans[i];qn.textContent=`Питання ${cur+1} з ${list.length} · Тема ${q[0]}`;qq.textContent=q[1];
+opts.innerHTML=q[2].map((o,k)=>`<button class="opt ${a!==undefined?(k===q[3]?"ok":(k===a?"no":"")):""}" data-k="${k}" ${a!==undefined?"disabled":""}><b>${"АБВГ"[k]}</b><span>${esc(o)}</span></button>`).join("");
+expl.className="expl"+(a!==undefined?" show":"");expl.innerHTML=a!==undefined?`<b>${a===q[3]?"Правильно!":"Не зовсім. Правильна відповідь: "+"АБВГ"[q[3]]+"."}</b> ${esc(q[4])}`:"";
+const ok=list.filter(j=>ans[j]===Q[j][3]).length;sc.textContent=ok;document.getElementById("scl").textContent=`правильних із ${list.filter(j=>ans[j]!==undefined).length} відповідей`;
+dots.innerHTML=list.map((j,n)=>`<i class="${ans[j]===undefined?"":(ans[j]===Q[j][3]?"g":"r")} ${n===cur?"c":""}" title="Питання ${n+1}"></i>`).join("")};
+opts.addEventListener("click",e=>{const b=e.target.closest(".opt");if(!b)return;ans[list[cur]]=+b.dataset.k;show()});
+document.getElementById("next").onclick=()=>{cur=(cur+1)%list.length;show()};
+document.getElementById("prev").onclick=()=>{cur=(cur-1+list.length)%list.length;show()};
+document.getElementById("reset").onclick=()=>{ans={};build()};
+document.getElementById("qf").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(!b)return;flt=+b.dataset.t;document.querySelectorAll("#qf .pill").forEach(p=>p.setAttribute("aria-pressed",p===b));build()});
+document.addEventListener("keydown",e=>{if(e.target.tagName==="INPUT")return;if(!document.getElementById("trenazher").contains(document.activeElement))return;if(e.key==="ArrowRight")document.getElementById("next").click();if(e.key==="ArrowLeft")document.getElementById("prev").click()});
+build();
+
+const qi=document.getElementById("q");
+const applySearch=()=>{const v=qi.value.trim().toLowerCase();document.querySelectorAll(".work,.card").forEach(el=>el.classList.toggle("hide",!!v&&!el.dataset.s.includes(v)))};
+qi.addEventListener("input",applySearch);
+}
+</script>
+</body>
+</html>

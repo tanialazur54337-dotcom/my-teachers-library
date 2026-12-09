@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Фонетична лабораторія «Сніжинка»</title>
+<meta name="claude:search" content="Інтерактивна презентація-урок української мови для учнів про вимову ненаголошених голосних [е], [и], [о] в коренях слів. Урок оформлено як зимову фонетичну лабораторію: криголам, картки, що перегортаються, вправи з самоперевіркою, гра на швидкість зі скоромовкою, рефлексія та домашнє завдання. Яскраві ілюстрації сніжинок, колб і лабораторного столу.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Nunito:wght@500;700;800&family=Caveat:wght@700&display=swap">
+<style>
+/* VOICE: дитяча пригода, тепла й жвава, як урок, що його хочеться продовжити
+   IDEA: зимова фонетична лабораторія — кожен слайд це «станція» з дослідом
+   PICTURE: колби з літерами Е, И, О, сніжинки, лабораторний журнал
+   COLOUR and TYPE: крижаний блакитний, глибокий індиго, малиновий акцент, сонячний жовтий; Rubik + Nunito, Caveat для «рукописних» рядків
+   LAYOUT: сцена 1280×720, що масштабується під екран; навігація внизу, стрілки клавіатури */
+:root{color-scheme:light;--ice:#e4f3ff;--ice2:#cbe8ff;--sky:#38b6ff;--ink:#16215c;--soft:#3f4a7d;--berry:#ff3f78;--sun:#ffc632;--mint:#2fd3a5;--paper:#fbfdff}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#0f1a4a;overflow:hidden}
+body{font:20px/1.4 'Nunito',Verdana,sans-serif;color:var(--ink)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--berry);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#wrap{position:fixed;inset:0;display:grid;place-items:center}
+#stage{width:1280px;height:720px;position:relative;flex:none;transform-origin:center;background:var(--ice);border-radius:18px;overflow:hidden;box-shadow:0 20px 60px #0007}
+.snow{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.snow i{position:absolute;top:-20px;width:10px;height:10px;border-radius:50%;background:#fff;opacity:.85;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(40px,760px)}}
+.sl{position:absolute;inset:0 0 64px 0;padding:40px 56px 24px;display:none}
+.sl.on{display:block;animation:in .45s ease both}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+.tag{display:inline-flex;gap:8px;align-items:center;font:700 16px 'Rubik',sans-serif;background:var(--ink);color:#fff;padding:6px 14px;border-radius:99px}
+.tag.o{background:var(--berry)}.tag.w{background:var(--sun);color:var(--ink)}.tag.m{background:var(--mint);color:var(--ink)}
+h1,h2,h3{font-family:'Rubik',Arial,sans-serif;margin:0;line-height:1.08}
+h2{font-size:40px;font-weight:800;margin:12px 0 10px}
+h3{font-size:24px;font-weight:700}
+.lead{font-size:21px;color:var(--soft);margin:0 0 14px;max-width:1000px}
+.hand{font-family:'Caveat',cursive}
+.btn{border:0;border-radius:14px;padding:12px 22px;font:700 19px 'Rubik',sans-serif;background:var(--ink);color:#fff;box-shadow:0 4px 0 #0a1238;min-height:44px}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #0a1238}
+.btn.alt{background:#fff;color:var(--ink);box-shadow:0 4px 0 #9bc3e6}
+.btn.pink{background:var(--berry);box-shadow:0 4px 0 #b5174b}
+.ok{color:#0b8a63}.bad{color:#d0103f}
+/* фліп-картки */
+.flip{perspective:900px;border:0;background:none;padding:0;text-align:left}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .55s;transform-style:preserve-3d}
+.flip.open .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;padding:16px;display:flex;flex-direction:column;justify-content:center}
+.flip .f{background:#fff;box-shadow:0 6px 0 #a9d3f5}
+.flip .b{background:var(--ink);color:#fff;transform:rotateY(180deg);box-shadow:0 6px 0 #0a1238}
+.hint{font-size:15px;color:var(--soft);opacity:.8}
+</style>
+
+<div id="wrap"><div id="stage">
+<div class="snow" id="snow"></div>
+
+<!-- 1. Титул -->
+<style>
+#s1{background:linear-gradient(160deg,#5ac4ff 0%,#2a7ff0 55%,#16215c 100%);color:#fff}
+#s1 .t{position:absolute;left:56px;top:70px;width:600px}
+#s1 h1{font-size:62px;font-weight:800;margin:18px 0 16px}
+#s1 .sub{font-size:28px;font-weight:700;line-height:1.3;color:#e9f6ff}
+#s1 .sub b{color:var(--sun)}
+#s1 svg{position:absolute;right:20px;bottom:0;width:620px;height:600px}
+#s1 .go{margin-top:34px}
+</style>
+<section class="sl" id="s1" data-t="Старт">
+<div class="t">
+<span class="tag w">Зимова фонетична лабораторія</span>
+<h1>Сніжинка, що вміє звучати</h1>
+<p class="sub">Тема уроку: <b>Вимова голосних звуків. Ненаголошені голосні [е], [и], [о] в коренях слів</b></p>
+<p style="font-size:20px;color:#d4ecff;max-width:520px">Сьогодні ви — молодші наукові співробітники. Ваше завдання: з’ясувати, чому деякі голосні «ховаються», коли на них не падає наголос.</p>
+<button class="btn pink go" onclick="go(1)">Увійти в лабораторію →</button>
+</div>
+<svg viewBox="0 0 620 600" aria-label="Лабораторний стіл із колбами, у яких плавають літери Е, И, О">
+<defs>
+<symbol id="flake" viewBox="-50 -50 100 100"><g stroke="currentColor" stroke-width="6" stroke-linecap="round" fill="none"><g id="arm"><path d="M0 0V-44M0-26l-12-12M0-26l12-12M0-12l-8-8M0-12l8-8"/></g><use href="#arm" transform="rotate(60)"/><use href="#arm" transform="rotate(120)"/><use href="#arm" transform="rotate(180)"/><use href="#arm" transform="rotate(240)"/><use href="#arm" transform="rotate(300)"/></g></symbol>
+<linearGradient id="liq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7ff0d0"/><stop offset="1" stop-color="#1fb88d"/></linearGradient>
+<linearGradient id="liq2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8db0"/><stop offset="1" stop-color="#ff3f78"/></linearGradient>
+<linearGradient id="liq3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe17a"/><stop offset="1" stop-color="#ffb000"/></linearGradient>
+</defs>
+<rect x="20" y="500" width="600" height="100" rx="10" fill="#0d1747"/>
+<rect x="20" y="490" width="600" height="22" rx="8" fill="#26357d"/>
+<!-- велика колба -->
+<g transform="translate(300 120)">
+<ellipse cx="0" cy="372" rx="150" ry="16" fill="#0a1238" opacity=".5"/>
+<path d="M-40 0h80v120l110 190a40 40 0 0 1-35 60H-75a40 40 0 0 1-35-60L-40 120Z" fill="#ffffff" fill-opacity=".22" stroke="#fff" stroke-width="6"/>
+<path d="M-86 230h172l40 78a40 40 0 0 1-35 58H-79a40 40 0 0 1-35-58Z" fill="url(#liq)"/>
+<rect x="-52" y="-14" width="104" height="22" rx="8" fill="#fff"/>
+<circle cx="-40" cy="300" r="34" fill="#fff"/><text x="-40" y="314" text-anchor="middle" font-size="40" font-weight="800" fill="#16215c" font-family="Rubik,Arial">Е</text>
+<circle cx="40" cy="282" r="30" fill="#fff"/><text x="40" y="295" text-anchor="middle" font-size="36" font-weight="800" fill="#ff3f78" font-family="Rubik,Arial">И</text>
+<circle cx="0" cy="200" r="22" fill="#fff" opacity=".9"><animate attributeName="cy" values="230;150;230" dur="4s" repeatCount="indefinite"/></circle>
+<circle cx="-20" cy="170" r="10" fill="#fff" opacity=".7"><animate attributeName="cy" values="220;120;220" dur="3s" repeatCount="indefinite"/></circle>
+</g>
+<!-- маленька колба -->
+<g transform="translate(110 330)">
+<path d="M-22 0h44v60l50 90a26 26 0 0 1-22 38H-50a26 26 0 0 1-22-38L-22 60Z" fill="#fff" fill-opacity=".22" stroke="#fff" stroke-width="5"/>
+<path d="M-48 112h96l22 40a26 26 0 0 1-22 36H-50a26 26 0 0 1-22-36Z" fill="url(#liq2)"/>
+<circle cx="0" cy="150" r="26" fill="#fff"/><text x="0" y="162" text-anchor="middle" font-size="32" font-weight="800" fill="#2a7ff0" font-family="Rubik,Arial">О</text>
+</g>
+<!-- пробірки -->
+<g transform="translate(515 300)">
+<rect x="-70" y="150" width="130" height="40" rx="6" fill="#ffc632"/>
+<rect x="-55" y="20" width="28" height="160" rx="14" fill="#fff" fill-opacity=".25" stroke="#fff" stroke-width="4"/>
+<rect x="-51" y="100" width="20" height="76" rx="10" fill="url(#liq3)"/>
+<rect x="5" y="40" width="28" height="140" rx="14" fill="#fff" fill-opacity=".25" stroke="#fff" stroke-width="4"/>
+<rect x="9" y="110" width="20" height="66" rx="10" fill="url(#liq)"/>
+</g>
+<use href="#flake" x="440" y="40" width="90" height="90" color="#fff"/>
+<use href="#flake" x="60" y="110" width="60" height="60" color="#bfe6ff"/>
+<use href="#flake" x="530" y="200" width="44" height="44" color="#ffc632"/>
+<use href="#flake" x="180" y="20" width="40" height="40" color="#fff"/>
+</svg>
+</section>
+
+<!-- 2. Криголам -->
+<style>
+#s2{background:linear-gradient(180deg,#d8f0ff,#a8dbff)}
+.riddle{background:var(--ink);color:#fff;border-radius:22px;padding:22px 28px;display:flex;gap:22px;align-items:center;margin:6px 0 22px}
+.riddle svg{flex:none;width:86px;height:86px}
+.riddle p{margin:0;font-size:24px;line-height:1.35}
+.riddle b{color:var(--sun)}
+.cubes{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.cube{height:250px}
+.cube .f{background:linear-gradient(135deg,#ffffff,#bfe5ff 60%,#8fd0ff);box-shadow:0 6px 0 #6fb4e6, inset 0 0 0 4px #ffffffaa;align-items:center;text-align:center}
+.cube .f strong{font:800 30px 'Rubik',sans-serif}
+.cube .b{background:#fff;color:var(--ink);box-shadow:0 6px 0 #a9d3f5;font-size:21px;line-height:1.35;justify-content:flex-start;padding:22px}
+.cube .b b{font-family:'Rubik';color:var(--berry);display:block;margin-bottom:6px}
+</style>
+<section class="sl" id="s2" data-t="Криголам">
+<span class="tag o">Криголам · усно</span>
+<h2>Спершу розіб’ємо кригу</h2>
+<div class="riddle">
+<svg viewBox="-50 -50 100 100" aria-hidden="true"><use href="#flake" x="-50" y="-50" width="100" height="100" color="#ffc632"/></svg>
+<p><b>Загадка лабораторії.</b> Ми пишемо <b>зима</b>, <b>село</b>, <b>зозуля</b>. А тепер вимовте ці слова природно, у звичайному темпі. Чи всі голосні звучать так само чітко, як написано? Запам’ятайте свою відповідь — наприкінці уроку ми її перевіримо.</p>
+</div>
+<div class="cubes">
+<button class="flip cube" aria-label="Крижинка 1"><div class="in"><div class="f"><strong>Крижинка 1</strong><span class="hint">натисніть, щоб розколоти</span></div><div class="b"><b>Розспівка</b>Скажіть слово «сніг» так, ніби ви: радієте, дуже здивовані, сердитеся. Що змінюється — звуки чи інтонація?</div></div></button>
+<button class="flip cube" aria-label="Крижинка 2"><div class="in"><div class="f"><strong>Крижинка 2</strong><span class="hint">натисніть, щоб розколоти</span></div><div class="b"><b>Ланцюжок</b>Назвіть по колу зимові слова. Хто назве слово, де <i>всі</i> голосні під наголосом? (Підказка: такі слова дуже короткі.)</div></div></button>
+<button class="flip cube" aria-label="Крижинка 3"><div class="in"><div class="f"><strong>Крижинка 3</strong><span class="hint">натисніть, щоб розколоти</span></div><div class="b"><b>Шепіт</b>Прошепочіть сусідові по парті слово «метелиця». Чи легко він розпізнав усі голосні? Чому, на вашу думку?</div></div></button>
+</div>
+</section>
+
+<!-- 3. Дата -->
+<style>
+#s3{background:#16215c}
+.journal{position:absolute;left:50%;top:50%;width:820px;height:470px;transform:translate(-50%,-54%) rotate(-1.5deg);background:var(--paper);border-radius:12px;box-shadow:16px 16px 0 #2a7ff0;padding:50px 70px 40px 110px;
+background-image:repeating-linear-gradient(transparent 0 58px,#bcdcf5 58px 60px)}
+.journal::before{content:"";position:absolute;left:78px;top:0;bottom:0;width:3px;background:#ff8db0}
+.journal .k{font:800 22px 'Rubik';color:var(--berry);letter-spacing:0}
+.journal .d{font-size:82px;line-height:1.1;color:#1d4fc4;margin:20px 0 0}
+.journal .cw{font-size:68px;line-height:1.1;color:var(--ink)}
+#s3 .pin{position:absolute;right:120px;top:70px;width:110px;height:110px}
+</style>
+<section class="sl" id="s3" data-t="Класна робота">
+<div class="journal">
+<div class="k">Лабораторний журнал · запишіть у зошит</div>
+<div class="hand d">Дев’яте грудня</div>
+<div class="hand cw">Класна робота</div>
+</div>
+<svg class="pin" viewBox="-50 -50 100 100" aria-hidden="true"><use href="#flake" x="-50" y="-50" width="100" height="100" color="#ffc632"/></svg>
+</section>
+
+<!-- 4. Картотека -->
+<style>
+#s4{background:linear-gradient(180deg,#e4f3ff,#cbe8ff)}
+.deck{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.qc{height:200px}
+.qc .f{justify-content:space-between;font-weight:700;font-size:19px;line-height:1.3}
+.qc .f em{font:800 34px 'Rubik';font-style:normal;color:var(--sky)}
+.qc .b{font-size:17px;line-height:1.35;justify-content:center}
+.qc:nth-child(3n+2) .f em{color:var(--berry)}.qc:nth-child(3n) .f em{color:#f0a500}
+.qc.wide{grid-column:span 1}
+.deckbar{display:flex;gap:12px;align-items:center;margin-top:16px}
+</style>
+<section class="sl" id="s4" data-t="Картотека">
+<span class="tag">Вправа «Картотека» · усно</span>
+<h2>Архів лабораторії: що ми вже знаємо?</h2>
+<p class="lead">Обирайте картку в будь-якому порядку: спершу відповідайте, потім перегортайте й перевіряйте.</p>
+<div class="deck" id="deck"></div>
+<div class="deckbar"><button class="btn alt" onclick="closeAll('#deck')">Закрити всі картки</button><span class="hint" id="deckcount"></span></div>
+</section>
+
+<!-- 5. Спостереження 230 -->
+<style>
+#s5{background:linear-gradient(180deg,#fff7df,#ffe8a8)}
+.cols{display:grid;grid-template-columns:1fr 1fr 300px;gap:20px;align-items:stretch}
+.tube{background:#fff;border-radius:22px;padding:18px 20px;box-shadow:0 6px 0 #f1c24f}
+.tube h3{display:flex;justify-content:space-between;align-items:center;font-size:22px;margin-bottom:10px}
+.wd{display:block;width:100%;border:0;background:var(--ice);border-radius:12px;margin:6px 0;padding:6px 14px;font:800 28px 'Rubik';text-align:left;min-height:48px}
+.wd .sm{font:600 15px 'Nunito';color:var(--soft);float:right;margin-top:8px}
+.vote{display:flex;gap:8px;margin-top:10px}
+.vote button{flex:1;border:2px solid var(--ink);background:#fff;border-radius:10px;padding:8px;font-weight:800;font-size:17px;min-height:44px}
+.vote button.sel{background:var(--ink);color:#fff}
+.concl{height:100%;min-height:380px}
+.concl .f{background:var(--berry);color:#fff;box-shadow:0 6px 0 #b5174b;text-align:center;align-items:center;font:800 24px 'Rubik'}
+.concl .b{font-size:19px;line-height:1.4}
+</style>
+<section class="sl" id="s5" data-t="Вправа 230">
+<span class="tag o">Вправа 230 · спостереження · усно</span>
+<h2>Дослід № 1: чітко чи нечітко?</h2>
+<p class="lead">Вимовте слова вголос. Поставте наголос самостійно, а потім натисніть на слово, щоб звірити. Як звучать [е], [и] у першій колонці? А в другій?</p>
+<div class="cols">
+<div class="tube"><h3>Колба А <span class="tag m" style="font-size:14px">[е], [и] під наголосом</span></h3>
+<div id="colA"></div>
+<div class="vote" data-v><button>звучать чітко</button><button>звучать нечітко</button></div></div>
+<div class="tube"><h3>Колба Б <span class="tag o" style="font-size:14px">без наголосу</span></h3>
+<div id="colB"></div>
+<div class="vote" data-v><button>звучать чітко</button><button>звучать нечітко</button></div></div>
+<button class="flip concl"><div class="in"><div class="f">Сформулюйте висновок<br><span style="font:600 16px Nunito;margin-top:10px;display:block">потім натисніть, щоб перевірити</span></div><div class="b"><b style="font-family:Rubik;color:var(--sun);margin-bottom:8px">Висновок</b>Під наголосом [е], [и] звучать чітко й виразно.<br><br>У ненаголошених складах вони звучать нечітко: [е] наближається до [и], а [и] — до [е].</div></div></button>
+</div>
+<p class="hint" style="margin-top:12px">Слова для досліду дібрано в лабораторії; за бажанням замініть їх словами з підручника.</p>
+</section>
+
+<!-- 6. Синоніми -->
+<style>
+#s6{background:linear-gradient(170deg,#2a7ff0,#16215c);color:#fff}
+#s6 .lead{color:#d4ecff}
+.storm{position:relative;height:430px}
+.fl{position:absolute;width:200px;height:200px;border:0;background:none;color:#fff;padding:0}
+.fl svg{position:absolute;inset:0;width:100%;height:100%;opacity:.35;animation:spin 30s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.fl span{position:relative;display:grid;place-items:center;height:100%;font:800 28px 'Rubik'}
+.fl span i{font-style:normal}
+.fl.open span{color:var(--sun)}
+</style>
+<section class="sl" id="s6" data-t="Синоніми">
+<span class="tag w">Запам’ятайте! · усно</span>
+<h2>Хурделиця та її родина</h2>
+<p class="lead">Прочитайте синоніми до слова <b>хурделиця</b>, чітко вимовляючи наголошені голосні. Де падає наголос? Натисніть на сніжинку — і перевірте.</p>
+<div class="storm" id="storm"></div>
+</section>
+
+<!-- 7. Правила -->
+<style>
+#s7{background:#fff}
+.laws{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:18px;height:440px}
+.law{border-radius:24px;padding:28px 26px 28px;color:var(--ink);position:relative;display:flex;flex-direction:column;justify-content:space-between}
+.law .big{font:800 76px/1 'Rubik';display:flex;align-items:center;gap:10px}
+.law .big small{font-size:34px;opacity:.6}
+.law p{font-size:24px;margin:14px 0 14px}
+.law .ex{background:#fffffff0;border-radius:14px;padding:16px 18px;font:700 28px 'Rubik'}
+.law .ex span{display:block;font:600 16px 'Nunito';color:var(--soft)}
+.l1{background:#bfe6ff}.l2{background:#ffd0de}.l3{background:#ffe8a8}
+</style>
+<section class="sl" id="s7" data-t="Правила">
+<span class="tag o">Запам’ятайте!</span>
+<h2>Закони фонетичної лабораторії</h2>
+<div class="laws">
+<div class="law l1"><div class="big">[е] <small>→</small> [еи]</div><p>Ненаголошений <b>[е]</b> вимовляємо з наближенням до <b>[и]</b>.</p><div class="ex">зерно́ → [зеирно́]<span>чуємо [е] з відтінком [и]</span></div></div>
+<div class="law l2"><div class="big">[и] <small>→</small> [ие]</div><p>Ненаголошений <b>[и]</b> вимовляємо з наближенням до <b>[е]</b>.</p><div class="ex">зима́ → [зиема́]<span>чуємо [и] з відтінком [е]</span></div></div>
+<div class="law l3"><div class="big">[о] <small>→</small> [оу]</div><p>Ненаголошений <b>[о]</b> перед складом з наголошеним <b>[у]</b> наближається до <b>[у]</b>.</p><div class="ex">зозу́ля → [зоузу́л’а]<br>мотузка → [моуту́зка]</div></div>
+</div>
+</section>
+
+<!-- 8. Правила 2 -->
+<style>
+#s8{background:linear-gradient(180deg,#e4f3ff,#cbe8ff)}
+.two{display:grid;grid-template-columns:1.15fr 1fr;gap:26px;margin-top:24px;height:400px}
+.note{background:#fff;border-radius:24px;padding:28px 30px;box-shadow:0 6px 0 #a9d3f5}
+.note p{font-size:28px;margin:0 0 28px}
+.ends{display:flex;gap:16px}
+.ends div{flex:1;background:var(--ice);border-radius:16px;padding:26px 16px;text-align:center;font:800 40px 'Rubik'}
+.ends div span{display:block;font:600 16px 'Nunito';color:var(--soft);margin-top:4px}
+.dict{background:var(--ink);color:#fff;border-radius:24px;padding:28px 30px;display:flex;gap:22px;align-items:center}
+.dict svg{flex:none;width:150px;height:170px}
+.dict p{font-size:28px;margin:0}
+.dict b{color:var(--sun)}
+</style>
+<section class="sl" id="s8" data-t="Тільки в корені">
+<span class="tag o">Запам’ятайте!</span>
+<h2>Де працюють ці закони?</h2>
+<div class="two">
+<div class="note"><p>Правила діють <b>лише в коренях слів</b>. У закінченнях ненаголошені [е], [и] звучать виразно:</p>
+<div class="ends"><div>[мо́ре]<span>чітке [е] в закінченні</span></div><div>[ма́ми]<span>чітке [и] в закінченні</span></div></div></div>
+<div class="dict"><svg viewBox="0 0 150 170" aria-hidden="true"><rect x="10" y="10" width="120" height="150" rx="10" fill="#ff3f78"/><rect x="22" y="10" width="10" height="150" fill="#b5174b"/><rect x="44" y="40" width="72" height="34" rx="6" fill="#fff"/><text x="80" y="64" text-anchor="middle" font-size="20" font-weight="800" fill="#16215c" font-family="Rubik,Arial">а́-я́</text><rect x="44" y="90" width="72" height="8" rx="4" fill="#ffd0de"/><rect x="44" y="106" width="56" height="8" rx="4" fill="#ffd0de"/></svg>
+<p>Сумніваєтеся, як вимовити слово? Ваш довідник — <b>орфоепічний словник</b>.</p></div>
+</div>
+</section>
+
+<!-- 9. Вправа 231 -->
+<style>
+#s9{background:linear-gradient(180deg,#fff,#e4f3ff)}
+.sent{background:#fff;border-radius:20px;padding:18px 26px;margin:0 0 16px;box-shadow:0 5px 0 #cbe8ff;font-size:28px;font-weight:700;line-height:1.9}
+.sent small{font-size:17px;color:var(--soft);font-weight:600}
+.tw{display:inline-block;border:0;background:#ffe8a8;border-radius:10px;padding:0 10px;font:800 28px 'Rubik';line-height:1.5;min-height:44px;vertical-align:middle}
+.tw.open{background:var(--ink);color:var(--sun)}
+</style>
+<section class="sl" id="s9" data-t="Вправа 231">
+<span class="tag o">Вправа 231 · усно</span>
+<h2>Дослід № 2: читаємо правильно</h2>
+<p class="lead">Прочитайте речення вголос, правильно вимовляючи голосні. Як звучать виділені слова? Спершу вимовте, потім натисніть, щоб побачити транскрипцію.</p>
+<div id="sents"></div>
+</section>
+
+<!-- 10. Хто швидше -->
+<style>
+#s10{background:linear-gradient(160deg,#2fd3a5,#1d8fd8)}
+.race{display:grid;grid-template-columns:1fr 360px;gap:26px}
+.poem{background:#fff;border-radius:24px;padding:24px 30px;font:800 34px/1.45 'Rubik';box-shadow:0 6px 0 #127a91}
+.timer{background:var(--ink);color:#fff;border-radius:24px;padding:22px;text-align:center}
+.timer .n{font:800 76px 'Rubik';color:var(--sun);font-variant-numeric:tabular-nums}
+.timer .r{display:flex;gap:10px;justify-content:center;margin-top:10px}
+.best{font-size:18px;color:#cfe6ff;margin-top:10px;min-height:26px}
+.qs{display:grid;grid-template-columns:1fr 1fr 1.1fr;gap:16px;margin-top:18px}
+.qs .flip{height:118px}
+.qs .f{font-weight:800;font-size:19px}
+.qs .b{font-size:18px}
+</style>
+<section class="sl" id="s10" data-t="Хто швидше?">
+<span class="tag w">Гра «Хто швидше?» · усно + письмово</span>
+<h2 style="color:#fff">Скоромовка на швидкість</h2>
+<div class="race">
+<div class="poem">Сніговії срібновії<br>Сніг у ситі сіють-віють,<br>Щоб із борошна пороші<br>Пиріжки спекти хороші.</div>
+<div class="timer"><div style="font-weight:700">Секундомір</div><div class="n" id="tm">0,0</div>
+<div class="r"><button class="btn pink" id="tgo">Старт</button><button class="btn alt" id="trs">Скинути</button></div>
+<div class="best" id="best">Читайте швидко, але правильно!</div></div>
+</div>
+<div class="qs">
+<button class="flip"><div class="in"><div class="f">Які ненаголошені голосні звучать чітко?</div><div class="b">Звук [о] (сніг<b>о</b>вії, б<b>о</b>рошна, х<b>о</b>роші) та [а], [у], [і].</div></div></button>
+<button class="flip"><div class="in"><div class="f">А які — нечітко?</div><div class="b">Ненаголошені [е] та [и]: п<b>и</b>ріжки, сп<b>е</b>кти.</div></div></button>
+<div style="background:#fff;border-radius:18px;padding:12px 16px;box-shadow:0 6px 0 #127a91;font-size:18px"><b>Письмово:</b> запишіть транскрипцію.<div style="display:flex;gap:8px;margin-top:6px"><button class="tw" data-a="[пиер’іжки́]" style="font-size:22px">пиріжки</button><button class="tw" data-a="[спеикти́]" style="font-size:22px">спекти</button></div></div>
+</div>
+</section>
+
+<!-- 11. Текст із пропусками -->
+<style>
+#s11{background:linear-gradient(180deg,#e4f3ff,#bfe0ff)}
+.story{background:var(--paper);border-radius:24px;padding:22px 30px;font-size:23px;line-height:1.75;box-shadow:0 6px 0 #9cc8ee}
+.gap{display:inline-block;min-width:38px;height:36px;border:0;border-bottom:3px dashed var(--berry);background:#ffe3ec;border-radius:8px 8px 0 0;font:800 24px 'Rubik';color:var(--berry);padding:0 6px;vertical-align:baseline;line-height:36px}
+.gap.r{background:#d2f7e9;border-color:#0b8a63;color:#0b8a63}
+.gap.w{background:#ffd0d0;border-color:#d0103f;color:#d0103f}
+.tbar{display:flex;gap:12px;align-items:center;margin-top:14px;flex-wrap:wrap}
+.tbar .res{font:800 22px 'Rubik'}
+.disc{display:flex;gap:12px;margin-left:auto}
+.disc span{background:#fff;border-radius:99px;padding:8px 16px;font-weight:700;font-size:17px}
+</style>
+<section class="sl" id="s11" data-t="Текст">
+<span class="tag o">Робота з текстом · письмово</span>
+<h2 style="font-size:34px">Дослід № 3: що ж дзвенить?</h2>
+<p class="lead" style="font-size:19px;margin-bottom:10px">Вставте пропущені букви: натискайте на пропуск, щоб обрати <b>е</b> чи <b>и</b>. Поясніть правопис і вимову слів, потім натисніть «Перевірити».</p>
+<div class="story" id="story"></div>
+<div class="tbar"><button class="btn pink" id="chk">Перевірити</button><button class="btn alt" id="clr">Очистити</button><span class="res" id="res"></span>
+<div class="disc"><span>Доберіть заголовок</span><span>Від чого міг лунати дзвін?</span></div></div>
+</section>
+
+<!-- 12. Це цікаво -->
+<style>
+#s12{background:linear-gradient(170deg,#16215c,#2a4fb0);color:#fff}
+.stages{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:6px 0 18px}
+.stg{background:#ffffff14;border:2px solid #ffffff33;border-radius:20px;padding:14px;text-align:center}
+.stg svg{width:120px;height:120px}
+.stg p{margin:6px 0 0;font-size:18px;font-weight:700}
+.factrow{display:grid;grid-template-columns:1.2fr 1fr;gap:20px}
+.fact{background:#fff;color:var(--ink);border-radius:20px;padding:18px 22px;font-size:19px}
+.why{height:190px}
+.why .f{background:var(--sun);color:var(--ink);box-shadow:0 6px 0 #c99500;font:800 26px 'Rubik'}
+.why .b{background:#fff;color:var(--ink);font-size:18px}
+</style>
+<section class="sl" id="s12" data-t="Це цікаво!">
+<span class="tag w">Це цікаво!</span>
+<h2>Як народжується сніжинка</h2>
+<div class="stages">
+<div class="stg"><svg viewBox="-60 -60 120 120" aria-hidden="true"><circle r="14" fill="#bfe6ff"/></svg><p>1. Крапля води в холодній хмарі</p></div>
+<div class="stg"><svg viewBox="-60 -60 120 120" aria-hidden="true"><polygon points="0,-24 21,-12 21,12 0,24 -21,12 -21,-12" fill="#bfe6ff"/></svg><p>2. Шестикутний кристалик</p></div>
+<div class="stg"><svg viewBox="-60 -60 120 120" aria-hidden="true"><g stroke="#bfe6ff" stroke-width="7" stroke-linecap="round"><path d="M0-40V40M-35-20L35 20M-35 20L35-20"/></g><polygon points="0,-12 10,-6 10,6 0,12 -10,6 -10,-6" fill="#fff"/></svg><p>3. Ростуть промені</p></div>
+<div class="stg"><svg viewBox="-60 -60 120 120" aria-hidden="true"><use href="#flake" x="-55" y="-55" width="110" height="110" color="#fff"/></svg><p>4. Готова сніжинка</p></div>
+</div>
+<div class="factrow">
+<div class="fact">Сніжинки утворюються з кристаликів, коли мікроскопічні краплі води замерзають у переохолодженій хмарі. Вони бувають різних розмірів і форм. Учені вважають, що двох однакових сніжинок у природі не буває.</div>
+<button class="flip why"><div class="in"><div class="f">Чому сніг рипить під ногами?<span style="font:600 16px Nunito;display:block;margin-top:8px">висловіть гіпотезу, потім натисніть</span></div><div class="b">Під ногами ламаються й труться тисячі крихітних крижаних кристаликів. Кожен тріскає ледь чутно, а разом — рипить. Що сильніший мороз, то твердіші кристалики і то гучніше рипіння.</div></div></button>
+</div>
+</section>
+
+<!-- 13. Відмінки -->
+<style>
+#s13{background:linear-gradient(180deg,#fff7df,#ffe8a8)}
+.fill{display:grid;gap:14px;max-width:900px}
+.row{display:grid;grid-template-columns:330px 1fr 60px;gap:14px;align-items:center;background:#fff;border-radius:18px;padding:18px 22px;box-shadow:0 5px 0 #f1c24f}
+.row .q{font:800 26px 'Rubik'}
+.row .q i{font-style:normal;color:var(--berry);font-size:22px}
+.row input{font:700 26px 'Nunito';border:3px solid #cbe8ff;border-radius:12px;padding:6px 14px;width:100%;color:var(--ink);background:var(--ice)}
+.row input.r{border-color:#2fd3a5;background:#d2f7e9}.row input.w{border-color:#ff3f78;background:#ffe3ec}
+.row .m{font:800 30px 'Rubik';text-align:center}
+.ending{font:700 20px 'Nunito';margin:6px 0 0 4px;min-height:30px}
+.ending b{color:var(--berry);border:2px solid var(--berry);border-radius:4px;padding:0 3px}
+.tasks{display:flex;gap:14px;margin-top:22px}
+.tasks div{background:var(--ink);color:#fff;border-radius:16px;padding:12px 18px;font-size:19px;flex:1}
+.tasks b{color:var(--sun)}
+</style>
+<section class="sl" id="s13" data-t="Сніжинка">
+<span class="tag o">Письмово</span>
+<h2>Дослід № 4: сніжинка змінюється</h2>
+<p class="lead">Уставте у словосполучення іменник <b>сніжинка</b>, змінюючи його за відмінками. Позначте закінчення.</p>
+<div class="fill" id="fill"></div>
+<div class="tbar"><button class="btn pink" id="chk2">Перевірити</button><span class="ending" id="end2"></span></div>
+<div class="tasks"><div><b>1.</b> Оберіть одне словосполучення і складіть з ним речення. Запишіть.</div><div><b>2.</b> Визначте й підкресліть орфограми у своєму реченні.</div></div>
+</section>
+
+<!-- 14. Рефлексія -->
+<style>
+#s14{background:linear-gradient(180deg,#d8f0ff,#a8dbff)}
+.ref{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px}
+.ref .flip{height:180px}
+.ref .f{font:800 25px 'Rubik'}
+.ref .b{font-size:22px}
+.moods{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.mood{border:4px solid transparent;background:#fff;border-radius:22px;padding:12px;display:flex;align-items:center;gap:14px;box-shadow:0 5px 0 #8fc6ee;text-align:left;font-weight:700;font-size:21px;min-height:150px}
+.mood svg{flex:none;width:96px;height:96px}
+.mood.sel{border-color:var(--berry)}
+.moodmsg{font:800 22px 'Rubik';margin-top:14px;min-height:30px;color:var(--ink)}
+</style>
+<section class="sl" id="s14" data-t="Рефлексія">
+<span class="tag m">Рефлексія</span>
+<h2>Звіт молодшого наукового співробітника</h2>
+<div class="ref">
+<button class="flip"><div class="in"><div class="f">Як вимовляються голосні в наголошених складах? Наведіть приклади.</div><div class="b">Чітко, виразно: ве́сни, зи́ми, се́ла, хурде́лиця.</div></div></button>
+<button class="flip"><div class="in"><div class="f">Як вимовляються ненаголошені [е], [и]? Наведіть приклади.</div><div class="b">Нечітко: [е] наближається до [и] — [зеирно́], [и] до [е] — [зиема́]. Тепер ви розгадали загадку лабораторії!</div></div></button>
+</div>
+<h3 style="margin-bottom:10px">Яка погода у вас на душі наприкінці уроку?</h3>
+<div class="moods" id="moods">
+<button class="mood" data-m="Чудово! Ви готові вести власну лабораторію."><svg viewBox="-50 -50 100 100" aria-hidden="true"><g stroke="#ffb000" stroke-width="7" stroke-linecap="round"><path d="M0-44V-34M0 34V44M-44 0H-34M34 0H44M-31-31l7 7M24 24l7 7M-31 31l7-7M24-24l7-7"/></g><circle r="24" fill="#ffc632"/></svg>Сонячно: усе зрозуміло, можу пояснити іншим</button>
+<button class="mood" data-m="Добре! Перегляньте ще раз «Закони лабораторії» — і хмаринки розійдуться."><svg viewBox="-50 -50 100 100" aria-hidden="true"><circle cx="-18" cy="-8" r="16" fill="#ffc632"/><path d="M-30 28a16 16 0 0 1 2-32 22 22 0 0 1 42-6 18 18 0 0 1 16 38Z" fill="#9fc3e6"/></svg>Хмаринки: майже все зрозуміло, є питання</button>
+<button class="mood" data-m="Дякуємо за чесність! Поставте своє запитання — розберемося разом."><svg viewBox="-50 -50 100 100" aria-hidden="true"><path d="M-34 10a16 16 0 0 1 2-32 22 22 0 0 1 42-6 18 18 0 0 1 16 38Z" fill="#5b6fa8"/><use href="#flake" x="-30" y="16" width="22" height="22" color="#2a7ff0"/><use href="#flake" x="2" y="20" width="18" height="18" color="#2a7ff0"/></svg>Хуртовина: було складно, потрібна допомога</button>
+</div>
+<div class="moodmsg" id="moodmsg"></div>
+</section>
+
+<!-- 15. Домашнє -->
+<style>
+#s15{background:linear-gradient(160deg,#ff3f78,#ff8a5c);color:#fff}
+.hw{position:absolute;left:56px;top:150px;width:700px;background:#fff;color:var(--ink);border-radius:26px;padding:32px 36px;box-shadow:12px 12px 0 #16215c}
+.hw p{font-size:26px;margin:0 0 14px}
+.hw .theme{font:800 38px 'Rubik';color:#2a7ff0;margin:0 0 16px}
+#s15 svg.house{position:absolute;right:50px;bottom:20px;width:420px;height:420px}
+</style>
+<section class="sl" id="s15" data-t="Домашнє завдання">
+<span class="tag w">Домашнє завдання · письмово</span>
+<h2 style="font-size:48px">Польове дослідження вдома</h2>
+<div class="hw">
+<p>Напишіть твір (5–7 речень) на тему:</p>
+<div class="theme">«Моє дозвілля взимку»</div>
+<p>Підкресліть слова з ненаголошеними звуками [о], [е] чи [и].</p>
+<p style="font-size:20px;color:var(--soft);margin:0">Бонус для дослідників: позначте в цих словах наголос.</p>
+</div>
+<svg class="house" viewBox="0 0 420 420" aria-hidden="true">
+<ellipse cx="210" cy="390" rx="200" ry="26" fill="#fff" opacity=".9"/>
+<circle cx="210" cy="300" r="90" fill="#fff"/><circle cx="210" cy="175" r="62" fill="#fff"/><circle cx="210" cy="80" r="44" fill="#fff"/>
+<circle cx="196" cy="72" r="6" fill="#16215c"/><circle cx="224" cy="72" r="6" fill="#16215c"/>
+<path d="M210 84l34 8-34 6Z" fill="#ff8a00"/>
+<rect x="160" y="16" width="100" height="16" rx="6" fill="#16215c"/><rect x="180" y="-2" width="60" height="26" rx="6" fill="#16215c"/>
+<rect x="150" y="118" width="120" height="18" rx="9" fill="#2a7ff0"/><rect x="236" y="118" width="20" height="60" rx="8" fill="#2a7ff0"/>
+<circle cx="210" cy="165" r="7" fill="#16215c"/><circle cx="210" cy="195" r="7" fill="#16215c"/>
+<path d="M150 170L70 120M270 170l80-60" stroke="#7a4a2a" stroke-width="9" stroke-linecap="round"/>
+<rect x="306" y="74" width="64" height="80" rx="6" fill="#ffc632" transform="rotate(12 338 114)"/><path d="M318 96h40M318 112h40M318 128h28" stroke="#16215c" stroke-width="5" stroke-linecap="round" transform="rotate(12 338 114)"/>
+<use href="#flake" x="40" y="30" width="60" height="60" color="#fff"/><use href="#flake" x="340" y="230" width="44" height="44" color="#fff"/>
+</svg>
+</section>
+
+<!-- навігація -->
+<style>
+#nav{position:absolute;left:0;right:0;bottom:0;height:64px;background:#16215c;display:flex;align-items:center;gap:14px;padding:0 18px;color:#fff}
+#nav .nb{width:48px;height:44px;border:0;border-radius:12px;background:#ffffff1c;color:#fff;font:800 22px 'Rubik'}
+#dots{display:flex;gap:6px;flex:1;justify-content:center;flex-wrap:wrap}
+#dots button{width:30px;height:30px;border:0;border-radius:50%;background:#ffffff26;color:#fff;font:700 13px 'Rubik';padding:0}
+#dots button.on{background:var(--sun);color:var(--ink)}
+#ttl{font:700 16px 'Rubik';width:190px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+</style>
+<div id="nav">
+<span id="ttl"></span>
+<button class="nb" id="prev" aria-label="Попередній слайд">←</button>
+<div id="dots"></div>
+<button class="nb" id="next" aria-label="Наступний слайд">→</button>
+<button class="nb" id="fs" aria-label="На весь екран" title="На весь екран">⛶</button>
+</div>
+</div></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const stage=$('#stage'),slides=$$('.sl');
+let cur=0;
+function fit(){const k=Math.min(innerWidth/1280,innerHeight/720)*0.98;stage.style.transform=`scale(${k})`}
+addEventListener('resize',fit);fit();
+
+// сніг
+const sn=$('#snow');sn.innerHTML=Array.from({length:26},()=>{const s=4+Math.random()*8;return `<i style="left:${Math.random()*100}%;width:${s}px;height:${s}px;animation-duration:${8+Math.random()*10}s;animation-delay:${-Math.random()*18}s"></i>`}).join('');
+sn.style.zIndex=5;
+
+// навігація
+$('#dots').innerHTML=slides.map((s,i)=>`<button aria-label="${s.dataset.t}" title="${s.dataset.t}">${i+1}</button>`).join('');
+const dots=$$('#dots button');
+function show(i){cur=Math.max(0,Math.min(slides.length-1,i));slides.forEach((s,j)=>s.classList.toggle('on',j===cur));dots.forEach((d,j)=>d.classList.toggle('on',j===cur));$('#ttl').textContent=slides[cur].dataset.t;
+ sn.style.display=(cur===0||cur===5||cur===11)?'block':'none';
+ const h='#'+slides[cur].id;try{if(location.hash!==h)history.replaceState(null,'',h)}catch(e){}}
+window.go=d=>show(cur+d);
+dots.forEach((d,i)=>d.onclick=()=>show(i));
+$('#prev').onclick=()=>go(-1);$('#next').onclick=()=>go(1);
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight'||e.key==='PageDown')go(1);if(e.key==='ArrowLeft'||e.key==='PageUp')go(-1)});
+$('#fs').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
+const start=slides.findIndex(s=>'#'+s.id===location.hash);show(start<0?0:start);
+addEventListener('hashchange',()=>{const k=slides.findIndex(s=>'#'+s.id===location.hash);if(k>=0&&k!==cur)show(k)});
+
+// картотека
+const Q=[
+['Назвіть голосні звуки.','[а], [о], [у], [е], [и], [і] — усього шість голосних звуків.'],
+['Як утворюються голосні звуки?','За допомогою голосу: струмінь повітря проходить вільно, без перешкод.'],
+['Як утворюються приголосні звуки?','За допомогою голосу й шуму або тільки шуму: повітря долає перешкоди в роті.'],
+['Які бувають склади?','Відкриті й закриті; наголошені й ненаголошені.'],
+['Які звуки треба порахувати, щоб дізнатися кількість складів?','Голосні: скільки в слові голосних, стільки й складів.'],
+['Як називаються склади, на які не падає наголос?','Ненаголошені.'],
+['Для чого потрібен наголос?','Він виділяє склад силою голосу, допомагає правильно вимовляти й розрізняти слова.'],
+['Наведіть приклад, як наголос змінює слово.','за́мок — замо́к, ру́ки — руки́, бра́ти — брати́.'],
+['Які є значущі частини слова?','Корінь, префікс, суфікс, закінчення.'],
+['Що таке корінь слова?','Головна значуща частина, спільна для всіх спільнокореневих слів.'],
+['Що вивчає орфоепія?','Правила правильної вимови звуків і наголошування слів.'],
+['Бонус: як позначають звуки на письмі?','У квадратних дужках — це фонетична транскрипція: [зима́] → [зиема́].']];
+$('#deck').innerHTML=Q.map((q,i)=>`<button class="flip qc"><div class="in"><div class="f"><em>${i+1}</em>${q[0]}<span class="hint">перегорнути</span></div><div class="b">${q[1]}</div></div></button>`).join('');
+
+// усі фліпи
+function upd(){const n=$$('#deck .open').length;$('#deckcount').textContent=`Відкрито карток: ${n} з ${Q.length}`}
+document.addEventListener('click',e=>{const f=e.target.closest('.flip');if(f){f.classList.toggle('open');upd()}});
+window.closeAll=s=>{$$(s+' .open').forEach(x=>x.classList.remove('open'));upd()};upd();
+
+// спостереження
+const A=['се́ла','ве́сни','зи́ми','ли́пи'],B=['село́','весна́','зима́','липне́вий'];
+const wb=w=>`<button class="wd tw2" data-a="${w}">${w.replace('́','')}<span class="sm">де наголос?</span></button>`;
+$('#colA').innerHTML=A.map(wb).join('');$('#colB').innerHTML=B.map(wb).join('');
+$$('.tw2').forEach(b=>b.onclick=()=>{b.innerHTML=b.classList.toggle('shown')?b.dataset.a:b.dataset.a.replace('́','')+'<span class="sm">де наголос?</span>'});
+$$('[data-v]').forEach(v=>v.querySelectorAll('button').forEach(b=>b.onclick=()=>{v.querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b))}));
+
+// синоніми
+const S=[['хурде́лиця',40,10],['завірю́ха',300,0],['заметі́ль',560,30],['хуртови́на',860,0],['ві́хола',150,215],['мете́лиця',440,220],['заві́я',730,215]];
+$('#storm').innerHTML=S.map(s=>`<button class="fl" data-a="${s[0]}" style="left:${s[1]}px;top:${s[2]}px"><svg viewBox="-50 -50 100 100" aria-hidden="true"><use href="#flake" x="-50" y="-50" width="100" height="100" color="#fff"/></svg><span>${s[0].replace('́','')}</span></button>`).join('');
+$$('.fl').forEach(b=>b.onclick=()=>{const o=b.classList.toggle('open');b.querySelector('span').textContent=o?b.dataset.a:b.dataset.a.replace('́','')});
+
+// вправа 231
+const T=[
+['Тобі, {голубко|[гоулу́бко]}, хоч води напиться','Л. Костенко'],
+['{Кришталевії|[криештале́в’ійі]} {джерела|[джеиреила́]} до {весни|[веисни́]} укрила крига','С. Фоменко'],
+['Слухайтесь {мене|[меине́]}, то вас лихо не {мине|[миене́]}','Нар. творчість']];
+$('#sents').innerHTML=T.map(t=>`<div class="sent">${t[0].replace(/\{([^|]+)\|([^}]+)\}/g,'<button class="tw" data-a="$2">$1</button>')}. <small>(${t[1]})</small></div>`).join('');
+$$('.tw').forEach(b=>{b.dataset.w=b.textContent;b.onclick=()=>{b.textContent=b.classList.toggle('open')?b.dataset.a:b.dataset.w}});
+
+// секундомір
+let t0=0,tid=0,best=null;
+$('#tgo').onclick=()=>{if(tid){clearInterval(tid);tid=0;const s=(performance.now()-t0)/1000;if(best===null||s<best)best=s;$('#tgo').textContent='Старт';$('#best').textContent=`Рекорд класу: ${best.toFixed(1).replace('.',',')} с`;}else{t0=performance.now();tid=setInterval(()=>$('#tm').textContent=((performance.now()-t0)/1000).toFixed(1).replace('.',','),100);$('#tgo').textContent='Стоп'}};
+$('#trs').onclick=()=>{clearInterval(tid);tid=0;$('#tm').textContent='0,0';$('#tgo').textContent='Старт'};
+
+// текст із пропусками
+const TX='Це було т{е}много з{и}мового вечора. Сонце сховалось за обрій. Зарож{е}вів сніговий к{и}лим. Стало тихо-тихо. Зам{е}р{е}хтіли зорі в гл{и}бокому небі. Раптом з півночі насунула чорна хмара. Пл{и}ве над снігами. Пот{е}мнів сніговий килим. Падають сніжинки на з{е}млю. Тихо лягають на поле, на ліс, на дорогу. Я прислухаюсь до тихого снігопаду і чую ніжний дзвін. Н{е}мов десь далеко-далеко бр{и}нить в{е}лика кр{и}шталева чаша, до якої доторкається срібний молоточок. Що воно дзв{е}нить? Іду, прислухаюся…';
+$('#story').innerHTML=TX.replace(/\{(.)\}/g,'<button class="gap" data-a="$1" aria-label="пропуск">..</button>')+' <i style="font-size:18px;color:var(--soft)">(Василь Сухомлинський)</i>';
+const gaps=$$('.gap'),cyc=['..','е','и'];
+gaps.forEach(g=>g.onclick=e=>{e.stopPropagation();g.classList.remove('r','w');g.textContent=cyc[(cyc.indexOf(g.textContent)+1)%3]});
+$('#chk').onclick=()=>{let ok=0,emp=0;gaps.forEach(g=>{if(g.textContent==='..'){emp++;return}const r=g.textContent===g.dataset.a;g.classList.toggle('r',r);g.classList.toggle('w',!r);if(r)ok++});$('#res').innerHTML=`<span class="ok">Правильно: ${ok} з ${gaps.length}</span>`+(emp?` · порожніх: ${emp}`:'')};
+$('#clr').onclick=()=>{gaps.forEach(g=>{g.textContent='..';g.classList.remove('r','w')});$('#res').textContent=''};
+
+// відмінки
+const F=[['Падає','що?','сніжинка','сніжинк','а'],['милуюся','чим?','сніжинкою','сніжинк','ою'],['не стало','чого?','сніжинки','сніжинк','и']];
+$('#fill').innerHTML=F.map((f,i)=>`<div class="row"><div class="q">${f[0]} <i>(${f[1]})</i></div><input id="in${i}" autocomplete="off" spellcheck="false" placeholder="впишіть слово"><div class="m" id="mk${i}"></div></div>`).join('');
+$('#chk2').onclick=()=>{let all=true;F.forEach((f,i)=>{const el=$('#in'+i),v=el.value.trim().toLowerCase().replace(/́/g,''),r=v===f[2];el.classList.toggle('r',r);el.classList.toggle('w',!r&&v!=='');$('#mk'+i).innerHTML=v===''?'':r?'<span class="ok">✓</span>':'<span class="bad">✗</span>';if(!r)all=false});
+ $('#end2').innerHTML=all?'Закінчення: '+F.map(f=>`${f[3]}<b>${f[4]}</b>`).join(', '):'Перевірте форми ще раз: про що питає питання?'};
+
+// настрій
+$$('.mood').forEach(b=>b.onclick=()=>{$$('.mood').forEach(x=>x.classList.toggle('sel',x===b));$('#moodmsg').textContent=b.dataset.m});
+}
+</script>
+</body>
+</html>

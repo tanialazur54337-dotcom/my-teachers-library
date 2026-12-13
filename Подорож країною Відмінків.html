@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Подорож країною Відмінків</title>
+<meta name="claude:search" content="Інтерактивна гра з української мови для 6 класу на повторення відмінків іменників. Учень проходить розминку та чотири етапи: визначає відмінок, відмінює слово, шукає помилки й ставить слова в потрібну форму. У кінці гра підраховує бали за 12-бальною шкалою. Яскрава мапа-подорож у синьо-жовтих кольорах, схожа на навчальний квест.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffaf0,#10162b);--card:light-dark(#ffffff,#1a2342);--ink:light-dark(#18203a,#eef1fb);--soft:light-dark(#5a6382,#a9b2d0);--line:light-dark(#e6e1d3,#2d3860);--blue:#1f4fd8;--deep:light-dark(#1f4fd8,#16295f);--sun:#ffc928;--coral:#ff5a4e;--ok:#1d9b5a;--bad:#e0413a;--okbg:light-dark(#e3f6ea,#123a28);--badbg:light-dark(#fde6e4,#43191a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,Nunito,sans-serif;line-height:1.1;margin:0 0 .4em}
+h2{font-size:clamp(24px,4vw,34px)}
+button,input{font:inherit}
+button{cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:10px 20px;font-weight:800}
+button:focus-visible,input:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.btn{background:var(--sun);color:#18203a;box-shadow:0 4px 0 #d9a400}.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #d9a400}
+.btn2{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--deep);color:#fff;padding:22px 0 0}
+header .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:space-between}
+header h1{font-size:clamp(20px,3.4vw,28px);margin:0}
+#bar{height:10px;background:rgba(255,255,255,.2);border-radius:9px;flex:1 1 200px;max-width:320px;overflow:hidden}
+#barIn{height:100%;width:0;background:var(--sun);transition:width .5s}
+#pts{font-weight:800;background:rgba(255,255,255,.15);padding:6px 14px;border-radius:99px;white-space:nowrap}
+#map{display:block;width:100%;height:auto;margin-top:14px}
+</style>
+<header>
+  <div class="wrap">
+    <h1>Подорож країною Відмінків</h1>
+    <div id="bar" aria-hidden="true"><div id="barIn"></div></div>
+    <div id="pts">0 / 12 балів</div>
+  </div>
+  <svg id="map" viewBox="0 0 900 150" role="img" aria-label="Мапа подорожі: розминка, чотири етапи і фініш">
+    <path d="M0 150V95C90 60 150 130 240 100S400 40 470 80 620 140 700 90 830 40 900 70V150Z" fill="rgba(255,255,255,.08)"/>
+    <path id="road" d="M40 105C120 70 170 125 240 100S390 45 470 80 620 130 700 90 820 45 870 62" fill="none" stroke="#ffc928" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round"/>
+    <g id="stops" font-family="Unbounded,sans-serif" font-size="13" text-anchor="middle"></g>
+  </svg>
+</header>
+
+<style>
+main{padding:26px 0 60px}
+.scr{display:none;animation:in .35s ease}.scr.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:20px;margin:0 0 16px}
+.lead{font-size:18px;color:var(--soft);margin:0 0 18px}
+.tag{display:inline-block;background:var(--sun);color:#18203a;font-weight:800;border-radius:99px;padding:3px 12px;font-size:14px;margin-bottom:10px}
+.memo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px}
+.memo div{border-radius:14px;padding:10px 14px;color:#18203a}
+.memo b{display:block;font-family:Unbounded,sans-serif;font-size:15px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.fb{margin-top:12px;padding:12px 16px;border-radius:14px;font-weight:600;display:none}
+.fb.show{display:block}.fb.ok{background:var(--okbg)}.fb.bad{background:var(--badbg)}
+input[type=text]{font-size:17px;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);min-height:44px}
+input.ok{border-color:var(--ok);background:var(--okbg)}input.bad{border-color:var(--bad);background:var(--badbg)}
+.note{font-size:14px;color:var(--soft)}
+</style>
+<main class="wrap">
+
+<!-- СТАРТ -->
+<section class="scr on" id="s0">
+  <h2>Привіт, мандрівнику!</h2>
+  <p class="lead">Тебе чекає розминка і 4 етапи. Кожен етап — до 3 балів, разом 12. Будь уважним: деякі завдання з пастками!</p>
+  <div class="card">
+    <h3>Згадаймо: в українській мові 7 відмінків</h3>
+    <div class="memo" id="memo"></div>
+    <p class="note" style="margin-bottom:0">Шпаргалку можна буде відкрити й під час гри, але спробуй спершу впоратися сам.</p>
+  </div>
+  <div class="card">
+    <label for="nm"><b>Як тебе звати?</b></label>
+    <div class="row" style="margin-top:8px">
+      <input type="text" id="nm" placeholder="Ім'я та прізвище" autocomplete="off" style="flex:1 1 220px">
+      <button class="btn" id="go">Вирушаймо!</button>
+    </div>
+  </div>
+</section>
+
+<!-- РОЗМИНКА -->
+<style>
+.slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,118px),1fr));gap:8px;margin:12px 0}
+.slot{border:2px dashed var(--line);border-radius:12px;min-height:64px;padding:8px;font-weight:800;display:flex;flex-direction:column;justify-content:center;text-align:center;font-size:15px}
+.slot small{font-weight:600;font-size:13px;color:inherit;opacity:.8}
+.slot.fill{border-style:solid;color:#18203a}
+.tiles{display:flex;flex-wrap:wrap;gap:8px}
+.tile{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+.shake{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+</style>
+<section class="scr" id="s1">
+  <span class="tag">Розминка · без балів</span>
+  <h2>Збери відмінки по порядку</h2>
+  <p class="lead">Натискай на відмінки в правильному порядку — від першого до сьомого.</p>
+  <div class="card">
+    <div class="slots" id="slots"></div>
+    <div class="tiles" id="tiles"></div>
+    <div class="fb" id="fb1"></div>
+  </div>
+  <div class="row"><button class="btn" id="n1" hidden>До першого етапу →</button></div>
+</section>
+
+<!-- ЕТАП 1 -->
+<style>
+.q{border-top:2px solid var(--line);padding:16px 0}.q:first-of-type{border-top:0;padding-top:4px}
+.q p{margin:0 0 10px;font-size:18px}
+.q mark{background:var(--sun);color:#18203a;padding:0 5px;border-radius:6px;font-weight:800}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:var(--bg);color:var(--ink);border:2px solid var(--line);padding:8px 12px;font-size:15px}
+.chip.sel{background:var(--blue);border-color:var(--blue);color:#fff}
+.chip.right{background:var(--ok);border-color:var(--ok);color:#fff}
+.chip.wrong{background:var(--bad);border-color:var(--bad);color:#fff}
+.ex{display:none;font-size:15px;margin-top:8px;padding:8px 12px;border-radius:10px}
+.ex.show{display:block}.ex.ok{background:var(--okbg)}.ex.bad{background:var(--badbg)}
+</style>
+<section class="scr" id="s2">
+  <span class="tag">Етап 1 · 3 бали</span>
+  <h2>Детектив відмінків</h2>
+  <p class="lead">Визнач відмінок виділеного іменника. Постав питання від слова, від якого залежить іменник. Обережно: деякі форми однакові!</p>
+  <div class="card" id="q1"></div>
+  <div class="row"><button class="btn" id="c2">Перевірити</button><button class="btn" id="n2" hidden>Далі →</button></div>
+  <div class="fb" id="fb2"></div>
+</section>
+
+<!-- ЕТАП 2 -->
+<style>
+.dec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:10px 14px;align-items:center}
+.dec .cn{font-weight:800}.dec .cn small{display:block;font-weight:600;color:var(--soft);font-size:13px}
+.dec .in{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dec input{width:100%;max-width:240px}
+.word{font-family:Unbounded,sans-serif;font-size:clamp(30px,6vw,46px);color:var(--blue);margin:0 0 8px}
+:root[data-theme=dark] .word{color:var(--sun)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .word{color:var(--sun)}}
+</style>
+<section class="scr" id="s3">
+  <span class="tag">Етап 2 · 3 бали</span>
+  <h2>Відміняй-но!</h2>
+  <p class="lead">Провідміняй іменник у однині. Називний відмінок уже є — впиши решту форм. Пам’ятай про чергування голосних і подвоєння приголосних.</p>
+  <div class="card">
+    <div class="word" id="w2">ніч</div>
+    <div class="dec" id="dec"></div>
+  </div>
+  <div class="row"><button class="btn" id="c3">Перевірити</button><button class="btn" id="n3" hidden>Далі →</button></div>
+  <div class="fb" id="fb3"></div>
+</section>
+
+<!-- ЕТАП 3 -->
+<style>
+.sent{font-size:18px;line-height:2.2}
+.w{background:transparent;color:var(--ink);border:2px dashed var(--line);border-radius:10px;padding:2px 8px;min-height:40px;font-weight:600;font-size:18px;margin:0 1px}
+.w.sel{border-style:solid;border-color:var(--coral);background:var(--badbg)}
+.w.right{border-style:solid;border-color:var(--ok);background:var(--okbg)}
+.w.wrong{border-style:solid;border-color:var(--bad);background:var(--bad);color:#fff}
+.w.miss{border-style:solid;border-color:var(--bad);text-decoration:line-through}
+</style>
+<section class="scr" id="s4">
+  <span class="tag">Етап 3 · 3 бали</span>
+  <h2>Знайди помилку</h2>
+  <p class="lead">У кожному реченні один іменник ужито в неправильній формі. Натисни на нього. Після перевірки побачиш, як треба.</p>
+  <div class="card" id="q3"></div>
+  <div class="row"><button class="btn" id="c4">Перевірити</button><button class="btn" id="n4" hidden>Далі →</button></div>
+  <div class="fb" id="fb4"></div>
+</section>
+
+<!-- ЕТАП 4 -->
+<style>
+.gap{display:inline-block;width:150px;max-width:100%;margin:0 4px;font-size:17px;padding:6px 10px!important;min-height:40px!important}
+.hint{color:var(--soft);font-weight:600}
+</style>
+<section class="scr" id="s5">
+  <span class="tag">Етап 4 · 3 бали</span>
+  <h2>Встав у речення</h2>
+  <p class="lead">Постав слово з дужок у потрібному відмінку й впиши у пропуск. Деякі слова змінюються дуже хитро!</p>
+  <div class="card" id="q4"></div>
+  <div class="row"><button class="btn" id="c5">Перевірити</button><button class="btn" id="n5" hidden>Мій результат →</button></div>
+  <div class="fb" id="fb5"></div>
+</section>
+
+<!-- РЕЗУЛЬТАТ -->
+<style>
+.res{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:22px;align-items:center}
+@media(max-width:600px){.res{grid-template-columns:minmax(0,1fr)}}
+.medal{width:170px;height:170px;border-radius:50%;background:var(--sun);color:#18203a;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto;box-shadow:0 0 0 10px rgba(255,201,40,.3)}
+.medal b{font-family:Unbounded,sans-serif;font-size:64px;line-height:1}
+.medal span{font-weight:800}
+.bars div{margin:8px 0}
+.bars .lb{display:flex;justify-content:space-between;font-weight:700;font-size:15px}
+.bars .tr{height:14px;background:var(--line);border-radius:9px;overflow:hidden}
+.bars .tr i{display:block;height:100%;background:var(--blue);border-radius:9px}
+</style>
+<section class="scr" id="s6">
+  <span class="tag">Фініш</span>
+  <h2 id="rt">Подорож завершено!</h2>
+  <div class="card res">
+    <div class="medal"><b id="grade">0</b><span>балів з 12</span></div>
+    <div>
+      <p id="rmsg" style="font-size:18px;margin-top:0"></p>
+      <div class="bars" id="rbars"></div>
+      <p class="note" id="rexact"></p>
+    </div>
+  </div>
+  <div class="row"><button class="btn" id="again">Пройти ще раз</button></div>
+</section>
+
+</main>
+
+<style>
+#cheatBtn{position:fixed;right:16px;bottom:16px;background:var(--coral);color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.2);z-index:5}
+#cheat{position:fixed;inset:auto 16px 76px auto;width:min(340px,calc(100vw - 32px));background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px;z-index:5;display:none;box-shadow:0 10px 30px rgba(0,0,0,.25);max-height:70vh;overflow:auto}
+#cheat.on{display:block}
+#cheat .memo{grid-template-columns:minmax(0,1fr)}
+</style>
+<button id="cheatBtn" hidden aria-expanded="false">Шпаргалка</button>
+<div id="cheat" role="dialog" aria-label="Шпаргалка відмінків"><h3 style="font-size:16px">Відмінки та їхні питання</h3><div class="memo" id="memo2"></div></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const CASES=[
+ {n:'Називний',s:'Н.',q:'хто? що?',c:'#ffd84d'},
+ {n:'Родовий',s:'Р.',q:'кого? чого?',c:'#ffab73'},
+ {n:'Давальний',s:'Д.',q:'кому? чому?',c:'#ff8f9b'},
+ {n:'Знахідний',s:'Зн.',q:'кого? що?',c:'#c9a6ff'},
+ {n:'Орудний',s:'О.',q:'ким? чим?',c:'#8fc1ff'},
+ {n:'Місцевий',s:'М.',q:'на (у) кому? на (у) чому?',c:'#7fdcb5'},
+ {n:'Кличний',s:'Кл.',q:'звертання',c:'#d6e86a'}];
+const memoHTML=CASES.map(c=>`<div style="background:${c.c}"><b>${c.n}</b>${c.q}</div>`).join('');
+$('memo').innerHTML=memoHTML;$('memo2').innerHTML=memoHTML;
+
+/* мапа */
+const STOPS=[[40,105,'Старт'],[240,100,'Розминка'],[400,58,'1'],[530,105,'2'],[640,112,'3'],[760,62,'4'],[870,62,'Фініш']];
+function drawMap(stage){
+ $('stops').innerHTML=STOPS.map((s,i)=>{const done=i<stage,cur=i===stage;
+  const r=cur?17:13,fill=done?'#ffc928':cur?'#ff5a4e':'#16295f';
+  const lab=/^\d$/.test(s[2])?'Етап '+s[2]:s[2];
+  return `<circle cx="${s[0]}" cy="${s[1]}" r="${r}" fill="${fill}" stroke="#fff" stroke-width="3"/>
+  <text x="${s[0]}" y="${s[1]+5}" fill="${done?'#18203a':'#fff'}" font-size="12">${done?'✓':(/^\d$/.test(s[2])?s[2]:'')}</text>
+  <text x="${s[0]}" y="${s[1]-24}" fill="#fff">${lab}</text>`}).join('');
+}
+
+/* стан */
+const score=[0,0,0,0];
+function total(){return score.reduce((a,b)=>a+b,0)}
+function fmt(x){return String(x).replace('.',',')}
+function upd(){$('pts').textContent=fmt(total())+' / 12 балів';$('barIn').style.width=(total()/12*100)+'%'}
+let screen=0;
+function show(i){document.querySelectorAll('.scr').forEach((s,k)=>s.classList.toggle('on',k===i));screen=i;drawMap(i);
+ $('cheatBtn').hidden=!(i>=2&&i<=5);$('cheat').classList.remove('on');window.scrollTo({top:0,behavior:'smooth'})}
+const norm=s=>s.toLowerCase().replace(/[’ʼ`‘´]/g,"'").replace(/[.!?,;]+$/,'').replace(/\s+/g,' ').trim();
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function stageFb(el,pts,max,good){el.className='fb show '+(pts>=max*0.75?'ok':'bad');
+ el.innerHTML=`Етап пройдено: <b>${fmt(pts)} з ${max}</b> балів. `+(pts===max?'Бездоганно! 🌟':pts>=max*0.5?good:'Переглянь пояснення під кожним завданням — вони допоможуть запам’ятати.')}
+function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+/* розминка */
+let next=0;
+function initWarm(){next=0;
+ $('slots').innerHTML=CASES.map((c,i)=>`<div class="slot" id="sl${i}">${i+1}</div>`).join('');
+ $('tiles').innerHTML=shuffle(CASES.map((c,i)=>i)).map(i=>`<button class="tile" data-i="${i}">${CASES[i].n}</button>`).join('');
+ $('fb1').className='fb';$('n1').hidden=true}
+$('tiles').addEventListener('click',e=>{const b=e.target.closest('.tile');if(!b)return;const i=+b.dataset.i;
+ if(i===next){const c=CASES[i],sl=$('sl'+i);sl.className='slot fill';sl.style.background=c.c;sl.innerHTML=`${c.n}<small>${c.q}</small>`;b.remove();next++;
+  if(next===7){const f=$('fb1');f.className='fb show ok';f.textContent='Чудово! Усі 7 відмінків на місці. Тепер — до справжніх завдань.';$('n1').hidden=false}}
+ else{b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');const f=$('fb1');f.className='fb show bad';f.textContent=`Ні, ${CASES[i].n.toLowerCase()} відмінок не ${next+1}-й. Подумай ще!`}});
+
+/* етап 1 */
+const B1=[
+ {t:'Мені дуже подобається ця <mark>пісня</mark>.',a:0,e:'Що подобається? — пісня. Це підмет, отже, називний відмінок (а не знахідний!).'},
+ {t:'За вікном тихо падає пухнастий <mark>сніг</mark>.',a:0,e:'Що падає? — сніг. Це підмет — називний відмінок.'},
+ {t:'Ми не помітили в диктанті жодної <mark>помилки</mark>.',a:1,e:'Не помітили (чого?) помилки — родовий. Після дієслова із запереченням часто вживаємо родовий.'},
+ {t:'Без справжніх <mark>друзів</mark> жити сумно.',a:1,e:'Без (кого?) друзів — родовий.'},
+ {t:'Бабуся купила <mark>сестрі</mark> новий рюкзак.',a:2,e:'Купила (кому?) сестрі — давальний.'},
+ {t:'Дідусь щовечора розповідав <mark>онукам</mark> казки.',a:2,e:'Розповідав (кому?) онукам — давальний.'},
+ {t:'Ми зустріли <mark>вчителя</mark> біля бібліотеки.',a:3,e:'Зустріли (кого?) вчителя — знахідний. У назвах істот форма знахідного збігається з родовим, тому орієнтуйся на питання від дієслова.'},
+ {t:'Учні написали <mark>диктант</mark> без жодної помилки.',a:3,e:'Написали (що?) диктант — знахідний. Форма збігається з називною, але це не підмет!'},
+ {t:'На уроці ми довго говорили про цікаву <mark>книжку</mark>.',a:3,e:'Говорили (про що?) про книжку — знахідний. Прийменник «про» вимагає знахідного відмінка.'},
+ {t:'Небо вкрилося сірими <mark>хмарами</mark>.',a:4,e:'Вкрилося (чим?) хмарами — орудний.'},
+ {t:'Сашко дуже пишається своїм старшим <mark>братом</mark>.',a:4,e:'Пишається (ким?) братом — орудний.'},
+ {t:'Книжка лежить на <mark>підвіконні</mark>.',a:5,e:'Лежить (на чому?) на підвіконні — місцевий. Він завжди вживається з прийменником.'},
+ {t:'Уранці в <mark>лісі</mark> дзвінко співали птахи.',a:5,e:'Співали (у чому?) в лісі — місцевий.'},
+ {t:'<mark>Олесю</mark>, допоможи мені, будь ласка!',a:6,e:'Це звертання — кличний відмінок (Олеся → Олесю).'},
+ {t:'<mark>Друзі</mark>, будьмо уважними на дорозі!',a:6,e:'Це звертання — кличний відмінок. У множині його форма збігається з називною, тож не потрап у пастку!'}];
+/* обираємо 6 різних відмінків, по одному реченню на кожен */
+function pickByCase(bank,n){const by={};bank.forEach(q=>(by[q.a]=by[q.a]||[]).push(q));
+ return shuffle(shuffle(Object.keys(by)).slice(0,n).map(k=>by[k][Math.floor(Math.random()*by[k].length)]))}
+let Q1=[];
+const pick1=[];
+function initQ1(){pick1.length=0;Q1=pickByCase(B1,6);
+ $('q1').innerHTML=Q1.map((q,k)=>`<div class="q" data-k="${k}"><p>${k+1}. ${q.t}</p><div class="chips">${CASES.map((c,i)=>`<button class="chip" data-i="${i}">${c.n}</button>`).join('')}</div><div class="ex"></div></div>`).join('');
+ $('c2').hidden=false;$('n2').hidden=true;$('fb2').className='fb'}
+$('q1').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b||$('c2').hidden)return;const q=b.closest('.q'),k=+q.dataset.k;
+ pick1[k]=+b.dataset.i;q.querySelectorAll('.chip').forEach(x=>x.classList.toggle('sel',x===b))});
+$('c2').onclick=()=>{if(pick1.filter(x=>x!==undefined).length<Q1.length){const f=$('fb2');f.className='fb show bad';f.textContent='Дай відповідь на всі 6 речень.';return}
+ let p=0;document.querySelectorAll('#q1 .q').forEach((q,k)=>{const ok=pick1[k]===Q1[k].a;if(ok)p+=0.5;
+  q.querySelectorAll('.chip').forEach(x=>{const i=+x.dataset.i;x.classList.remove('sel');if(i===Q1[k].a)x.classList.add('right');else if(i===pick1[k])x.classList.add('wrong')});
+  const ex=q.querySelector('.ex');ex.className='ex show '+(ok?'ok':'bad');ex.textContent=(ok?'✓ ':'✗ ')+Q1[k].e});
+ score[0]=p;upd();stageFb($('fb2'),p,3,'Непогано! Ти добре відчуваєш питання відмінків.');$('c2').hidden=true;$('n2').hidden=false};
+
+/* етап 2 */
+const B2=[
+ {w:'ніч',pre:'(у)',f:[
+  {a:['ночі'],e:'Р. (немає чого?) ночі — у непрямих відмінках і чергується з о.'},
+  {a:['ночі'],e:'Д. (радіти чому?) ночі.'},
+  {a:['ніч'],e:'Зн. (бачу що?) ніч — збігається з називним.'},
+  {a:['ніччю'],e:'О. (чим?) ніччю — подвоєння: ніч + ю → ніччю.'},
+  {a:['ночі'],e:'М. (у чому?) у ночі.'},
+  {a:['ноче'],e:'Кл. ноче! (як у звертанні «Ноче моя тиха…»).'}]},
+ {w:'осінь',pre:'(в)',f:[
+  {a:['осені'],e:'Р. (немає чого?) осені.'},
+  {a:['осені'],e:'Д. (радіти чому?) осені.'},
+  {a:['осінь'],e:'Зн. (люблю що?) осінь — збігається з називним.'},
+  {a:['осінню'],e:'О. (чим?) осінню — подвоєння: осінь + ю → осінню.'},
+  {a:['осені'],e:'М. (у чому?) в осені.'},
+  {a:['осене'],e:'Кл. осене! — закінчення -е у звертанні.'}]},
+ {w:'мати',pre:'(на)',f:[
+  {a:['матері'],e:'Р. (кого?) матері — у непрямих відмінках з’являється -ер-.'},
+  {a:['матері'],e:'Д. (кому?) матері.'},
+  {a:['матір'],e:'Зн. (кого?) матір.'},
+  {a:["матір'ю"],e:'О. (ким?) матір’ю — після р пишемо апостроф, а не подвоєння!'},
+  {a:['матері'],e:'М. (на кому?) на матері.'},
+  {a:['мати'],e:'Кл. мати! — форма збігається з називною (порівняй: мама → мамо).'}]},
+ {w:'кінь',pre:'(на)',f:[
+  {a:['коня'],e:'Р. (кого?) коня — і чергується з о.'},
+  {a:['коневі','коню'],e:'Д. (кому?) коневі або коню — обидві форми правильні.'},
+  {a:['коня'],e:'Зн. (кого?) коня — кінь істота, тому форма збігається з родовим.'},
+  {a:['конем'],e:'О. (ким?) конем.'},
+  {a:['коні','коневі'],e:'М. (на кому?) на коні або на коневі.'},
+  {a:['коню'],e:'Кл. коню!'}]},
+ {w:"ім'я",pre:'(в)',f:[
+  {a:['імені',"ім'я"],e:'Р. (чого?) імені або ім’я — обидві форми правильні.'},
+  {a:['імені'],e:'Д. (чому?) імені.'},
+  {a:["ім'я"],e:'Зн. (що?) ім’я — збігається з називним.'},
+  {a:["ім'ям",'іменем'],e:'О. (чим?) ім’ям або іменем — обидві форми правильні.'},
+  {a:['імені'],e:'М. (у чому?) в імені.'},
+  {a:["ім'я"],e:'Кл. ім’я! — збігається з називним.'}]}];
+let Q2=[],W2=B2[0];
+function initQ2(){W2=B2[Math.floor(Math.random()*B2.length)];Q2=W2.f.map((f,i)=>({...f,c:i+1}));
+ $('w2').textContent=W2.w.replace("'",'’');
+ $('dec').innerHTML=`<div class="cn">Називний<small>хто? що?</small></div><div class="in"><b style="font-size:18px">${W2.w.replace("'",'’')}</b></div>`+
+ Q2.map((q,k)=>{const c=CASES[q.c];return `<div class="cn">${c.n}<small>${c.q}</small></div><div class="in">${q.c===5?'<span>'+W2.pre+'</span>':''}<input type="text" id="d${k}" autocomplete="off" spellcheck="false" aria-label="${c.n} відмінок"><div class="ex" id="de${k}" style="flex-basis:100%;margin:0"></div></div>`}).join('');
+ $('c3').hidden=false;$('n3').hidden=true;$('fb3').className='fb'}
+$('c3').onclick=()=>{if(Q2.some((q,k)=>!$('d'+k).value.trim())){const f=$('fb3');f.className='fb show bad';f.textContent='Заповни всі 6 клітинок.';return}
+ let p=0;Q2.forEach((q,k)=>{const i=$('d'+k),ok=q.a.includes(norm(i.value));if(ok)p+=0.5;i.className=ok?'ok':'bad';i.readOnly=true;
+  const ex=$('de'+k);ex.className='ex show '+(ok?'ok':'bad');ex.textContent=(ok?'✓ ':'✗ Правильно: '+q.a[0]+'. ')+q.e});
+ score[1]=p;upd();stageFb($('fb3'),p,3,'Добре! Зверни увагу на хитрі форми.');$('c3').hidden=true;$('n3').hidden=false};
+
+/* етап 3 */
+const B3=[
+ {t:'[Учитель] похвалив [Андрію|Андрія] за гарну [відповідь].',e:'Андрія — знахідний відмінок: похвалив (кого?) Андрія.'},
+ {t:'На [уроці] ми читали [вірш] про [Україні|Україну].',e:'Про Україну — прийменник «про» вимагає знахідного відмінка.'},
+ {t:'[Мама|Мамо], подивися, яка гарна [веселка] над [річкою]!',e:'Мамо — кличний відмінок, бо це звертання.'},
+ {t:'[Брат] пишається своєю [медальою|медаллю] з [плавання].',e:'Медаллю — в орудному відмінку приголосний л подвоюється: медаль → медаллю.'},
+ {t:'[Кіт] заховався під [столом], а [собаку|собака] спав на [килимі].',e:'Собака — це підмет (хто спав?), тому потрібен називний відмінок.'},
+ {t:'[Хлопці] грали у [футбол] на [стадіону|стадіоні] біля [ставка].',e:'На стадіоні — місцевий відмінок має закінчення -і.'},
+ {t:'[Друже], [Петро|Петре], передай, будь ласка, [книжку] [вчительці]!',e:'Петре — кличний відмінок, бо це звертання.'},
+ {t:'[Тато] поїхав до [Харкову|Харкова] на [поїзді].',e:'Харкова — у родовому відмінку назви міст мають закінчення -а: Харкова, Києва, Львова.'},
+ {t:'Ми милувалися [осінью|осінню] та яскравими [зорями] в нічному [небі].',e:'Осінню — в орудному відмінку приголосний перед -ю подвоюється: осінь → осінню.'},
+ {t:'Улітку я жив у [бабусі] в [селу|селі] й допомагав [дідусеві].',e:'У селі — місцевий відмінок іменника середнього роду має закінчення -і.'},
+ {t:'[Мама] щиро подякувала [лікарьові|лікареві] за [допомогу].',e:'Лікареві — у давальному відмінку м’якої групи пишемо -еві: лікареві, учителеві.'},
+ {t:'[Учні] захоплювалися [картиною] [художника] і гарним [пейзажом|пейзажем].',e:'Пейзажем — у мішаній групі (після ж, ч, ш, щ) в орудному відмінку закінчення -ем: пейзажем, ножем.'}];
+let Q3=[];
+const pick3=[];
+function initQ3(){pick3.length=0;Q3=shuffle(B3).slice(0,6);
+ $('q3').innerHTML=Q3.map((q,k)=>{let j=0;const html=esc(q.t).replace(/\[([^\]|]+)(?:\|([^\]]+))?\]/g,(m,w,fix)=>`<button class="w" data-j="${j++}" data-bad="${fix?1:0}" data-fix="${fix||''}">${w}</button>`);
+  return `<div class="q" data-k="${k}"><div class="sent">${k+1}. ${html}</div><div class="ex"></div></div>`}).join('');
+ $('c4').hidden=false;$('n4').hidden=true;$('fb4').className='fb'}
+$('q3').addEventListener('click',e=>{const b=e.target.closest('.w');if(!b||$('c4').hidden)return;const q=b.closest('.q');
+ pick3[+q.dataset.k]=b;q.querySelectorAll('.w').forEach(x=>x.classList.toggle('sel',x===b))});
+$('c4').onclick=()=>{if(pick3.filter(Boolean).length<Q3.length){const f=$('fb4');f.className='fb show bad';f.textContent='Знайди помилку в кожному з 6 речень.';return}
+ let p=0;document.querySelectorAll('#q3 .q').forEach((q,k)=>{const b=pick3[k],ok=b.dataset.bad==='1';if(ok)p+=0.5;
+  q.querySelectorAll('.w').forEach(x=>{x.classList.remove('sel');x.disabled=true;
+   if(x.dataset.bad==='1'){x.classList.add(ok?'right':'miss');x.insertAdjacentHTML('afterend',` <b style="color:var(--ok)">→ ${x.dataset.fix}</b>`)}
+   else if(x===b)x.classList.add('wrong')});
+  const ex=q.querySelector('.ex');ex.className='ex show '+(ok?'ok':'bad');ex.textContent=(ok?'✓ ':'✗ ')+Q3[k].e});
+ score[2]=p;upd();stageFb($('fb4'),p,3,'Гарно! Ти вже вмієш помічати пастки.');$('c4').hidden=true;$('n4').hidden=false};
+
+/* етап 4 */
+const B4=[
+ {a:4,b:'Бабуся подала до столу огірки з',w:'сіль',ans:['сіллю'],after:'.',e:'Орудний відмінок (з чим?): сіль → сіллю, з подвоєнням.'},
+ {a:4,b:'Ми щиро пишаємося своєю',w:'мати',ans:["матір'ю"],after:'.',e:'Орудний відмінок (ким?): матір’ю — з апострофом.'},
+ {a:4,b:'Бабуся дуже пишається своїм старшим',w:'онук',ans:['онуком'],after:'.',e:'Орудний відмінок (ким?): онуком.'},
+ {a:6,b:'',w:'Іван',ans:['іване'],after:', виходь, будь ласка, до дошки!',e:'Кличний відмінок (звертання): Іване.'},
+ {a:6,b:'',w:'Ольга',ans:['ольго'],after:', прочитай, будь ласка, вірш!',e:'Кличний відмінок (звертання): Ольго.'},
+ {a:2,b:'На свято я надіслав листівку',w:'дідусь',ans:['дідусеві','дідусю'],after:'.',e:'Давальний відмінок (кому?): дідусеві або дідусю — обидві форми правильні.'},
+ {a:2,b:'Учителька подякувала',w:'Сергій',ans:['сергієві','сергію'],after:'за допомогу.',e:'Давальний відмінок (кому?): Сергієві або Сергію.'},
+ {a:5,b:'Ключі від дому лежали на',w:'стілець',ans:['стільці'],after:'.',e:'Місцевий відмінок (на чому?): на стільці. Голосний е випадає!'},
+ {a:5,b:'Узимку діти весело каталися на',w:'санчата',ans:['санчатах'],after:'з гірки.',e:'Місцевий відмінок множини (на чому?): на санчатах.'},
+ {a:5,b:'На високому',w:'дерево',ans:['дереві'],after:'сиділа сорока.',e:'Місцевий відмінок (на чому?): на дереві.'},
+ {a:1,b:'На екскурсію сьогодні не поїхали троє',w:'учень',ans:['учнів'],after:'.',e:'Родовий відмінок множини (кого?): троє учнів.'},
+ {a:1,b:'У кошику не залишилося жодного',w:'яблуко',ans:['яблука'],after:'.',e:'Родовий відмінок (чого?): жодного яблука.'},
+ {a:3,b:'Під час походу в лісі туристи помітили величезного',w:'лось',ans:['лося'],after:'.',e:'Знахідний відмінок (кого?): лося. Лось — істота, тому форма збігається з родовим.'},
+ {a:3,b:'На уроці малювання Марійка намалювала',w:'кінь',ans:['коня'],after:'.',e:'Знахідний відмінок (кого?): коня. Зверни увагу на чергування і → о.'}];
+let Q4=[];
+function initQ4(){Q4=pickByCase(B4,6).map(q=>({...q,a:q.ans}));
+ $('q4').innerHTML=Q4.map((q,k)=>`<div class="q"><p>${k+1}. ${q.b} <input type="text" class="gap" id="g${k}" autocomplete="off" spellcheck="false" aria-label="Пропуск ${k+1}"> <span class="hint">(${q.w})</span>${/^[.,!?]/.test(q.after)?'':' '}${q.after}</p><div class="ex" id="ge${k}"></div></div>`).join('');
+ $('c5').hidden=false;$('n5').hidden=true;$('fb5').className='fb'}
+$('c5').onclick=()=>{if(Q4.some((q,k)=>!$('g'+k).value.trim())){const f=$('fb5');f.className='fb show bad';f.textContent='Заповни всі 6 пропусків.';return}
+ let p=0;Q4.forEach((q,k)=>{const i=$('g'+k),ok=q.a.includes(norm(i.value));if(ok)p+=0.5;i.className='gap '+(ok?'ok':'bad');i.readOnly=true;
+  const ex=$('ge'+k);const ans=q.b===''?q.a[0][0].toUpperCase()+q.a[0].slice(1):q.a[0];
+  ex.className='ex show '+(ok?'ok':'bad');ex.textContent=(ok?'✓ ':'✗ Правильно: '+ans+'. ')+q.e});
+ score[3]=p;upd();stageFb($('fb5'),p,3,'Молодець! Ще трохи практики — і все вийде.');$('c5').hidden=true;$('n5').hidden=false};
+
+/* результат */
+const NAMES=['Детектив відмінків','Відміняй-но!','Знайди помилку','Встав у речення'];
+function result(){const t=total(),g=Math.max(1,Math.round(t)),nm=$('nm').value.trim();
+ $('grade').textContent=g;
+ $('rt').textContent=nm?`${nm}, подорож завершено!`:'Подорож завершено!';
+ $('rmsg').textContent=g>=10?'Високий рівень! Ти справжній знавець відмінків.':g>=7?'Достатній рівень. Ти добре знаєш відмінки, але кілька пасток спрацювали — повтори правила з пояснень.':g>=4?'Середній рівень. Повтори питання відмінків і хитрі закінчення, а потім спробуй ще раз.':'Початковий рівень. Не засмучуйся! Відкрий шпаргалку, повтори відмінки і пройди гру ще раз.';
+ $('rbars').innerHTML=score.map((s,i)=>`<div><div class="lb"><span>${i+1}. ${NAMES[i]}</span><span>${fmt(s)} / 3</span></div><div class="tr"><i style="width:${s/3*100}%"></i></div></div>`).join('');
+ $('rexact').textContent=`Точна сума: ${fmt(t)} бала. Кожна правильна відповідь — 0,5 бала, оцінку округлено до цілого.`;
+ show(6)}
+
+function start(){score.fill(0);upd();initWarm();initQ1();initQ2();initQ3();initQ4();show(1)}
+$('go').onclick=start;$('nm').addEventListener('keydown',e=>{if(e.key==='Enter')start()});
+$('n1').onclick=()=>show(2);$('n2').onclick=()=>show(3);$('n3').onclick=()=>show(4);$('n4').onclick=()=>show(5);$('n5').onclick=result;
+$('again').onclick=()=>{show(0)};
+$('cheatBtn').onclick=()=>{const c=$('cheat'),on=c.classList.toggle('on');$('cheatBtn').setAttribute('aria-expanded',on)};
+drawMap(0);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Іменник — інтерактивна шпаргалка для 6 класу</title>
+<style>
+:root{--ink:#202747;--muted:#64708d;--paper:#f7f8ff;--purple:#6857d9;--blue:#3d78d8;--pink:#e66d9c;--teal:#259b91;--gold:#e4a83c;--line:#e6e9f5;--shadow:0 12px 30px #303c6812}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#f3f5ff,#fff8fb 55%,#effbf9);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
+header{padding:42px 18px 30px;text-align:center;background:radial-gradient(circle at 15% 20%,#fff8d8 0 7%,transparent 8%),radial-gradient(circle at 85% 25%,#e9e5ff 0 9%,transparent 10%),linear-gradient(120deg,#6555d5,#4389cf);color:white}
+header .tag{display:inline-block;border:1px solid #ffffff80;border-radius:30px;padding:5px 13px;font-size:.82rem;letter-spacing:.04em}h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.1;margin:15px 0 10px}header p{max-width:720px;margin:0 auto;color:#f3f4ff}
+main{max-width:1120px;margin:0 auto;padding:26px 18px 60px}.intro{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:18px}.intro p{margin:0;color:var(--muted)}.pill{background:white;border:1px solid var(--line);border-radius:30px;padding:8px 13px;font-size:.88rem;color:var(--purple);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.tile{background:white;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}.tile button{width:100%;border:0;background:white;text-align:left;padding:17px 18px;cursor:pointer;color:var(--ink);display:flex;align-items:center;gap:12px;font:inherit;font-weight:800;font-size:1.02rem}.tile button:hover{background:#fafaff}.emoji{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:#f0edff;font-size:1.35rem;flex:none}.arrow{margin-left:auto;color:#8a91aa;transition:.2s}.tile.open .arrow{transform:rotate(180deg)}.detail{display:none;padding:0 18px 18px;color:#47516e;font-size:.94rem}.tile.open .detail{display:block}.detail p{margin:8px 0}.detail ul{padding-left:20px;margin:7px 0}.example{background:#f4f6ff;border-left:3px solid var(--purple);padding:9px 12px;border-radius:8px;margin-top:10px}.key{color:#5141c2;font-weight:800}.small{font-size:.84rem;color:var(--muted)}
+.section-title{margin:38px 0 14px;display:flex;align-items:end;justify-content:space-between;gap:10px;flex-wrap:wrap}.section-title h2{font-size:1.65rem;margin:0}.section-title p{margin:0;color:var(--muted)}
+.table-wrap{overflow-x:auto;background:white;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}table{border-collapse:collapse;width:100%;min-width:650px}th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line)}th{background:#f2f1ff;color:#5141b7}tr:last-child td{border-bottom:0}.highlight{font-weight:800;color:#5141b7}
+.note{padding:14px 16px;border-radius:14px;background:#fff7e8;border:1px solid #f5e3b9;margin:14px 0;color:#6d5526}
+#quiz{margin-top:42px}.quiz-head{background:linear-gradient(120deg,#25365e,#4b66a7);color:white;border-radius:20px;padding:22px}.quiz-head h2{margin:0 0 6px;font-size:1.7rem}.quiz-head p{margin:0;color:#e1e8ff}.progress{height:8px;background:#ffffff38;border-radius:20px;margin-top:16px;overflow:hidden}.progress span{display:block;height:100%;width:0;background:#ffd46a;transition:.25s}
+.student{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}.student label{font-size:.88rem;font-weight:700;color:#53607d}.student input{display:block;width:100%;margin-top:5px;border:1px solid #dfe3f1;border-radius:10px;padding:11px 12px;font:inherit;background:white;color:var(--ink)}
+.questions{display:grid;gap:13px}.question{background:white;border:1px solid var(--line);border-radius:16px;padding:17px;box-shadow:var(--shadow)}.qtop{display:flex;gap:10px;align-items:flex-start}.qnum{background:#eeeaff;color:#5546c2;border-radius:9px;padding:3px 9px;font-weight:800;flex:none}.question h3{font-size:1rem;margin:1px 0 12px}.answers{display:grid;gap:8px}.answer{display:flex;gap:9px;align-items:flex-start;border:1px solid #e7eaf3;border-radius:10px;padding:9px 11px;cursor:pointer}.answer:hover{border-color:#aaa0ed;background:#faf9ff}.answer input{margin-top:5px;accent-color:var(--purple)}.answer.selected{border-color:var(--purple);background:#f6f4ff}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.btn{border:0;border-radius:11px;padding:12px 18px;font:inherit;font-weight:800;cursor:pointer}.primary{background:var(--purple);color:white}.secondary{background:#edf0fb;color:#384466}.btn:disabled{opacity:.45;cursor:not-allowed}
+#results{display:none;background:white;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow);margin-top:18px}.score{font-size:2.5rem;font-weight:900;color:var(--purple);line-height:1.1}.resultline{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.result-list{display:grid;gap:8px;margin-top:16px}.feedback{padding:10px 12px;border-radius:10px;background:#f7f8fc;font-size:.92rem}.feedback.good{border-left:4px solid var(--teal)}.feedback.bad{border-left:4px solid var(--pink)}.footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:35px}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.grid{grid-template-columns:1fr}.student{grid-template-columns:1fr}main{padding-left:13px;padding-right:13px}.tile button{padding:14px}}
+</style>
+</head>
+<body>
+<header>
+  <span class="tag">УКРАЇНСЬКА МОВА · 6 КЛАС</span>
+  <h1>ІМЕННИК</h1>
+  <p>Інтерактивна шпаргалка: натискай на картки, повторюй правила, а потім перевір себе у тесті з 20 завдань.</p>
+</header>
+<main>
+  <div class="intro"><p>💡 Спочатку опрацюй картки — кожна відкривається натисканням.</p><span class="pill">Навчайся у своєму темпі</span></div>
+  <div class="grid" id="cards">
+    <article class="tile open"><button aria-expanded="true"><span class="emoji">📚</span>Що таке іменник?<span class="arrow">⌄</span></button><div class="detail">
+      <p><b>Іменник</b> — самостійна частина мови, що називає <b>предмет</b> у широкому значенні: особу, істоту, явище, почуття, поняття тощо.</p>
+      <p>Відповідає на питання <span class="key">хто? що?</span></p>
+      <div class="example">хто? — учень, лисиця, лікар; що? — книжка, дощ, радість.</div>
+    </div></article>
+    <article class="tile"><button aria-expanded="false"><span class="emoji">🧭</span>Морфологічні ознаки<span class="arrow">⌄</span></button><div class="detail">
+      <p><b>Постійні:</b> власна / загальна назва, істота / неістота, конкретне / абстрактне значення, рід, відміна.</p>
+      <p><b>Змінні:</b> число та відмінок. Рід і відміна — постійні граматичні ознаки.</p>
+      <div class="example">У слові <b>книжками</b>: загальна назва, неістота, конкретне, жіночий рід, множина, орудний відмінок, І відміна.</div>
+    </div></article>
+    <article class="tile"><button aria-expanded="false"><span class="emoji">🧑‍🤝‍🧑</span>Істоти й неістоти<span class="arrow">⌄</span></button><div class="detail">
+      <p><b>Назви істот</b> відповідають на питання <span class="key">хто?</span>: люди, тварини, птахи, комахи.</p>
+      <p><b>Назви неістот</b> відповідають на питання <span class="key">що?</span>: предмети, рослини, явища природи, почуття.</p>
+      <div class="example">хто? — мама, кіт, бджола; що? — стіл, дуб, вітер, смуток.</div>
+    </div></article>
+    <article class="tile"><button aria-expanded="false"><span class="emoji">🔎</span>Конкретні й абстрактні<span class="arrow">⌄</span></button><div class="detail">
+      <p><b>Конкретні</b> називають те, що можна сприйняти органами чуття: побачити, почути, торкнутися тощо.</p>
+      <p><b>Абстрактні</b> називають почуття, стани, властивості, якості, поняття.</p>
+      <div class="example">конкретні — яблуко, грім, мелодія; абстрактні — дружба, сміливість, радість.</div>
+    </div></article>
+    <article class="tile"><button aria-expanded="false"><span class="emoji">🔠</span>Велика й мала літера<span class="arrow">⌄</span></button><div class="detail">
+      <p><b>Загальні назви</b> пишемо з малої літери: місто, річка, дівчинка, школа.</p>
+      <p><b>Власні назви</b> — індивідуальні найменування людей, клички тварин, географічні назви та ін. — пишемо з великої літери: <b>Тарас Шевченко, Київ, Дніпро, Рекс</b>.</p>
+      <div class="example">Порівняй: місто — <b>Львів</b>; річка — <b>Десна</b>.</div>
+    </div></article>
+    <article class="tile"><button aria-expanded="false"><span class="emoji">❝ ❞</span>Велика літера й лапки<span class="arrow">⌄</span></button><div class="detail">
+      <p>Назви творів, газет, журналів, кінофільмів, підприємств та інші умовні назви зазвичай беремо в <b>лапки</b>. Перше слово такої назви пишемо з великої літери.</p>
+      <div class="example">казка <b>«Фарбований Лис»</b>, журнал <b>«Барвінок»</b>, мультфільм <b>«Капітошка»</b>.</div>
+      <p class="small">У назвах творів з великої літери пишемо перше слово та власні назви, якщо вони є.</p>
+    </div></article>
+    <article class="tile"><button aria-expanded="false"><span class="emoji">⚧</span>Рід іменників<span class="arrow">⌄</span></button><div class="detail">
+      <p>Іменники однини мають <b>чоловічий, жіночий або середній рід</b>.</p>
+      <ul><li>чоловічий — він, мій: учень, край;</li><li>жіночий — вона, моя: учениця, ніч;</li><li>середній — воно, моє: сонце, море.</li></ul>
+      <p>Рід незмінюваних назв не визначаємо за закінченням: він залежить від значення слова.</p>
+      <div class="example"><b>шимпанзе</b> (самець) — чол. рід; <b>леді</b> — жін. рід; <b>таксі</b> — сер. рід. Назви осіб за статтю — відповідно до статі.</div>
+    </div></article>
+    <article class="tile"><button aria-expanded="false"><span class="emoji">🔢</span>Число іменників<span class="arrow">⌄</span></button><div class="detail">
+      <p><b>Однина</b> — один предмет: зошит, квітка. <b>Множина</b> — кілька предметів: зошити, квітки.</p>
+      <p>Деякі іменники вживаються лише в однині: молоко, молодь, сміливість; лише в множині: ножиці, двері, канікули.</p>
+    </div></article>
+    <article class="tile"><button aria-expanded="false"><span class="emoji">🪜</span>Сім відмінків<span class="arrow">⌄</span></button><div class="detail">
+      <p>Відмінок показує зв’язок іменника з іншими словами. В українській мові є <b>7 відмінків</b>.</p>
+      <div class="table-wrap"><table><tr><th>Відмінок</th><th>Питання</th><th>Приклад</th></tr>
+      <tr><td>Називний (Н.)</td><td>хто? що?</td><td>книга</td></tr><tr><td>Родовий (Р.)</td><td>кого? чого?</td><td>книги</td></tr><tr><td>Давальний (Д.)</td><td>кому? чому?</td><td>книзі</td></tr><tr><td>Знахідний (З.)</td><td>кого? що?</td><td>книгу</td></tr><tr><td>Орудний (Ор.)</td><td>ким? чим?</td><td>книгою</td></tr><tr><td>Місцевий (М.)</td><td>на кому? на чому?</td><td>у книзі</td></tr><tr><td>Кличний (Кл.)</td><td>звертання</td><td>книго!</td></tr></table></div>
+      <p class="small">Кличний відмінок уживаємо у звертаннях: друже, Олено, мамо.</p>
+    </div></article>
+    <article class="tile"><button aria-expanded="false"><span class="emoji">🧩</span>Чотири відміни<span class="arrow">⌄</span></button><div class="detail">
+      <p><b>І відміна:</b> іменники жіночого, чоловічого та спільного роду із закінченнями -а, -я: мама, земля, Микола, суддя.</p>
+      <p><b>ІІ відміна:</b> іменники чоловічого роду з нульовим закінченням або -о; середнього роду із закінченнями -о, -е, -я (крім слів на -ат-, -ят-, -ен-): дуб, край, батько, вікно, море, знання.</p>
+      <p><b>ІІІ відміна:</b> іменники жіночого роду з нульовим закінченням; слово <b>мати</b>: ніч, любов, радість, мати.</p>
+      <p><b>IV відміна:</b> іменники середнього роду із закінченнями -а, -я, які при відмінюванні мають суфікси -ат-, -ят-, -ен-: теля, лоша, ім’я, плем’я.</p>
+    </div></article>
+    <article class="tile"><button aria-expanded="false"><span class="emoji">🗣️</span>Синтаксична роль<span class="arrow">⌄</span></button><div class="detail">
+      <p>У реченні іменник може бути різним членом речення:</p>
+      <ul><li><b>підметом:</b> <i>Учень</i> читає;</li><li><b>присудком</b> (іменна частина складеного присудка): Київ — <i>столиця</i>;</li><li><b>додатком:</b> читаю <i>книжку</i>;</li><li><b>означенням:</b> зошит <i>брата</i>;</li><li><b>обставиною:</b> зустрілися <i>вранці</i> (іменник у прислівниковому значенні, залежно від контексту).</li></ul>
+      <div class="example">Щоб визначити роль, знайди слово в реченні та постав до нього питання від іншого слова або від граматичної основи.</div>
+    </div></article>
+    <article class="tile"><button aria-expanded="false"><span class="emoji">🧠</span>Як визначити відміну?<span class="arrow">⌄</span></button><div class="detail">
+      <p>1. Постав іменник у <b>називний відмінок однини</b> (якщо це можливо).</p>
+      <p>2. Визнач рід і закінчення.</p>
+      <p>3. Зістав із правилами І–IV відмін.</p>
+      <div class="example">земля — жін. рід, -я → І відміна; кінь — чол. рід, нульове закінчення → ІІ; ніч — жін. рід, нульове → ІІІ; теля — сер. рід, -я, суфікс -ят- → IV.</div>
+    </div></article>
+  </div>
+
+  <div class="section-title"><h2>Швидке повторення: відміни</h2><p>Збережи цю таблицю в пам’яті!</p></div>
+  <div class="table-wrap"><table><thead><tr><th>Відміна</th><th>Рід і форма</th><th>Приклади</th></tr></thead><tbody>
+    <tr><td class="highlight">І</td><td>Жін., чол. і спільний рід; -а, -я</td><td>мама, земля, Микола, суддя</td></tr>
+    <tr><td class="highlight">ІІ</td><td>Чол. рід: нульове, -о; сер. рід: -о, -е, частина слів на -я</td><td>стіл, батько, вікно, море, знання</td></tr>
+    <tr><td class="highlight">ІІІ</td><td>Жін. рід: нульове закінчення; мати</td><td>ніч, любов, радість, мати</td></tr>
+    <tr><td class="highlight">IV</td><td>Сер. рід: -а, -я із суфіксами -ат-, -ят-, -ен-</td><td>теля, лоша, ім’я, плем’я</td></tr>
+  </tbody></table></div>
+  <div class="note">⚠️ Пам’ятай: іменники, що вживаються тільки в множині (наприклад, ножиці, двері), <b>не належать до жодної відміни</b>. Так само не відмінюються незмінювані іменники (таксі, меню, кенгуру).</div>
+
+  <section id="quiz">
+    <div class="quiz-head"><h2>🎯 Перевір себе — тест із 20 завдань</h2><p>Обери одну правильну відповідь у кожному завданні. Результат з’явиться після натискання кнопки «Завершити тест».</p><div class="progress"><span id="progress"></span></div></div>
+    <div class="student">
+      <label>Ім’я та прізвище (необов’язково)<input id="studentName" placeholder="Наприклад, Олена Петренко"></label>
+      <label>Клас (необов’язково)<input id="studentClass" placeholder="Наприклад, 6-А"></label>
+    </div>
+    <div class="questions" id="questions"></div>
+    <div class="actions"><button class="btn primary" id="submit">Завершити тест і побачити результат</button><button class="btn secondary" id="reset">Почати спочатку</button></div>
+    <div id="results" aria-live="polite">
+      <div class="resultline"><div><div class="small">Твій результат</div><div class="score" id="score">0/20</div></div><div><b id="grade"></b><div class="small" id="summary"></div></div></div>
+      <div class="actions"><button class="btn primary" id="copy">Скопіювати результат</button><button class="btn secondary" id="share">Поділитися з учителем</button></div>
+      <p class="small">Скопіюй текст і надішли його вчителю у зручний спосіб. Кнопка «Поділитися» відкриє системне меню, якщо браузер його підтримує.</p>
+      <div class="result-list" id="feedback"></div>
+    </div>
+  </section>
+  <div class="footer">Українська мова · 6 клас · Повтори правила, виконай тест і перевір свої знання 💜</div>
+</main>
+<script>
+const data = [
+["Іменник називає…",["дію предмета","ознаку предмета","предмет у широкому значенні","кількість предметів"],2,"Іменник називає предмети, осіб, істот, явища, почуття та поняття."],
+["На які питання відповідає іменник?",["який? яка? яке?","хто? що?","що робити? що зробити?","скільки? котрий?"],1,"Основні питання іменника — хто? що?"],
+["У якому рядку всі слова — іменники?",["зелений, весело, читати","сміливість, учитель, дощ","бігти, радісний, п’ять","високо, вона, гарний"],1,"Сміливість, учитель, дощ — усі називають предмети/поняття."],
+["Яке слово є назвою істоти?",["дуб","вітер","бджола","радість"],2,"Бджола — назва живої істоти, відповідає на питання хто?"],
+["Яке слово має абстрактне значення?",["олівець","сміливість","береза","дзвінок"],1,"Сміливість — назва якості, яку не можна сприйняти як окремий предмет."],
+["У якому рядку власну назву написано правильно?",["місто київ","річка Дніпро","дівчинка Оленка","пес Рекс"],2,"Усі власні назви пишемо з великої літери. Тут правильно: Оленка."],
+["Як правильно написати назву казки?",["казка фарбований лис","казка «Фарбований Лис»","казка «фарбований лис»","казка Фарбований Лис"],1,"Назву твору беремо в лапки; перше слово назви — з великої літери."],
+["Який рід має іменник «море»?",["чоловічий","жіночий","середній","спільний"],2,"Море — воно моє, середній рід."],
+["Який рід має незмінюваний іменник «таксі»?",["чоловічий","жіночий","середній","рід не визначається"],2,"Таксі — середній рід, бо це назва неістоти."],
+["Який іменник уживається тільки в множині?",["молоко","молодь","ножиці","радість"],2,"Ножиці мають форму лише множини."],
+["У якому відмінку вжито слово «книжкою»?",["родовому","давальному","орудному","місцевому"],2,"Книжкою — ким? чим? — орудний відмінок."],
+["На яке питання відповідає родовий відмінок?",["кому? чому?","кого? чого?","ким? чим?","хто? що?"],1,"Родовий відмінок: кого? чого?"],
+["Скільки відмінків в українській мові?",["5","6","7","8"],2,"В українській мові сім відмінків."],
+["У якому відмінку вжито слово у звертанні «Друже, ходімо!»?",["називному","кличному","знахідному","давальному"],1,"Друже — форма кличного відмінка."],
+["До якої відміни належить іменник «земля»?",["І","ІІ","ІІІ","IV"],0,"Земля — жіночий рід, закінчення -я, І відміна."],
+["До якої відміни належить іменник «кінь»?",["І","ІІ","ІІІ","IV"],1,"Кінь — чоловічий рід, нульове закінчення, ІІ відміна."],
+["До якої відміни належить іменник «ніч»?",["І","ІІ","ІІІ","IV"],2,"Ніч — жіночий рід, нульове закінчення, ІІІ відміна."],
+["До якої відміни належить іменник «теля»?",["І","ІІ","ІІІ","IV"],3,"Теля — середній рід, закінчення -я, суфікс -ят-, IV відміна."],
+["Яким членом речення є виділене слово: «Учень читає книжку» (книжку)?",["підметом","присудком","додатком","означенням"],2,"Книжку — додаток: читає (що?) книжку."],
+["Яка ознака є змінною для іменника?",["рід","відміна","число","істота / неістота"],2,"Число й відмінок — змінні ознаки; рід, відміна, істота/неістота — постійні."]
+];
+const root=document.getElementById('questions');
+data.forEach((q,i)=>{
+ const el=document.createElement('article');el.className='question';
+ el.innerHTML=`<div class="qtop"><span class="qnum">${i+1}</span><h3>${q[0]}</h3></div><div class="answers">${q[1].map((a,j)=>`<label class="answer"><input type="radio" name="q${i}" value="${j}"><span>${String.fromCharCode(65+j)}. ${a}</span></label>`).join('')}</div>`;
+ root.appendChild(el);
+});
+document.querySelectorAll('.tile button').forEach(btn=>btn.addEventListener('click',()=>{
+ const tile=btn.closest('.tile');tile.classList.toggle('open');btn.setAttribute('aria-expanded',tile.classList.contains('open'));
+}));
+function updateProgress(){let n=0;data.forEach((_,i)=>{if(document.querySelector(`input[name="q${i}"]:checked`))n++});document.getElementById('progress').style.width=(n/data.length*100)+'%'}
+root.addEventListener('change',e=>{if(e.target.matches('input[type=radio]')){root.querySelectorAll(`input[name="${e.target.name}"]`).forEach(inp=>inp.closest('.answer').classList.toggle('selected',inp.checked));updateProgress()}});
+let resultText='';
+document.getElementById('submit').addEventListener('click',()=>{
+ let correct=0,answered=0;const feedback=document.getElementById('feedback');feedback.innerHTML='';
+ data.forEach((q,i)=>{const chosen=document.querySelector(`input[name="q${i}"]:checked`);if(chosen)answered++;const ok=chosen&&Number(chosen.value)===q[2];if(ok)correct++;
+ const div=document.createElement('div');div.className='feedback '+(ok?'good':'bad');
+ const given=chosen?q[1][Number(chosen.value)]:'немає відповіді';
+ div.textContent=`${i+1}. ${ok?'Правильно':'Потрібно повторити'}. Твоя відповідь: ${given}. ${q[3]}`;feedback.appendChild(div);
+ });
+ const name=document.getElementById('studentName').value.trim()||'Не вказано';const cls=document.getElementById('studentClass').value.trim()||'Не вказано';
+ const pct=Math.round(correct/20*100);const grade=correct>=18?'Відмінно! 🌟':correct>=15?'Дуже добре! 👏':correct>=12?'Добрий результат! 🙂':correct>=8?'Є над чим попрацювати 💪':'Повтори шпаргалку й спробуй ще раз 📘';
+ document.getElementById('score').textContent=`${correct}/20`;
+ document.getElementById('grade').textContent=grade;
+ document.getElementById('summary').textContent=`Правильних відповідей: ${pct}%. Опрацьовано: ${answered} із 20 завдань.`;
+ resultText=`Результат тесту «Іменник. 6 клас»\nУчень/учениця: ${name}\nКлас: ${cls}\nБал: ${correct} із 20 (${pct}%)\n${grade}\n`;
+ document.getElementById('results').style.display='block';document.getElementById('results').scrollIntoView({behavior:'smooth',block:'start'});
+});
+document.getElementById('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(resultText);document.getElementById('copy').textContent='Скопійовано ✓'}catch(e){window.prompt('Скопіюй результат:',resultText)}});
+document.getElementById('share').addEventListener('click',async()=>{if(navigator.share){try{await navigator.share({title:'Результат тесту з української мови',text:resultText})}catch(e){}}else{try{await navigator.clipboard.writeText(resultText);alert('Результат скопійовано. Тепер встав його в повідомлення вчителю.')}catch(e){window.prompt('Скопіюй результат:',resultText)}}});
+document.getElementById('reset').addEventListener('click',()=>{root.querySelectorAll('input').forEach(i=>{i.checked=false;i.closest('.answer').classList.remove('selected')});document.getElementById('results').style.display='none';document.getElementById('progress').style.width='0';document.getElementById('copy').textContent='Скопіювати результат';window.scrollTo({top:document.getElementById('quiz').offsetTop-10,behavior:'smooth'})});
+</script>
+</body></html>

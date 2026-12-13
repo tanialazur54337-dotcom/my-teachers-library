@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Луганщина — теж Україна</title>
+<meta name="claude:search" content="Інтерактивна презентація для уроку української літератури про письменників Луганщини. Учень гортає слайди, відкриває цікаві факти, натискає на точки на карті області, проходить вікторину й гру на відповідність та обирає творче завдання. Яскраві слайди з крейдяними пагорбами, річкою та абрикосами, підходять для дистанційного уроку чи самостійної роботи.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf6,#0e1a20);--ink:light-dark(#13232b,#eef3f1);--soft:light-dark(#4a5a61,#aebdc2);--sea:light-dark(#12506b,#7cc0d6);--seaf:light-dark(#12506b,#0f3b4f);--apri:#f08a3c;--chalk:light-dark(#eef0ea,#172a33);--line:light-dark(#d9dcd3,#2a3f49)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Manrope,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+h1,h2,h3{font-family:Unbounded,Manrope,system-ui,sans-serif;line-height:1.08;margin:0 0 .4em}
+h2{font-size:clamp(26px,4vw,44px)}h3{font-size:20px}
+p{margin:.4em 0 .8em;max-width:68ch}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:12px;border:2px solid var(--sea);background:transparent;color:var(--ink);padding:8px 16px}
+button:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid var(--apri);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<style>
+#deck{flex:1;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}
+#deck::-webkit-scrollbar{display:none}
+.s{flex:0 0 100%;width:100%;scroll-snap-align:start;overflow-y:auto;padding:clamp(20px,4vw,48px) max(5vw,16px) 32px}
+.in{max-width:1140px;margin:0 auto}
+.cover{background:linear-gradient(#ffd9a8,#fbeee0 55%,var(--bg));color:#13232b;padding:0;display:flex;flex-direction:column}
+:root[data-theme=dark] .cover{background:linear-gradient(#3a2a3a,#1d2a33 60%,var(--bg));color:#eef3f1}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .cover{background:linear-gradient(#3a2a3a,#1d2a33 60%,var(--bg));color:#eef3f1}}
+.cover .txt{padding:clamp(24px,5vw,56px) max(5vw,16px) 0;max-width:1140px;margin:0 auto;width:100%}
+.cover h1{font-size:clamp(34px,6.4vw,72px);font-weight:800;max-width:14ch}
+.cover .sub{font-size:clamp(19px,2.4vw,26px);font-weight:600;margin:.2em 0 .6em}
+.cover svg{width:100%;flex:1;min-height:220px;display:block}
+.hint{font-size:15px;opacity:.85}
+</style>
+<main id="deck" aria-label="Слайди">
+
+<section class="s cover" aria-label="Титульний слайд">
+<div class="txt">
+<h1>Луганщина — теж Україна</h1>
+<div class="sub">І в неї є свої письменники</div>
+<p class="hint">Урок літератури рідного краю. Гортай кнопкою «Далі», стрілками на клавіатурі або проводь пальцем убік. Презентацію можна переглядати й самостійно.</p>
+</div>
+<svg viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Світанок над крейдяними горами та Сіверським Дінцем, гілка абрикоси">
+<defs>
+<linearGradient id="riv" x1="0" x2="1"><stop offset="0" stop-color="#2f7d99"/><stop offset="1" stop-color="#12506b"/></linearGradient>
+<linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e3e2d8"/></linearGradient>
+</defs>
+<circle cx="860" cy="170" r="92" fill="#ffc94a"/>
+<circle cx="860" cy="170" r="130" fill="#ffc94a" opacity=".25"/>
+<path d="M0 240 C120 200 220 210 330 230 S560 200 700 225 S980 190 1200 215 V420 H0Z" fill="#c9d7c4" opacity=".7"/>
+<path d="M-20 300 C80 210 170 170 260 190 C330 205 360 250 420 250 C500 250 520 170 610 160 C700 150 740 240 820 250 C900 260 960 200 1040 205 C1120 210 1170 250 1220 260 V420 H-20Z" fill="url(#hill)"/>
+<path d="M260 190 C330 205 360 250 420 250 L380 300 C330 280 300 240 260 190Z" fill="#d6d6cb"/>
+<path d="M610 160 C700 150 740 240 820 250 L760 300 C700 270 660 210 610 160Z" fill="#d6d6cb"/>
+<path d="M-20 330 C200 300 400 345 620 330 S1000 300 1220 330 V420 H-20Z" fill="#7fa36a"/>
+<path d="M-20 360 C220 340 420 380 640 362 S1000 345 1220 368 V398 C1000 380 820 400 640 396 S200 375 -20 392Z" fill="url(#riv)"/>
+<text x="70" y="388" fill="#ffffff" font-size="20" font-family="Manrope,sans-serif" font-weight="600">Сіверський Донець</text>
+<path d="M-20 398 C300 385 700 410 1220 396 V420 H-20Z" fill="#5f8a52"/>
+<g transform="translate(1000,40)">
+<path d="M220 0 C150 40 90 70 0 150" stroke="#6b4a2f" stroke-width="10" fill="none" stroke-linecap="round"/>
+<path d="M120 62 C100 30 70 25 45 30 C60 55 90 70 120 62Z" fill="#6aa35a"/>
+<path d="M60 112 C40 95 15 100 0 115 C20 130 45 128 60 112Z" fill="#6aa35a"/>
+<path d="M160 36 C170 5 195 -5 215 -2 C205 25 185 38 160 36Z" fill="#6aa35a"/>
+<circle cx="95" cy="98" r="22" fill="#f08a3c"/><circle cx="88" cy="91" r="7" fill="#ffc48a"/>
+<circle cx="135" cy="80" r="19" fill="#f39b4e"/><circle cx="129" cy="74" r="6" fill="#ffc48a"/>
+<circle cx="40" cy="150" r="20" fill="#e9782a"/><circle cx="34" cy="144" r="6" fill="#ffc48a"/>
+</g>
+</svg>
+</section>
+
+<style>
+.myth{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));align-items:start}
+.q{font-size:clamp(22px,3vw,30px);font-weight:800;font-family:Unbounded,Manrope,sans-serif;line-height:1.2}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0}
+.big{background:var(--sea);color:#fff;border-color:var(--sea);font-weight:800}
+.ans{display:none;background:var(--chalk);border-radius:18px;padding:18px 20px}
+.ans.on{display:block}
+.figs{display:grid;gap:12px}
+.fig{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;border-bottom:1px solid var(--line);padding:10px 0}
+.fig b{font:800 clamp(28px,4vw,40px)/1 Unbounded,sans-serif;color:var(--apri)}
+</style>
+<section class="s" aria-label="Міф чи правда">
+<div class="in">
+<h2>«Схід — не літературний»?</h2>
+<div class="myth">
+<div>
+<p>Так іноді кажуть: мовляв, на Луганщині лише шахти й заводи, а поезія живе десь в іншому місці. Сьогодні ми перевіримо, чи це правда.</p>
+<p class="q">Як думаєш ти?</p>
+<div class="row"><button class="big" data-myth>Це правда</button><button class="big" data-myth>Це міф</button></div>
+<div class="ans" id="mythAns" aria-live="polite">
+<h3>Звісно, міф!</h3>
+<p>Серед тих, хто народився, виріс або працював на Луганщині, є письменники, яких читає вся Україна, а їхні книжки перекладають іншими мовами. Ось лише кілька фактів, а далі на тебе чекають самі автори.</p>
+</div>
+</div>
+<div class="figs">
+<div class="fig"><b>1963</b><span>Володимир Сосюра, який виріс у Третій Роті (тепер це Лисичанськ), отримав Шевченківську премію.</span></div>
+<div class="fig"><b>1994</b><span>Ту саму премію отримав Василь Голобородько з села Адріанопіль на Луганщині.</span></div>
+<div class="fig"><b>68 000</b><span>Приблизно стільки слів у словнику Бориса Грінченка, який колись учителював на Луганщині.</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<style>
+.mapw{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));align-items:start}
+#map{width:100%;max-width:520px;display:block;margin:0 auto}
+#map .pt{cursor:pointer}
+#map .pt circle{fill:var(--apri);stroke:var(--bg);stroke-width:3;transition:r .2s}
+#map .pt:hover circle,#map .pt.on circle{r:13}
+#map .pt:focus-visible{outline:none}#map .pt:focus-visible circle{stroke:var(--ink)}
+#map text{fill:var(--ink);font:700 15px Manrope,sans-serif}
+#info{background:var(--chalk);border-radius:18px;padding:18px 20px;min-height:150px}
+#info .go{margin:6px 8px 0 0}
+</style>
+<section class="s" aria-label="Літературна карта">
+<div class="in">
+<h2>Літературна карта Луганщини</h2>
+<div class="mapw">
+<svg id="map" viewBox="0 0 520 570" role="img" aria-label="Схема Луганської області з містами, де жили письменники">
+<polygon points="80,69 220,23 380,46 460,138 480,230 440,322 420,437 400,529 300,540 220,471 160,425 100,368 40,310 30,230 50,150" fill="var(--chalk)" stroke="var(--sea)" stroke-width="3" stroke-linejoin="round"/>
+<path d="M20 288 C70 290 100 296 126 294 S190 320 220 333 S280 352 300 350 S360 330 380 333 S440 348 470 345" fill="none" stroke="var(--sea)" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+<text x="330" y="322" style="font-weight:600;font-size:13px;fill:var(--sea)">Сіверський Донець</text>
+<g><circle cx="302" cy="380" r="6" fill="var(--soft)"/><text x="312" y="396" style="fill:var(--soft);font-weight:600">Луганськ</text></g>
+<g class="pt" tabindex="0" role="button" data-i="0"><circle cx="126" cy="299" r="10"/><text x="140" y="292">Лисичанськ</text></g>
+<g class="pt" tabindex="0" role="button" data-i="1"><circle cx="84" cy="255" r="10"/><text x="58" y="236">Кремінна</text></g>
+<g class="pt" tabindex="0" role="button" data-i="2"><circle cx="222" cy="200" r="10"/><text x="238" y="205">Старобільськ</text></g>
+<g class="pt" tabindex="0" role="button" data-i="3"><circle cx="150" cy="361" r="10"/><text x="30" y="366">Первомайськ</text></g>
+<g class="pt" tabindex="0" role="button" data-i="4"><circle cx="196" cy="420" r="10"/><text x="88" y="446">Олексіївка</text></g>
+<g class="pt" tabindex="0" role="button" data-i="5"><circle cx="232" cy="404" r="10"/><text x="248" y="430">Адріанопіль</text></g>
+<text x="20" y="560" style="font-size:13px;font-weight:600;fill:var(--soft)">Спрощена схема, без точного масштабу</text>
+</svg>
+<div>
+<p>Натисни на помаранчеву точку, щоб дізнатися, хто з письменників пов'язаний із цим місцем.</p>
+<div id="info" aria-live="polite"><h3>Обери місто на карті</h3><p>Кожна точка відкриває одного або кількох авторів. Кнопка під описом перенесе тебе до їхнього слайда.</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<style>
+.w{display:grid;gap:28px;grid-template-columns:minmax(0,300px) minmax(0,1fr);align-items:start}
+@media(max-width:760px){.w{grid-template-columns:minmax(0,1fr)}}
+.side{background:var(--seaf);color:#fff;border-radius:24px;padding:24px;display:grid;gap:10px;justify-items:start}
+.mono{width:120px;height:120px;border-radius:50%;background:var(--apri);color:#13232b;display:grid;place-items:center;font:800 40px Unbounded,sans-serif;border:5px solid #fff}
+.side .nm{font:800 22px/1.15 Unbounded,sans-serif}
+.side .yr{font-size:16px;opacity:.9}
+.chip{display:inline-block;background:#fff;color:#12506b;border-radius:999px;padding:4px 12px;font-weight:800;font-size:15px}
+.ph{font-size:14px;opacity:.85}
+details{background:var(--chalk);border-radius:16px;padding:4px 18px;margin:12px 0}
+summary{font-weight:800;min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--sea)}
+details p{margin-top:0}
+.read{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px;padding:0;list-style:none}
+.read li{border:2px solid var(--line);border-radius:999px;padding:4px 12px;font-weight:600;font-size:15px}
+.think{border-inline-start:4px solid var(--apri);padding:6px 0 6px 14px;font-weight:600}
+.old{display:inline-block;background:var(--apri);color:#13232b;border-radius:999px;padding:3px 12px;font-size:14px;font-weight:800;margin-bottom:8px}
+</style>
+
+<section class="s" id="w0" aria-label="Володимир Сосюра">
+<div class="in w">
+<div class="side"><div class="mono">ВС</div><div class="nm">Володимир Сосюра</div><div class="yr">1898–1965</div><span class="chip">Лисичанськ, Третя Рота</span><div class="ph">Знайди його портрет у підручнику чи в інтернеті й роздивись.</div></div>
+<div>
+<h2>Поет, який співав про Донець</h2>
+<p>Народився на станції Дебальцеве, а дитинство провів у селищі Третя Рота (воно ж Верхнє), яке тепер є частиною Лисичанська. З одинадцяти років працював чорноробом, бо родина жила дуже бідно.</p>
+<p>Сосюра — один із найніжніших ліриків України. Свої дитячі роки він описав в автобіографічному романі «Третя Рота», а рідне місто згадував у віршах. У поемі «Червона зима» він називає Лисичанськ давнім іменем — «Лисиче над Дінцем».</p>
+<details><summary>Цікавий факт</summary><p>Назва «Третя Рота» має військове походження: колись там стояла третя рота гусарського полку. Так селище й назвали.</p></details>
+<h3>Що почитати</h3>
+<ul class="read"><li>«Любіть Україну»</li><li>«Червона зима» (початок)</li><li>«Третя Рота» (уривки про дитинство)</li></ul>
+<p class="think">Подумай: чому поет усе життя повертався у віршах до Третьої Роти й Дінця?</p>
+</div>
+</div>
+</section>
+
+<section class="s" id="w1" aria-label="Алла Проневич">
+<div class="in w">
+<div class="side"><div class="mono">АП</div><div class="nm">Алла Проневич</div><div class="yr">сучасна поетеса</div><span class="chip">Лисичанськ</span><div class="ph">Спробуй знайти її фото і вірші: це завдання для справжніх дослідників.</div></div>
+<div>
+<h2>Голос нашого міста</h2>
+<p>Алла Проневич — лисичанська поетеса, учасниця міського літературного об'єднання «Істок». Вона писала вірші й пісні про рідне місто й Донець, виступала перед школярами в Лисичанській центральній бібліотеці.</p>
+<p>Відомі її поема «З роси і води» та пісня «Білий вальс над Дінцем». Вона брала участь і в літературному конкурсі, присвяченому Володимиру Сосюрі, тож двоє лисичанських поетів ніби подали одне одному руки через століття.</p>
+<details><summary>Чому про неї так мало написано?</summary><p>Про місцевих авторів інтернет часто мовчить: їхні книжки виходили маленькими накладами, а відомості зберігаються в бібліотеках, газетах і пам'яті людей. Саме тому твоє дослідження може стати по-справжньому цінним!</p></details>
+<h3>Що пошукати</h3>
+<ul class="read"><li>«Білий вальс над Дінцем»</li><li>«З роси і води»</li><li>літоб'єднання «Істок»</li></ul>
+<p class="think">Розпитай рідних: можливо, хтось чув її пісні або бував на її виступах?</p>
+</div>
+</div>
+</section>
+
+<section class="s" id="w2" aria-label="Ганна Гайворонська">
+<div class="in w">
+<div class="side"><div class="mono">ГГ</div><div class="nm">Ганна Гайворонська</div><div class="yr">сучасна поетеса</div><span class="chip">Кремінна</span><div class="ph">Зараз живе в Тернополі.</div></div>
+<div>
+<h2>Луганщина — світанок України</h2>
+<p>До повномасштабної війни Ганна Гайворонська жила в Кремінній. Її вірш, який називає Луганщину «світанком України», став таким відомим, що цей рядок повторювали з високих трибун.</p>
+<p>Нині поетеса живе в Тернополі, проводить творчі зустрічі й розповідає про рідний край. Там вона видала нові збірки «Ключі від сонця» та «Хочу додому». У віршах є біль утрати дому, але немає зневіри: вони додають сили.</p>
+<details><summary>Цікаве питання</summary><p>Чому саме «світанок»? Луганщина — найсхідніша область України, тож сонце тут сходить раніше, ніж будь-де в країні. Кожен новий день України починається саме тут.</p></details>
+<h3>Що почитати</h3>
+<ul class="read"><li>«Хочу додому»</li><li>«Ключі від сонця»</li></ul>
+<p class="think">Подумай: а як би ти одним словом назвав(ла) своє рідне місто?</p>
+</div>
+</div>
+</section>
+
+<section class="s" id="w3" aria-label="Василь Голобородько">
+<div class="in w">
+<div class="side"><div class="mono">ВГ</div><div class="nm">Василь Голобородько</div><div class="yr">народився 1945 року</div><span class="chip">Адріанопіль</span><div class="ph">Лауреат Шевченківської премії.</div></div>
+<div>
+<h2>Поет, у якого речі оживають, як у казці</h2>
+<p>Народився в селі Адріанопіль на Луганщині. Працював на шахті й у радгоспі в рідному селі, але ніколи не кидав поезії. У його віршах звичайні речі стають живими й чарівними, як у народній казці. Він і сам понад двадцять років досліджує українські казки.</p>
+<p>Першу збірку «Летюче віконце» радянська цензура не пропустила, і книжка вийшла за кордоном 1970 року. Удома його надрукували значно пізніше, а 1994 року він отримав Шевченківську премію.</p>
+<details><summary>Цікавий факт</summary><p>Відомий поет і нобелівський лауреат Йосип Бродський казав, що серед українських поетів Нобелівської премії гідний насамперед Голобородько.</p></details>
+<details><summary>Як і багато з нас</summary><p>2014 року поет мусив виїхати з окупованого Луганська, залишивши рукописи, бібліотеку й листи. Він теж став переселенцем.</p></details>
+<h3>Що почитати</h3>
+<ul class="read"><li>вірші зі збірки «Летюче віконце»</li><li>«Зелен день»</li></ul>
+<p class="think">Спробуй: обери будь-яку річ у своїй кімнаті й опиши її так, ніби вона жива.</p>
+</div>
+</div>
+</section>
+
+<section class="s" id="w4" aria-label="Борис Грінченко">
+<div class="in w">
+<div class="side"><div class="mono">БГ</div><div class="nm">Борис Грінченко</div><div class="yr">1863–1910</div><span class="chip">Олексіївка</span><div class="ph">Народився на Харківщині, учителював на Луганщині.</div></div>
+<div>
+<h2>Учитель, який заговорив до дітей рідною мовою</h2>
+<p>У селі Олексіївка (тепер Луганщина) родина Алчевських відкрила школу, де навчали українською. Сюди разом із дружиною Марією приїхав учителювати Борис Грінченко.</p>
+<p>Селяни спершу дивувалися, що вчителі розмовляють «по-мужицькому», тобто їхньою мовою. Та невдовзі ця школа стала найкращою в повіті. Згодом Грінченко уклав чотиритомний «Словник української мови», у якому близько 68 тисяч слів.</p>
+<details><summary>Цікавий факт</summary><p>Христина Алчевська, у чиїй школі працював Грінченко, була відомою освітянкою. А місто Алчевськ назване на честь її чоловіка, промисловця Олексія Алчевського.</p></details>
+<h3>Що почитати</h3>
+<ul class="read"><li>«Олівець»</li><li>«Батько та дочка»</li><li>«Сестриця Галя»</li></ul>
+<p class="think">Порівняй: яким був учитель Грінченко і яким він показав учителя в оповіданні «Олівець»?</p>
+</div>
+</div>
+</section>
+
+<section class="s" id="w5" aria-label="Сергій Жадан">
+<div class="in w">
+<div class="side"><div class="mono">СЖ</div><div class="nm">Сергій Жадан</div><div class="yr">народився 1974 року</div><span class="chip">Старобільськ</span><div class="ph">Поет, прозаїк, музикант.</div></div>
+<div>
+<h2>Найвідоміший сучасний письменник зі Сходу</h2>
+<p>Народився в Старобільську, навчався в сільській школі в Бондаревому, а потім переїхав до Харкова, де закінчив педагогічний університет. Його книжки знають в Україні й за кордоном, а пісні на його вірші співає гурт «Жадан і Собаки».</p>
+<p>Головна тема Жадана — Схід України, його люди, міста й степи. Він приїздив до прифронтових шкіл Луганщини й повторює, що все тримається на вчителях. 2024 року письменник вступив до лав Національної гвардії України.</p>
+<details><summary>Цікавий факт</summary><p>У школі села Бондареве досі із гордістю показують клас, де навчався «класик сучасної літератури».</p></details>
+<h3>Що почитати</h3>
+<ul class="read"><li>книжки для дітей (знайди їхні назви)</li><li>«Інтернат» (для старших)</li></ul>
+<p class="think">Дослідження: знайди одну дитячу книжку Жадана і розкажи, про що вона.</p>
+</div>
+</div>
+</section>
+
+<section class="s" id="w6" aria-label="Любов Якимчук">
+<div class="in w">
+<div class="side"><div class="mono">ЛЯ</div><div class="nm">Любов Якимчук</div><div class="yr">народилася 1985 року</div><span class="chip">Первомайськ</span><div class="ph">Поетка, драматургиня, сценаристка.</div></div>
+<div>
+<span class="old">Для старших класів</span>
+<h2>Абрикоси Донбасу</h2>
+<p>Народилася й виросла в шахтарському Первомайську. Її тато пропрацював шахтарем понад двадцять років, і саме з ним вона радилася, коли писала поему про шахтарів.</p>
+<p>Збірка «Абрикоси Донбасу» (2015) розповідає про рідне місто, родину й війну. Читачі обрали її до списку найкращих книжок десятиліття.</p>
+<details><summary>Звідки така назва?</summary><p>Колись один письменник сказав, що там, де не ростуть абрикоси, починається Росія. Любов Якимчук відповіла назвою своєї книжки: на Донбасі абрикоси ростуть, отже, це Україна.</p></details>
+<h3>Що почитати</h3>
+<ul class="read"><li>«Абрикоси Донбасу» (вірші про дім)</li></ul>
+<p class="think">Подумай: яка рослина, дерево чи квітка нагадує тобі про дім?</p>
+</div>
+</div>
+</section>
+
+<style>
+.game{display:grid;gap:20px;grid-template-columns:repeat(2,minmax(0,1fr));max-width:760px}
+.col{display:grid;gap:10px;align-content:start}
+.col button{text-align:start;width:100%}
+.col button.sel{background:var(--sea);color:#fff}
+.col button.ok{background:var(--chalk);border-color:#5f8a52;color:var(--ink);opacity:.75;cursor:default}
+.col button.bad{animation:sh .3s}
+@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+#gmsg{font-weight:800;min-height:1.6em;color:var(--sea)}
+</style>
+<section class="s" aria-label="Гра">
+<div class="in">
+<h2>Гра «Хто звідки?»</h2>
+<p>Натисни на ім'я письменника, а потім на місце, з яким він або вона пов'язані. Правильні пари стануть світлими.</p>
+<div class="game"><div class="col" id="gA"></div><div class="col" id="gB"></div></div>
+<p id="gmsg" aria-live="polite"></p>
+<button id="greset">Почати знову</button>
+</div>
+</section>
+
+<style>
+#quiz{max-width:760px}
+.qq{font:800 clamp(20px,2.6vw,26px)/1.25 Unbounded,sans-serif;margin:8px 0 16px}
+.opts{display:grid;gap:10px}
+.opts button{text-align:start}
+.opts button.ok{background:#5f8a52;border-color:#5f8a52;color:#fff}
+.opts button.no{background:var(--apri);border-color:var(--apri);color:#13232b}
+.bar{height:10px;background:var(--chalk);border-radius:99px;overflow:hidden;margin:12px 0}
+.bar i{display:block;height:100%;background:var(--apri);transition:width .3s}
+#qfb{min-height:1.6em;font-weight:600}
+</style>
+<section class="s" aria-label="Вікторина">
+<div class="in">
+<h2>Перевір себе</h2>
+<div id="quiz"></div>
+</div>
+</section>
+
+<style>
+.tasks{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.task{background:var(--chalk);border-radius:20px;padding:20px;border:3px solid transparent}
+.task h3{color:var(--sea)}
+.task .n{font:800 34px/1 Unbounded,sans-serif;color:var(--apri)}
+.note{background:var(--seaf);color:#fff;border-radius:18px;padding:16px 20px;margin-top:20px}
+.note p{margin:0}
+</style>
+<section class="s" aria-label="Творчі завдання">
+<div class="in">
+<h2>Творче завдання: обери одне</h2>
+<div class="tasks">
+<div class="task"><div class="n">А</div><h3>Літературний детектив</h3><p>Дізнайся більше про Аллу Проневич або іншого поета чи поетесу зі свого міста чи села. Знайди один вірш і три факти. Розпитай рідних, бібліотекарів, учителів. Покажи, що знайшов(ла), на наступному уроці.</p></div>
+<div class="task"><div class="n">Б</div><h3>Листівка з рідного краю</h3><p>Напиши 5–7 речень від імені свого міста, вулиці чи річки Донець. А можна написати листа одному з письменників, з якими ти сьогодні познайомився(лася).</p></div>
+<div class="task"><div class="n">В</div><h3>Мій світанок</h3><p>Склади сенкан або чотиривірш про своє рідне місто чи про місце, де живеш зараз. Згадай, як Гайворонська назвала Луганщину світанком, і придумай своє влучне слово.</p></div>
+<div class="task"><div class="n">Г</div><h3>Літературний маршрут</h3><p>Обери письменника й намалюй або склади на онлайн-карті маршрут із трьох місць, пов'язаних із його життям. Біля кожної точки зроби короткий підпис.</p></div>
+</div>
+<div class="note"><p>Пиши про те, що тобі близьке: це може бути рідне місто на Луганщині або місто, де ти живеш тепер. Рідний край — це і те, звідки ми, і ті, з ким ми.</p></div>
+</div>
+</section>
+
+<style>
+.fin{background:var(--seaf);color:#fff}
+.fin h2{font-size:clamp(30px,5vw,56px);max-width:16ch}
+.fin textarea{width:100%;max-width:680px;min-height:120px;font:16px/1.5 Manrope,sans-serif;border-radius:14px;border:2px solid #fff;padding:12px;background:rgba(255,255,255,.1);color:#fff}
+.fin button{border-color:#fff;color:#fff}
+.fin .stem{font-weight:800;font-size:20px;margin-top:20px}
+#cpmsg{font-weight:600;min-height:1.5em}
+</style>
+<section class="s fin" aria-label="Підсумок">
+<div class="in">
+<h2>Схід — літературний. Луганщина — це Україна.</h2>
+<p>Сосюра і Проневич, Гайворонська і Голобородько, Грінченко, Жадан і Якимчук — це лише початок списку. Скільки ще імен ти зможеш додати?</p>
+<p class="stem">Продовж речення: «Сьогодні я дізнався(лася), що…»</p>
+<textarea id="refl" aria-label="Твоя відповідь"></textarea>
+<div class="row"><button id="cp">Скопіювати, щоб надіслати вчителю</button></div>
+<p id="cpmsg" aria-live="polite"></p>
+</div>
+</section>
+
+</main>
+
+<style>
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(5vw,16px);border-top:1px solid var(--line);background:var(--bg)}
+.nav button{min-width:96px;font-weight:800}
+#next{background:var(--sea);color:#fff}
+#cnt{font-weight:800;color:var(--soft)}
+</style>
+<nav class="nav" aria-label="Навігація"><button id="prev">Назад</button><span id="cnt">1 / 1</span><button id="next">Далі</button></nav>
+
+<script>
+{
+const deck=document.getElementById('deck');
+const slides=[...deck.querySelectorAll('.s')];
+const cnt=document.getElementById('cnt');
+let cur=0;
+const go=i=>{cur=Math.max(0,Math.min(slides.length-1,i));deck.scrollTo({left:slides[cur].offsetLeft,behavior:'smooth'});upd()};
+const upd=()=>{cnt.textContent=(cur+1)+' / '+slides.length};
+document.getElementById('prev').onclick=()=>go(cur-1);
+document.getElementById('next').onclick=()=>go(cur+1);
+document.addEventListener('keydown',e=>{if(e.target.tagName==='TEXTAREA')return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+let t;deck.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(()=>{cur=Math.round(deck.scrollLeft/deck.clientWidth);upd()},80)});
+upd();
+
+document.querySelectorAll('[data-myth]').forEach(b=>b.onclick=()=>document.getElementById('mythAns').classList.add('on'));
+
+const places=[
+{n:'Лисичанськ',t:'Тут, у Третій Роті, минуло дитинство Володимира Сосюри. А ще з Лисичанськом пов’язана творчість поетеси Алли Проневич.',w:[[0,'Сосюра'],[1,'Проневич']]},
+{n:'Кремінна',t:'Місто поетеси Ганни Гайворонської, яка назвала Луганщину світанком України.',w:[[2,'Гайворонська']]},
+{n:'Старобільськ',t:'Тут народився Сергій Жадан, один із найвідоміших сучасних українських письменників.',w:[[5,'Жадан']]},
+{n:'Первомайськ',t:'Шахтарське місто, де народилася й виросла Любов Якимчук, авторка «Абрикосів Донбасу».',w:[[6,'Якимчук']]},
+{n:'Олексіївка',t:'Село, де в школі Христини Алчевської учителював Борис Грінченко.',w:[[4,'Грінченко']]},
+{n:'Адріанопіль',t:'Рідне село Василя Голобородька, поета, у якого речі оживають, як у казці.',w:[[3,'Голобородько']]}
+];
+const info=document.getElementById('info');
+const pts=[...document.querySelectorAll('#map .pt')];
+const show=i=>{const p=places[i];pts.forEach(g=>g.classList.toggle('on',+g.dataset.i===i));
+info.innerHTML='<h3>'+p.n+'</h3><p>'+p.t+'</p>'+p.w.map(w=>'<button class="go" data-w="'+w[0]+'">До слайда: '+w[1]+'</button>').join('');
+info.querySelectorAll('.go').forEach(b=>b.onclick=()=>go(slides.indexOf(document.getElementById('w'+b.dataset.w))))};
+pts.forEach(g=>{g.onclick=()=>show(+g.dataset.i);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show(+g.dataset.i)}}});
+
+const pairs=[['Володимир Сосюра','Лисичанськ, Третя Рота'],['Ганна Гайворонська','Кремінна'],['Василь Голобородько','Адріанопіль'],['Борис Грінченко','Олексіївка'],['Сергій Жадан','Старобільськ'],['Любов Якимчук','Первомайськ']];
+const gA=document.getElementById('gA'),gB=document.getElementById('gB'),gmsg=document.getElementById('gmsg');
+let selA=null,done=0;
+const shuffle=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+const build=()=>{selA=null;done=0;gmsg.textContent='';
+gA.innerHTML=shuffle(pairs.map((p,i)=>i)).map(i=>'<button data-a="'+i+'">'+pairs[i][0]+'</button>').join('');
+gB.innerHTML=shuffle(pairs.map((p,i)=>i)).map(i=>'<button data-b="'+i+'">'+pairs[i][1]+'</button>').join('');
+gA.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.classList.contains('ok'))return;gA.querySelectorAll('button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');selA=b});
+gB.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.classList.contains('ok'))return;if(!selA){gmsg.textContent='Спершу обери письменника ліворуч.';return}
+if(selA.dataset.a===b.dataset.b){selA.classList.remove('sel');selA.classList.add('ok');b.classList.add('ok');selA.disabled=b.disabled=true;selA=null;done++;gmsg.textContent=done===pairs.length?'Чудово! Усі пари знайдено.':'Правильно!'}
+else{b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad');gmsg.textContent='Ще раз: подивись на карту, якщо сумніваєшся.'}})};
+document.getElementById('greset').onclick=build;build();
+
+const Q=[
+{q:'Як Сосюра у вірші назвав Лисичанськ?',o:['Лисиче','Лиса Гора','Донецьк'],a:0,e:'«Лисиче над Дінцем», так поет згадує рідне місто.'},
+{q:'Як називається збірка Голобородька, яку не пропустила радянська цензура?',o:['«Зелен день»','«Летюче віконце»','«Третя Рота»'],a:1,e:'«Летюче віконце» вийшло за кордоном 1970 року.'},
+{q:'Де учителював Борис Грінченко?',o:['У Старобільську','У Києві','В Олексіївці, у школі Алчевської'],a:2,e:'Школа в Олексіївці невдовзі стала найкращою в повіті.'},
+{q:'Як Ганна Гайворонська назвала Луганщину у своєму вірші?',o:['Світанком України','Серцем степу','Краєм шахт'],a:0,e:'На Луганщині сонце сходить раніше, ніж будь-де в Україні.'},
+{q:'У якому місті народився Сергій Жадан?',o:['У Харкові','У Старобільську','У Кремінній'],a:1,e:'Жадан родом зі Старобільська, а вчився в школі в Бондаревому.'},
+{q:'Як називається відома пісня Алли Проневич?',o:['«Любіть Україну»','«Хочу додому»','«Білий вальс над Дінцем»'],a:2,e:'«Білий вальс над Дінцем», пісня про наше місто й річку.'},
+{q:'Яку книжку написала Любов Якимчук?',o:['«Абрикоси Донбасу»','«Олівець»','«Інтернат»'],a:0,e:'Читачі обрали її до найкращих книжок десятиліття.'}
+];
+const qz=document.getElementById('quiz');
+let qi=0,score=0;
+const rq=()=>{if(qi>=Q.length){qz.innerHTML='<p class="qq">Твій результат: '+score+' з '+Q.length+'</p><p>'+(score>=6?'Ти справжній знавець літератури рідного краю!':score>=4?'Добре! Повернися до слайдів з авторами й спробуй ще раз.':'Перегорни слайди з письменниками ще раз, і все вийде.')+'</p><button id="qagain">Пройти ще раз</button>';document.getElementById('qagain').onclick=()=>{qi=0;score=0;rq()};return}
+const x=Q[qi];
+qz.innerHTML='<div class="bar"><i style="width:'+(qi/Q.length*100)+'%"></i></div><p class="hint">Питання '+(qi+1)+' з '+Q.length+'</p><p class="qq">'+x.q+'</p><div class="opts">'+x.o.map((o,i)=>'<button data-o="'+i+'">'+o+'</button>').join('')+'</div><p id="qfb" aria-live="polite"></p>';
+const bs=[...qz.querySelectorAll('.opts button')];
+bs.forEach(b=>b.onclick=()=>{const k=+b.dataset.o;bs.forEach(y=>y.disabled=true);bs[x.a].classList.add('ok');if(k===x.a)score++;else b.classList.add('no');
+const fb=document.getElementById('qfb');fb.textContent=(k===x.a?'Так! ':'Не зовсім. ')+x.e;
+const n=document.createElement('button');n.textContent=qi===Q.length-1?'Результат':'Наступне питання';n.className='big';n.style.marginTop='8px';n.onclick=()=>{qi++;rq()};qz.appendChild(n);n.focus()})};
+rq();
+
+const refl=document.getElementById('refl'),cpmsg=document.getElementById('cpmsg');
+try{refl.value=localStorage.getItem('luh-refl')||''}catch(e){}
+refl.addEventListener('input',()=>{try{localStorage.setItem('luh-refl',refl.value)}catch(e){}});
+document.getElementById('cp').onclick=async()=>{const txt='Сьогодні я дізнався(лася), що '+refl.value.trim();try{await navigator.clipboard.writeText(txt);cpmsg.textContent='Скопійовано! Встав текст у повідомлення вчителю.'}catch(e){refl.select();cpmsg.textContent='Виділи текст і скопіюй його вручну.'}};
+}
+</script>
+</body>
+</html>

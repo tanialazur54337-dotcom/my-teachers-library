@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Кафе «Сніжинка» — Зимова редакція</title>
+<style>
+:root{--blue:#23658b;--ice:#eaf7ff;--deep:#164765;--gold:#f2b84b;--ink:#243746;--good:#18794e;--bad:#b42318}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:linear-gradient(180deg,#dff3ff 0%,#f7fbff 48%,#fff 100%);min-height:100vh}
+main{max-width:930px;margin:0 auto;padding:24px 16px 50px}
+.hero{background:linear-gradient(135deg,#23658b,#4c9ac0);color:white;border-radius:24px;padding:28px 24px;text-align:center;box-shadow:0 12px 30px #245b7928;position:relative;overflow:hidden}
+.eyebrow{letter-spacing:.12em;text-transform:uppercase;font-size:.78rem;font-weight:800;opacity:.9}
+h1{font-size:clamp(2rem,6vw,3.2rem);margin:7px 0}
+.hero p{margin:8px auto 0;max-width:650px;font-size:1.05rem}
+.cafe-art{display:block;width:min(100%,560px);height:auto;margin:15px auto 0;filter:drop-shadow(0 8px 10px #123c5540)}
+.panel{background:white;border:1px solid #d8eaf4;border-radius:20px;padding:22px;margin-top:20px;box-shadow:0 7px 22px #275b7710}
+h2{color:var(--deep);margin:0 0 12px;font-size:1.35rem}
+.instructions{line-height:1.6}
+.role{display:inline-block;background:#fff4d8;color:#76500b;padding:6px 12px;border-radius:99px;font-weight:800;font-size:.9rem;margin-bottom:10px}
+.section-tag{display:inline-block;background:#e8f4fb;color:#205b7e;border-radius:99px;padding:5px 11px;font-weight:800;font-size:.82rem;margin:6px 0 2px}
+.menu{display:grid;gap:12px;margin-top:14px}
+.menu-item{display:grid;grid-template-columns:1fr minmax(180px,270px);gap:12px;align-items:center;padding:15px;border:1px solid #dcecf5;border-radius:15px;background:#f8fcff}
+.dish{font-weight:750;font-size:1.03rem}
+.dish small{display:block;color:#668094;font-weight:500;margin-top:4px}
+input[type=text]{width:100%;padding:12px 13px;border:2px solid #c9deeb;border-radius:11px;font:inherit;font-size:1rem;outline:none}
+input[type=text]:focus{border-color:#3288b7;box-shadow:0 0 0 3px #3288b722}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+button{border:0;border-radius:12px;padding:12px 18px;font:inherit;font-weight:750;cursor:pointer;transition:.15s}
+button:hover{transform:translateY(-1px);filter:brightness(.97)}
+.primary{background:var(--blue);color:white}.secondary{background:#e8f3f9;color:var(--deep)}.gold{background:var(--gold);color:#49340b}
+button:focus-visible{outline:3px solid #f2b84b;outline-offset:3px}
+.feedback{display:none;margin-top:18px;padding:17px;border-radius:14px;background:#f1f8fc;border:1px solid #d5e8f2}
+.feedback.show{display:block}
+.score{font-size:1.35rem;font-weight:850;color:var(--deep)}
+.answer-list{padding-left:22px;line-height:1.8}
+.good{color:var(--good);font-weight:750}.bad{color:var(--bad);font-weight:750}
+.tip{background:#fff9e9;border-left:4px solid var(--gold);padding:13px 15px;border-radius:8px;line-height:1.5}
+.footer{text-align:center;color:#668094;font-size:.9rem;margin-top:22px}
+@media(max-width:620px){.menu-item{grid-template-columns:1fr}.hero{padding:24px 16px}.panel{padding:17px}}
+@media print{body{background:white}.hero{box-shadow:none}.actions,.footer{display:none!important}.panel{box-shadow:none;break-inside:avoid}.feedback{display:block!important}}
+</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <div class="eyebrow">Зимова редакція • мовний практикум</div>
+    <h1>☃️ Кафе «Сніжинка»</h1>
+    <p>Стань редактором зимового меню! Знайди орфографічні помилки та допоможи кафе підготуватися до відкриття.</p>
+    <svg class="cafe-art" viewBox="0 0 620 230" role="img" aria-label="Мальована зимова кав’ярня зі снігом, вікнами та гарячим напоєм">
+      <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#dff5ff"/><stop offset="1" stop-color="#fff"/></linearGradient></defs>
+      <rect x="8" y="8" width="604" height="214" rx="24" fill="url(#sky)"/>
+      <g fill="#fff" opacity=".95"><circle cx="65" cy="45" r="20"/><circle cx="91" cy="48" r="15"/><circle cx="510" cy="40" r="22"/><circle cx="539" cy="45" r="16"/></g>
+      <g fill="#fff" stroke="#c4e4f3" stroke-width="3"><path d="M95 91h430v111H95z"/><path d="M78 93l232-70 232 70z" fill="#4e91b5"/><path d="M70 92h480l-20 16H90z" fill="#fff"/></g>
+      <path d="M113 111h394v91H113z" fill="#e8f5fb"/>
+      <rect x="137" y="126" width="112" height="76" rx="8" fill="#75b5d2" stroke="#fff" stroke-width="8"/>
+      <path d="M193 128v72M140 164h106" stroke="#fff" stroke-width="5"/>
+      <rect x="277" y="119" width="116" height="83" rx="8" fill="#75b5d2" stroke="#fff" stroke-width="8"/>
+      <path d="M335 122v77M280 161h110" stroke="#fff" stroke-width="5"/>
+      <rect x="419" y="127" width="63" height="75" rx="7" fill="#a7d3e5" stroke="#fff" stroke-width="7"/>
+      <rect x="238" y="67" width="145" height="37" rx="8" fill="#f2bd58"/>
+      <text x="310" y="92" text-anchor="middle" font-size="22" font-weight="800" fill="#704c18">СНІЖИНКА</text>
+      <g fill="#fff" stroke="#c7e5f2" stroke-width="2"><circle cx="46" cy="145" r="5"/><circle cx="574" cy="119" r="6"/><circle cx="550" cy="180" r="4"/><circle cx="60" cy="194" r="5"/><circle cx="470" cy="24" r="4"/></g>
+      <g transform="translate(28 155)"><path d="M0 42h72" stroke="#8bbbd0" stroke-width="5" stroke-linecap="round"/><path d="M35 42V0" stroke="#8bbbd0" stroke-width="5"/><path d="M35 8C3 4 4 27 35 28M35 16C66 5 67 28 35 35" fill="#6eaa84"/></g>
+      <g transform="translate(510 152)"><path d="M0 45h75" stroke="#8bbbd0" stroke-width="5" stroke-linecap="round"/><path d="M37 45V0" stroke="#8bbbd0" stroke-width="5"/><path d="M37 10C6 3 5 27 37 31M37 18C69 7 70 30 37 37" fill="#6eaa84"/></g>
+      <g transform="translate(420 12)"><path d="M0 34h49a4 4 0 0 0 4-4V9H0z" fill="#fff" stroke="#b4d8e9" stroke-width="3"/><path d="M53 15h8a9 9 0 0 1 0 18h-8" fill="none" stroke="#fff" stroke-width="6"/><path d="M9 5c-8-10 10-10 3-19M27 5c-8-10 10-10 3-19" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+    </svg>
+  </header>
+
+  <section class="panel">
+    <span class="role">Твоя місія — редактор меню</span>
+    <h2>📝 Завдання</h2>
+    <div class="instructions">У кожному реченні меню є <strong>одне слово з орфографічною помилкою</strong>. Будь уважним: знайди це слово та запиши його правильний варіант у поле поруч. Усього 10 речень. За кожну правильну відповідь отримаєш 1 бал.</div>
+    <div class="tip" style="margin-top:14px"><strong>Пам’ятай!</strong> Орфограма — це написання слова, яке потрібно перевірити за правилом або за словником. Орфографічна помилка — це неправильне написання слова.</div>
+  </section>
+
+  <section class="panel">
+    <h2 style="text-align:center">❄️ Зимове меню кафе</h2>
+    <div class="menu">
+      <div class="menu-item"><div class="dish">1. Гарячий шоколат із маршмелоу</div><input id="a1" type="text" autocomplete="off" placeholder="Запиши правильне слово…" aria-label="Запиши виправлене слово з першого речення"></div>
+      <div class="menu-item"><div class="dish">2. Запечене печево з корицею</div><input id="a2" type="text" autocomplete="off" placeholder="Запиши правильне слово…" aria-label="Запиши виправлене слово з другого речення"></div>
+      <div class="menu-item"><div class="dish">3. Печиво з карицею</div><input id="a3" type="text" autocomplete="off" placeholder="Запиши правильне слово…" aria-label="Запиши виправлене слово з третього речення"></div>
+      <div class="menu-item"><div class="dish">4. Смачні мленці з медом</div><input id="a4" type="text" autocomplete="off" placeholder="Запиши правильне слово…" aria-label="Запиши виправлене слово з четвертого речення"></div>
+      <div class="menu-item"><div class="dish">5. Пухкі олаки зі сметаною</div><input id="a5" type="text" autocomplete="off" placeholder="Запиши правильне слово…" aria-label="Запиши виправлене слово з п’ятого речення"></div>
+      <div class="menu-item"><div class="dish">6. Земовий салат із моркви та буряка</div><input id="a6" type="text" autocomplete="off" placeholder="Запиши правильне слово…" aria-label="Запиши виправлене слово з шостого речення"></div>
+      <div class="menu-item"><div class="dish">7. Ароматний періг із яблуками</div><input id="a7" type="text" autocomplete="off" placeholder="Запиши правильне слово…" aria-label="Запиши виправлене слово із сьомого речення"></div>
+      <div class="menu-item"><div class="dish">8. Овочевий суп — лехкий і смачний</div><input id="a8" type="text" autocomplete="off" placeholder="Запиши правильне слово…" aria-label="Запиши виправлене слово з восьмого речення"></div>
+      <div class="menu-item"><div class="dish">9. Гарячий боршч із квасолею — наша фірмова страва</div><input id="a9" type="text" autocomplete="off" placeholder="Запиши правильне слово…" aria-label="Запиши виправлене слово з дев’ятого речення"></div>
+      <div class="menu-item"><div class="dish">10. Смачний сирний суп із зеленю</div><input id="a10" type="text" autocomplete="off" placeholder="Запиши правильне слово…" aria-label="Запиши виправлене слово з десятого речення"></div>
+    </div>
+
+    <div class="actions">
+      <button class="primary" id="checkBtn" type="button">🔎 Перевірити</button>
+      <button class="secondary" id="resetBtn" type="button">↻ Почати спочатку</button>
+    </div>
+    <div class="feedback" id="feedback" aria-live="polite"></div>
+  </section>
+
+  <section class="panel">
+    <h2>🌟 Редакторський виклик</h2>
+    <p class="instructions">Обери одне виправлене слово та усно поясни, яку букву або буквосполучення в ньому потрібно запам’ятати. Чи є в ньому орфограма?</p>
+    <p class="instructions"><strong>На завершення:</strong> склади власне речення з одним зі слів зимового меню.</p>
+  </section>
+  <div class="footer">Кафе «Сніжинка» бажає успіхів! ❄️</div>
+</main>
+<script>
+const answers = ["шоколад","печиво","корицею","млинці","оладки","зимовий","пиріг","легкий","борщ","зеленню"];
+const ids = answers.map((_,i)=>"a"+(i+1));
+const feedback = document.getElementById("feedback");
+function normalize(s){return s.trim().toLocaleLowerCase("uk-UA").replace(/\s+/g," ");}
+document.getElementById("checkBtn").addEventListener("click",()=>{
+  let score=0;
+  const results=ids.map((id,i)=>{
+    const value=normalize(document.getElementById(id).value);
+    const ok=value===answers[i];
+    if(ok) score++;
+    return `<li>${i+1}. ${ok?'<span class="good">Правильно!</span>':'<span class="bad">Ще раз спробуй.</span>'} ${ok?'':'Правильний варіант: <strong>'+answers[i]+'</strong>'}</li>`;
+  });
+  let message = score===10 ? "Бездоганно! Ти — справжній шеф-редактор кафе «Сніжинка»!" : score>=7 ? "Чудовий результат! Перевір ще кілька слів і вдоскональ своє меню." : score>=4 ? "Гарна робота! Уважно переглянь слова, у яких ще є помилки." : "Не засмучуйся! Скористайся підказками й спробуй ще раз.";
+  feedback.innerHTML=`<div class="score">Твій результат: ${score} із 10 балів</div><p><strong>${message}</strong></p><ol class="answer-list">${results.join("")}</ol><p><strong>Ім’я та прізвище:</strong> __________________________</p><p style="font-size:.92rem;color:#587184">Зроби скриншот цього результату та надішли вчителю.</p><div class="actions"><button class="gold" type="button" onclick="window.print()">🖨️ Роздрукувати / зберегти результат</button></div>`;
+  feedback.classList.add("show");
+  feedback.scrollIntoView({behavior:"smooth",block:"nearest"});
+});
+document.getElementById("resetBtn").addEventListener("click",()=>{
+  ids.forEach(id=>document.getElementById(id).value="");
+  feedback.innerHTML="";
+  feedback.classList.remove("show");
+  document.getElementById("a1").focus();
+});
+</script>
+</body>
+</html>

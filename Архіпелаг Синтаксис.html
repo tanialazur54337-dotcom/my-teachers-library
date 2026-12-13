@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Архіпелаг Синтаксис</title>
+<meta name="claude:search" content="Інтерактивна гра-квест з української мови для 8 класу на тему «Другорядні члени речення»: означення, прикладка, додаток, обставина, порівняльний зворот. Учень пливе кораблем між вісьмома островами, виконує завдання на підкреслення, розряди обставин, правопис прикладок і відокремлення комами, збирає 24 кристали. Наприкінці отримує оцінку за 12-бальною шкалою та персональний сертифікат.">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Rubik:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#10324a;--sea:#0b5873;--sea2:#0e7a95;--deep:#073648;--sand:#f5d78e;--cor:#ff6b4a;--cor2:#d9472a;--gem:#36d1dc;--grn:#2fa84f;--red:#e0414f;--card:#fffdf6;--line:#cfe3ea;--sun:#ffc93c}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--deep);color:var(--ink);font:700 16px/1.45 Nunito,system-ui,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+h1,h2,h3{font-family:Rubik,Nunito,sans-serif;margin:0;line-height:1.05}
+.hide{display:none!important}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+@keyframes pop2{40%{transform:scale(1.2)}}
+@keyframes float{50%{transform:translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#app{position:fixed;inset:0;display:flex;flex-direction:column;background:var(--deep)}
+#hud{flex:none;height:60px;display:flex;align-items:center;gap:10px;padding:0 12px;background:var(--card);border-bottom:4px solid var(--cor);z-index:30}
+#hud .logo{font:900 21px Rubik;color:var(--sea);white-space:nowrap}
+#hud .who{font-size:14px;color:#4d6b7c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:20vw}
+.pill{display:flex;align-items:center;gap:6px;background:#fff;border:2px solid var(--line);border-radius:99px;padding:3px 12px 3px 6px;font-weight:900;white-space:nowrap}
+.pill svg{height:26px;width:auto}
+#energy{flex:1;max-width:320px;height:22px;border-radius:99px;background:#d7e7ec;border:2px solid var(--sea);overflow:hidden;position:relative}
+#energy i{position:absolute;inset:0 auto 0 0;width:0;background:linear-gradient(90deg,var(--gem),var(--sun));transition:width 1.2s}
+#energy span{position:absolute;inset:0;display:grid;place-items:center;font-size:12px;color:var(--ink)}
+.sp{flex:1}
+.hb{height:42px;min-width:42px;padding:0 12px;border-radius:12px;background:var(--sea);color:#fff;font-weight:900;box-shadow:0 3px 0 var(--deep);font-size:14px}
+.hb:active{transform:translateY(2px);box-shadow:0 1px 0 var(--deep)}
+.hb .s{display:none}
+@media(max-width:820px){#hud .who,#hud .logo{display:none}.hb .t{display:none}.hb .s{display:inline}#energy{display:none}}
+#stage{flex:1;display:grid;place-items:center;position:relative;overflow:hidden;padding:8px}
+#map{width:100%;height:100%;max-width:1400px;display:block}
+.isl{cursor:pointer}
+.isl .art{transition:filter 1.5s}
+.isl.lock .art{filter:grayscale(1) brightness(.7)}
+.isl.lock{cursor:not-allowed}
+.isl .mk{transform-box:fill-box;transform-origin:center}
+.isl.cur .mk{animation:bob 1.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.isl:hover .art{filter:brightness(1.08)}
+.isl.lock:hover .art{filter:grayscale(1) brightness(.75)}
+.isl text{font-family:Rubik;font-weight:800}
+#boat{transition:transform 1.6s ease-in-out}
+#fog{transition:opacity 2s}
+.wave{animation:wv 6s ease-in-out infinite}
+@keyframes wv{50%{transform:translateX(14px)}}
+</style>
+<div id="app">
+  <header id="hud">
+    <div class="logo">Архіпелаг Синтаксис</div>
+    <div class="who" id="who"></div>
+    <div class="pill" title="Кристали"><span class="gi"></span><span id="crys">0 / 24</span></div>
+    <div id="energy" title="Відновлені острови"><i></i><span>Острови відновлено: 0%</span></div>
+    <div class="pill" title="Оцінка за 12-бальною шкалою"><span id="grade">Бал: —</span></div>
+    <div class="sp"></div>
+    <button class="hb" id="bHelp"><span class="t">Правила</span><span class="s">?</span></button>
+    <button class="hb" id="bSnd" aria-label="Звук">♪</button>
+    <button class="hb" id="bFs" aria-label="На весь екран">⛶</button>
+  </header>
+  <main id="stage"><svg id="map" viewBox="0 0 1000 620" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Карта архіпелагу"></svg></main>
+</div>
+
+<style>
+#bot{position:fixed;left:10px;bottom:10px;z-index:60;display:flex;align-items:flex-end;pointer-events:none;max-width:min(480px,calc(100vw - 20px))}
+#bot>.rb{width:clamp(70px,8vw,110px);flex:none;filter:drop-shadow(0 6px 8px #0006);animation:float 3s ease-in-out infinite;pointer-events:auto;cursor:pointer}
+#bub{position:relative;margin:0 0 50px -4px;background:#fff;border:3px solid var(--sea);border-radius:20px 20px 20px 4px;padding:10px 30px 10px 14px;font-size:15px;line-height:1.4;box-shadow:0 6px 18px #0005;min-height:50px;pointer-events:auto}
+#bub.err{border-color:var(--red)}#bub.ok{border-color:var(--grn)}
+#bub.bump{animation:pop2 .45s}
+#bub .x{position:absolute;top:2px;right:8px;font-size:20px;color:#8aa6b3}
+#bub b{color:var(--sea)}#bub.err b{color:var(--red)}
+#bot.side{flex-direction:column-reverse;align-items:center;width:240px}
+#bot.side>.rb{width:100px}
+#bot.side #bub{margin:0 0 6px;border-radius:20px;font-size:14px}
+@media(max-width:899px){#bot{left:6px;right:6px;max-width:none}#bot>.rb{width:58px}#bub{margin:0 0 6px -2px;font-size:14px;flex:1}}
+</style>
+<div id="bot"><div class="rb" id="rimg"></div><div id="bub" class="hide"></div></div>
+
+<style>
+#ov{position:fixed;inset:0;z-index:50;background:#04202ccc;backdrop-filter:blur(3px);display:none;place-items:center;padding:12px}
+#ov.on{display:grid}
+.panel{width:min(1120px,100%);max-height:calc(100dvh - 24px);overflow:auto;background:var(--card);border:5px solid var(--sea);border-radius:28px;box-shadow:0 20px 60px #000a;position:relative;padding:0 0 22px}
+.ph{display:flex;align-items:center;gap:12px;padding:14px 18px;background:var(--sea);color:#fff;border-radius:22px 22px 0 0;position:sticky;top:0;z-index:3}
+.ph .n{background:var(--sun);color:var(--ink);font:900 14px Rubik;border-radius:99px;padding:4px 12px;white-space:nowrap}
+.ph h2{font-size:clamp(19px,2.3vw,28px);flex:1}
+.ph .x{width:42px;height:42px;border-radius:12px;background:#fff3;font-size:22px;color:#fff;flex:none}
+.ph .gs{display:flex;gap:3px;flex:none}.ph .gs svg{height:28px;width:auto;opacity:.3;filter:grayscale(1);transition:all .4s}.ph .gs svg.on{opacity:1;filter:none;animation:pop2 .5s}
+.pb{padding:16px 22px 0 270px}
+@media(max-width:899px){.pb{padding:14px 12px 90px!important}.ph .gs svg{height:20px}}
+.task{font-size:17px;background:#fff;border:2px dashed var(--line);border-radius:16px;padding:10px 14px;margin:0 0 14px}
+.task b{color:var(--cor2)}
+.big{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 24px;border-radius:16px;background:var(--cor);color:#fff;font:900 18px Rubik;box-shadow:0 5px 0 var(--cor2)}
+.big:active{transform:translateY(3px);box-shadow:0 2px 0 var(--cor2)}
+.big.v{background:var(--sea);box-shadow:0 5px 0 var(--deep)}
+.big[disabled]{filter:grayscale(1);opacity:.5}
+.steps{display:flex;gap:5px;margin-bottom:12px;flex-wrap:wrap}
+.steps i{width:26px;height:8px;border-radius:9px;background:#d4e6ec}.steps i.d{background:var(--grn)}.steps i.c{background:var(--cor)}
+/* sort */
+.pool{display:flex;flex-wrap:wrap;gap:8px;min-height:50px;padding:10px;border-radius:18px;background:#e8f4f7}
+.card{background:#fff;border:3px solid var(--sea2);border-radius:14px;padding:8px 12px;font-size:15px;cursor:grab;touch-action:none;box-shadow:0 3px 0 #b5d8e2;max-width:340px;user-select:none}
+.card b{color:var(--cor2)}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.bin{border:3px dashed #a9cbd6;border-radius:18px;background:#fff;min-height:120px;padding:8px;display:flex;flex-direction:column;align-items:center;gap:4px;transition:background .2s,transform .2s;text-align:center}
+.bin h3{font-size:16px;color:var(--sea)}
+.bin small{font-size:13px;color:#5a7a89;line-height:1.2}
+.bin.hov{background:#e3f6fa;transform:scale(1.02);border-color:var(--sea)}
+.bin.bad{animation:shake .4s;background:#ffe3e6}
+.bin .got{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
+.bin .got span{background:#e6f7ea;border:2px solid #84d295;border-radius:10px;padding:1px 7px;font-size:13px}
+.ghost{position:fixed!important;z-index:9999;pointer-events:none!important;transform:translate(-50%,-50%) rotate(-3deg) scale(1.05);box-shadow:0 12px 20px #0005!important;margin:0!important}
+.lifting{opacity:.35}
+.sel{outline:4px solid var(--sun)!important;outline-offset:2px}
+/* lines */
+.u1,.uw,.ud,.ux{text-decoration-color:var(--cor2);text-underline-offset:7px;text-decoration-thickness:2.5px}
+.u1{text-decoration-line:underline;text-decoration-style:solid}
+.uw{text-decoration-line:underline;text-decoration-style:wavy;text-decoration-thickness:2px}
+.ud{text-decoration-line:underline;text-decoration-style:dashed}
+.ux{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='6'%3E%3Cpath d='M1 3h9M13 3h2' stroke='%23d9472a' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x left bottom;padding-bottom:7px}
+mark{background:#fff0b3;color:inherit;border-radius:6px;padding:0 4px;box-shadow:0 0 0 2px #ffd65a}
+/* quiz */
+.qcard{background:#fff;border:3px solid var(--line);border-radius:20px;padding:16px 18px;margin-bottom:12px}
+.qcard small{color:#6a8796;font-size:13px}
+.qs{font-size:clamp(20px,2.4vw,28px);margin:6px 0 2px;line-height:1.6;font-family:Rubik;font-weight:700}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.opt{min-height:56px;border-radius:16px;background:#fff;border:3px solid #b9d7e0;padding:8px 12px;font-weight:900;font-size:16px;box-shadow:0 3px 0 #b9d7e0}
+.opt:hover{border-color:var(--sea2)}
+.opt.ok{background:#e3f7e8;border-color:var(--grn)}
+.opt.no{background:#ffe3e6;border-color:var(--red);animation:shake .4s}
+.opt .smp{display:block;font:800 20px Rubik;margin-bottom:6px}
+.fb{margin-top:12px;border-radius:16px;padding:10px 14px;font-size:16px}
+.fb.ok{background:#e3f7e8;border:2px solid #84d295}.fb.no{background:#ffe9e2;border:2px solid #ffb39f}
+.nx{margin-top:12px}
+.timer{height:14px;border-radius:9px;background:#d4e6ec;overflow:hidden;margin-bottom:12px}.timer i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--cor),var(--sun))}
+/* commas */
+.crow{background:#fff;border:3px solid var(--line);border-radius:18px;padding:12px 14px;margin-bottom:10px}
+.crow.done{border-color:var(--grn);background:#f3fbf5}
+.cs{font:700 clamp(18px,2.1vw,23px) Rubik;line-height:2.1;display:flex;flex-wrap:wrap;align-items:center}
+.slot{width:24px;height:36px;margin:0 1px;border-radius:8px;border:2px dashed #c4dbe3;font:900 24px Rubik;color:var(--cor2);line-height:1;padding:0;vertical-align:middle}
+.slot:hover{background:#fff3cf;border-color:var(--sun)}
+.slot.on{border-color:var(--cor)}
+.slot.bad{background:#ffd8dc;border-color:var(--red)}
+.crow.done .slot{border-color:transparent;pointer-events:none}
+.crow .act{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.chk{min-height:44px;padding:0 16px;border-radius:12px;background:var(--sea);color:#fff;font-weight:900}
+.crow .ex{font-size:15px;color:#2a6a3b}
+/* appositions */
+.aprow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;background:#fff;border:3px solid var(--line);border-radius:18px;padding:10px 14px;margin-bottom:10px}
+.aprow.done{border-color:var(--grn);background:#f3fbf5}
+.ap{font:800 clamp(20px,2.4vw,26px) Rubik}
+.apg{display:inline-block;min-width:40px;text-align:center;color:var(--cor2);border-bottom:3px dashed #c4dbe3;margin:0 4px}
+.apb{display:flex;gap:6px;flex-wrap:wrap}
+.apb button{min-height:44px;padding:0 12px;border-radius:12px;border:3px solid #b9d7e0;background:#fff;font-weight:900;font-size:14px}
+.apb button.no{background:#ffe3e6;border-color:var(--red);animation:shake .4s}
+.aprow .ex{grid-column:1/-1;font-size:15px;color:#2a6a3b}
+@media(max-width:600px){.aprow{grid-template-columns:1fr}}
+/* results */
+.res-card{text-align:center;padding:10px 0}
+.slots{display:flex;justify-content:center;gap:12px;margin:14px 0}
+.slots svg{height:clamp(60px,9vw,96px);width:auto;animation:pop2 .6s backwards}
+.slots svg.off{filter:grayscale(1);opacity:.3}
+.ref{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.ref>div{background:#fff;border:3px solid var(--line);border-radius:18px;padding:12px 14px}
+.ref h3{color:var(--sea);font-size:19px;margin-bottom:6px}
+.ref p{margin:6px 0 0;font-size:15px}
+.ref ul{margin:6px 0 0;padding-left:18px;font-size:15px}
+.ref i{font-style:normal;color:#5a7a89}
+#cv,#cimg{width:100%;border-radius:12px;box-shadow:0 6px 20px #0004;display:block}
+.note{font-size:13px;color:#5a7a89}
+.conf{position:fixed;top:-20px;width:12px;height:18px;z-index:70;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+</style>
+<div id="ov"><div class="panel" id="panel"></div></div>
+
+<style>
+#intro{position:fixed;inset:0;z-index:80;background:radial-gradient(circle at 50% 30%,#0e7a95,#052a3a 75%);display:grid;place-items:center;padding:14px;overflow:auto}
+.iw{position:relative;width:min(1000px,100%);display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:18px;align-items:center}
+.iw>.rb{width:100%;animation:float 3s ease-in-out infinite;filter:drop-shadow(0 12px 18px #000a)}
+.alert{display:inline-flex;align-items:center;gap:8px;background:var(--cor);color:#fff;font:900 clamp(14px,1.8vw,17px) Rubik;border-radius:12px;padding:6px 14px}
+.leg{background:var(--card);border:5px solid var(--sand);border-radius:26px;padding:20px 22px;box-shadow:0 20px 50px #000a}
+.leg h1{font-size:clamp(32px,4.6vw,52px);color:var(--sea);margin:12px 0 8px}
+#legend{font-size:clamp(15px,1.7vw,17px);min-height:10em;white-space:pre-line;margin:0}
+#legend .cur{display:inline-block;width:9px;height:1.1em;background:var(--sea);vertical-align:-3px}
+.form{display:grid;grid-template-columns:1fr 1fr 110px;gap:10px;margin:14px 0}
+.form label{font-size:13px;color:#4d6b7c;display:grid;gap:3px}
+.form input{font:800 16px Nunito;padding:10px 12px;border-radius:12px;border:3px solid var(--line);background:#fff;color:var(--ink)}
+.form input.bad{border-color:var(--red);animation:shake .4s}
+.srow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+@media(max-width:720px){.iw{grid-template-columns:1fr}.iw>.rb{width:110px;justify-self:center}.form{grid-template-columns:1fr 1fr}.form label:last-child{grid-column:1/-1}}
+</style>
+<div id="intro">
+  <div class="iw">
+    <div class="rb" id="irb"></div>
+    <div class="leg">
+      <span class="alert">⚠ Штормове попередження</span>
+      <h1>Архіпелаг Синтаксис</h1>
+      <p id="legend"></p>
+      <div class="form">
+        <label>Прізвище<input id="fSur" autocomplete="family-name" maxlength="30"></label>
+        <label>Ім’я<input id="fName" autocomplete="given-name" maxlength="30"></label>
+        <label>Клас<input id="fCls" maxlength="6" placeholder="8-А"></label>
+      </div>
+      <div class="srow">
+        <button class="big" id="bStart">Вирушити в плавання</button>
+        <button class="big v" id="bRules">Нагадати правила</button>
+      </div>
+      <p class="note" id="iNote">Гра розгорнеться на весь екран. Прогрес зберігається на цьому пристрої.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const GEM='<svg viewBox="0 0 40 36" xmlns="http://www.w3.org/2000/svg"><path d="M8 2h24l8 10-20 22L0 12z" fill="#36d1dc"/><path d="M8 2h24l-6 10H14z" fill="#9ff3f7"/><path d="M0 12h40M14 12l6 22 6-22M8 2l6 10M32 2l-6 10" stroke="#0b5873" stroke-width="1.6" fill="none" stroke-linejoin="round"/><path d="M8 2h24l8 10-20 22L0 12z" fill="none" stroke="#0b5873" stroke-width="2" stroke-linejoin="round"/></svg>';
+const ROBOT='<svg viewBox="0 0 120 160" xmlns="http://www.w3.org/2000/svg"><line x1="60" y1="24" x2="60" y2="10" stroke="#10324a" stroke-width="4"/><path d="M52 4h16l4 5-12 12-12-12z" fill="#36d1dc" stroke="#10324a" stroke-width="2"/><rect x="16" y="26" width="88" height="62" rx="24" fill="#fffdf6" stroke="#10324a" stroke-width="4"/><path d="M20 38q40-30 80 0v4H20z" fill="#0b5873" stroke="#10324a" stroke-width="3"/><rect x="14" y="40" width="92" height="7" rx="3" fill="#10324a"/><circle cx="60" cy="33" r="5" fill="#ffc93c"/><rect x="28" y="50" width="64" height="26" rx="12" fill="#10324a"/><circle cx="46" cy="63" r="6.5" fill="#5ff3ff"/><circle cx="74" cy="63" r="6.5" fill="#5ff3ff"/><circle cx="48" cy="61" r="2" fill="#fff"/><circle cx="76" cy="61" r="2" fill="#fff"/><path d="M50 81q10 5 20 0" stroke="#10324a" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="30" y="92" width="60" height="48" rx="16" fill="#ff6b4a" stroke="#10324a" stroke-width="4"/><path d="M50 106h20l4 5-14 14-14-14z" fill="#36d1dc" stroke="#10324a" stroke-width="2"/><path d="M30 104q-16 8-14 28" stroke="#10324a" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M90 104q18-6 20-30" stroke="#10324a" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="110" cy="72" r="6" fill="#fffdf6" stroke="#10324a" stroke-width="3"/><rect x="38" y="138" width="16" height="16" rx="5" fill="#10324a"/><rect x="66" y="138" width="16" height="16" rx="5" fill="#10324a"/></svg>';
+document.querySelectorAll('.gi').forEach(e=>e.innerHTML=GEM);$('#rimg').innerHTML=ROBOT;$('#irb').innerHTML=ROBOT;
+
+/* ---------------- data ---------------- */
+const M=[
+ {t:'Острів Правил',k:'Що є що: розпізнай члени речення',p:[140,185]},
+ {t:'Маяк Ліній',k:'Як підкреслюється',p:[370,150]},
+ {t:'Гавань Обставин',k:'Розряди обставин',p:[650,165]},
+ {t:'Лабораторія Означень',k:'Узгоджені / неузгоджені, прямі / непрямі',p:[870,250]},
+ {t:'Міст Прикладок',k:'Дефіс, окремо чи в лапках',p:[790,470]},
+ {t:'Скелі Ком',k:'Відокремлення членів речення',p:[530,520]},
+ {t:'Туманна бухта',k:'Порівняльний зворот',p:[230,470]},
+ {t:'Вулкан-Ядро',k:'Швидкісний фінал',p:[490,300]}];
+const LN=['Одна пряма лінія','Хвиляста лінія','Пунктирна лінія','Штрих-пунктир (тире — крапка)'],UC=['u1','uw','ud','ux'];
+
+const D1=[
+ ['Відповідає на питання який? чий? котрий?','oz'],['Буває узгодженим і неузгодженим','oz'],['весняний ранок, кімната батька, кава по-турецьки','oz'],
+ ['Різновид означення, виражений іменником: дає предметові іншу назву','pr'],['брат-студент, річка Десна, журнал «Пізнайко»','pr'],['Пишеться з означуваним словом через дефіс, окремо або в лапках','pr'],
+ ['Відповідає на питання непрямих відмінків: кого? чого? кому? чим? про що?','do'],['Буває прямим і непрямим','do'],['Підкреслюється пунктирною лінією','do'],['читати книжку, допомагати мамі','do'],
+ ['Відповідає на питання де? коли? як? чому? навіщо?','ob'],['Підкреслюється штрих-пунктиром (тире — крапка)','ob'],['Має розряди: місця, часу, способу дії, причини, мети…','ob'],['Роль саме цього члена речення найчастіше виконує порівняльний зворот','ob']];
+const B1={oz:['Означення','Хвиляста лінія','uw'],pr:['Прикладка','Хвиляста лінія','uw'],do:['Додаток','Пунктирна лінія','ud'],ob:['Обставина','Штрих-пунктир','ux']};
+const H1={oz:'<b>Означення</b> вказує на ознаку предмета (який? чий? котрий?), буває узгодженим і неузгодженим.',pr:'<b>Прикладка</b> — це означення, виражене іменником: вона дає предметові іншу назву (брат-студент, річка Десна).',do:'<b>Додаток</b> називає предмет, на який спрямована дія, відповідає на питання непрямих відмінків. Підкреслюється пунктиром.',ob:'<b>Обставина</b> вказує, де, коли, як, чому, навіщо відбувається дія. Підкреслюється штрих-пунктиром.'};
+
+const D2=[
+ ['[Золоте] листя кружляло над парком.',1,'Листя (яке?) золоте — <b>означення</b>. Підкреслюємо хвилястою лінією.'],
+ ['Учні уважно читали [книжку].',2,'Читали (що?) книжку — <b>додаток</b>. Підкреслюємо пунктирною лінією.'],
+ ['[Вранці] ми вирушили в похід.',3,'Вирушили (коли?) вранці — <b>обставина часу</b>. Підкреслюємо штрих-пунктиром.'],
+ ['Мій брат-[студент] приїхав додому.',1,'Студент — <b>прикладка</b>, різновид означення. Тому, як і означення, — хвиляста лінія.'],
+ ['Хмари пливли, [ніби білі кораблі].',3,'<b>Порівняльний зворот</b> виконує роль обставини способу дії (пливли як?) і підкреслюється цілим — штрих-пунктиром.'],
+ ['Хлопчик подарував [мамі] квіти.',2,'Подарував (кому?) мамі — <b>додаток</b>. Пунктирна лінія.'],
+ ['Дівчинка [з косами] стояла біля вікна.',1,'Дівчинка (яка?) з косами — <b>неузгоджене означення</b>. Хвиляста лінія.'],
+ ['[Сонце] сховалося за хмару.',0,'Пастка! Сонце (що?) — це <b>підмет</b>, головний член. Підмет підкреслюємо однією прямою лінією.'],
+ ['Озеро [Світязь] вражає своєю красою.',1,'Світязь — <b>прикладка</b> (власна назва при загальній). Хвиляста лінія.'],
+ ['[Біля млина] ми зупинилися.',3,'Зупинилися (де?) біля млина — <b>обставина місця</b>. Штрих-пунктир.']];
+
+const OB={mi:['місця','де? куди? звідки?'],ch:['часу','коли? відколи? доки? як довго?'],sp:['способу дії','як? яким чином?'],mr:['міри і ступеня','скільки? скільки разів? якою мірою?'],pr:['причини','чому? з якої причини?'],me:['мети','навіщо? з якою метою?'],um:['умови','за якої умови?'],do:['допусту','незважаючи на що?']};
+const D3=[
+ ['Діти гралися <b>на подвір’ї</b>.','mi','на подвір’ї'],['Стежка вела <b>з гори</b>.','mi','з гори'],
+ ['<b>Восени</b> птахи відлітають у вирій.','ch','восени'],['Ми чекали <b>дві години</b>.','ch','дві години'],
+ ['Учитель говорив <b>спокійно</b>.','sp','спокійно'],['Ліс шумів, <b>як море</b>.','sp','як море'],
+ ['Я <b>дуже</b> втомився.','mr','дуже'],['Вона <b>двічі</b> перечитала задачу.','mr','двічі'],
+ ['<b>Через дощ</b> матч перенесли.','pr','через дощ'],['Хлопець <b>зі сміху</b> не міг говорити.','pr','зі сміху'],
+ ['Ми прийшли <b>по допомогу</b>.','me','по допомогу'],['Ми поїхали до лісу <b>відпочити</b>.','me','відпочити'],
+ ['<b>У разі потреби</b> телефонуй.','um','у разі потреби'],['<b>За гарної погоди</b> підемо в похід.','um','за гарної погоди'],
+ ['<b>Незважаючи на втому</b>, туристи йшли далі.','do','незважаючи на втому'],['Команда перемогла <b>попри труднощі</b>.','do','попри труднощі']];
+
+const O4=['Узгоджене означення','Неузгоджене означення','Прямий додаток','Непрямий додаток'];
+const D4=[
+ ['Ми зайшли до кімнати [батька].',1,'Кімната (чия?) батька — <b>неузгоджене означення</b>: виражене іменником і не змінюється разом із головним словом.'],
+ ['Настав [весняний] ранок.',0,'Ранок (який?) весняний — <b>узгоджене означення</b>: прикметник узгоджується з іменником у роді, числі й відмінку.'],
+ ['Сестра читає [книжку].',2,'Читає (що?) книжку — знахідний відмінок без прийменника після перехідного дієслова → <b>прямий додаток</b>.'],
+ ['Мандрівник давно не пив [води].',2,'Не пив (чого?) води — родовий відмінок при запереченні → <b>прямий додаток</b>.'],
+ ['Тато купив [хліба].',2,'Купив (чого?) хліба — родовий відмінок на позначення частини цілого → <b>прямий додаток</b>.'],
+ ['Художник малював [олівцем].',3,'Малював (чим?) олівцем — орудний відмінок → <b>непрямий додаток</b>.'],
+ ['Діти допомагали [мамі].',3,'Допомагали (кому?) мамі — давальний відмінок → <b>непрямий додаток</b>.'],
+ ['У мене з’явилося бажання [вчитися].',1,'Бажання (яке?) вчитися — <b>неузгоджене означення</b>, виражене інфінітивом.'],
+ ['Бабуся зварила каву [по-турецьки].',1,'Каву (яку?) по-турецьки — <b>неузгоджене означення</b>, виражене прислівником.'],
+ ['Ми часто думаємо [про майбутнє].',3,'Думаємо (про що?) про майбутнє — іменник із прийменником → <b>непрямий додаток</b>.'],
+ ['[Наш] клас переміг у змаганнях.',0,'Клас (чий?) наш — <b>узгоджене означення</b>, виражене займенником.'],
+ ['Хлопець [в окулярах] підійшов до дошки.',1,'Хлопець (який?) в окулярах — <b>неузгоджене означення</b>: іменник із прийменником.']];
+
+const D5=[
+ ['дівчина','красуня','d','Обидва слова — загальні назви, прикладка стоїть після означуваного слова → <b>через дефіс</b>.'],
+ ['місто','герой','d','Дві загальні назви → <b>через дефіс</b>.'],
+ ['учений','фізик','d','Дві загальні назви → <b>через дефіс</b>.'],
+ ['мати','героїня','d','Дві загальні назви → <b>через дефіс</b>.'],
+ ['Дніпро','ріка','d','Власна назва стоїть <b>перед</b> загальною → через дефіс.'],
+ ['річка','Десна','o','Загальна назва стоїть перед власною → <b>окремо</b>.'],
+ ['озеро','Світязь','o','Загальна назва перед власною → <b>окремо</b>.'],
+ ['пан','Олег','o','Слова пан, пані, добродій, товариш пишемо з іменем <b>окремо</b>.'],
+ ['птах','орел','o','Перше слово означає родове поняття, друге — видове → <b>окремо</b>.'],
+ ['журнал','Пізнайко','l','Умовна назва (журналу, газети, літака, корабля, фірми) береться <b>в лапки</b>.'],
+ ['літак','Мрія','l','Умовна назва літака → <b>у лапках</b>.']];
+
+const D6=[
+ ['Дорога освітлена місяцем вела до лісу.',[0,2],'Дієприкметниковий зворот <b>після</b> означуваного слова відокремлюється комами з обох боків.'],
+ ['Освітлена місяцем дорога вела до лісу.',[],'Дієприкметниковий зворот <b>перед</b> означуваним словом не відокремлюється. Коми не потрібні!'],
+ ['Мій брат учень восьмого класу переміг в олімпіаді.',[1,4],'Поширена прикладка <b>після</b> означуваного слова відокремлюється комами.'],
+ ['Сумно опустивши голову хлопець ішов додому.',[2],'Дієприслівниковий зворот (обставина) завжди відокремлюється.'],
+ ['Вітер холодний і різкий бив у вікна.',[0,3],'Два непоширені означення <b>після</b> означуваного слова відокремлюються.'],
+ ['Сніг блищав мов срібло.',[1],'Порівняльний зворот зі сполучником «мов» відокремлюється комою.'],
+ ['Дощ лив як з відра.',[],'«Лити як з відра» — фразеологізм. Стійкі вирази не відокремлюються, коми не потрібні!'],
+ ['Над полем наче птах пролетів літак.',[1,3],'Порівняльний зворот у середині речення виділяємо комами з обох боків.'],
+ ['Як справжній друг Петро завжди допоможе.',[2],'Прикладка з «як», що має значення причини (бо він справжній друг), відокремлюється.']];
+
+const O7=['Відокремлюється комами','Стійкий вираз — без ком','«як» = «у ролі» — без ком'];
+const D7=[
+ ['Хмари пливли ніби білі кораблі.',0,'Хмари пливли, ніби білі кораблі.','Справжнє порівняння зі сполучником «ніби» → відокремлюємо комою.'],
+ ['Очі дівчинки сяяли як зорі.',0,'Очі дівчинки сяяли, як зорі.','Порівнюємо очі із зорями → порівняльний зворот, ставимо кому.'],
+ ['Мов пташка дівчинка пурхала по кімнаті.',0,'Мов пташка, дівчинка пурхала по кімнаті.','Порівняльний зворот на початку речення відокремлюємо комою.'],
+ ['Над полем наче срібна нитка тягнулася річка.',0,'Над полем, наче срібна нитка, тягнулася річка.','Зворот у середині речення — коми з обох боків.'],
+ ['Він знає місто як свої п’ять пальців.',1,'Він знає місто як свої п’ять пальців.','«Знати як свої п’ять пальців» — фразеологізм, коми не ставимо.'],
+ ['Дощ лив як з відра.',1,'Дощ лив як з відра.','«Лити як з відра» — фразеологізм, коми не ставимо.'],
+ ['Хлопці голодні як вовки.',1,'Хлопці голодні як вовки.','«Голодний як вовк» — стійкий вираз, коми не потрібні.'],
+ ['Я звертаюся до вас як класний керівник.',2,'Я звертаюся до вас як класний керівник.','«Як» означає «у ролі»: звертаюся в ролі класного керівника. Це не порівняння.'],
+ ['Тараса Шевченка знають і як художника.',2,'Тараса Шевченка знають і як художника.','Знають у ролі художника — це не порівняння, коми не ставимо.'],
+ ['Цю повість ми розглянемо як приклад.',2,'Цю повість ми розглянемо як приклад.','Розглянемо в ролі прикладу — коми не потрібні.']];
+
+const O8=['Означення','Прикладка','Додаток','Обставина'];
+const D8=[
+ ['Над [зеленим] лугом літали бджоли.',0,'Лугом (яким?) зеленим — означення.'],
+ ['[Біля річки] росла верба.',3,'Росла (де?) біля річки — обставина місця.'],
+ ['Ми написали [листа] бабусі.',2,'Написали (що?) листа — додаток.'],
+ ['Мій друг-[футболіст] забив гол.',1,'Футболіст — прикладка (інша назва друга).'],
+ ['Дівчина бігла, [як вітер].',3,'Порівняльний зворот — обставина способу дії.'],
+ ['Учитель похвалив [учнів].',2,'Похвалив (кого?) учнів — додаток.'],
+ ['Книжка [з малюнками] лежала на столі.',0,'Книжка (яка?) з малюнками — неузгоджене означення.'],
+ ['Журнал [«Барвінок»] виходить щомісяця.',1,'«Барвінок» — прикладка, умовна назва журналу.'],
+ ['Ми [довго] чекали на автобус.',3,'Чекали (як довго?) довго — обставина часу.'],
+ ['Брат подарував мені [годинник].',2,'Подарував (що?) годинник — додаток.'],
+ ['[Гірське] повітря дуже чисте.',0,'Повітря (яке?) гірське — означення.'],
+ ['Місто [Львів] прикрашене до свят.',1,'Львів — прикладка (власна назва при загальній).']];
+
+const mk=s=>s.replace('[','<mark>').replace(']','</mark>');
+const ul=(s,c)=>s.replace('[',`<span class="${c}">`).replace(']','</span>');
+
+/* ---------------- state ---------------- */
+const KEY='syntax-arch-v1';
+let S={sur:'',name:'',cls:'',best:Array(8).fill(-1),snd:true};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.best))S=Object.assign(S,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const crys=()=>S.best.reduce((a,b)=>a+Math.max(0,b),0);
+const grade=c=>Math.max(1,Math.ceil(c/2));
+const cur=()=>{const i=S.best.findIndex(b=>b<0);return i<0?8:i};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const gemsFor=acc=>acc>=.9?3:acc>=.7?2:acc>=.4?1:0;
+
+/* ---------------- sound ---------------- */
+let AC=null;
+function snd(type){if(!S.snd)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const seq={ok:[660,880],no:[220,180],win:[523,659,784,1046],pop:[900]}[type];seq.forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=type==='no'?'sawtooth':'triangle';o.frequency.value=f;const t=AC.currentTime+i*.11;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.16,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.22);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+.25)})}catch(e){}}
+
+/* ---------------- helper robot ---------------- */
+const bub=$('#bub');let bubT;
+function say(html,mood='info',ms=0){bub.className=mood==='err'?'err':mood==='ok'?'ok':'';bub.innerHTML=`<button class="x" aria-label="Сховати">×</button>${html}`;void bub.offsetWidth;bub.classList.add('bump');clearTimeout(bubT);if(!ms&&innerWidth<900)ms=8000;if(ms)bubT=setTimeout(()=>bub.classList.add('hide'),ms)}
+bub.addEventListener('click',e=>{if(e.target.closest('.x'))bub.classList.add('hide')});
+$('#rimg').addEventListener('click',()=>{const c=cur();say(c<8?`Наступний острів — <b>№${c+1} «${M[c].t}»</b>. Натисни на нього на карті! Кнопка «Правила» вгорі нагадає теорію.`:'Усі острови врятовано! Натисни «Правила», щоб ще раз отримати сертифікат.','info',7000)});
+
+/* ---------------- drag engine ---------------- */
+let hov=null,picked=null;
+function hover(x,y){const t=document.elementFromPoint(x,y)?.closest('[data-drop]');if(t!==hov){hov&&hov.classList.remove('hov');hov=t;t&&t.classList.add('hov')}}
+function pickable(el,onDrop){
+ el.addEventListener('pointerdown',e=>{if(e.button>0)return;e.preventDefault();const sx=e.clientX,sy=e.clientY;let g=null;try{el.setPointerCapture(e.pointerId)}catch(_){}
+  const mv=ev=>{if(!g){if(Math.hypot(ev.clientX-sx,ev.clientY-sy)<7)return;g=el.cloneNode(true);g.classList.add('ghost');g.classList.remove('sel');g.style.width=el.offsetWidth+'px';document.body.append(g);el.classList.add('lifting')}g.style.left=ev.clientX+'px';g.style.top=ev.clientY+'px';hover(ev.clientX,ev.clientY)};
+  const up=ev=>{el.removeEventListener('pointermove',mv);el.removeEventListener('pointerup',up);el.removeEventListener('pointercancel',up);el.classList.remove('lifting');hov&&hov.classList.remove('hov');hov=null;
+   if(g){g.remove();const t=document.elementFromPoint(ev.clientX,ev.clientY)?.closest('[data-drop]');t&&onDrop(el,t)}
+   else{picked&&picked.classList.remove('sel');picked=picked===el?null:el;picked&&picked.classList.add('sel')}};
+  el.addEventListener('pointermove',mv);el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up)})}
+function tapTarget(t,onDrop){t.addEventListener('click',()=>{if(picked&&document.body.contains(picked)){const p=picked;p.classList.remove('sel');picked=null;onDrop(p,t)}})}
+
+/* ---------------- map ---------------- */
+const map=$('#map');
+const ART=[
+ '<rect x="-30" y="-28" width="60" height="7" fill="#fffdf6"/><rect x="-26" y="-58" width="7" height="30" fill="#fffdf6"/><rect x="-10" y="-58" width="7" height="30" fill="#fffdf6"/><rect x="5" y="-58" width="7" height="30" fill="#fffdf6"/><rect x="20" y="-58" width="7" height="30" fill="#fffdf6"/><path d="M-36-58L0-82 36-58z" fill="#ff6b4a" stroke="#10324a" stroke-width="2"/><rect x="-34" y="-62" width="68" height="5" fill="#10324a"/>',
+ '<path d="M-14-20h28l-7-62h-14z" fill="#fffdf6" stroke="#10324a" stroke-width="2"/><path d="M-12.5-36h25l-1.3-12h-22.4zM-10-62h20l-1-10h-18z" fill="#ff6b4a"/><rect x="-10" y="-92" width="20" height="12" rx="3" fill="#ffc93c" stroke="#10324a" stroke-width="2"/><path d="M-12-92L0-102 12-92z" fill="#10324a"/>',
+ '<rect x="-40" y="-44" width="30" height="24" fill="#fffdf6" stroke="#10324a" stroke-width="2"/><path d="M-44-44l19-16 19 16z" fill="#ff6b4a"/><rect x="0" y="-50" width="34" height="30" fill="#ffe7a8" stroke="#10324a" stroke-width="2"/><path d="M-4-50l21-18 21 18z" fill="#0b5873"/><path d="M40-12h46" stroke="#8a5a2b" stroke-width="5"/><path d="M50-12v12M76-12v12" stroke="#8a5a2b" stroke-width="4"/>',
+ '<path d="M-10-82h20v24l22 40q4 8-6 8h-52q-10 0-6-8l22-40z" fill="#e9fbff" stroke="#10324a" stroke-width="2.5"/><path d="M-22-30h44l6 12q3 6-5 6h-46q-8 0-5-6z" fill="#36d1dc"/><circle cx="-4" cy="-40" r="4" fill="#36d1dc"/><circle cx="6" cy="-50" r="3" fill="#36d1dc"/>',
+ '<path d="M-74-14Q0-74 74-14" stroke="#8a5a2b" stroke-width="9" fill="none"/><path d="M-74-14Q0-60 74-14" stroke="#c98a4b" stroke-width="3" fill="none"/><path d="M-50-30v18M-25-43v30M0-47v34M25-43v30M50-30v18" stroke="#8a5a2b" stroke-width="3"/>',
+ '<path d="M-56-14l18-46 22 46z" fill="#8aa0ab" stroke="#10324a" stroke-width="2"/><path d="M-20-14l26-62 30 62z" fill="#a9bcc5" stroke="#10324a" stroke-width="2"/><circle cx="6" cy="-46" r="9" fill="#ff6b4a"/><path d="M12-42q4 14-8 22" stroke="#ff6b4a" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M30-14l16-34 20 34z" fill="#8aa0ab" stroke="#10324a" stroke-width="2"/>',
+ '<rect x="-12" y="-74" width="24" height="56" fill="#fffdf6" stroke="#10324a" stroke-width="2"/><path d="M-16-74L0-90 16-74z" fill="#0b5873"/><rect x="-5" y="-62" width="10" height="12" fill="#ffc93c"/><g fill="#eef6f8" opacity=".9"><ellipse cx="-34" cy="-40" rx="26" ry="11"/><ellipse cx="30" cy="-30" rx="30" ry="12"/><ellipse cx="-10" cy="-20" rx="34" ry="9"/></g>',
+ '<path d="M-60-10l38-70h44l38 70z" fill="#8a5a2b" stroke="#10324a" stroke-width="2.5"/><path d="M-22-80h44l-6 12h-32z" fill="#ff6b4a"/><path d="M-12-74q-6 20-20 34M10-74q8 24 20 34" stroke="#ff6b4a" stroke-width="5" fill="none" stroke-linecap="round"/><g transform="translate(-16 -118) scale(.8)">'+GEM.replace(/<\/?svg[^>]*>/g,'')+'</g>'];
+function island(i){const[x,y]=M[i].p,big=i===7;const s=big?1.25:1;
+ return `<g class="isl" data-m="${i}" transform="translate(${x} ${y})" tabindex="0" role="button" aria-label="Острів ${i+1}: ${M[i].t}">
+ <g class="art" transform="scale(${s})"><ellipse cx="0" cy="6" rx="112" ry="40" fill="#5fd0d8" opacity=".45"/>
+ <path d="M-92 8C-98-22-46-42 0-40C52-42 100-20 94 8C88 34-80 38-92 8Z" fill="#f5d78e" stroke="#d9b462" stroke-width="2"/>
+ <path d="M-70 2C-72-22-34-32 0-31C40-32 74-18 68 2C62 16-62 18-70 2Z" fill="#5cbf6a"/>${ART[i]}</g>
+ <g class="flag hide"><path d="M${big?60:52}-${big?90:70}v-40" stroke="#10324a" stroke-width="3"/><path d="M${big?60:52}-${big?130:110}l26 8-26 8z" fill="#ff6b4a"/></g>
+ <g class="mk"><circle cx="0" cy="${big?-150:-120}" r="22" fill="#ff6b4a" stroke="#fff" stroke-width="4"/><text x="0" y="${big?-142:-112}" text-anchor="middle" font-size="22" fill="#fff">${i+1}</text></g>
+ <text class="nm" x="0" y="${big?70:56}" text-anchor="middle" font-size="18" fill="#fff" stroke="#073648" stroke-width="4" paint-order="stroke">${M[i].t}</text>
+ <g class="gm"></g></g>`}
+function drawMap(){
+ const route='M'+M.map(m=>m.p.join(' ')).join(' L');
+ map.innerHTML=`<defs><radialGradient id="sea" cx="50%" cy="45%" r="70%"><stop offset="0" stop-color="#14a0b8"/><stop offset="1" stop-color="#073648"/></radialGradient></defs>
+ <rect x="-500" y="-500" width="2000" height="1620" fill="url(#sea)"/>
+ <g opacity=".35" stroke="#bff3f7" stroke-width="3" fill="none" stroke-linecap="round">${Array.from({length:22},(_,k)=>{const x=(k*173)%960+20,y=(k*97)%580+20;return `<path class="wave" style="animation-delay:-${k%6}s" d="M${x} ${y}q10-8 20 0t20 0"/>`}).join('')}</g>
+ <path d="${route}" stroke="#fffdf6" stroke-width="4" stroke-dasharray="2 14" stroke-linecap="round" fill="none" opacity=".7"/>
+ ${M.map((_,i)=>island(i)).join('')}
+ <g id="boat"><g transform="translate(-30 -4)"><path d="M0 20h60l-10 16H10z" fill="#8a5a2b" stroke="#10324a" stroke-width="2"/><path d="M30 18V-24" stroke="#10324a" stroke-width="3"/><path d="M32-22l24 34H32z" fill="#fffdf6" stroke="#10324a" stroke-width="2"/><path d="M28-18L8 12h20z" fill="#ff6b4a" stroke="#10324a" stroke-width="2"/></g></g>
+ <g id="fog" pointer-events="none"><rect x="-500" y="-500" width="2000" height="1620" fill="#1c2a33" opacity=".35"/>${Array.from({length:9},(_,k)=>`<ellipse cx="${(k*131)%1000}" cy="${60+(k*73)%520}" rx="${120+k%3*40}" ry="40" fill="#dfe9ee" opacity=".22"/>`).join('')}</g>`;
+}
+function refresh(){const c=cur(),cr=crys();
+ map.querySelectorAll('.isl').forEach(g=>{const i=+g.dataset.m,done=S.best[i]>=0;g.classList.toggle('lock',i>c);g.classList.toggle('cur',i===c);g.querySelector('.flag').classList.toggle('hide',!done);g.querySelector('.mk').classList.toggle('hide',done);
+  const big=i===7;g.querySelector('.gm').innerHTML=done?[0,1,2].map(j=>`<g transform="translate(${-36+j*26} ${big?-125:-100}) scale(.6)" opacity="${j<S.best[i]?1:.3}">${GEM.replace(/<\/?svg[^>]*>/g,'')}</g>`).join(''):''});
+ const bi=Math.min(c,7),[bx,by]=M[bi].p;$('#boat').style.transform=`translate(${bx+(bi===7?-100:-95)}px,${by+30}px)`;
+ $('#fog').style.opacity=Math.max(0,1-S.best.filter(b=>b>=0).length/8);
+ $('#crys').textContent=`${cr} / 24`;const done=S.best.filter(b=>b>=0).length;$('#energy i').style.width=done/8*100+'%';$('#energy span').textContent=`Острови відновлено: ${Math.round(done/8*100)}%`;
+ $('#grade').textContent=S.best.some(b=>b>=0)?`Бал: ${grade(cr)} / 12`:'Бал: —';$('#who').textContent=S.name?`${S.name} ${S.sur}${S.cls?', '+S.cls:''}`:''}
+drawMap();
+map.addEventListener('click',e=>{const g=e.target.closest('.isl');if(!g)return;const i=+g.dataset.m;if(i>cur()){snd('no');say(`Острів ${i+1} ще в тумані. Спершу пройди <b>острів ${cur()+1}</b>.`,'err',4000);return}open(i)});
+map.addEventListener('keydown',e=>{if(e.key==='Enter'){const g=e.target.closest('.isl');g&&g.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
+
+/* ---------------- mission runner ---------------- */
+const ov=$('#ov'),panel=$('#panel');let RUN=null;
+const bot=$('#bot');
+function side(){const op=ov.classList.contains('on'),ms=!!panel.querySelector('#mb');bot.classList.toggle('hide',op&&!ms);const on=op&&ms&&innerWidth>=900;bot.classList.toggle('side',on);if(on){const r=panel.getBoundingClientRect();bot.style.left=r.left+14+'px';bot.style.top=r.top+90+'px';bot.style.bottom='auto'}else{bot.style.left='';bot.style.top='';bot.style.bottom=''}}
+addEventListener('resize',side);
+function shell(i,task){panel.innerHTML=`<div class="ph"><span class="n">Острів ${i+1} з 8</span><h2>${M[i].t}</h2><span class="gs" id="gs">${GEM+GEM+GEM}</span><button class="x" id="px" aria-label="Закрити">×</button></div><div class="pb"><p class="task">${task}</p><div id="mb"></div></div>`;ov.classList.add('on');panel.scrollTop=0;side();$('#px').onclick=closeP;return $('#mb')}
+function closeP(){ov.classList.remove('on');side();RUN=null;picked=null;bub.classList.add('hide')}
+function start(i,total){RUN={i,total,good:0,miss:new Set(),left:total}}
+function lit(){if(!RUN)return;const n=gemsFor(RUN.good/RUN.total);document.querySelectorAll('#gs svg').forEach((s,j)=>s.classList.toggle('on',j<n))}
+function right(id,auto=true){if(!RUN)return;if(!RUN.miss.has(id))RUN.good++;RUN.left--;snd('ok');lit();if(auto&&RUN.left<=0)setTimeout(finish,900)}
+function wrong(id,html,ms=0){if(!RUN)return;RUN.miss.add(id);snd('no');say(html,'err',ms)}
+function finish(){if(!RUN)return;const{i,good,total}=RUN,c=gemsFor(good/total),prev=S.best[i];S.best[i]=Math.max(prev,c);const first=prev<0;save();snd('win');RUN=null;refresh();
+ panel.innerHTML=`<div class="ph"><span class="n">Острів ${i+1} відновлено</span><h2>${M[i].t}</h2></div><div class="pb res-card" style="padding-left:20px"><h2 style="color:var(--sea);font-size:clamp(26px,3vw,38px)">${c===3?'Блискуче!':c===2?'Чудова робота!':c===1?'Острів відновлено!':'Острів відновлено, але кристали згасли'}</h2><p>Правильно з першої спроби: <b>${good} з ${total}</b></p><div class="slots">${[0,1,2].map(j=>GEM.replace('<svg',`<svg class="${j<c?'':'off'}" style="animation-delay:${j*.25}s"`)).join('')}</div>${!first&&prev>=c?`<p>Твій найкращий результат на цьому острові залишається: ${prev} кр.</p>`:''}<div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:10px"><button class="big v" id="again">Пройти ще раз</button><button class="big" id="tomap">${i===7?'До фіналу':'На карту'}</button></div></div>`;
+ ov.classList.add('on');side();$('#again').onclick=()=>open(i);$('#tomap').onclick=()=>{if(i===7)return finale();closeP();if(first&&i<7)say(`Туман розвіявся! Корабель пливе до острова <b>№${i+2} «${M[i+1].t}»</b>.`,'ok',6000)}}
+function open(i){picked=null;bub.classList.add('hide');[m1,m2,m3,m4,m5,m6,m7,m8][i](i)}
+
+/* --- sorting (1, 3) --- */
+function sortM(i,task,items,bins,binHTML,hint){const b=shell(i,task);start(i,items.length);
+ b.innerHTML=`<div class="pool">${shuf(items.map((it,k)=>k)).map(k=>`<div class="card" data-k="${k}">${items[k][0]}</div>`).join('')}</div><div class="bins">${bins.map(bk=>`<div class="bin" data-drop="${bk}">${binHTML(bk)}<div class="got"></div></div>`).join('')}</div>`;
+ const drop=(c,t)=>{const k=+c.dataset.k,it=items[k];if(it[1]===t.dataset.drop){t.querySelector('.got').insertAdjacentHTML('beforeend',`<span>${it[2]||'✓'}</span>`);c.remove();right(k)}else{t.classList.remove('bad');void t.offsetWidth;t.classList.add('bad');setTimeout(()=>t.classList.remove('bad'),500);wrong(k,hint(it))}};
+ b.querySelectorAll('.card').forEach(c=>pickable(c,drop));b.querySelectorAll('.bin').forEach(t=>tapTarget(t,drop))}
+function m1(i){sortM(i,'Шторм перемішав таблички з правилами! <b>Перетягни кожну картку</b> до потрібного члена речення. Можна й так: торкнись картки, а потім — скриньки.',D1,['oz','pr','do','ob'],k=>`<h3>${B1[k][0]}</h3><span class="${B1[k][2]}" style="font:800 18px Rubik">слово</span><small>${B1[k][1]}</small>`,it=>`Не та скринька! ${H1[it[1]]}`);say('Привіт! Я — штурман <b>СИНТІ</b>. Спершу перевіримо, чи пам’ятаєш ти, хто є хто серед другорядних членів речення.','info',8000)}
+function m3(i){sortM(i,'Кораблі-обставини загубили свої причали. <b>Перетягни кожне речення</b> до причалу з потрібним розрядом. Постав питання від дієслова до виділеного слова!',D3,Object.keys(OB),k=>`<h3>${OB[k][0]}</h3><small>${OB[k][1]}</small>`,it=>`<b>«${it[2]}»</b> — обставина <b>${OB[it[1]][0]}</b>. Питання: ${OB[it[1]][1]}`);say('Секрет простий: <b>питання</b> визначає розряд. Порівняльний зворот — це обставина <b>способу дії</b> (як?).','info',8000)}
+
+/* --- quiz engine (2, 4, 7, 8) --- */
+function quiz(i,task,items,opts,{timed=false,optHTML=null}={}){const b=shell(i,task);start(i,items.length);const list=shuf(items.map((_,k)=>k));let n=0,lock=false;
+ const draw=()=>{if(!RUN)return;const it=items[list[n]];lock=false;
+  b.innerHTML=`<div class="steps">${list.map((_,j)=>`<i class="${j<n?'d':j===n?'c':''}"></i>`).join('')}</div>${timed?'<div class="timer"><i id="tb"></i></div>':''}<div class="qcard"><small>Завдання ${n+1} з ${list.length}</small><p class="qs" id="qs">${it.q}</p></div><div class="opts">${opts.map((o,k)=>`<button class="opt" data-k="${k}">${optHTML?optHTML(o,k):o}</button>`).join('')}</div><div id="fb"></div>`;
+  b.querySelector('.opts').onclick=e=>{const t=e.target.closest('.opt');if(t&&!t.disabled)ans(+t.dataset.k,t)};
+  if(timed){const t0=performance.now();const tick=()=>{if(!RUN||lock)return;const p=1-(performance.now()-t0)/10000;const tb=$('#tb');tb&&(tb.style.width=Math.max(0,p*100)+'%');if(p<=0)ans(-1,null);else requestAnimationFrame(tick)};requestAnimationFrame(tick)}};
+ const next=()=>{if(!RUN)return;if(RUN.left<=0)return finish();n++;draw()};
+ const ans=(k,btn)=>{if(lock||!RUN)return;const id=list[n],it=items[id],ok=k===it.a;
+  if(ok){lock=true;btn.classList.add('ok');if(it.after)$('#qs').innerHTML=it.after;right(id,false);$('#fb').innerHTML=`<div class="fb ok">✔ ${it.ex}</div>`;bub.classList.add('hide')}
+  else if(timed){lock=true;RUN.miss.add(id);RUN.left--;snd('no');btn&&btn.classList.add('no');b.querySelectorAll('.opt')[it.a].classList.add('ok');$('#fb').innerHTML=`<div class="fb no">${k<0?'Час вийшов! ':''}Правильно: <b>${opts[it.a]}</b>. ${it.ex}</div>`}
+  else{btn.classList.add('no');btn.disabled=true;wrong(id,it.hint||it.ex);return}
+  b.querySelectorAll('.opt').forEach(o=>o.disabled=true);
+  if(timed)setTimeout(next,ok?1100:2600);
+  else{$('#fb').insertAdjacentHTML('beforeend',`<button class="big nx" id="nx">${RUN.left<=0?'Завершити':'Далі →'}</button>`);$('#nx').onclick=next;$('#nx').focus()}};
+ draw()}
+function m2(i){quiz(i,'Маяк погас, бо всі лінії переплуталися! <b>Обери, якою лінією підкреслюється виділене слово</b>. Обережно: серед другорядних членів заховався й головний.',D2.map(d=>({q:mk(d[0]),a:d[1],ex:d[2],after:ul(d[0],UC[d[1]]),hint:'Спершу постав питання до виділеного слова й визнач, яким членом речення воно є.'})),LN,{optHTML:(o,k)=>`<span class="smp"><span class="${UC[k]}">слово</span></span>${o}`});say('Запам’ятай: <b>означення і прикладка</b> — хвиляста, <b>додаток</b> — пунктир, <b>обставина</b> — штрих-пунктир.','info',9000)}
+function m4(i){quiz(i,'У лабораторії змішалися реактиви. <b>Визнач різновид</b> виділеного члена речення: яке це означення чи який додаток?',D4.map(d=>({q:mk(d[0]),a:d[1],ex:d[2],hint:'Постав питання. Який? чий? — означення: чи змінюється воно разом з іменником? Кого? чого? що? — додаток: чи є прийменник, яка форма відмінка?'})),O4);say('<b>Прямий додаток</b> — знахідний без прийменника або родовий при запереченні чи частині цілого. Усі інші — непрямі.','info',9000)}
+function m7(i){quiz(i,'Туман сховав коми! <b>Вирішіть долю кожного звороту з «як», «мов», «ніби», «наче»</b>: відокремлювати чи ні?',D7.map(d=>({q:d[0],a:d[1],after:d[2],ex:d[3],hint:'Спитай себе: тут справді щось із чимось порівнюють? Чи це стійкий вираз? Чи «як» можна замінити на «у ролі»?'})),O7);say('Порівняльний зворот у реченні — <b>обставина способу дії</b>, підкреслюємо його цілим. Але не кожне «як» — це порівняння!','info',9000)}
+function m8(i){quiz(i,'Вулкан прокидається! <b>За 10 секунд визнач</b>, яким членом речення є виділене слово. Другої спроби немає.',D8.map(d=>({q:mk(d[0]),a:d[1],ex:d[2],after:ul(d[0],UC[[1,1,2,3][d[1]]])})),O8,{timed:true});say('Фінальний острів! Лише швидкість і знання. Вперед!','info',3000)}
+
+/* --- 5: appositions --- */
+function m5(i){const b=shell(i,'Міст розвалився на частини! <b>З’єднай прикладку з означуваним словом</b>: через дефіс, окремо чи в лапках?');start(i,D5.length);
+ const show=(d,v)=>v==='d'?`${d[0]}-${d[1]}`:v==='l'?`${d[0]} «${d[1]}»`:`${d[0]} ${d[1]}`;
+ b.innerHTML=shuf(D5.map((_,k)=>k)).map(k=>{const d=D5[k];return `<div class="aprow" data-k="${k}"><span class="ap">${d[0]}<span class="apg">?</span>${d[1]}</span><div class="apb"><button data-v="d">через дефіс</button><button data-v="o">окремо</button><button data-v="l">у лапках</button></div><div class="ex"></div></div>`}).join('');
+ b.querySelectorAll('.aprow').forEach(r=>r.addEventListener('click',e=>{const t=e.target.closest('button');if(!t||r.classList.contains('done'))return;const k=+r.dataset.k,d=D5[k];
+  if(t.dataset.v===d[2]){r.classList.add('done');r.querySelector('.ap').textContent=show(d,d[2]);r.querySelector('.apb').remove();r.querySelector('.ex').innerHTML='✔ '+d[3];right(k)}
+  else{t.classList.remove('no');void t.offsetWidth;t.classList.add('no');wrong(k,'Ні! Подумай: обидва слова загальні назви? Яке слово стоїть першим — загальне чи власне? Чи це умовна назва журналу, літака, корабля?')}}));
+ say('Дефіс — якщо обидва слова загальні (місто-герой) або власна назва стоїть <b>перед</b> загальною. Окремо — якщо загальна стоїть <b>перед</b> власною.','info',10000)}
+
+/* --- 6: commas --- */
+function m6(i){const b=shell(i,'Хвилі змили коми. <b>Натискай на проміжки між словами</b>, щоб поставити чи прибрати кому, а потім — «Перевірити». Увага: у деяких реченнях коми не потрібні!');start(i,D6.length);
+ b.innerHTML=D6.map((d,k)=>{const w=d[0].split(' ');return `<div class="crow" data-k="${k}"><div class="cs">${w.map((x,j)=>`<span>${x}</span>${j<w.length-1?`<button class="slot" data-j="${j}" aria-label="Проміжок після слова ${x}"></button>`:''}`).join('')}</div><div class="act"><button class="chk">Перевірити</button><span class="ex"></span></div></div>`}).join('');
+ b.querySelectorAll('.crow').forEach(r=>r.addEventListener('click',e=>{if(r.classList.contains('done'))return;const s=e.target.closest('.slot');const k=+r.dataset.k,d=D6[k];
+  if(s){s.classList.toggle('on');s.classList.remove('bad');s.textContent=s.classList.contains('on')?',':'';return}
+  if(!e.target.closest('.chk'))return;const on=[...r.querySelectorAll('.slot.on')].map(x=>+x.dataset.j);const okk=on.length===d[1].length&&on.every(j=>d[1].includes(j));
+  if(okk){r.classList.add('done');r.querySelector('.chk').remove();r.querySelector('.ex').innerHTML='✔ '+d[2];right(k)}
+  else{let extra=on.filter(j=>!d[1].includes(j));extra.forEach(j=>r.querySelector(`.slot[data-j="${j}"]`).classList.add('bad'));wrong(k,(extra.length?'Червоні коми — зайві. ':'Бракує коми. ')+'Знайди зворот чи прикладку й подумай, де вони стоять щодо означуваного слова.')}}));
+ say('Відокремлюємо: дієприкметниковий зворот <b>після</b> іменника, поширену прикладку <b>після</b> іменника, дієприслівниковий зворот і порівняльний зворот.','info',10000)}
+
+/* ---------------- rules ---------------- */
+const RULES=`<div class="ref">
+<div><h3>Означення <span class="uw">хвиляста</span></h3><p>Вказує на ознаку предмета: <b>який? чий? котрий?</b></p><ul><li><b>Узгоджене</b> — прикметник, займенник, числівник, дієприкметник; узгоджується з іменником у роді, числі, відмінку: <i>весняний ранок, наш клас</i>.</li><li><b>Неузгоджене</b> — іменник, прислівник, інфінітив; не змінюється разом з головним словом: <i>кімната батька, кава по-турецьки, бажання вчитися</i>.</li></ul></div>
+<div><h3>Прикладка <span class="uw">хвиляста</span></h3><p>Різновид означення, виражений <b>іменником</b>; дає предметові іншу назву: <i>брат-студент, озеро Світязь</i>.</p><ul><li><b>Через дефіс:</b> дві загальні назви (<i>місто-герой, дівчина-красуня</i>); власна назва перед загальною (<i>Дніпро-ріка</i>).</li><li><b>Окремо:</b> загальна назва перед власною (<i>річка Десна</i>); родове + видове поняття (<i>птах орел</i>); <i>пан Олег</i>.</li><li><b>У лапках:</b> умовні назви (<i>журнал «Пізнайко», літак «Мрія»</i>).</li></ul></div>
+<div><h3>Додаток <span class="ud">пунктир</span></h3><p>Питання непрямих відмінків: <b>кого? чого? кому? що? чим? на кому?</b></p><ul><li><b>Прямий</b> — після перехідного дієслова: знахідний без прийменника (<i>читати книжку</i>) або родовий при запереченні чи частині цілого (<i>не пив води, купив хліба</i>).</li><li><b>Непрямий</b> — усі інші: <i>допомагати мамі, писати олівцем, думати про майбутнє</i>.</li></ul></div>
+<div><h3>Обставина <span class="ux">штрих-пунктир</span></h3><ul>${Object.values(OB).map(o=>`<li><b>${o[0]}</b> — ${o[1]}</li>`).join('')}</ul></div>
+<div><h3>Порівняльний зворот</h3><p>Починається сполучниками <b>як, мов, немов, наче, неначе, ніби, що</b>. У реченні найчастіше — <b>обставина способу дії</b>, підкреслюється цілим штрих-пунктиром.</p><ul><li><b>Відокремлюється комами:</b> <i>Сніг блищав, мов срібло.</i></li><li><b>Не відокремлюється:</b> фразеологізми (<i>лити як з відра</i>); «як» у значенні «у ролі» (<i>звертаюся як класний керівник</i>).</li></ul></div>
+<div><h3>Відокремлення комами</h3><ul><li><b>Означення:</b> дієприкметниковий зворот <b>після</b> іменника; два й більше непоширені означення після іменника; означення при особовому займеннику.</li><li><b>Прикладка:</b> поширена після іменника (<i>Мій брат, учень 8 класу, …</i>); з «як» у значенні причини.</li><li><b>Обставина:</b> дієприслівниковий зворот і одиничний дієприслівник.</li><li>Перед іменником зворот <b>не</b> відокремлюється: <i>Освітлена місяцем дорога…</i></li></ul></div>
+</div>`;
+function rules(fromIntro){panel.innerHTML=`<div class="ph"><span class="n">Довідник СИНТІ</span><h2>Другорядні члени речення</h2><button class="x" id="px" aria-label="Закрити">×</button></div><div class="pb" style="padding-left:20px">${RULES}<p class="task" style="margin-top:14px"><b>Як грати:</b> натискай на острови з цифрами — це місії. За точність на кожному острові отримуєш до 3 кристалів. Острів відновлено — туман розвіюється, і корабель пливе далі. 24 кристали = 12 балів.</p>${fromIntro?'':`<div style="display:flex;gap:10px;flex-wrap:wrap">${S.best[7]>=0?'<button class="big" id="hc">Мій сертифікат</button>':''}<button class="big v" id="hr">Почати гру спочатку</button></div>`}</div>`;
+ ov.classList.add('on');panel.scrollTop=0;side();$('#px').onclick=closeP;const hc=$('#hc');hc&&(hc.onclick=cert);const hr=$('#hr');hr&&(hr.onclick=e=>{if(hr.dataset.c){S.best=Array(8).fill(-1);save();closeP();refresh();say('Прогрес скинуто. Архіпелаг знову чекає на штурмана!','info',5000)}else{hr.dataset.c=1;hr.textContent='Точно? Натисни ще раз'}})}
+$('#bHelp').onclick=()=>rules(false);
+
+/* ---------------- finale & certificate ---------------- */
+function confetti(){const cs=['#ffc93c','#ff6b4a','#36d1dc','#2fa84f','#fffdf6'];for(let k=0;k<90;k++){const c=document.createElement('i');c.className='conf';c.style.left=Math.random()*100+'vw';c.style.background=cs[k%5];c.style.animationDuration=2+Math.random()*2.5+'s';c.style.animationDelay=Math.random()*1.2+'s';document.body.append(c);setTimeout(()=>c.remove(),5200)}}
+function finale(){snd('win');confetti();const c=crys(),g=grade(c);panel.innerHTML=`<div class="ph"><span class="n">Шторм минув</span><h2>Архіпелаг Синтаксис урятовано!</h2><button class="x" id="px">×</button></div><div class="pb res-card" style="padding-left:20px"><div style="width:130px;margin:0 auto">${ROBOT}</div><h2 style="color:var(--sea);font-size:clamp(26px,3.2vw,40px);margin:6px 0">${esc(S.name)}, ти — справжній штурман!</h2><p style="font-size:18px">Зібрано кристалів: <b>${c} з 24</b> · Оцінка: <b style="font-size:28px;color:var(--cor2)">${g}</b> з 12</p><div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:10px"><button class="big" id="cert">Отримати сертифікат</button><button class="big v" id="look">Подивитися на карту</button></div></div>`;ov.classList.add('on');side();$('#px').onclick=closeP;$('#look').onclick=()=>{closeP();say('Туман розвіявся над усіма островами! Хочеш покращити результат — пройди будь-який острів ще раз.','ok',7000)};$('#cert').onclick=cert}
+function svgImg(svg){return new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)})}
+function resultText(){const c=crys();return `Архіпелаг Синтаксис — другорядні члени речення\n${S.sur} ${S.name}${S.cls?', '+S.cls:''}\nКристали: ${c}/24\nОцінка: ${grade(c)} з 12\n${M.map((m,j)=>`${j+1}) ${m.t}: ${Math.max(0,S.best[j])}/3`).join('\n')}\nДата: ${new Date().toLocaleDateString('uk-UA')}`}
+async function cert(){const c=crys(),g=grade(c);panel.innerHTML=`<div class="ph"><span class="n">Сертифікат</span><h2>Твоя нагорода</h2><button class="x" id="px">×</button></div><div class="pb" style="padding-left:20px"><canvas id="cv" width="1600" height="1130"></canvas><p class="note" style="margin:10px 0">Щоб зберегти сертифікат, натисни на нього правою кнопкою миші й обери «Зберегти зображення» (на телефоні — утримуй пальцем) або зроби знімок екрана. Кнопка «Копіювати результат» скопіює текстовий звіт — його можна вставити в повідомлення вчителеві.</p><div style="display:flex;gap:12px;flex-wrap:wrap"><button class="big v" id="cp">Копіювати результат</button><button class="big" id="cl">До карти</button></div></div>`;ov.classList.add('on');side();$('#px').onclick=closeP;$('#cl').onclick=closeP;
+ $('#cp').onclick=async()=>{try{await navigator.clipboard.writeText(resultText());$('#cp').textContent='Скопійовано!'}catch(e){$('#cp').textContent='Не вдалося скопіювати'}};
+ const cv=$('#cv'),x=cv.getContext('2d'),[ro,ge]=await Promise.all([svgImg(ROBOT),svgImg(GEM)]);try{await document.fonts.ready}catch(e){}
+ const W=1600,H=1130;x.fillStyle='#fffdf6';x.fillRect(0,0,W,H);
+ x.fillStyle='#e3f4f8';for(let k=0;k<10;k++){x.beginPath();x.ellipse(120+k*150,1080,90,30,0,0,7);x.fill()}
+ const rr=(X,Y,w,h,r)=>{x.beginPath();x.roundRect?x.roundRect(X,Y,w,h,r):x.rect(X,Y,w,h)};x.lineWidth=18;x.strokeStyle='#0b5873';rr(30,30,W-60,H-60,40);x.stroke();x.lineWidth=5;x.strokeStyle='#ff6b4a';rr(62,62,W-124,H-124,28);x.stroke();
+ x.textAlign='center';x.fillStyle='#0b5873';x.font='900 96px Rubik';x.fillText('СЕРТИФІКАТ',W/2,205);x.fillStyle='#d9472a';x.font='900 44px Rubik';x.fillText('Штурмана Архіпелагу Синтаксис',W/2,275);
+ x.fillStyle='#4d6b7c';x.font='700 34px Nunito';x.fillText('засвідчує, що',W/2,345);x.fillStyle='#10324a';x.font='900 76px Rubik';x.fillText(`${S.sur} ${S.name}`.trim()||'Учень',W/2,438);x.font='700 32px Nunito';x.fillStyle='#4d6b7c';x.fillText(`${S.cls?'учень/учениця '+S.cls+' класу, ':''}успішно провів(-ла) корабель крізь шторм,`,W/2,492);x.fillText('опанувавши тему «Другорядні члени речення»',W/2,534);
+ x.fillStyle='#e3f4f8';rr(330,570,940,210,30);x.fill();if(ge)x.drawImage(ge,380,600,150,135);x.textAlign='left';x.fillStyle='#0b5873';x.font='900 64px Rubik';x.fillText(`${c} / 24`,560,672);x.font='700 30px Nunito';x.fillStyle='#4d6b7c';x.fillText('кристалів зібрано',560,722);
+ x.textAlign='center';x.fillStyle='#ff6b4a';x.beginPath();x.arc(1130,675,95,0,7);x.fill();x.fillStyle='#fff';x.font='900 92px Rubik';x.fillText(g,1130,705);x.font='800 24px Nunito';x.fillText('балів з 12',1130,745);
+ const sw=120;M.forEach((m,j)=>{const b=S.best[j],X=W/2-(8*sw)/2+j*sw+sw/2;x.fillStyle=b>=3?'#2fa84f':b>=1?'#ffc93c':'#cfd8dc';x.beginPath();x.arc(X,850,32,0,7);x.fill();x.fillStyle='#fff';x.font='900 26px Rubik';x.fillText(Math.max(0,b),X,860);x.fillStyle='#4d6b7c';x.font='700 17px Nunito';x.fillText('Острів '+(j+1),X,910)});
+ if(ro)x.drawImage(ro,100,700,190,253);x.fillStyle='#4d6b7c';x.font='700 26px Nunito';x.fillText(`Дата: ${new Date().toLocaleDateString('uk-UA')} · Штурман-помічник СИНТІ`,W/2,1000);
+ try{const im=new Image();im.src=cv.toDataURL('image/png');im.id='cimg';im.alt='Сертифікат';cv.replaceWith(im)}catch(e){}}
+
+$('#bSnd').onclick=()=>{S.snd=!S.snd;save();$('#bSnd').style.opacity=S.snd?1:.45};$('#bSnd').style.opacity=S.snd?1:.45;
+function fs(){const d=document,el=d.documentElement;try{if(!(d.fullscreenElement||d.webkitFullscreenElement)){const r=el.requestFullscreen||el.webkitRequestFullscreen;r&&Promise.resolve(r.call(el)).catch(()=>{})}else(d.exitFullscreen||d.webkitExitFullscreen).call(d)}catch(e){}}
+$('#bFs').onclick=fs;
+
+/* ---------------- intro ---------------- */
+const LEG='Увага! Говорить штурман СИНТІ!\nНад Архіпелагом Синтаксис пронісся шторм. Означення забули свої лінії, обставини переплутали розряди, прикладки не знають, де ставити дефіс, а коми повтікали з речень.\nВісім островів занурилися в туман. Розвіяти його може лише той, хто знає секрети означення, прикладки, додатка, обставини та порівняльного звороту.\nЗбери 24 кристали, віднови острови й отримай сертифікат штурмана!';
+let li=0;const lg=$('#legend');const type=()=>{li=Math.min(LEG.length,li+2);lg.innerHTML=esc(LEG.slice(0,li))+(li<LEG.length?'<span class="cur"></span>':'');if(li<LEG.length)setTimeout(type,20)};type();lg.onclick=()=>{li=LEG.length};
+$('#fSur').value=S.sur;$('#fName').value=S.name;$('#fCls').value=S.cls;
+if(S.name&&S.best.some(b=>b>=0))$('#iNote').textContent=`З поверненням, ${S.name}! Твій прогрес збережено: ${crys()} кристалів.`;
+$('#bRules').onclick=()=>{$('#intro').style.zIndex=40;rules(true);const c=$('#px');c.onclick=()=>{closeP();$('#intro').style.zIndex=80}};
+$('#bStart').onclick=()=>{const f=[$('#fSur'),$('#fName')];let ok=true;f.forEach(i=>{i.classList.remove('bad');if(!i.value.trim()){void i.offsetWidth;i.classList.add('bad');ok=false}});if(!ok){$('#iNote').textContent='Впиши прізвище та ім’я — вони з’являться у твоєму сертифікаті.';return}
+ S.sur=$('#fSur').value.trim();S.name=$('#fName').value.trim();S.cls=$('#fCls').value.trim();save();fs();snd('win');$('#intro').remove();refresh();
+ setTimeout(()=>say(cur()===0?`${esc(S.name)}, я — штурман <b>СИНТІ</b>! Наш корабель біля <b>Острова Правил</b> — натисни на нього. Загубишся — натисни на мене.`:cur()<8?`Продовжуємо! Наступний — <b>острів ${cur()+1}</b>.`:'Усі острови врятовано! Пройди будь-який ще раз або візьми сертифікат у «Правилах».','info',9000),400)};
+refresh();
+addEventListener('keydown',e=>{if(e.key==='Escape'&&ov.classList.contains('on')&&!RUN&&!$('#intro'))closeP()});
+}
+</script>
+</body>
+</html>

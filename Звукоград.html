@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Звукоград</title>
+<meta name="claude:search" content="Інтерактивна гра-квест з української мови для 5 класу про вимову голосних і приголосних звуків. Учень проходить 8 місій: сортує правила й слова, ставить наголос, вставляє е чи и за перевірочним словом, шукає зайве, перевіряє транскрипції та грає швидкісний раунд. За кристали оживає нічне мультяшне місто, наприкінці — оцінка за 12-бальною шкалою і сертифікат.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Rubik:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#1d2433;--teal:#13707d;--sea:#2bb3c0;--acc:#ff6b4a;--sun:#ffc93c;--card:#fffaf0;--line:#e3d8c3;--ok:#2fa65a;--bad:#e0484f;--night:#0b2430}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--night);color:var(--ink);font:700 16px/1.4 Nunito,system-ui,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+h1,h2,h3{font-family:Rubik,Nunito,sans-serif;margin:0;line-height:1.05}
+sup{font-size:.62em;line-height:0}
+.hide{display:none!important}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+@keyframes pop{40%{transform:scale(1.2)}}
+@keyframes float{50%{transform:translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#app{position:fixed;inset:0;display:flex;flex-direction:column;background:radial-gradient(120% 90% at 50% 0%,#174654 0%,var(--night) 70%)}
+#hud{flex:none;height:60px;display:flex;align-items:center;gap:10px;padding:0 12px;background:var(--card);border-bottom:4px solid var(--teal);z-index:30}
+#hud .logo{font:900 22px Rubik;color:var(--teal);white-space:nowrap}
+#hud .who{font-size:14px;color:#5b6475;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:20vw}
+.pill{display:flex;align-items:center;gap:6px;background:#fff;border:2px solid var(--line);border-radius:99px;padding:3px 12px 3px 6px;font-weight:900;white-space:nowrap}
+.pill svg{height:26px;width:26px}
+#energy{flex:1;max-width:320px;height:22px;border-radius:99px;background:#163843;border:2px solid var(--teal);overflow:hidden;position:relative}
+#energy i{position:absolute;inset:0 auto 0 0;width:0;background:linear-gradient(90deg,var(--sea),var(--sun));transition:width 1.2s}
+#energy span{position:absolute;inset:0;display:grid;place-items:center;font-size:12px;color:#fff;text-shadow:0 1px 2px #000}
+.sp{flex:1}
+.hb{height:42px;min-width:42px;padding:0 12px;border-radius:12px;background:var(--teal);color:#fff;font-weight:900;box-shadow:0 3px 0 #0a4a53;font-size:14px}
+.hb:active{transform:translateY(2px);box-shadow:0 1px 0 #0a4a53}
+.hb .s{display:none}
+@media(max-width:820px){#hud .who,#hud .logo{display:none}.hb .t{display:none}.hb .s{display:inline}#energy{display:none}}
+#stage{flex:1;display:grid;place-items:center;overflow:hidden;padding:10px}
+#map{position:relative;aspect-ratio:16/9;width:min(100%,calc((100dvh - 80px)*1.7778));border-radius:18px;overflow:hidden;box-shadow:0 10px 40px #0009}
+#map svg{position:absolute;inset:0;width:100%;height:100%}
+.wave{opacity:0}.on .wave{opacity:1;animation:float 1.6s ease-in-out infinite}
+.on .w{fill:#ffe27a}
+.w{fill:#2a3550;transition:fill 1.5s}
+.bl.lit{animation:pop .7s}
+.mk{position:absolute;transform:translate(-50%,-100%);display:grid;justify-items:center;gap:2px}
+.mk .p{width:clamp(30px,3.6vw,50px);aspect-ratio:1;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--acc);border:3px solid #fff;display:grid;place-items:center;box-shadow:0 4px 8px #0007}
+.mk .p b{transform:rotate(45deg);font:900 clamp(13px,1.5vw,20px) Rubik;color:#fff}
+.mk.locked .p{background:#6b7380}
+.mk.done .p{background:var(--ok)}
+.mk.cur{animation:bob 1.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translate(-50%,-112%)}}
+.mk.cur .p{box-shadow:0 0 0 6px #ffc93c88,0 4px 8px #0007}
+.mk .cr{display:flex;gap:1px;background:#fff;border-radius:99px;padding:1px 4px;border:2px solid var(--teal);margin-top:4px}
+.mk .cr svg{width:clamp(9px,1.1vw,15px);height:clamp(9px,1.1vw,15px)}
+.off{filter:grayscale(1);opacity:.35}
+</style>
+<div id="app">
+  <header id="hud">
+    <div class="logo">Звукоград</div>
+    <div class="who" id="who"></div>
+    <div class="pill" title="Звукові кристали"><span class="ci"></span><span id="crys">0 / 24</span></div>
+    <div id="energy" title="Енергія міста"><i></i><span>Енергія міста: 0%</span></div>
+    <div class="pill" title="Оцінка за 12-бальною шкалою"><span id="grade">Бал: —</span></div>
+    <div class="sp"></div>
+    <button class="hb" id="bHelp"><span class="t">Довідник</span><span class="s">?</span></button>
+    <button class="hb" id="bSnd" aria-label="Звук">♪</button>
+    <button class="hb" id="bFs" aria-label="На весь екран">⛶</button>
+  </header>
+  <main id="stage">
+    <div id="map"><div id="markers"></div></div>
+  </main>
+</div>
+
+<style>
+#bot{position:fixed;left:10px;bottom:10px;z-index:40;display:flex;align-items:flex-end;pointer-events:none;max-width:min(480px,calc(100vw - 20px))}
+#bot>.av{width:clamp(70px,8vw,104px);flex:none;animation:float 3s ease-in-out infinite;pointer-events:auto;cursor:pointer;filter:drop-shadow(0 6px 8px #0007)}
+#bub{position:relative;margin:0 0 50px -4px;background:#fff;border:3px solid var(--teal);border-radius:20px 20px 20px 4px;padding:10px 30px 10px 14px;font-size:15px;line-height:1.35;box-shadow:0 6px 18px #0006;pointer-events:auto}
+#bub.err{border-color:var(--bad)}#bub.ok{border-color:var(--ok)}
+#bub .x{position:absolute;top:2px;right:6px;font-size:20px;color:#8a93a3;width:26px;height:26px}
+#bub b{color:var(--teal)}#bub.err b{color:var(--bad)}
+@media(max-width:700px){#bot>.av{width:58px}#bub{font-size:14px;margin-bottom:30px}}
+</style>
+<div id="bot"><div class="av" id="botAv" role="button" aria-label="Робот Звучик"></div><div id="bub" class="hide"></div></div>
+
+<style>
+#ov{position:fixed;inset:0;z-index:50;background:#06161dcc;backdrop-filter:blur(3px);display:none;place-items:center;padding:12px}
+#ov.on{display:grid}
+.panel{width:min(1040px,100%);max-height:calc(100dvh - 24px);overflow:auto;background:var(--card);border:5px solid var(--teal);border-radius:26px;box-shadow:0 20px 60px #000a;padding:0 0 18px}
+.ph{display:flex;align-items:center;gap:12px;padding:14px 18px;background:var(--teal);color:#fff;border-radius:20px 20px 0 0;position:sticky;top:0;z-index:3}
+.ph .n{background:var(--sun);color:var(--ink);font:900 14px Rubik;border-radius:99px;padding:4px 12px;white-space:nowrap}
+.ph h2{font-size:clamp(20px,2.4vw,30px);flex:1}
+.ph .x{width:44px;height:44px;border-radius:12px;background:#fff3;font-size:22px;color:#fff}
+.pb{padding:16px 20px 0}
+.task{font-size:17px;background:#fff;border:2px dashed var(--line);border-radius:16px;padding:10px 14px;margin:0 0 10px}
+.task b{color:var(--teal)}
+#fb{display:flex;gap:10px;align-items:center;background:#e9f7f8;border:3px solid var(--sea);border-radius:16px;padding:6px 12px 6px 6px;margin:0 0 14px;font-size:15px;min-height:62px;position:sticky;top:74px;z-index:2}
+#fb .av{width:48px;flex:none}
+#fb.err{background:#ffeef0;border-color:var(--bad)}#fb.ok{background:#e9f8ee;border-color:var(--ok)}
+#fb.err b{color:var(--bad)}#fb b{color:var(--teal)}
+.big{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 24px;border-radius:16px;background:var(--ok);color:#fff;font:900 19px Rubik;box-shadow:0 5px 0 #1c6e39}
+.big:active{transform:translateY(3px);box-shadow:0 2px 0 #1c6e39}
+.big.v{background:var(--teal);box-shadow:0 5px 0 #0a4a53}
+.big.r{background:var(--bad);box-shadow:0 5px 0 #8f2329}
+.row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.bad{animation:shake .4s}
+/* sorting */
+.pool{display:flex;flex-wrap:wrap;gap:8px;min-height:54px;padding:10px;border-radius:18px;background:#f2ecdf}
+.card{background:#fff;border:3px solid var(--sea);border-radius:14px;padding:8px 14px;font-size:16px;cursor:grab;touch-action:none;box-shadow:0 3px 0 #a9dfe4;max-width:340px;user-select:none}
+.card.w{font:800 19px Rubik;border-color:var(--acc);box-shadow:0 3px 0 #ffc2b4}
+.sel{outline:4px solid var(--sun)!important;outline-offset:2px}
+.lifting{opacity:.35}
+.ghost{position:fixed!important;z-index:9999;pointer-events:none!important;transform:translate(-50%,-50%) rotate(-3deg) scale(1.05);filter:drop-shadow(0 10px 12px #0006);margin:0!important}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:12px}
+.bin{border:3px dashed var(--line);border-radius:18px;background:#fff;min-height:140px;padding:10px 8px;display:flex;flex-direction:column;align-items:center;gap:8px;transition:background .2s,transform .2s;text-align:center}
+.bin h3{font-size:18px;color:var(--teal)}
+.bin small{font-size:13px;color:#6b7380}
+.bin.hov{background:#e6f6f7;transform:scale(1.02);border-color:var(--sea)}
+.bin.bad{background:#ffe5e7}
+.got{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
+.got span{background:#e9f8ee;border:2px solid #86d3a0;border-radius:10px;padding:2px 8px;font-size:13px}
+/* stress */
+.stress{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.srow{background:#fff;border:3px solid var(--line);border-radius:16px;padding:10px;display:flex;flex-wrap:wrap;align-items:center;gap:3px}
+.lt{font:900 28px Rubik;min-width:34px;height:48px;display:inline-grid;place-items:center;border-radius:10px}
+button.lt{background:#e6f6f7;border:2px solid #a9dfe4;color:var(--teal)}
+.lt.c{color:var(--ink)}
+.lt.st{background:var(--sun);border-color:#d39d00;color:var(--ink)}
+.srow.done{border-color:var(--ok)}
+.sx{flex-basis:100%;font-size:15px;color:#2f6b47}
+/* gaps */
+.bank{display:flex;gap:12px;justify-content:center;padding:10px;background:#f2ecdf;border-radius:16px;margin-bottom:12px}
+.tile{font:900 30px Rubik;width:70px;height:60px;display:grid;place-items:center;border-radius:14px;background:var(--sun);border:3px solid #d39d00;cursor:grab;touch-action:none;box-shadow:0 4px 0 #b88700;user-select:none}
+.gaps{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px}
+.grow{display:flex;align-items:center;gap:10px;background:#fff;border:3px solid var(--line);border-radius:16px;padding:8px 14px;flex-wrap:wrap}
+.grow .w{font:900 26px Rubik}
+.gap{display:inline-grid;place-items:center;min-width:46px;height:46px;border:3px dashed var(--sea);border-radius:12px;background:#e6f6f7;margin:0 2px;color:var(--teal);vertical-align:middle}
+.gap.hov{background:#c9eef1}
+.gap.okk{border-style:solid;border-color:var(--ok);background:#e9f8ee;color:#1c6e39}
+.grow .q{flex-basis:100%;font-size:14px;color:#5b6475}
+/* wires */
+.wire{display:grid;grid-template-columns:44px repeat(4,minmax(0,1fr));gap:8px;align-items:center;padding:8px;border-radius:16px;background:#163843;margin-bottom:8px}
+.bolt{width:36px;height:36px;border-radius:50%;background:#3d5a66;display:grid;place-items:center;color:#fff;font:900 18px Rubik}
+.wire.done{background:#1c6e39}.wire.done .bolt{background:var(--sun);color:var(--ink);box-shadow:0 0 14px var(--sun)}
+.sock{min-height:48px;border-radius:12px;background:#fff;font:900 18px Rubik;border:3px solid #9ccdd3}
+.sock.cut{background:#ffd8dc;border-color:var(--bad);text-decoration:line-through}
+.wire .ex{grid-column:2/-1;color:#dfffe9;font-size:14px}
+@media(max-width:560px){.wire{grid-template-columns:repeat(2,minmax(0,1fr))}.bolt{display:none}.wire .ex{grid-column:1/-1}}
+/* tablo */
+.tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.tab{background:#263040;border:5px solid #56627a;border-radius:16px;padding:12px;color:#fff}
+.tab .scr{font:800 19px Rubik;background:#0d1620;border-radius:10px;padding:10px;color:#ffcf4a;min-height:62px}
+.tab.ok{border-color:var(--ok)}.tab.ok .scr{color:#86ffab}
+.tab .act{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;font-size:14px;color:#c8ffd9}
+.tab .act button{flex:1;min-height:44px;border-radius:10px;font-weight:900;background:#fff;color:var(--ink)}
+.tab .act .y{background:#dff7e4}.tab .act .n{background:#ffe2e5}
+/* lab */
+.labs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px}
+.lab{background:#fff;border:3px solid var(--line);border-radius:16px;padding:10px 12px}
+.lab .w{font:900 26px Rubik}
+.lab .w u{text-decoration:none;background:var(--sun);border-radius:6px;padding:0 3px}
+.lab .op{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.lab .op button{min-height:44px;padding:0 14px;border-radius:12px;background:#e6f6f7;border:2px solid #a9dfe4;font:800 18px Nunito}
+.lab .op button.y{background:var(--ok);border-color:var(--ok);color:#fff}
+.lab.done{border-color:var(--ok)}
+.lab .ex{font-size:14px;color:#2f6b47;margin-top:6px}
+/* core */
+.core{display:grid;place-items:center;gap:14px;padding:6px}
+.steps{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.steps i{width:24px;height:8px;border-radius:9px;background:#d9e7ea}
+.steps i.d{background:var(--ok)}.steps i.c{background:var(--teal)}
+.ring{width:min(280px,62vw);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--sun) calc(var(--p)*1%),#163843 0);padding:14px;box-shadow:0 0 40px #2bb3c088}
+.ring>div{width:100%;height:100%;border-radius:50%;background:radial-gradient(circle,#1f6f7c,#0b2430);display:grid;place-items:center;text-align:center;color:#fff;padding:10px}
+.ring .w{font:900 clamp(32px,5vw,50px) Rubik}
+.ring .w u{text-decoration:none;color:var(--sun);border-bottom:5px solid var(--sun)}
+.ring.ok{box-shadow:0 0 60px #4dff88}.ring.no{box-shadow:0 0 60px #ff4d5e;animation:shake .4s}
+.dbtn{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.dbtn button{min-width:min(220px,40vw);min-height:64px;border-radius:18px;background:#fff;border:3px solid var(--line);font:900 18px Rubik;padding:0 14px}
+.dbtn button:first-child{border-color:var(--sea)}.dbtn button:last-child{border-color:var(--acc)}
+/* result, help */
+.res{text-align:center}
+.slots{display:flex;justify-content:center;gap:10px;margin:14px 0}
+.slots svg{width:clamp(60px,9vw,96px);height:clamp(60px,9vw,96px);animation:pop .6s backwards}
+.ref{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.ref>div{background:#fff;border:3px solid var(--line);border-radius:18px;padding:10px 14px}
+.ref h3{color:var(--teal);font-size:19px;margin-bottom:6px}
+.ref p{margin:6px 0 0;font-size:15px}
+#cv{width:100%;border-radius:12px;box-shadow:0 6px 20px #0004;display:block}
+.note{font-size:13px;color:#5b6475}
+.conf{position:fixed;top:-20px;width:12px;height:18px;z-index:70;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+</style>
+<div id="ov"><div class="panel" id="panel"></div></div>
+
+<style>
+#intro{position:fixed;inset:0;z-index:80;background:radial-gradient(circle at 50% 30%,#1d5a68,#06161d);display:grid;place-items:center;padding:14px;overflow:auto}
+.iw{width:min(980px,100%);display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr);gap:18px;align-items:center}
+.iw>.av{width:100%;animation:float 3s ease-in-out infinite;filter:drop-shadow(0 12px 18px #000a)}
+.alert{display:inline-block;background:var(--bad);color:#fff;font:900 clamp(14px,1.8vw,18px) Rubik;border-radius:12px;padding:6px 14px;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{background:#9e2a30}}
+.leg{background:var(--card);border:5px solid var(--teal);border-radius:26px;padding:20px 22px;box-shadow:0 20px 50px #000a}
+.leg h1{font-size:clamp(36px,5vw,56px);color:var(--teal);margin:12px 0 8px}
+#legend{font-size:clamp(15px,1.7vw,18px);min-height:9em;white-space:pre-line;margin:0}
+.form{display:grid;grid-template-columns:1fr 1fr 110px;gap:10px;margin:14px 0}
+.form label{font-size:13px;color:#5b6475;display:grid;gap:3px}
+.form input{font:800 16px Nunito;padding:10px 12px;border-radius:12px;border:3px solid var(--line);background:#fff;color:var(--ink)}
+.form input.bad{border-color:var(--bad)}
+.srow2{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+#bStart{background:var(--acc);box-shadow:0 6px 0 #b8432a;font-size:24px;min-height:60px;padding:0 44px}
+@media(max-width:720px){.iw{grid-template-columns:1fr}.iw>.av{width:110px;justify-self:center}.form{grid-template-columns:1fr 1fr}.form label:last-child{grid-column:1/-1}}
+</style>
+<div id="intro">
+  <div class="iw">
+    <div class="av" id="introAv"></div>
+    <div class="leg">
+      <span class="alert">Фонетична аварія</span>
+      <h1>Звукоград</h1>
+      <p id="legend"></p>
+      <div class="form">
+        <label>Прізвище<input id="fSur" autocomplete="family-name" maxlength="30"></label>
+        <label>Ім’я<input id="fName" autocomplete="given-name" maxlength="30"></label>
+        <label>Клас<input id="fCls" maxlength="6" placeholder="5-А"></label>
+      </div>
+      <div class="srow2">
+        <button class="big" id="bStart">Старт</button>
+        <span class="note" id="iNote">Гра розгорнеться на весь екран. Прогрес зберігається на цьому пристрої.</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* ---------- pictures ---------- */
+const BOT=`<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="#ffc93c" stroke-width="5" stroke-linecap="round"><path d="M76 14q10 12 0 24"/><path d="M87 5q18 21 0 42"/></g><line x1="60" y1="32" x2="60" y2="14" stroke="#17323a" stroke-width="5"/><circle cx="60" cy="12" r="8" fill="#ff6b4a" stroke="#17323a" stroke-width="3"/><rect x="8" y="56" width="14" height="24" rx="7" fill="#ffc93c" stroke="#17323a" stroke-width="3"/><rect x="98" y="56" width="14" height="24" rx="7" fill="#ffc93c" stroke="#17323a" stroke-width="3"/><rect x="18" y="30" width="84" height="68" rx="26" fill="#2bb3c0" stroke="#17323a" stroke-width="4"/><rect x="30" y="42" width="60" height="42" rx="16" fill="#17323a"/><circle cx="47" cy="61" r="6" fill="#7ff3ff"/><circle cx="73" cy="61" r="6" fill="#7ff3ff"/><path d="M50 72q10 7 20 0" stroke="#7ff3ff" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="34" y="100" width="52" height="32" rx="12" fill="#ff6b4a" stroke="#17323a" stroke-width="4"/><circle cx="60" cy="116" r="9" fill="#ffc93c" stroke="#17323a" stroke-width="3"/><path d="M56 116h8M60 112v8" stroke="#17323a" stroke-width="2"/></svg>`;
+const CR=(off)=>`<svg viewBox="0 0 24 24" class="${off?'off':''}" aria-hidden="true"><path d="M12 2l8 7-8 13-8-13z" fill="#4fd1ff" stroke="#145e74" stroke-width="1.6" stroke-linejoin="round"/><path d="M4 9h16M12 2 9 9l3 13 3-13z" fill="none" stroke="#145e74" stroke-width="1"/></svg>`;
+['#botAv','#introAv'].forEach(s=>$(s).innerHTML=BOT);document.querySelector('.ci').innerHTML=CR();
+
+/* ---------- rules ---------- */
+const RV={
+c:'<b>Наголошені голосні</b> вимовляються чітко. Звуки <b>[а], [у], [і]</b> чіткі навіть без наголосу: рука [рука́], ріка [р\'іка́].',
+e:'Ненаголошений <b>[е]</b> наближається до [и]: село [се<sup>и</sup>ло́]. Перевір: се́ла.',
+i:'Ненаголошений <b>[и]</b> наближається до [е]: зима [зи<sup>е</sup>ма́]. Перевір: зи́ми.',
+o:'Ненаголошений <b>[о]</b> зазвичай чіткий (молоко [молоко́]). Лише перед складом із наголошеним <b>[у]</b> він наближається до [у]: зозуля [зо<sup>у</sup>зу́л\'а].'};
+const RC={
+d:'<b>Дзвінкі приголосні</b> в кінці слова й перед глухими не оглушуються: дуб [дуб], ніж [н\'іж], казка [ка́зка].',
+h:'Виняток: <b>[г]</b> перед [к], [т] вимовляється як <b>[х]</b>: легко [ле́хко], нігті [н\'і́хт\'і], кігті [к\'і́хт\'і].',
+v:'<b>Глухі</b> перед дзвінкими стають <b>дзвінкими</b>: боротьба [бород\'ба́], вокзал [воґза́л], просьба [про́з\'ба].',
+s:'<b>Звуки уподібнюються:</b> -ться → [ц\':а] (сміється [с\'м\'ійе́ц\':а]); шц → [с\'ц\'] (на дошці [на до́с\'ц\'і]); жц → [з\'ц\'] (книжці [кни́з\'ц\'і]); зш → [ш:] (зшити); зч → [шч] (розчин).'};
+
+/* ---------- data ---------- */
+const M=[
+ {t:'Радіовежа: секрет голосних',x:800,y:250},
+ {t:'Бібліотека наголосів',x:330,y:400},
+ {t:'Перевірочний міст',x:1270,y:585},
+ {t:'Електростанція: зайвий провід',x:560,y:630},
+ {t:'Вокзал приголосних',x:1080,y:670},
+ {t:'Аварійні табло',x:190,y:670},
+ {t:'Звукова лабораторія',x:1440,y:630},
+ {t:'Центральне ядро',x:810,y:700}];
+const D0=[['Наголошені голосні звуки','c'],['[а], [у], [і] — навіть без наголосу','c'],['рука, ріка, мала','c'],['Ненаголошений [е] наближається до [и]','e'],['село, весна, тепло','e'],['Ненаголошений [и] наближається до [е]','i'],['зима, лисиця, жита','i'],['[о] перед складом із наголошеним [у]','o'],['зозуля, кожух, голубка','o']];
+const B0={c:['Вимовляються чітко','як пишемо, так і чуємо'],e:['[е] → [е<sup>и</sup>]','звучить ближче до [и]'],i:['[и] → [и<sup>е</sup>]','звучить ближче до [е]'],o:['[о] → [о<sup>у</sup>]','звучить ближче до [у]']};
+const D1=[['доро́га','[доро́га] — обидва [о] без наголосу все одно чіткі.'],['весна́','[ве<sup>и</sup>сна́] — ненаголошений [е] наближається до [и].'],['кві́тка','[кв\'і́тка] — [а] без наголосу звучить чітко.'],['моро́з','[моро́з] — [о] чіткий, а дзвінкий [з] у кінці не глухне.'],['голова́','[голова́] — усі [о] чіткі.'],['зима́','[зи<sup>е</sup>ма́] — ненаголошений [и] наближається до [е].'],['пшени́ця','[пше<sup>и</sup>ни́ц\'а] — ненаголошений [е] наближається до [и].'],['молоко́','[молоко́] — наголос у кінці, але [о] скрізь чіткий.']];
+const VOW='аеиіоуяюєї';
+const D2=[['с_ло','е','се́ла'],['з_ма','и','зи́ми'],['в_сна','е','ве́сни'],['л_сток','и','ли́стя'],['т_пло','е','те́плий'],['п_сати','и','пи́ше'],['ст_пи','е','степ'],['ш_рокий','и','ши́рше']];
+const D3=[[['дуб','віз','сад','легко'],3,'У слові «легко» [г] перед [к] звучить як [х]: [ле́хко]. В інших дзвінкий у кінці слова не глухне.'],[['село','весна','тепло','зима'],3,'У «зима» ненаголошений [и] наближається до [е]. В інших словах [е] наближається до [и].'],[['зозуля','кожух','голубка','молоко'],3,'У «молоко» [о] чіткий: далі немає наголошеного [у]. В інших [о] наближається до [у].'],[['боротьба','вокзал','просьба','казка'],3,'У «казка» нічого не змінюється: [ка́зка]. В інших глухий перед дзвінким стає дзвінким.'],[['сміється','вчиться','бореться','на дошці'],3,'«На дошці» — [ш] перед [ц\'] стає [с\']. В інших -ться вимовляємо як [ц\':а].'],[['кігті','нігті','легко','ложка'],3,'«Ложка» — [ж] перед [к] не глухне: [ло́жка]. В інших [г] вимовляємо як [х].']];
+const D4=[['дуб','d'],['ніж','d'],['казка','d'],['боротьба','v'],['вокзал','v'],['просьба','v'],['легко','h'],['нігті','h'],['кігті','h'],['сміється','s'],['на дошці','s'],['зшити','s']];
+const B4={d:['Дзвінкий не глухне','дуб, ніж'],v:['Глухий стає дзвінким','перед дзвінким'],h:['[г] звучить як [х]','перед [к], [т]'],s:['Звуки уподібнюються','шиплячі й свистячі']};
+const D5=[['вокзал','[воґза́л]',1,'[воґза́л]','[к] перед дзвінким [з] стає [ґ].'],['дуб','[дуп]',0,'[дуб]','Дзвінкий [б] у кінці слова не глухне.'],['легко','[ле́гко]',0,'[ле́хко]','[г] перед [к] вимовляємо як [х].'],['село','[се<sup>и</sup>ло́]',1,'[се<sup>и</sup>ло́]','Ненаголошений [е] наближається до [и].'],['сміється','[с\'м\'ійе́т\'с\'а]',0,'[с\'м\'ійе́ц\':а]','-ться вимовляємо як [ц\':а].'],['казка','[ка́ска]',0,'[ка́зка]','[з] перед глухим [к] не оглушується.'],['просьба','[про́з\'ба]',1,'[про́з\'ба]','[с\'] перед дзвінким [б] стає [з\'].'],['ніж','[н\'іж]',1,'[н\'іж]','Дзвінкий [ж] у кінці слова не глухне.']];
+const D6=[['боро','тьб','а',['[т\'б]','[д\'б]','[т\'п]'],1,'Глухий [т\'] перед дзвінким [б] стає [д\']: [бород\'ба́].'],['во','кз','ал',['[кз]','[ґз]','[кс]'],1,'[к] перед дзвінким [з] стає [ґ]: [воґза́л].'],['ду','б','',['[б]','[п]'],0,'Дзвінкий у кінці слова не глухне: [дуб].'],['ле','гк','о',['[гк]','[хк]','[к:]'],1,'[г] перед [к] звучить як [х]: [ле́хко].'],['сміє','ться','',['[т\'с\'а]','[ц\':а]','[тс\'а]'],1,'-ться вимовляємо як [ц\':а]: [с\'м\'ійе́ц\':а].'],['на до','шц','і',['[шц\']','[с\'ц\']','[ш:]'],1,'[ш] перед [ц\'] стає [с\']: [на до́с\'ц\'і].'],['','зш','ити',['[зш]','[ш:]','[с:]'],1,'[з] перед [ш] стає [ш] — чуємо довгий [ш:].'],['ро','зч','ин',['[зч]','[шч]','[ч:]'],1,'[з] перед [ч] стає [ш]: [шч].'],['ні','ж','',['[ж]','[ш]'],0,'Дзвінкий [ж] у кінці не глухне: [н\'іж].'],['кни','жц','і',['[жц\']','[з\'ц\']','[ц\':]'],1,'[ж] перед [ц\'] стає [з\']: [кни́з\'ц\'і].']];
+const D7=[['с','е','ло',1,'Ненаголошений [е] наближається до [и]: [се<sup>и</sup>ло́].'],['ду','б','',0,'Дзвінкий [б] у кінці слова не глухне: [дуб].'],['р','у','ка',0,'[у] без наголосу вимовляється чітко.'],['ле','г','ко',1,'[г] перед [к] → [х]: [ле́хко].'],['ка','з','ка',0,'[з] перед глухим не оглушується: [ка́зка].'],['боро','т','ьба',1,'[т\'] перед [б] → [д\']: [бород\'ба́].'],['з','и','ма',1,'Ненаголошений [и] наближається до [е]: [зи<sup>е</sup>ма́].'],['м','о','локо',0,'[о] тут чіткий: [молоко́].'],['з','о','зуля',1,'[о] перед наголошеним [у] наближається до [у].'],['ні','ж','',0,'[ж] у кінці слова не глухне: [н\'іж].'],['во','к','зал',1,'[к] перед [з] → [ґ]: [воґза́л].'],['кни','ж','ці',1,'[ж] перед [ц\'] → [з\']: [кни́з\'ц\'і].']];
+
+/* ---------- state ---------- */
+const KEY='zvukograd-v1';
+let S={sur:'',name:'',cls:'',best:Array(8).fill(-1),snd:true};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.best))S=Object.assign(S,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const crys=()=>S.best.reduce((a,b)=>a+Math.max(0,b),0);
+const grade=c=>Math.min(12,Math.max(1,Math.ceil(c/2)));
+const cur=()=>{const i=S.best.findIndex(b=>b<0);return i<0?8:i};
+
+/* ---------- sound ---------- */
+let AC=null;
+function snd(t){if(!S.snd)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();({ok:[660,880],no:[220,180],win:[523,659,784,1046],pop:[900]})[t].forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=t==='no'?'sawtooth':'triangle';o.frequency.value=f;const s=AC.currentTime+i*.11;g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(.18,s+.02);g.gain.exponentialRampToValueAtTime(.0001,s+.22);o.connect(g).connect(AC.destination);o.start(s);o.stop(s+.25)})}catch(e){}}
+
+/* ---------- map ---------- */
+const W=(x,y,w,h)=>`<rect class="w" x="${x}" y="${y}" width="${w}" height="${h}" rx="3"/>`;
+const grid=(x,y,c,r,dx,dy,w,h)=>{let s='';for(let j=0;j<r;j++)for(let i=0;i<c;i++)s+=W(x+i*dx,y+j*dy,w,h);return s};
+const BLD=[
+`<rect x="720" y="520" width="160" height="80" rx="6" fill="#c94f3d"/>${grid(736,534,4,2,36,30,20,18)}<path d="M762 520 792 280h16l30 240" fill="none" stroke="#d8dde6" stroke-width="8" stroke-linejoin="round"/><path d="M770 470h60M778 410h44M786 350h28M768 500l58-62M774 440l46-62M780 380l34-52" stroke="#d8dde6" stroke-width="5"/><circle cx="800" cy="266" r="18" fill="#ff6b4a"/><g class="wave" fill="none" stroke="#ffc93c" stroke-width="7" stroke-linecap="round"><path d="M836 238q20 28 0 56"/><path d="M858 218q34 48 0 96"/><path d="M764 238q-20 28 0 56"/><path d="M742 218q-34 48 0 96"/></g>`,
+`<polygon points="196,472 330,410 464,472" fill="#d1bf98"/><rect x="210" y="472" width="240" height="118" fill="#e9dcc0"/>${[0,1,2,3,4,5].map(k=>`<rect x="${222+k*40}" y="480" width="14" height="104" fill="#fbf5e6"/>`).join('')}${[0,1,2,3,4].map(k=>W(243+k*40,500,16,46)).join('')}<rect x="200" y="588" width="260" height="12" fill="#bfae86"/><text x="330" y="462" text-anchor="middle" font-family="Rubik" font-weight="800" font-size="19" fill="#7a5a2a">НАГОЛОС</text>`,
+`<rect x="1170" y="590" width="20" height="56" fill="#a95a37"/><rect x="1350" y="590" width="20" height="56" fill="#a95a37"/><path d="M1150 700Q1270 600 1390 700" fill="none" stroke="#b8663f" stroke-width="14"/><rect x="1140" y="640" width="260" height="16" fill="#c9764c"/>${[1180,1270,1360].map(x=>`<rect x="${x-3}" y="604" width="6" height="36" fill="#555d6b"/><circle class="w" cx="${x}" cy="600" r="10"/>`).join('')}`,
+`<rect x="470" y="640" width="26" height="62" fill="#8796a8"/><rect x="510" y="656" width="26" height="46" fill="#8796a8"/><rect x="450" y="700" width="220" height="120" rx="6" fill="#4f7cac"/>${grid(464,722,2,2,36,44,22,28)}<polygon points="600,712 572,760 594,760 580,806 622,748 600,748 614,712" fill="#ffc93c" stroke="#7a5a00" stroke-width="3"/>`,
+`<polygon points="940,722 1080,682 1220,722" fill="#a34d22"/><rect x="950" y="722" width="260" height="98" fill="#e07b39"/>${grid(966,746,6,1,40,0,24,44)}<circle cx="1080" cy="704" r="17" fill="#fff" stroke="#333" stroke-width="3"/><path d="M1080 704v-11M1080 704h8" stroke="#333" stroke-width="3"/>`,
+`<rect x="110" y="740" width="12" height="80" fill="#8a93a3"/><rect x="258" y="740" width="12" height="80" fill="#8a93a3"/><rect x="80" y="680" width="220" height="90" rx="10" fill="#263040" stroke="#9aa5b8" stroke-width="6"/><rect class="w" x="95" y="693" width="190" height="64" rx="6"/><text x="190" y="737" text-anchor="middle" font-family="Rubik" font-weight="900" font-size="30" fill="#263040">ЗВУКИ</text>`,
+`<path d="M1370 702a70 70 0 0 1 140 0z" fill="#c8e8ee"/><rect x="1350" y="700" width="180" height="120" rx="6" fill="#7ec4cf"/>${grid(1364,720,4,2,42,46,24,30)}<path d="M1432 664v-20M1424 644h16" stroke="#3d6d75" stroke-width="5"/>`,
+`<path d="M690 850Q810 640 930 850z" fill="#f2efe6"/><path d="M724 850Q810 700 896 850z" fill="#2d3e52"/><polygon class="w" points="810,742 836,778 810,818 784,778"/><rect x="686" y="846" width="248" height="12" rx="4" fill="#9aa5b8"/>`];
+function drawMap(){
+ let stars='';for(let k=0;k<60;k++)stars+=`<circle cx="${(k*263)%1600}" cy="${(k*97)%420}" r="${k%3?1.6:2.6}" fill="#fff" opacity=".7"/>`;
+ const tree=(x,y)=>`<rect x="${x-4}" y="${y-10}" width="8" height="22" fill="#5b3b25"/><circle cx="${x}" cy="${y-24}" r="22" fill="#2e7d4f"/>`;
+ $('#map').insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-label="Мапа міста Звукоград"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b2533"/><stop offset="1" stop-color="#2a6b78"/></linearGradient><filter id="off"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="linear" slope=".55"/><feFuncG type="linear" slope=".55"/><feFuncB type="linear" slope=".6"/></feComponentTransfer></filter></defs>
+ <rect width="1600" height="900" fill="url(#sky)"/>${stars}<circle cx="1460" cy="110" r="46" fill="#f6ecc8"/>
+ <path d="M0 560Q200 470 420 540T850 520T1250 530T1600 500V600H0z" fill="#16454a"/>
+ <rect y="560" width="1600" height="340" fill="#2b6a4b"/>
+ <path d="M1196 560C1236 650 1176 760 1226 900H1336C1296 760 1356 650 1316 560z" fill="#1f6f9a"/>
+ <rect y="640" width="1160" height="32" fill="#3b4252"/><rect x="1384" y="640" width="216" height="32" fill="#3b4252"/>
+ <rect y="862" width="1190" height="38" fill="#3b4252"/><rect x="1350" y="862" width="250" height="38" fill="#3b4252"/>
+ <path d="M0 656H1160M1384 656H1600M0 881H1190M1350 881H1600" stroke="#cfd4dc" stroke-width="3" stroke-dasharray="22 18"/>
+ ${[[60,610],[500,606],[650,604],[980,606],[1110,606],[1560,608],[380,850],[1290,850]].map(p=>tree(...p)).join('')}
+ <rect id="night" width="1600" height="900" fill="#020c12" opacity=".45" style="transition:opacity 2s"/>
+ ${BLD.map((s,i)=>`<g id="b${i}" class="bl" filter="url(#off)">${s}</g>`).join('')}</svg>`)}
+drawMap();
+function city(lit){let n=0;BLD.forEach((_,i)=>{const on=S.best[i]>=0;n+=on;const g=$('#b'+i);on?g.removeAttribute('filter'):g.setAttribute('filter','url(#off)');g.classList.toggle('on',on);if(i===lit){g.classList.remove('lit');void g.getBBox();g.classList.add('lit')}});$('#night').setAttribute('opacity',(.45*(1-n/8)).toFixed(2))}
+function markers(){const c=cur();$('#markers').innerHTML=M.map((m,i)=>{const st=S.best[i]>=0?'done':i===c?'cur':i>c?'locked':'';return `<button class="mk ${st}" data-m="${i}" style="left:${m.x/16}%;top:${m.y/9}%" aria-label="Місія ${i+1}: ${m.t}"><span class="p"><b>${st==='locked'?'🔒':i+1}</b></span>${S.best[i]>=0?`<span class="cr">${[0,1,2].map(j=>CR(j>=S.best[i])).join('')}</span>`:''}</button>`}).join('')}
+function hud(){const c=crys(),any=S.best.some(b=>b>=0);$('#crys').textContent=`${c} / 24`;$('#energy i').style.width=c/24*100+'%';$('#energy span').textContent=`Енергія міста: ${Math.round(c/24*100)}%`;$('#grade').textContent=any?`Бал: ${grade(c)}`:'Бал: —';$('#who').textContent=S.name?`${S.name} ${S.sur}${S.cls?', '+S.cls:''}`:''}
+const refresh=lit=>{hud();markers();city(lit)};
+$('#markers').addEventListener('click',e=>{const b=e.target.closest('.mk');if(!b)return;const i=+b.dataset.m;if(i>cur()){snd('no');say(`Місія ${i+1} ще зачинена. Спершу пройди <b>місію ${cur()+1}</b>.`,'err',4000);return}open(i)});
+
+/* ---------- helper ---------- */
+const bub=$('#bub');let bubT;
+function say(html,mood='info',ms=0){const fb=$('#ov').classList.contains('on')&&$('#fb');if(fb){fb.className=mood==='err'?'err':mood==='ok'?'ok':'';fb.querySelector('.t').innerHTML=html;return}
+ bub.className=mood==='err'?'err':mood==='ok'?'ok':'';bub.innerHTML=`<button class="x" aria-label="Сховати">×</button>${html}`;clearTimeout(bubT);if(!ms&&innerWidth<900)ms=7000;if(ms)bubT=setTimeout(()=>bub.classList.add('hide'),ms)}
+bub.addEventListener('click',e=>{if(e.target.closest('.x'))bub.classList.add('hide')});
+$('#botAv').addEventListener('click',()=>{const c=cur();say(c<8?`Наступна місія — <b>№${c+1} «${M[c].t}»</b>. Натисни на мітку з цифрою на мапі. «Довідник» угорі нагадає правила.`:'Місто сяє! Можеш перепройти будь-яку місію, щоб зібрати більше кристалів.','info',7000)});
+
+/* ---------- drag ---------- */
+let hov=null,picked=null;
+function hover(x,y){const t=document.elementFromPoint(x,y)?.closest('[data-drop]');if(t!==hov){hov&&hov.classList.remove('hov');hov=t;t&&t.classList.add('hov')}}
+function pickable(el,onDrop){el.addEventListener('pointerdown',e=>{if(e.button>0)return;e.preventDefault();const sx=e.clientX,sy=e.clientY;let g=null;try{el.setPointerCapture(e.pointerId)}catch(_){}
+ const mv=ev=>{if(!g){if(Math.hypot(ev.clientX-sx,ev.clientY-sy)<7)return;g=el.cloneNode(true);g.classList.add('ghost');g.classList.remove('sel');document.body.append(g);el.classList.add('lifting')}g.style.left=ev.clientX+'px';g.style.top=ev.clientY+'px';hover(ev.clientX,ev.clientY)};
+ const up=ev=>{el.removeEventListener('pointermove',mv);el.removeEventListener('pointerup',up);el.removeEventListener('pointercancel',up);el.classList.remove('lifting');hov&&hov.classList.remove('hov');hov=null;if(g){g.remove();const t=document.elementFromPoint(ev.clientX,ev.clientY)?.closest('[data-drop]');t&&onDrop(el,t)}else{picked&&picked.classList.remove('sel');picked=picked===el?null:el;picked&&picked.classList.add('sel')}};
+ el.addEventListener('pointermove',mv);el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up)})}
+function tapTarget(t,onDrop){t.addEventListener('click',()=>{if(picked&&document.body.contains(picked)){const p=picked;if(!p.classList.contains('tile')){p.classList.remove('sel');picked=null}onDrop(p,t)}})}
+const bump=t=>{t.classList.remove('bad');void t.offsetWidth;t.classList.add('bad');setTimeout(()=>t.classList.remove('bad'),500)};
+
+/* ---------- mission runner ---------- */
+const ov=$('#ov'),panel=$('#panel');let RUN=null;
+function shell(i,task,tip){panel.innerHTML=`<div class="ph"><span class="n">Місія ${i+1} з 8</span><h2>${M[i].t}</h2><button class="x" id="px" aria-label="Закрити">×</button></div><div class="pb"><p class="task">${task}</p><div id="fb"><div class="av">${BOT}</div><div class="t">${tip}</div></div><div id="mb"></div></div>`;ov.classList.add('on');bub.classList.add('hide');$('#px').onclick=closeP;panel.scrollTop=0;return $('#mb')}
+function closeP(){ov.classList.remove('on');RUN=null;picked=null}
+function start(i,total){RUN={i,total,good:0,miss:new Set(),left:total}}
+function right(id){if(!RUN)return;if(!RUN.miss.has(id))RUN.good++;RUN.left--;snd('ok');if(RUN.left<=0)setTimeout(finish,900)}
+function wrong(id,html){if(!RUN)return;RUN.miss.add(id);snd('no');say(html,'err')}
+function finish(){if(!RUN)return;const{i,good,total}=RUN,acc=good/total,c=acc>=.9?3:acc>=.7?2:acc>=.4?1:0,prev=S.best[i];S.best[i]=Math.max(prev,c);const first=prev<0;save();snd('win');RUN=null;
+ panel.innerHTML=`<div class="ph"><span class="n">Місія ${i+1} виконана</span><h2>${M[i].t}</h2></div><div class="pb res"><h2 style="color:var(--teal);font-size:clamp(26px,3vw,38px)">${c===3?'Блискуче!':c===2?'Чудова робота!':c===1?'Місію виконано!':'Будівлю відновлено, але кристали не засвітилися'}</h2><p>Правильно з першої спроби: <b>${good} з ${total}</b></p><div class="slots">${[0,1,2].map(j=>CR(j>=c).replace('<svg',`<svg style="animation-delay:${j*.25}s"`)).join('')}</div>${!first&&prev>=c?`<p>Твій найкращий результат залишається: ${prev} кр.</p>`:''}${c<3?'<p class="note">Хочеш більше кристалів? Пройди місію ще раз — зарахується найкращий результат.</p>':''}<div class="row"><button class="big v" id="again">Пройти ще раз</button><button class="big" id="tomap">${first?'Увімкнути будівлю':'На мапу'}</button></div></div>`;
+ ov.classList.add('on');$('#again').onclick=()=>open(i);$('#tomap').onclick=()=>{closeP();refresh(first?i:-1);if(i===7&&first)return setTimeout(finale,1400);if(first)say(`${M[i].t.split(':')[0]} знову працює! ${cur()<8?`Відкрито <b>місію ${cur()+1}</b> — натисни на мітку.`:''}`,'ok',7000)};hud()}
+function open(i){picked=null;[m0,m1,m2,m3,m4,m5,m6,m7][i](i)}
+
+/* --- sorting (1 & 5) --- */
+function sortM(i,task,tip,items,bins,binHTML,hint){const b=shell(i,task,tip);start(i,items.length);
+ b.innerHTML=`<div class="pool">${shuf(items.map((_,k)=>k)).map(k=>`<div class="card${/^[а-яіїєґ]/.test(items[k][0])?' w':''}" data-k="${k}">${esc(items[k][0])}</div>`).join('')}</div><div class="bins">${Object.keys(bins).map(bk=>`<div class="bin" data-drop="${bk}">${binHTML(bk)}<div class="got"></div></div>`).join('')}</div>`;
+ const drop=(c,t)=>{const k=+c.dataset.k,it=items[k];if(it[1]===t.dataset.drop){t.querySelector('.got').insertAdjacentHTML('beforeend',`<span>${esc(it[0])}</span>`);c.remove();say('Правильно! Так тримати.','ok');right(k)}else{bump(t);wrong(k,hint(it))}};
+ b.querySelectorAll('.card').forEach(c=>pickable(c,drop));b.querySelectorAll('.bin').forEach(t=>tapTarget(t,drop))}
+function m0(i){sortM(i,'Радіовежа передає звуки неправильно! <b>Перетягни кожну картку</b> — правило чи приклади — до потрібної антени. Можна й так: торкнись картки, потім — антени.','Привіт! Я — робот <b>Звучик</b>. Спершу згадаймо, як звучать <b>голосні</b>. Помилишся — підкажу!',D0,B0,k=>`<h3>${B0[k][0]}</h3><small>${B0[k][1]}</small>`,it=>`Не та антена! ${RV[it[1]]}`)}
+function m4(i){sortM(i,'На вокзалі переплуталися потяги! <b>Розсади слова у вагони</b> за тим, що відбувається з приголосним.','Вимов слово вголос і прислухайся до звука <b>на межі</b> двох приголосних або в кінці слова.',D4,B4,k=>`<h3>${B4[k][0]}</h3><small>${B4[k][1]}</small>`,it=>`<b>«${esc(it[0])}»</b> їде в іншому вагоні. ${RC[it[1]]}`)}
+
+/* --- 2: stress --- */
+function m1(i){const b=shell(i,'У бібліотеці стерлися наголоси, і голосні звучать неправильно. <b>Натисни на наголошений голосний</b> у кожному слові.','Вимов слово так, ніби кличеш когось здалеку. Наголошений склад звучить <b>найдовше й найсильніше</b>.');
+ const W1=D1.map(d=>{const p=d[0].indexOf('́');return[d[0].replace('́',''),p-1]});start(i,W1.length);
+ b.innerHTML=`<div class="stress">${W1.map(([w],k)=>`<div class="srow" data-k="${k}">${[...w].map((ch,j)=>VOW.includes(ch)?`<button class="lt" data-j="${j}">${ch}</button>`:`<span class="lt c">${ch}</span>`).join('')}<span class="sx"></span></div>`).join('')}</div>`;
+ b.querySelectorAll('.srow').forEach(r=>r.addEventListener('click',e=>{const t=e.target.closest('button.lt');if(!t||r.classList.contains('done'))return;const k=+r.dataset.k;if(+t.dataset.j===W1[k][1]){t.classList.add('st');r.classList.add('done');r.querySelector('.sx').innerHTML=D1[k][1];say('Так! Від наголосу залежить, чи чітко звучатиме голосний.','ok');right(k)}else{bump(t);wrong(k,`Ні, тут наголос падає не на «${t.textContent}». Вимов слово повільно й вголос.`)}}))}
+
+/* --- 3: е/и gaps --- */
+function m2(i){const b=shell(i,'Міст тримається на перевірочних словах. <b>Перетягни букву е чи и</b> у кожне слово (або торкнись букви, а потім — пропуску).','Ненаголошені [е] та [и] легко сплутати. Зміни слово так, щоб звук став <b>наголошеним</b>: село — се́ла.');start(i,D2.length);
+ b.innerHTML=`<div class="bank"><div class="tile" data-s="е">е</div><div class="tile" data-s="и">и</div></div><div class="gaps">${D2.map((d,k)=>{const[a,z]=d[0].split('_');return `<div class="grow"><span class="w">${esc(a)}<span class="gap" data-drop="${k}"></span>${esc(z)}</span><span class="q"></span></div>`}).join('')}</div>`;
+ const drop=(c,t)=>{if(t.classList.contains('okk'))return;const k=+t.dataset.drop,d=D2[k];if(c.dataset.s===d[1]){t.textContent=d[1];t.classList.add('okk');t.removeAttribute('data-drop');t.closest('.grow').querySelector('.q').textContent=`Перевірка: ${d[2]}`;say(`Правильно: перевірочне слово <b>${d[2]}</b>.`,'ok');right(k)}else{bump(t);wrong(k,`Не «${c.dataset.s}». Підбери слово, де цей звук під наголосом, — наприклад, <b>${d[2]}</b>.`)}};
+ b.querySelectorAll('.tile').forEach(c=>pickable(c,drop));b.querySelectorAll('.gap').forEach(t=>tapTarget(t,drop))}
+
+/* --- 4: odd one out --- */
+function m3(i){const b=shell(i,'У кожній лінії електромережі є <b>один зайвий провід</b> — слово, де звук вимовляється не так, як в інших. Натисни на нього, щоб перерізати!','Вимов усі чотири слова вголос. Що звучить <b>однаково</b> в трьох із них?');start(i,D3.length);
+ b.innerHTML=D3.map((r,k)=>`<div class="wire" data-r="${k}"><span class="bolt">${k+1}</span>${shuf(r[0].map((w,j)=>`<button class="sock" data-j="${j}">${esc(w)}</button>`)).join('')}</div>`).join('');
+ b.querySelectorAll('.wire').forEach(wr=>wr.addEventListener('click',e=>{const s=e.target.closest('.sock');if(!s||wr.classList.contains('done'))return;const k=+wr.dataset.r,r=D3[k];if(+s.dataset.j===r[1]){s.classList.add('cut');wr.classList.add('done');wr.insertAdjacentHTML('beforeend',`<span class="ex">${r[2]}</span>`);say('Струм пішов!','ok');right(k)}else{bump(s);wrong(k,`«${esc(s.textContent)}» тут на своєму місці. Шукай слово, яке звучить <b>інакше</b>, ніж решта.`)}}))}
+
+/* --- 6: tablo --- */
+function m5(i){const b=shell(i,'Аварія переплутала транскрипції на табло! <b>Перевір кожне табло</b>: правильно записано вимову чи з помилкою?','Не всі табло помиляються! Деякі записи правильні — їх треба підтвердити.');start(i,D5.length);
+ b.innerHTML=`<div class="tabs">${D5.map((d,k)=>`<div class="tab" data-k="${k}"><div class="scr">${d[0]} — ${d[1]}</div><div class="act"><button class="y">Правильно</button><button class="n">Помилка</button></div></div>`).join('')}</div>`;
+ b.querySelectorAll('.tab').forEach(tb=>tb.addEventListener('click',e=>{const t=e.target.closest('button');if(!t||tb.classList.contains('ok'))return;const k=+tb.dataset.k,d=D5[k],says=t.classList.contains('y')?1:0;if(says===d[2]){tb.classList.add('ok');tb.querySelector('.scr').innerHTML=`${d[0]} — ${d[3]}`;tb.querySelector('.act').innerHTML=d[4];say(d[2]?'Так, табло правильне.':'Помилку виправлено!','ok');right(k)}else{bump(tb);wrong(k,d[2]?`Насправді табло правильне! ${d[4]}`:`На цьому табло є помилка. Підказка: ${d[4]}`)}}))}
+
+/* --- 7: lab --- */
+function m6(i){const b=shell(i,'У лабораторії виміряли звуки. <b>Обери, як вимовляється виділене</b> в кожному слові.','Тут працюють правила <b>приголосних</b>: дзвінкі не глухнуть, глухі перед дзвінкими дзвінчають, а шиплячі й свистячі уподібнюються.');start(i,D6.length);
+ b.innerHTML=`<div class="labs">${D6.map((d,k)=>`<div class="lab" data-k="${k}"><div class="w">${esc(d[0])}<u>${esc(d[1])}</u>${esc(d[2])}</div><div class="op">${shuf(d[3].map((o,j)=>`<button data-j="${j}">${o}</button>`)).join('')}</div><div class="ex"></div></div>`).join('')}</div>`;
+ b.querySelectorAll('.lab').forEach(l=>l.addEventListener('click',e=>{const t=e.target.closest('button');if(!t||l.classList.contains('done'))return;const k=+l.dataset.k,d=D6[k];if(+t.dataset.j===d[4]){t.classList.add('y');l.classList.add('done');l.querySelector('.ex').innerHTML=d[5];say('Вимірювання точне!','ok');right(k)}else{bump(t);wrong(k,`Ні, не ${t.textContent}. Вимов «${esc(d[0]+d[1]+d[2])}» вголос і прислухайся.`)}}))}
+
+/* --- 8: speed --- */
+function m7(i){const b=shell(i,'Остання перевірка! Ядро показує слово з виділеною буквою. <b>Встигни вирішити за 10 секунд</b>: звук вимовляється так, як пишеться, чи змінюється?','Тут немає другої спроби — лише швидкість і знання. Готовий? Поїхали!');const list=shuf(D7.map((_,k)=>k));start(i,list.length);let n=0,tm=0,t0=0,lock=true;
+ b.innerHTML=`<div class="core"><div class="steps" id="st"></div><div class="ring" id="ring" style="--p:100"><div><div><small id="cnt" style="opacity:.8"></small><div class="w" id="cw"></div></div></div></div><div class="dbtn"><button data-v="0">Як пишеться</button><button data-v="1">Вимова змінюється</button></div></div>`;
+ const ring=$('#ring');
+ const next=()=>{if(!RUN||n>=list.length)return;lock=false;ring.className='ring';const d=D7[list[n]];$('#cw').innerHTML=`${esc(d[0])}<u>${esc(d[1])}</u>${esc(d[2])}`;$('#cnt').textContent=`Слово ${n+1} з ${list.length}`;$('#st').innerHTML=list.map((_,j)=>`<i class="${j<n?'d':j===n?'c':''}"></i>`).join('');t0=performance.now();cancelAnimationFrame(tm);const tick=()=>{if(!RUN||lock)return;const p=100-(performance.now()-t0)/100;ring.style.setProperty('--p',Math.max(0,p));if(p<=0)answer(null);else tm=requestAnimationFrame(tick)};tick()};
+ const answer=v=>{if(lock||!RUN)return;lock=true;const k=list[n],d=D7[k];n++;if(v===d[3]){ring.classList.add('ok');say(d[4],'ok');right(k);if(RUN&&RUN.left>0)setTimeout(next,900)}else{ring.classList.add('no');RUN.left--;RUN.miss.add(k);snd('no');say((v===null?'Час вийшов! ':'')+d[4],'err');if(RUN.left<=0)setTimeout(finish,1800);else setTimeout(next,2000)}};
+ b.querySelector('.dbtn').addEventListener('click',e=>{const t=e.target.closest('button');t&&answer(+t.dataset.v)});
+ setTimeout(next,1500)}
+
+/* ---------- finale & certificate ---------- */
+function confetti(){const cs=['#ffc93c','#ff6b4a','#2bb3c0','#2fa65a','#ffffff'];for(let k=0;k<90;k++){const c=document.createElement('i');c.className='conf';c.style.left=Math.random()*100+'vw';c.style.background=cs[k%5];c.style.animationDuration=2+Math.random()*2.5+'s';c.style.animationDelay=Math.random()*1.2+'s';document.body.append(c);setTimeout(()=>c.remove(),5200)}}
+function finale(){snd('win');confetti();const c=crys(),g=grade(c);panel.innerHTML=`<div class="ph"><span class="n">Ядро активовано</span><h2>Звукоград врятовано!</h2><button class="x" id="px" aria-label="Закрити">×</button></div><div class="pb res"><div style="width:130px;margin:0 auto">${BOT}</div><h2 style="color:var(--teal);font-size:clamp(28px,3.4vw,44px);margin:6px 0">${esc(S.name)}, ти справжній рятівник міста!</h2><p style="font-size:18px">Зібрано кристалів: <b>${c} з 24</b> · Оцінка: <b style="font-size:26px;color:var(--acc)">${g}</b> з 12</p><div class="row"><button class="big" id="cert">Отримати сертифікат</button><button class="big v" id="look">Подивитися на місто</button></div></div>`;ov.classList.add('on');$('#px').onclick=closeP;$('#look').onclick=()=>{closeP();say('Милуйся містом! Кожна будівля засвітилася завдяки твоїм відповідям.','ok',6000)};$('#cert').onclick=cert}
+function loadImg(src){return new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src})}
+async function cert(){const c=crys(),g=grade(c),date=new Date().toLocaleDateString('uk-UA');
+ panel.innerHTML=`<div class="ph"><span class="n">Сертифікат</span><h2>Твоя нагорода</h2><button class="x" id="px" aria-label="Закрити">×</button></div><div class="pb"><canvas id="cv" width="1600" height="1130"></canvas><p class="note" style="margin:10px 0">Щоб зберегти сертифікат, натисни на нього правою кнопкою миші й обери «Зберегти зображення» (на телефоні — утримуй пальцем) або зроби знімок екрана й надішли вчителеві.</p><div class="row" style="justify-content:flex-start"><button class="big v" id="cp">Копіювати результат</button><button class="big" id="cl">До міста</button></div></div>`;ov.classList.add('on');$('#px').onclick=closeP;$('#cl').onclick=closeP;
+ $('#cp').onclick=async()=>{const t=`Звукоград — сертифікат\n${S.sur} ${S.name}${S.cls?', '+S.cls:''}\nКристали: ${c}/24\nОцінка: ${g} з 12\nМісії: ${S.best.map((b,j)=>`${j+1}) ${Math.max(0,b)}/3`).join('; ')}\nДата: ${date}`;try{await navigator.clipboard.writeText(t);$('#cp').textContent='Скопійовано!'}catch(e){$('#cp').textContent='Не вдалося скопіювати'}};
+ const cv=$('#cv'),x=cv.getContext('2d'),bot=await loadImg('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(BOT));try{await document.fonts.ready}catch(e){}
+ const Wd=1600,H=1130,rr=(X,Y,w,h,r)=>{x.beginPath();x.roundRect?x.roundRect(X,Y,w,h,r):x.rect(X,Y,w,h)};
+ x.fillStyle='#fffaf0';x.fillRect(0,0,Wd,H);x.lineWidth=18;x.strokeStyle='#13707d';rr(30,30,Wd-60,H-60,40);x.stroke();x.lineWidth=5;x.strokeStyle='#ffc93c';rr(62,62,Wd-124,H-124,28);x.stroke();
+ x.textAlign='center';x.fillStyle='#13707d';x.font='900 96px Rubik';x.fillText('СЕРТИФІКАТ',Wd/2,215);x.fillStyle='#ff6b4a';x.font='900 44px Rubik';x.fillText('Рятівника Звукограда',Wd/2,285);
+ x.fillStyle='#4a5568';x.font='700 34px Nunito';x.fillText('засвідчує, що',Wd/2,360);x.fillStyle='#1d2433';x.font='900 78px Rubik';x.fillText(`${S.sur} ${S.name}`.trim()||'Учень',Wd/2,455);
+ x.font='700 34px Nunito';x.fillStyle='#4a5568';x.fillText(`${S.cls?'учень/учениця '+S.cls+' класу, ':''}успішно відновив(-ла) місто Звукоград,`,Wd/2,510);x.fillText('знаючи, як вимовляються голосні та приголосні звуки',Wd/2,552);
+ x.fillStyle='#e6f6f7';rr(330,585,940,220,30);x.fill();
+ x.save();x.translate(450,695);x.fillStyle='#4fd1ff';x.strokeStyle='#145e74';x.lineWidth=5;x.beginPath();x.moveTo(0,-70);x.lineTo(55,-20);x.lineTo(0,70);x.lineTo(-55,-20);x.closePath();x.fill();x.stroke();x.restore();
+ x.textAlign='left';x.fillStyle='#13707d';x.font='900 64px Rubik';x.fillText(`${c} / 24`,540,690);x.font='700 30px Nunito';x.fillStyle='#4a5568';x.fillText('звукових кристалів',540,740);
+ x.textAlign='center';x.fillStyle='#ff6b4a';x.beginPath();x.arc(1120,690,95,0,7);x.fill();x.fillStyle='#fff';x.font='900 92px Rubik';x.fillText(g,1120,722);x.font='800 24px Nunito';x.fillText('балів з 12',1120,760);
+ const sw=95;S.best.forEach((b,j)=>{const X=Wd/2-(8*sw)/2+j*sw+sw/2;x.fillStyle=b>=3?'#2fa65a':b>=1?'#ffc93c':'#ccc';x.beginPath();x.arc(X,870,32,0,7);x.fill();x.fillStyle='#fff';x.font='900 26px Rubik';x.fillText(Math.max(0,b),X,880);x.fillStyle='#5b6475';x.font='700 18px Nunito';x.fillText('Місія '+(j+1),X,930)});
+ if(bot){x.drawImage(bot,110,760,200,233);x.drawImage(bot,1290,760,200,233)}x.fillStyle='#5b6475';x.font='700 26px Nunito';x.fillText(`Дата: ${date} · Робот-помічник Звучик`,Wd/2,1010);
+ try{const im=new Image();im.src=cv.toDataURL('image/png');im.id='cv';im.alt='Сертифікат';cv.replaceWith(im)}catch(e){}}
+
+/* ---------- help ---------- */
+$('#bHelp').onclick=()=>{panel.innerHTML=`<div class="ph"><span class="n">Довідник Звучика</span><h2>Як вимовляються звуки</h2><button class="x" id="px" aria-label="Закрити">×</button></div><div class="pb"><div class="ref"><div><h3>Голосні звуки</h3>${Object.values(RV).map(r=>`<p>${r}</p>`).join('')}</div><div><h3>Приголосні звуки</h3>${Object.values(RC).map(r=>`<p>${r}</p>`).join('')}</div></div><p class="task" style="margin-top:14px"><b>Як грати:</b> натискай на мітки з цифрами на мапі — це місії. За точні відповіді з першої спроби — до 3 кристалів за місію. Після кожної місії засвічується будівля, а наступна місія відкривається. 24 кристали = 12 балів. Пройти місію можна кілька разів — зараховується найкращий результат.</p><div class="row" style="justify-content:flex-start">${S.best[7]>=0?'<button class="big" id="hc">Мій сертифікат</button>':''}<button class="big r" id="hr">Почати гру спочатку</button></div></div>`;ov.classList.add('on');$('#px').onclick=closeP;const hc=$('#hc');hc&&(hc.onclick=cert);
+ $('#hr').onclick=e=>{const t=e.currentTarget;if(t.dataset.c){S.best=Array(8).fill(-1);save();closeP();refresh();say('Прогрес скинуто. Місто знову чекає на рятівника!','info',5000)}else{t.dataset.c=1;t.textContent='Точно? Натисни ще раз'}}};
+const sndBtn=$('#bSnd');sndBtn.onclick=()=>{S.snd=!S.snd;save();sndBtn.style.opacity=S.snd?1:.45};sndBtn.style.opacity=S.snd?1:.45;
+function fs(){const d=document,el=d.documentElement;try{if(!(d.fullscreenElement||d.webkitFullscreenElement)){const r=el.requestFullscreen||el.webkitRequestFullscreen;r&&Promise.resolve(r.call(el)).catch(()=>{})}else(d.exitFullscreen||d.webkitExitFullscreen).call(d)}catch(e){}}
+$('#bFs').onclick=fs;
+addEventListener('keydown',e=>{if(e.key==='Escape'&&ov.classList.contains('on')&&!RUN)closeP()});
+
+/* ---------- intro ---------- */
+const LEG='Увага! Говорить центральна система Звукограда!\nУ місті сталася фонетична аварія. Звуки почали вимовлятися неправильно: радіовежа шипить, табло показують помилки, а будинки згасли.\nВідновити місто може лише той, хто знає, як правильно вимовляти голосні та приголосні звуки. Пройди вісім місій, збери звукові кристали й увімкни центральне ядро.\nЗвукоград потребує саме тебе!';
+let li=0;const lg=$('#legend');const type=()=>{li=Math.min(LEG.length,li+2);lg.textContent=LEG.slice(0,li);if(li<LEG.length)setTimeout(type,22)};type();lg.onclick=()=>{li=LEG.length};
+$('#fSur').value=S.sur;$('#fName').value=S.name;$('#fCls').value=S.cls;
+if(S.name&&S.best.some(b=>b>=0))$('#iNote').textContent=`З поверненням, ${S.name}! Твій прогрес збережено: ${crys()} кристалів.`;
+$('#bStart').onclick=()=>{const f=[$('#fSur'),$('#fName')];let ok=true;f.forEach(i=>{i.classList.remove('bad');if(!i.value.trim()){void i.offsetWidth;i.classList.add('bad','shake');ok=false}});if(!ok){$('#iNote').textContent='Впиши прізвище та ім’я — вони з’являться у твоєму сертифікаті.';return}
+ S.sur=f[0].value.trim();S.name=f[1].value.trim();S.cls=$('#fCls').value.trim();save();fs();snd('win');$('#intro').remove();refresh();
+ setTimeout(()=>say(cur()===0?`${esc(S.name)}, я — робот <b>Звучик</b>! Місто згасло. Почнімо з <b>місії 1</b> на радіовежі — її мітка підстрибує на мапі. Загубишся — натисни на мене.`:`Продовжуємо! Наступна — <b>місія ${Math.min(8,cur()+1)}</b>.`,'info',9000),400)};
+refresh();
+}
+</script>
+</body>
+</html>

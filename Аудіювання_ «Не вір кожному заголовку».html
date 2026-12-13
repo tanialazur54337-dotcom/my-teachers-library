@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Аудіювання: «Не вір кожному заголовку»</title>
+<meta name="claude:search" content="Інтерактивний урок української мови для 8 класу: аудіювання тексту публіцистичного стилю про фейки та перевірку інформації. Учень читає або слухає текст, а потім крок за кроком виконує три частини завдань: тести, послідовність і відповідність, відкриті відповіді. Наприкінці бачить бали за тестову частину й копіює відповіді для вчителя. Схоже на онлайн-тест або робочий аркуш.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101318);--ink:light-dark(#16181c,#eceef2);--mute:light-dark(#5b6270,#9aa3b2);--line:light-dark(#dde1e8,#2a303a);--card:light-dark(#f4f6f9,#171b22);--band:light-dark(#0b2a5b,#0a1730);--acc:light-dark(#d7261e,#ff6157);--ok:light-dark(#1d7a46,#4cc884)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.1;margin:0}
+.wrap{max-width:820px;margin:0 auto;padding:0 18px}
+button,select,input,textarea{font:inherit;color:inherit}
+button{min-height:44px;padding:10px 20px;border-radius:10px;border:2px solid var(--ink);background:transparent;font-weight:700;cursor:pointer}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,label:focus-within{outline:3px solid var(--acc);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--band);color:#fff;padding:26px 0 0}
+header .top{display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header p{margin:0 0 6px;color:#c9d6ee;font-size:14px}
+header h1{font-size:clamp(26px,5vw,40px)}
+header svg{width:150px;flex:none}
+.steps{display:flex;gap:6px;margin-top:22px;overflow-x:auto;padding-bottom:0}
+.steps a{flex:1 0 auto;color:#c9d6ee;text-decoration:none;font-size:14px;font-weight:700;padding:10px 12px 12px;border-top:4px solid #3a5a90;white-space:nowrap}
+.steps a.on{color:#fff;border-color:var(--acc)}
+.steps a.done{border-color:#8fb0e6}
+</style>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <p>Українська мова · 8 клас · Аудіювання тексту публіцистичного стилю</p>
+        <h1>Не вір кожному заголовку</h1>
+      </div>
+      <svg viewBox="0 0 150 90" aria-hidden="true">
+        <g fill="none" stroke="#fff" stroke-width="3">
+          <ellipse cx="28" cy="30" rx="22" ry="7"/><path d="M6 30l8 22h28l8-22"/>
+          <ellipse cx="75" cy="30" rx="22" ry="7"/><path d="M53 30l8 22h28l8-22"/>
+          <ellipse cx="122" cy="30" rx="22" ry="7"/><path d="M100 30l8 22h28l8-22"/>
+        </g>
+        <g fill="#ff6157"><circle cx="28" cy="62" r="3"/><circle cx="75" cy="64" r="3"/><circle cx="122" cy="66" r="3"/></g>
+        <g fill="#c9d6ee" font-size="11" font-family="Manrope,sans-serif" font-weight="700" text-anchor="middle">
+          <text x="28" y="86">правда</text><text x="75" y="86">добро</text><text x="122" y="86">користь</text>
+        </g>
+      </svg>
+    </div>
+    <nav class="steps" id="steps" aria-label="Кроки уроку">
+      <a href="#tekst">1. Текст</a>
+      <a href="#chastyna-1">2. Завдання 1–8</a>
+      <a href="#chastyna-2">3. Завдання 9–11</a>
+      <a href="#chastyna-3">4. Завдання 12–16</a>
+      <a href="#rezultat">5. Результат</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+main{padding:32px 0 60px}
+section.view{display:none}
+section.view.on{display:block}
+.lead{color:var(--mute);margin:8px 0 22px}
+h2{font-size:clamp(24px,4vw,32px)}
+.listen{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--card);border-radius:12px;padding:14px 16px;margin-bottom:26px}
+.listen span{color:var(--mute);font-size:14px}
+article{font:18px/1.7 "Source Serif 4",Georgia,serif;max-width:68ch}
+article h3{font:800 26px/1.15 Manrope,sans-serif;margin-bottom:18px}
+article p{margin:0 0 1em}
+.nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:34px;padding-top:22px;border-top:1px solid var(--line)}
+</style>
+<main class="wrap">
+
+<section class="view" id="v-tekst">
+  <h2>Крок 1. Ознайомтеся з текстом</h2>
+  <p class="lead">Прослухайте текст або уважно прочитайте його двічі. Потім перейдіть до завдань. Повертатися до тексту під час виконання завдань не варто: перевіряємо, що ви запам'ятали.</p>
+  <div class="listen">
+    <button class="pri" id="say" type="button">Прослухати текст</button>
+    <span id="sayNote">Озвучує голос вашого браузера, звучання може бути трохи механічним.</span>
+  </div>
+  <article id="art">
+    <h3>Не вір кожному заголовку</h3>
+    <p>Щоранку, ще не встигнувши вмитися, більшість із нас тягнеться до смартфона. Стрічка новин, повідомлення в месенджерах, короткі відео — і ось уже за п'ятнадцять хвилин ми «знаємо» про світ більше, ніж наші прадіди дізнавалися за тиждень. Але чи справді знаємо? Чи, може, лише думаємо, що знаємо?</p>
+    <p>Інформація сьогодні схожа на повноводну річку після зливи: її багато, вона швидка, проте каламутна. Поряд із перевіреними фактами в ній пливуть чутки, перекручені цитати, вигадані історії. Такі повідомлення називають фейками — від англійського слова, що означає «підробка». І найнебезпечніше те, що фейк майже ніколи не виглядає брехнею. Він має гучний заголовок, емоційне фото й обов'язково закликає: «Терміново поширте!»</p>
+    <p>Згадаймо випадок, що трапився в одній київській школі. Восьмикласниця Соломія побачила в мережі повідомлення: через аварію на водогоні уроки нібито скасовують на цілий тиждень. Дівчинка, не вагаючись, переслала новину в класний чат. За годину про «канікули» знала вся паралель. А наступного ранку учні з подивом з'ясували, що ніякої аварії не було. Хтось просто пожартував, а сотні людей повірили.</p>
+    <p>Смішно? Можливо. Але уявімо, що йдеться не про уроки, а про здоров'я, безпеку чи долю країни. Під час війни ворог свідомо поширює неправдиві повідомлення, щоб посіяти паніку, розсварити нас, змусити зневіритися. Тому інформаційна гігієна сьогодні — така ж звична потреба, як миття рук.</p>
+    <p>Як же не потрапити в пастку? Рецепт простий, хоч і вимагає зусиль. По-перше, зупиніться. Якщо новина викликає бурю емоцій — гнів, страх чи захват, — це сигнал придивитися уважніше. По-друге, перевірте джерело: хто автор повідомлення, чи є офіційне підтвердження? По-третє, пошукайте ту саму новину на кількох надійних ресурсах. І лише після цього вирішуйте, чи варто нею ділитися.</p>
+    <p>Хтось скаже: «Навіщо стільки клопоту? Я ж просто переслав». Проте саме з таких «просто» складається величезна хвиля дезінформації. Кожен із нас — не лише читач, а й ланка в ланцюжку. Від нашого вибору залежить, чи зупиниться брехня на нас, чи помчить далі.</p>
+    <p>Давньогрецький філософ Сократ, як розповідає легенда, радив пропускати почуте крізь три сита: правди, добра й користі. Минуло понад дві тисячі років, а порада не втратила сили. Тож наступного разу, коли палець потягнеться до кнопки «Поділитися», зупиніться на мить. Запитайте себе: чи це правда? Чи принесе це добро? Чи буде від цього користь?</p>
+    <p>Пам'ятайте: вільна людина — це людина, яка мислить. А мислити — означає сумніватися, перевіряти й робити власний вибір.</p>
+  </article>
+  <div class="nav"><span></span><button class="pri" data-go="chastyna-1">Перейти до завдань →</button></div>
+</section>
+
+<style>
+.q{margin:0 0 26px}
+.q h3{font-size:18px;font-weight:700;line-height:1.35;margin-bottom:10px}
+.q h3 b{color:var(--acc)}
+.opts{display:grid;gap:8px}
+.opts label{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:2px solid var(--line);border-radius:10px;cursor:pointer;min-height:44px}
+.opts label:has(input:checked){border-color:var(--ink);background:var(--card)}
+.opts input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--acc);flex:none}
+.items{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:6px}
+.items li{background:var(--card);border-radius:8px;padding:10px 14px}
+.pick{display:flex;gap:10px;flex-wrap:wrap}
+.pick label{display:flex;align-items:center;gap:8px;font-weight:700}
+select{min-height:44px;font-size:16px;padding:8px 10px;border:2px solid var(--line);border-radius:8px;background:var(--bg)}
+.match{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-bottom:12px}
+@media(max-width:600px){.match{grid-template-columns:minmax(0,1fr)}}
+.match h4{margin:0 0 8px;font-size:14px;color:var(--mute)}
+textarea{width:100%;min-height:96px;font-size:16px;padding:12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);resize:vertical}
+.hint{font-size:13px;color:var(--mute);margin-top:4px}
+</style>
+
+<section class="view" id="v-chastyna-1">
+  <h2>Частина 1. Завдання 1–8</h2>
+  <p class="lead">Оберіть одну правильну відповідь.</p>
+  <div id="p1"></div>
+  <div class="nav"><button data-go="tekst">← До тексту</button><button class="pri" data-go="chastyna-2">Далі: завдання 9–11 →</button></div>
+</section>
+
+<section class="view" id="v-chastyna-2">
+  <h2>Частина 2. Завдання 9–11</h2>
+  <p class="lead">Установіть послідовність або відповідність: біля кожної цифри оберіть букву.</p>
+  <div id="p2"></div>
+  <div class="nav"><button data-go="chastyna-1">← Завдання 1–8</button><button class="pri" data-go="chastyna-3">Далі: завдання 12–16 →</button></div>
+</section>
+
+<section class="view" id="v-chastyna-3">
+  <h2>Частина 3. Завдання 12–16</h2>
+  <p class="lead">Дайте коротку відповідь власними словами. Ці відповіді перевірить учитель.</p>
+  <div id="p3"></div>
+  <div class="nav"><button data-go="chastyna-2">← Завдання 9–11</button><button class="pri" data-go="rezultat">Далі: завершення →</button></div>
+</section>
+
+<style>
+.who{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px;margin-bottom:18px}
+.who label{display:grid;gap:4px;font-weight:700;font-size:14px}
+.who input{min-height:44px;font-size:16px;padding:8px 12px;border:2px solid var(--line);border-radius:8px;background:var(--bg)}
+.miss{background:var(--card);border-left:4px solid var(--acc);padding:12px 16px;border-radius:6px;margin-bottom:18px}
+.score{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:8px 0 18px}
+.score strong{font-size:clamp(48px,10vw,72px);line-height:1;color:var(--acc)}
+.marks{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px;margin-bottom:22px}
+.marks div{border:2px solid var(--line);border-radius:8px;padding:8px;text-align:center;font-weight:700}
+.marks .y{border-color:var(--ok);color:var(--ok)}
+.marks .n{border-color:var(--acc);color:var(--acc)}
+.marks .h{color:var(--mute)}
+#report{min-height:220px;font-size:14px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:12px 0}
+#copied{color:var(--ok);font-weight:700}
+</style>
+<section class="view" id="v-rezultat">
+  <h2>Завершення роботи</h2>
+  <div id="before">
+    <p class="lead">Уведіть ім'я та клас, перевірте, чи на всі завдання є відповіді, і натисніть «Завершити». Після цього змінити відповіді вже не можна.</p>
+    <div class="who">
+      <label>Прізвище та ім'я<input id="name" autocomplete="name"></label>
+      <label>Клас<input id="cls" placeholder="8-А"></label>
+    </div>
+    <div id="miss"></div>
+    <div class="nav"><button data-go="chastyna-3">← Завдання 12–16</button><button class="pri" id="finish">Завершити й перевірити</button></div>
+  </div>
+  <div id="after" hidden>
+    <div class="score"><strong id="pts"></strong><span>балів із 16 за завдання 1–11. Завдання 12–16 (ще 8 балів) оцінить учитель.</span></div>
+    <div class="marks" id="marks"></div>
+    <h3>Надішліть відповіді вчителеві</h3>
+    <p class="lead">Натисніть «Скопіювати» і вставте текст у повідомлення вчителеві або в Classroom.</p>
+    <div class="row"><button class="pri" id="copy">Скопіювати відповіді</button><span id="copied" aria-live="polite"></span></div>
+    <textarea id="report" readonly></textarea>
+    <div class="row"><button id="reset">Почати спочатку</button></div>
+  </div>
+</section>
+</main>
+
+<script>
+{
+const L=['А','Б','В','Г','Д'];
+const tests=[
+ ['Яка тема прослуханого тексту?',['шкода смартфонів для здоров\'я','уміння розпізнавати неправдиву інформацію','життя сучасної київської школи','вчення давньогрецького філософа Сократа'],1],
+ ['З чим автор порівнює сучасну інформацію?',['з бурхливим морем','з густим лісом','з повноводною річкою після зливи','з величезною бібліотекою'],2],
+ ['Про що йшлося в повідомленні, яке побачила Соломія?',['школу закривають на ремонт','уроки скасовують на тиждень через аварію на водогоні','канікули почнуться раніше через морози','у школі оголосили карантин'],1],
+ ['Що означає слово «фейк» за текстом?',['чутка','помилка','жарт','підробка'],3],
+ ['Що, на думку автора, має насторожити, коли читаєш новину?',['занадто короткий заголовок','відсутність фотографії','сильні емоції, які вона викликає','велика кількість коментарів'],2],
+ ['Крізь які три «сита» радив пропускати почуте Сократ?',['правди, добра й користі','правди, краси й сили','знання, віри й надії','честі, мудрості й користі'],0],
+ ['Навіщо автор розповідає історію про Соломію?',['щоб розважити читача кумедним випадком','щоб засудити вчинок дівчинки','щоб життєвим прикладом підтвердити свою думку','щоб повідомити новину про київську школу'],2],
+ ['Як у тексті розуміється вислів «інформаційна гігієна»?',['регулярне очищення телефону від зайвих файлів','звичка уважно перевіряти інформацію, перш ніж їй вірити','повна відмова від соціальних мереж','обмеження часу, проведеного в інтернеті'],1]
+];
+const part2=[
+ {n:9,q:'Установіть послідовність подій в історії про Соломію.',items:['Про «канікули» дізналася вся паралель.','Соломія побачила в мережі повідомлення.','Учні з\'ясували, що аварії не було.','Дівчинка переслала новину в класний чат.'],a:[1,3,0,2],k:4},
+ {n:10,q:'Установіть послідовність порад, які дає автор.',items:['Пошукати новину на кількох надійних ресурсах.','Вирішити, чи варто ділитися новиною.','Зупинитися, якщо новина викликає бурю емоцій.','Перевірити джерело повідомлення.'],a:[2,3,0,1],k:4},
+ {n:11,q:'Установіть відповідність між засобом публіцистичного стилю та прикладом із тексту. Один приклад зайвий.',left:['Риторичне запитання','Порівняння','Заклик до читача','Посилання на авторитет'],items:['«Пам\'ятайте: вільна людина — це людина, яка мислить»','«Щоранку… більшість із нас тягнеться до смартфона»','«Але чи справді знаємо?»','«Інформація сьогодні схожа на повноводну річку після зливи»','Порада Сократа про три сита'],a:[2,3,0,4],k:5}
+];
+const open=[
+ ['Чому, на думку автора, фейк особливо небезпечний?','1–2 речення'],
+ ['З якою метою, за текстом, ворог під час війни поширює неправдиві повідомлення? Назвіть дві мети.','1–2 речення'],
+ ['Сформулюйте одним реченням основну думку тексту.','1 речення'],
+ ['Як ви розумієте вислів автора «Кожен із нас — не лише читач, а й ланка в ланцюжку»?','2–3 речення'],
+ ['Чи погоджуєтеся ви з автором, що перевіряти інформацію — обов\'язок кожного? Висловіть свою думку, наведіть один аргумент і приклад із власного життя чи спостережень.','4–5 речень']
+];
+const KEY='audiuvannia-8-fejky-v1';
+const blank=()=>({t:Array(8).fill(null),s:[Array(4).fill(''),Array(4).fill(''),Array(4).fill('')],o:Array(5).fill(''),name:'',cls:'',done:false});
+let st=blank();
+try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&v.t&&v.s&&v.o)st=Object.assign(blank(),v)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const $=id=>document.getElementById(id);
+
+$('p1').innerHTML=tests.map((t,i)=>`<fieldset class="q" style="border:0;padding:0"><h3><b>${i+1}.</b> ${t[0]}</h3><div class="opts">${t[1].map((o,j)=>`<label><input type="radio" name="t${i}" value="${j}" data-t="${i}"><span><b>${L[j]})</b> ${o}</span></label>`).join('')}</div></fieldset>`).join('');
+
+const sel=(p,i,k)=>`<select data-s="${p}" data-i="${i}" aria-label="Позиція ${i+1}"><option value="">—</option>${L.slice(0,k).map(l=>`<option>${l}</option>`).join('')}</select>`;
+$('p2').innerHTML=part2.map((p,pi)=>`<div class="q"><h3><b>${p.n}.</b> ${p.q}</h3>${p.left?`<div class="match"><div><h4>Засіб</h4><ol class="items">${p.left.map((x,i)=>`<li>${i+1}. ${x}</li>`).join('')}</ol></div><div><h4>Приклад</h4><ul class="items">${p.items.map((x,i)=>`<li><b>${L[i]})</b> ${x}</li>`).join('')}</ul></div></div>`:`<ul class="items">${p.items.map((x,i)=>`<li><b>${L[i]})</b> ${x}</li>`).join('')}</ul>`}<div class="pick">${[0,1,2,3].map(i=>`<label>${i+1} —${sel(pi,i,p.k)}</label>`).join('')}</div></div>`).join('');
+
+$('p3').innerHTML=open.map((o,i)=>`<div class="q"><h3><b>${i+12}.</b> ${o[0]}</h3><textarea data-o="${i}" aria-label="Відповідь на завдання ${i+12}"></textarea><div class="hint">${o[1]}</div></div>`).join('');
+
+const fill=()=>{
+ document.querySelectorAll('[data-t]').forEach(r=>{r.checked=st.t[r.dataset.t]===+r.value});
+ document.querySelectorAll('[data-s]').forEach(s=>{s.value=st.s[s.dataset.s][s.dataset.i]});
+ document.querySelectorAll('[data-o]').forEach(t=>{t.value=st.o[t.dataset.o]});
+ $('name').value=st.name;$('cls').value=st.cls;
+ document.querySelectorAll('main input,main select,main textarea:not(#report)').forEach(e=>{e.disabled=st.done});
+};
+document.addEventListener('change',e=>{const d=e.target.dataset;if(d.t!==undefined)st.t[d.t]=+e.target.value;if(d.s!==undefined)st.s[d.s][d.i]=e.target.value;save();missing()});
+document.addEventListener('input',e=>{const d=e.target.dataset;if(d.o!==undefined)st.o[d.o]=e.target.value;if(e.target.id==='name')st.name=e.target.value;if(e.target.id==='cls')st.cls=e.target.value;save();missing()});
+
+const gaps=()=>{const m=[];st.t.forEach((v,i)=>{if(v===null)m.push(i+1)});st.s.forEach((a,i)=>{if(a.some(x=>!x))m.push(i+9)});st.o.forEach((v,i)=>{if(!v.trim())m.push(i+12)});return m};
+const missing=()=>{if(st.done)return;const m=gaps();$('miss').innerHTML=m.length?`<div class="miss">Ще без відповіді: завдання ${m.join(', ')}. Можна завершити й так, але за порожні відповіді балів не буде.</div>`:'';};
+
+const grade=()=>{const r=[];st.t.forEach((v,i)=>r.push([i+1,v===tests[i][2]?1:0,1]));
+ part2.forEach((p,pi)=>{const ok=p.a.filter((a,i)=>st.s[pi][i]===L[a]).length;if(p.n===11)r.push([11,ok,4]);else r.push([p.n,ok===4?2:ok>=2?1:0,2])});return r};
+
+const report=()=>{const g=grade(),sum=g.reduce((a,x)=>a+x[1],0);
+ return `Аудіювання тексту публіцистичного стилю «Не вір кожному заголовку»\nУчень/учениця: ${st.name||'—'}; клас: ${st.cls||'—'}\n\nЧастина 1: ${st.t.map((v,i)=>`${i+1} — ${v===null?'—':L[v]}`).join('; ')}\n\nЧастина 2:\n${part2.map((p,pi)=>`${p.n}: ${st.s[pi].map((x,i)=>`${i+1} — ${x||'—'}`).join(', ')}`).join('\n')}\n\nАвтоматично нараховано: ${sum} з 16 балів\n\nЧастина 3:\n${st.o.map((v,i)=>`${i+12}. ${v.trim()||'—'}`).join('\n\n')}`};
+
+const showResult=()=>{$('before').hidden=st.done;$('after').hidden=!st.done;if(!st.done){missing();return}
+ const g=grade();$('pts').textContent=g.reduce((a,x)=>a+x[1],0);
+ $('marks').innerHTML=g.map(x=>`<div class="${x[1]===x[2]?'y':x[1]?'h':'n'}">${x[0]}<br>${x[1]}/${x[2]}</div>`).join('')+[12,13,14,15,16].map(n=>`<div class="h">${n}<br>учитель</div>`).join('');
+ $('report').value=report()};
+
+$('finish').addEventListener('click',()=>{st.done=true;save();fill();showResult();window.scrollTo(0,0)});
+$('reset').addEventListener('click',()=>{const b=$('reset');if(b.dataset.sure){st=blank();save();fill();showResult();b.textContent='Почати спочатку';delete b.dataset.sure;location.hash='tekst'}else{b.dataset.sure=1;b.textContent='Точно? Усі відповіді буде стерто — натисніть ще раз'}});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(report());$('copied').textContent='Скопійовано'}catch(e){const t=$('report');t.focus();t.select();$('copied').textContent='Виділіть текст нижче й скопіюйте вручну (Ctrl+C)'}});
+
+const views=['tekst','chastyna-1','chastyna-2','chastyna-3','rezultat'];
+const route=()=>{let h=location.hash.slice(1);if(!views.includes(h))h='tekst';const k=views.indexOf(h);
+ views.forEach((v,i)=>{$('v-'+v).classList.toggle('on',v===h);const a=document.querySelectorAll('#steps a')[i];a.classList.toggle('on',i===k);a.classList.toggle('done',i<k);if(i===k)a.setAttribute('aria-current','step');else a.removeAttribute('aria-current')});
+ if(h==='rezultat')showResult();window.scrollTo(0,0)};
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)location.hash=g.dataset.go});
+window.addEventListener('hashchange',route);
+
+const say=$('say');let speaking=false;
+say.addEventListener('click',()=>{try{const s=window.speechSynthesis;if(!s)throw 0;
+ if(speaking){s.cancel();speaking=false;say.textContent='Прослухати текст';return}
+ const u=new SpeechSynthesisUtterance($('art').innerText);u.lang='uk-UA';u.rate=.95;
+ const v=s.getVoices().find(x=>x.lang&&x.lang.toLowerCase().startsWith('uk'));if(v)u.voice=v;
+ else $('sayNote').textContent='Українського голосу в браузері не знайдено, тому озвучення може бути неточним. Якщо так, прочитайте текст самостійно.';
+ u.onend=u.onerror=()=>{speaking=false;say.textContent='Прослухати текст'};
+ s.cancel();s.speak(u);speaking=true;say.textContent='Зупинити';
+}catch(e){$('sayNote').textContent='Озвучення в цьому браузері недоступне. Прочитайте текст самостійно.'}});
+
+fill();route();
+}
+</script>
+</body>
+</html>

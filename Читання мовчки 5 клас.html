@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Читання мовчки · «Смугастий шарф» · 5 клас</title>
+<meta name="claude:search" content="Онлайн-тест для читання мовчки з української мови для 5 класу. Учень вводить ім'я, читає оповідання про дружбу, після чого текст зникає і з'являються 8 завдань. Наприкінці показано бали з 12 і швидкість читання.">
+<style>
+  :root{
+    --bg:#eef2f6; --card:#ffffff; --ink:#1d2733; --muted:#5f6b7a;
+    --accent:#1f4e79; --accent-2:#c0392b; --line:#d9e0e8;
+    --ok:#1e7d4f; --ok-bg:#e6f4ec; --bad:#b3261e; --bad-bg:#fbeaea; --part:#9a6700; --part-bg:#fff4d6;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:17px;line-height:1.5}
+  .wrap{max-width:760px;margin:0 auto;padding:24px 16px 60px}
+  header{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+  .badge{background:var(--accent);color:#fff;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600;letter-spacing:.02em}
+  header h1{font-size:18px;margin:0;color:var(--muted);font-weight:600}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:0 1px 2px rgba(20,40,60,.04)}
+  .card + .card{margin-top:16px}
+  h2{margin:0 0 6px;font-size:24px}
+  .sub{color:var(--muted);margin:0 0 18px}
+  label.field{display:block;font-weight:600;margin:14px 0 6px}
+  input[type=text]{width:100%;padding:12px 14px;font-size:17px;border:1px solid var(--line);border-radius:10px;background:#fbfcfd}
+  input[type=text]:focus{outline:2px solid var(--accent);border-color:transparent}
+  .btn{display:inline-block;margin-top:20px;border:0;border-radius:10px;padding:13px 22px;font-size:17px;font-weight:600;cursor:pointer;background:var(--accent);color:#fff}
+  .btn:hover{filter:brightness(1.08)}
+  .btn.warn{background:var(--accent-2)}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .hint{color:var(--muted);font-size:15px}
+  .error{color:var(--bad);font-weight:600;margin-top:12px;min-height:1em}
+  .hidden{display:none!important}
+
+  /* Текст */
+  .story{font-family:Georgia,"Times New Roman",serif;font-size:19px;line-height:1.75}
+  .story h3{font-family:Georgia,serif;text-align:center;font-size:26px;margin:4px 0 18px}
+  .story p{margin:0 0 12px;text-indent:1.6em}
+  .story p.dlg{text-indent:1.6em}
+  .timer{font-variant-numeric:tabular-nums;color:var(--muted);font-size:14px;text-align:right}
+
+  /* Завдання */
+  .level{margin:26px 0 10px;font-size:14px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.06em}
+  .task h4{margin:0 0 12px;font-size:18px}
+  .task .num{display:inline-block;min-width:30px;height:30px;line-height:30px;text-align:center;border-radius:50%;background:var(--accent);color:#fff;font-size:15px;margin-right:8px}
+  .task .pts{color:var(--muted);font-weight:400;font-size:14px}
+  .opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin:8px 0;cursor:pointer}
+  .opt:hover{background:#f6f9fc}
+  .opt input{margin-top:5px;transform:scale(1.2)}
+  .opt .let{font-weight:700;min-width:22px}
+  .row{display:flex;gap:12px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line)}
+  .row:last-child{border-bottom:0}
+  .row .txt{flex:1}
+  select{font-size:16px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:#fbfcfd;min-width:76px}
+  .legend{background:#f6f9fc;border-radius:10px;padding:10px 14px;margin:6px 0 10px;font-size:15px}
+  .legend div{margin:2px 0}
+  .task.missing{border-color:var(--accent-2);box-shadow:0 0 0 2px rgba(192,57,43,.15)}
+
+  /* Результат */
+  .score{font-size:44px;font-weight:800;color:var(--accent);margin:6px 0}
+  .meta{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:12px 0 18px;font-size:16px}
+  .meta b{color:var(--muted);font-weight:600}
+  table{width:100%;border-collapse:collapse;font-size:16px}
+  td,th{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left}
+  .st{font-weight:700;border-radius:6px;padding:2px 8px;font-size:14px}
+  .st.ok{color:var(--ok);background:var(--ok-bg)} .st.bad{color:var(--bad);background:var(--bad-bg)} .st.part{color:var(--part);background:var(--part-bg)}
+  @media print{ body{background:#fff} .btn{display:none} .card{border:0;box-shadow:none} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><span class="badge">5 клас</span><h1>Читання мовчки · Українська мова</h1></header>
+
+  <!-- Екран 1: вхід -->
+  <section id="s-start" class="card">
+    <h2>Перед початком</h2>
+    <p class="sub">Спершу ти прочитаєш текст мовчки. Коли натиснеш «Я прочитав(-ла)», текст зникне і з'являться 8 завдань. Повернутися до тексту не вийде, тож читай уважно.</p>
+    <label class="field" for="name">Прізвище та ім'я</label>
+    <input type="text" id="name" autocomplete="off" placeholder="Наприклад: Коваленко Марія">
+    <label class="field" for="cls">Клас</label>
+    <input type="text" id="cls" autocomplete="off" placeholder="Наприклад: 5-А">
+    <div class="error" id="start-err"></div>
+    <button class="btn" id="btn-start">Почати читання</button>
+  </section>
+
+  <!-- Екран 2: текст -->
+  <section id="s-read" class="card hidden">
+    <div class="timer" id="timer">00:00</div>
+    <div class="story" id="story"></div>
+    <button class="btn" id="btn-done">Я прочитав(-ла) текст</button>
+    <p class="hint" id="done-hint"></p>
+  </section>
+
+  <!-- Екран 3: завдання -->
+  <section id="s-tasks" class="hidden">
+    <div class="card"><h2>Завдання до тексту «Смугастий шарф»</h2>
+      <p class="sub" style="margin:0">Відповідай на всі 8 завдань. Максимум — 12 балів.</p></div>
+    <div id="tasks"></div>
+    <div class="error" id="tasks-err"></div>
+    <button class="btn" id="btn-check">Завершити й перевірити</button>
+  </section>
+
+  <!-- Екран 4: результат -->
+  <section id="s-result" class="card hidden">
+    <h2>Результат</h2>
+    <div class="score" id="score"></div>
+    <div class="meta" id="meta"></div>
+    <table><thead><tr><th>Завдання</th><th>Бали</th><th></th></tr></thead><tbody id="res-body"></tbody></table>
+    <p class="hint" style="margin-top:16px">Зроби знімок екрана або натисни «Зберегти / друкувати» й надішли результат учителю.</p>
+    <button class="btn" id="btn-print">Зберегти / друкувати</button>
+  </section>
+</div>
+
+<script>
+const TITLE = "Смугастий шарф";
+const TEXT = [
+"Дмитрик і Сашко товаришували ще з першого класу. Сиділи за однією партою, ділили навпіл бутерброди й секрети, а взимку разом ліпили на подвір'ї найбільшу в селі снігову фортецю.",
+"Та якось у грудні все зіпсувалося. Сашкові подарували нові санчата — червоні, з блискучими полозками. Дмитрик попросив з'їхати першим, а Сашко не дав. Слово за слово — і хлопці так посварилися, що наступного дня навіть не привіталися.",
+"Цілий урок Дмитрик крадькома поглядав на Сашка. Той сидів похмурий і креслив у зошиті якісь закарлючки. Здавалося, ось-ось хтось перший заговорить, але гордість щоразу виявлялася сильнішою.",
+"— Не потрібен мені такий друг! — буркнув Дмитрик удома й гримнув дверима.",
+"Увечері зірвалася хуртовина. Мама попросила Дмитрика вивести на хвилинку цуценя Бублика. Та щойно хлопчик відчинив хвіртку, Бублик вислизнув з ошийника й чкурнув у білу каламуть, за город, до старого саду.",
+"Дмитрик кинувся слідом. Сніг сліпив очі, вітер штовхав у груди, а слідів уже не було видно. Хлопчик гукав, аж охрип, та відповідало лише завивання вітру. Йому стало так страшно й самотньо, що на очах виступили сльози.",
+"Раптом серед снігової куряви засвітився ліхтарик.",
+"— Дмитре, це ти? — почувся знайомий голос.",
+"То був Сашко. Він побачив з вікна, як товариш біжить у темряву, і, не роздумуючи, схопив ліхтарик та свої червоні санчата.",
+"Шукали вдвох. Сашко першим помітив під кущем глоду маленький тремтячий клубочок. Бублик скавулів і тулився до снігу. Сашко зняв свого смугастого шарфа, обгорнув ним цуценя й поклав на санчата.",
+"— Вези ти, — сказав він Дмитрикові й простягнув мотузку. — Ти ж хотів покататися першим.",
+"Дмитрик хотів щось відповісти, але йому стиснуло горло. Хлопці мовчки йшли поруч крізь хуртовину, і кожен думав про те саме: яка ж дрібниця ті санчата порівняно зі справжньою дружбою.",
+"Удома мама напоїла хлопців гарячим чаєм з малиною. Бублик солодко спав у кошику, загорнутий у смугастий шарф.",
+"— Пробач мені, — нарешті тихо мовив Дмитрик.",
+"— І ти мені, — усміхнувся Сашко. — Завтра будуємо фортецю?",
+"— Найбільшу в селі! — засміявся Дмитрик."
+];
+const L = ["А","Б","В","Г","Д"];
+
+const TASKS = [
+ {level:"Рівень 1. Уважне читання"},
+ {type:"single", q:"Що подарували Сашкові?", opts:["ковзани","червоні санчата","лижі","футбольний м'яч"], c:1, p:1},
+ {type:"single", q:"Як звали цуценя?", opts:["Сірко","Кнопка","Бублик","Пиріжок"], c:2, p:1},
+ {type:"single", q:"Де хлопці знайшли цуценя?", opts:["біля замерзлої річки","на шкільному подвір'ї","у сусідньому дворі","під кущем глоду"], c:3, p:1},
+ {type:"single", q:"Чим Сашко обгорнув цуценя?", opts:["курткою","смугастим шарфом","рукавицями","ковдрою"], c:1, p:1},
+ {level:"Рівень 2. Робота з текстом"},
+ {type:"order", q:"Розташуй події в тому порядку, у якому вони відбувалися в тексті. Біля кожної події вибери її номер (від 1 до 5).",
+   items:["Бублик вислизнув з ошийника й утік у хуртовину.","Хлопці посварилися через санчата.","Сашко помітив під кущем тремтяче цуценя.","Друзі помирилися за чаєм з малиною.","Серед снігової куряви засвітився ліхтарик."],
+   c:[2,1,4,5,3], p:2},
+ {type:"multi", max:2, q:"Познач ДВІ відповіді. Які вчинки Сашка показують, що він справжній друг?",
+   opts:["не дав Дмитрикові першим з'їхати на санчатах","не роздумуючи, кинувся допомагати товаришеві","зняв свій шарф, щоб зігріти цуценя","креслив у зошиті закарлючки","не привітався з Дмитриком наступного дня"], c:[1,2], p:2},
+ {type:"match", q:"Установи відповідність між словом із тексту та його значенням.",
+   left:["чкурнув","каламуть","буркнув","крадькома"],
+   right:["непомітно, потай","швидко побіг, утік","сказав неголосно й невдоволено","щось мутне, непрозоре (тут: суцільна завірюха)","голосно закричав"],
+   c:[1,3,2,0], p:2},
+ {type:"single", q:"Чому наприкінці Сашко сказав: «Вези ти. Ти ж хотів покататися першим»? Яка головна думка тексту?",
+   opts:["Сашко втомився і не хотів сам везти санчата.","Сашко хотів посміятися з Дмитрика.","Сашко показав, що забув про сварку: справжня дружба важливіша за образи й дрібниці.","Сашко вирішив подарувати Дмитрикові свої санчата."], c:2, p:2}
+];
+
+const $ = id => document.getElementById(id);
+let student = {}, tStart = 0, tRead = 0, timerId = null;
+
+function show(id){ ["s-start","s-read","s-tasks","s-result"].forEach(s=>$(s).classList.toggle("hidden", s!==id)); window.scrollTo(0,0); }
+
+// Екран 1
+$("btn-start").onclick = () => {
+  const name = $("name").value.trim(), cls = $("cls").value.trim();
+  if(!name || !cls){ $("start-err").textContent = "Будь ласка, впиши прізвище, ім'я та клас."; return; }
+  student = {name, cls};
+  $("story").innerHTML = "<h3>"+TITLE+"</h3>" + TEXT.map(p=>"<p>"+p+"</p>").join("");
+  show("s-read");
+  tStart = Date.now();
+  timerId = setInterval(()=>{ $("timer").textContent = fmt((Date.now()-tStart)/1000); }, 1000);
+};
+
+function fmt(sec){ sec=Math.round(sec); return String(Math.floor(sec/60)).padStart(2,"0")+":"+String(sec%60).padStart(2,"0"); }
+
+// Екран 2: підтвердження у два кроки
+let confirmStep = false;
+$("btn-done").onclick = () => {
+  if(!confirmStep){
+    confirmStep = true;
+    $("btn-done").textContent = "Так, переходжу до завдань";
+    $("btn-done").classList.add("warn");
+    $("done-hint").textContent = "Текст зникне, і повернутися до нього не вийде. Натисни ще раз, якщо готовий(-а).";
+    return;
+  }
+  tRead = (Date.now()-tStart)/1000;
+  clearInterval(timerId);
+  $("story").innerHTML = "";
+  renderTasks();
+  show("s-tasks");
+};
+
+// Завдання
+function renderTasks(){
+  let n = 0, html = "";
+  TASKS.forEach((t,i)=>{
+    if(t.level){ html += '<div class="level">'+t.level+'</div>'; return; }
+    n++; t.n = n;
+    html += '<div class="card task" id="task-'+i+'"><h4><span class="num">'+n+'</span>'+t.q+
+      ' <span class="pts">('+t.p+' '+(t.p===1?'бал':'бали')+')</span></h4>';
+    if(t.type==="single" || t.type==="multi"){
+      const type = t.type==="single" ? "radio" : "checkbox";
+      t.opts.forEach((o,k)=>{
+        html += '<label class="opt"><input type="'+type+'" name="t'+i+'" value="'+k+'"><span class="let">'+L[k]+')</span><span>'+o+'</span></label>';
+      });
+      if(t.type==="multi") html += '<p class="hint" id="hint-'+i+'"></p>';
+    }
+    if(t.type==="order"){
+      t.items.forEach((it,k)=>{
+        html += '<div class="row"><span class="let"><b>'+L[k]+')</b></span><span class="txt">'+it+'</span><select data-t="'+i+'" data-k="'+k+'"><option value="">—</option>'+
+          [1,2,3,4,5].map(v=>'<option value="'+v+'">'+v+'</option>').join("")+'</select></div>';
+      });
+    }
+    if(t.type==="match"){
+      html += '<div class="legend">'+t.right.map((r,k)=>'<div><b>'+L[k]+')</b> '+r+'</div>').join("")+'</div>';
+      t.left.forEach((w,k)=>{
+        html += '<div class="row"><span class="txt"><b>'+(k+1)+'.</b> '+w+'</span><select data-t="'+i+'" data-k="'+k+'"><option value="">—</option>'+
+          t.right.map((r,m)=>'<option value="'+m+'">'+L[m]+'</option>').join("")+'</select></div>';
+      });
+    }
+    html += '</div>';
+  });
+  $("tasks").innerHTML = html;
+
+  // Обмеження: не більше двох позначок у завданні з двома відповідями
+  TASKS.forEach((t,i)=>{
+    if(t.type!=="multi") return;
+    document.querySelectorAll('input[name="t'+i+'"]').forEach(cb=>{
+      cb.addEventListener("change", ()=>{
+        const checked = document.querySelectorAll('input[name="t'+i+'"]:checked');
+        if(checked.length > t.max){ cb.checked = false; $("hint-"+i).textContent = "Можна позначити лише дві відповіді."; }
+        else $("hint-"+i).textContent = "";
+      });
+    });
+  });
+}
+
+function getAnswer(t,i){
+  if(t.type==="single"){ const el = document.querySelector('input[name="t'+i+'"]:checked'); return el ? +el.value : null; }
+  if(t.type==="multi"){ return [...document.querySelectorAll('input[name="t'+i+'"]:checked')].map(e=>+e.value); }
+  return [...document.querySelectorAll('select[data-t="'+i+'"]')].map(s=>s.value===""?null:+s.value);
+}
+
+function isComplete(t,a){
+  if(t.type==="single") return a!==null;
+  if(t.type==="multi") return a.length===t.max;
+  if(a.some(v=>v===null)) return false;
+  if(t.type==="order") return new Set(a).size===a.length;
+  return true;
+}
+
+function score(t,a){
+  if(t.type==="single") return a===t.c ? t.p : 0;
+  if(t.type==="multi") return a.filter(v=>t.c.includes(v)).length;
+  if(t.type==="order"){ const ok = a.filter((v,k)=>v===t.c[k]).length; return ok===5 ? 2 : (ok>=3 ? 1 : 0); }
+  if(t.type==="match") return a.filter((v,k)=>v===t.c[k]).length * 0.5;
+}
+
+$("btn-check").onclick = () => {
+  const missing = [];
+  let orderDup = false;
+  TASKS.forEach((t,i)=>{
+    if(t.level) return;
+    const a = getAnswer(t,i), ok = isComplete(t,a);
+    $("task-"+i).classList.toggle("missing", !ok);
+    if(!ok){ missing.push(t.n); if(t.type==="order" && !a.some(v=>v===null)) orderDup = true; }
+  });
+  if(missing.length){
+    $("tasks-err").textContent = "Ти ще не виконав(-ла) завдання: " + missing.join(", ") + "." +
+      (orderDup ? " У завданні 5 кожен номер можна вибрати лише один раз." : "");
+    return;
+  }
+  let total = 0, rows = "";
+  TASKS.forEach((t,i)=>{
+    if(t.level) return;
+    const s = score(t,getAnswer(t,i)); total += s;
+    const cls = s===t.p ? "ok" : (s>0 ? "part" : "bad");
+    const lbl = s===t.p ? "правильно" : (s>0 ? "частково" : "неправильно");
+    rows += '<tr><td>Завдання '+t.n+'</td><td>'+num(s)+' з '+t.p+'</td><td><span class="st '+cls+'">'+lbl+'</span></td></tr>';
+  });
+  const words = TEXT.join(" ").split(/\s+/).filter(w=>/[А-Яа-яІіЇїЄєҐґA-Za-z]/.test(w)).length;
+  const speed = Math.round(words / (tRead/60));
+  $("score").textContent = num(total) + " з 12 балів";
+  $("meta").innerHTML =
+    "<b>Учень/учениця:</b><span>"+esc(student.name)+"</span>"+
+    "<b>Клас:</b><span>"+esc(student.cls)+"</span>"+
+    "<b>Дата:</b><span>"+new Date().toLocaleString("uk-UA")+"</span>"+
+    "<b>Час читання:</b><span>"+fmt(tRead)+" (≈ "+speed+" слів за хвилину)</span>"+
+    "<b>Оцінка:</b><span>"+Math.round(total)+"</span>";
+  $("res-body").innerHTML = rows;
+  show("s-result");
+};
+
+$("btn-print").onclick = () => { try { window.print(); } catch(e) {} };
+
+function num(x){ return String(x).replace(".", ","); }
+function esc(s){ return s.replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+</script>
+</body>
+</html>

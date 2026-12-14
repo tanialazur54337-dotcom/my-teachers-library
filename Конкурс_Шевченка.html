@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Конкурс ім. Шевченка — 1 курс</title>
+<meta name="claude:search" content="Робоче місце учасника І етапу мовно-літературного конкурсу імені Тараса Шевченка для студентів першого курсу коледжу. Студент вводить прізвище, ім'я та групу і виконує завдання на час: бліц, мовну майстерню й творчу роботу. Вставляти скопійований текст не можна, вихід зі сторінки фіксується, а наприкінці формується звіт із кодом перевірки, який учень копіює й надсилає вчителю.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121317);--ink:light-dark(#15171c,#eceef2);--mut:light-dark(#5b6170,#a3a9b6);--pan:light-dark(#f2f3f6,#1c1e24);--line:light-dark(#d9dce3,#2e313a);--acc:light-dark(#b3261e,#ff7a6e);--acc2:light-dark(#fbe9e7,#3a1c1a);--ok:light-dark(#1d6b3a,#6fd49a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Literata,Georgia,serif;line-height:1.1;margin:0 0 .4em}
+button,input,textarea,select{font:inherit;font-size:16px;color:inherit}
+button{min-height:44px;padding:10px 18px;border-radius:10px;border:1px solid var(--line);background:var(--pan);cursor:pointer}
+button.main{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+button:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px}
+.orn{height:14px;background:repeating-linear-gradient(45deg,var(--acc) 0 4px,transparent 4px 10px),repeating-linear-gradient(-45deg,var(--acc) 0 4px,transparent 4px 10px);opacity:.85}
+.mut{color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
+.top .wrap{display:flex;gap:12px;align-items:center;justify-content:space-between;min-height:60px;flex-wrap:wrap;padding-block:8px}
+.brand{font-family:Literata,serif;font-weight:700}
+.clock{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.clock[hidden]{display:none}
+.pill{padding:6px 12px;border-radius:99px;background:var(--pan);font-variant-numeric:tabular-nums;font-weight:600}
+.pill.hot{background:var(--acc);color:#fff}
+.pill.warn{background:var(--acc2);color:var(--acc)}
+</style>
+<div class="orn"></div>
+<header class="top"><div class="wrap">
+  <div class="brand">Конкурс імені Тараса Шевченка · І етап</div>
+  <div class="clock" id="clock" hidden>
+    <span class="pill" id="who"></span>
+    <span class="pill" id="flags" title="Зафіксовані порушення">Порушень: 0</span>
+    <span class="pill" id="tmr">0:00</span>
+  </div>
+</div></header>
+
+<style>
+.screen{padding:28px 0 60px}
+.hero h1{font-size:clamp(32px,6vw,50px)}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:24px}
+.cls{border:2px solid var(--line);border-radius:16px;padding:22px;background:var(--bg);text-align:left;display:block;width:100%;min-height:150px}
+.cls b{font:700 44px/1 Literata,serif;display:block;color:var(--acc)}
+.cls:hover{border-color:var(--acc)}
+.rules{background:var(--pan);border-radius:14px;padding:18px 22px;margin:20px 0}
+.rules li{margin:6px 0}
+label.f{display:block;margin:14px 0 6px;font-weight:600}
+input[type=text]{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.chk{display:flex;gap:10px;align-items:flex-start;margin:16px 0}
+.chk input{width:22px;height:22px;margin-top:2px;flex:none}
+</style>
+
+<main class="wrap">
+
+<section class="screen hero" id="s-home">
+  <h1>Робоче місце учасника</h1>
+  <p class="mut">І етап XVII Міжнародного мовно-літературного конкурсу учнівської та студентської молоді імені Тараса Шевченка для студентів 1 курсу.</p>
+  <div class="grid3">
+    <div class="rules" style="margin:0"><b>Що на вас чекає</b><ul><li>Бліц — 6 коротких запитань (8 хв)</li><li>Мовна майстерня — 3 завдання</li><li>Творча робота — одна тема на вибір</li><li>Разом 120 хвилин, 38 балів</li></ul></div>
+    <button class="cls" data-cls="1k"><b>Почати</b>Перейти до реєстрації<br><span class="mut">Знадобляться прізвище, ім'я та назва групи</span></button>
+  </div>
+  <p class="mut" style="margin-top:28px;font-size:14px">Для викладача: <a href="#vchytel">перевірка звітів і новий учасник</a></p>
+</section>
+
+<section class="screen" id="s-reg" hidden>
+  <h1 id="regH">Реєстрація</h1>
+  <label class="f" for="nm">Прізвище та ім'я</label>
+  <input type="text" id="nm" autocomplete="off" placeholder="Наприклад: Коваленко Марія">
+  <label class="f" for="gr">Група</label>
+  <input type="text" id="gr" autocomplete="off" placeholder="Наприклад: Т-26">
+  <div class="rules">
+    <h3>Правила роботи</h3>
+    <ul>
+      <li>На всю роботу — <b id="rTotal"></b> хвилин. Перший блок (бліц) має окремий час: <b id="rBlitz"></b> хв.</li>
+      <li>Вставити скопійований текст неможливо: друкуйте лише самостійно.</li>
+      <li>Кожен вихід зі сторінки, перемикання вкладки чи вихід із повноекранного режиму записується у звіт.</li>
+      <li>Повернутися до бліцу після переходу далі не можна.</li>
+      <li>Наприкінці ви отримаєте звіт із кодом перевірки. Скопіюйте його і надішліть викладачу, нічого не змінюючи.</li>
+    </ul>
+  </div>
+  <label class="chk"><input type="checkbox" id="agree"><span>Я виконуватиму завдання самостійно, без підказок, інших сайтів і штучного інтелекту.</span></label>
+  <div style="display:flex;gap:10px;flex-wrap:wrap">
+    <button id="back">Назад</button>
+    <button class="main" id="start" disabled>Почати роботу</button>
+  </div>
+</section>
+
+<style>
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.steps span{padding:6px 14px;border-radius:99px;background:var(--pan);font-size:14px}
+.steps span.on{background:var(--acc);color:#fff}
+.steps span.done{text-decoration:line-through;color:var(--mut)}
+.task{user-select:none;-webkit-user-select:none}
+.q{border-top:1px solid var(--line);padding:16px 0}
+.q p{margin:0 0 8px}
+.pts{color:var(--acc);font-weight:600;font-size:14px;white-space:nowrap}
+textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);resize:vertical;line-height:1.5}
+textarea:disabled{opacity:.6}
+.poem{font-family:Literata,serif;font-size:18px;background:var(--pan);border-left:4px solid var(--acc);padding:14px 18px;border-radius:0 10px 10px 0;margin:10px 0 16px;white-space:pre-line}
+.topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:12px 0}
+.topic{border:2px solid var(--line);border-radius:14px;padding:16px;cursor:pointer;display:block}
+.topic:has(input:checked){border-color:var(--acc);background:var(--acc2)}
+.topic input{margin-right:8px;width:18px;height:18px;vertical-align:-3px}
+.req{background:var(--pan);border-radius:12px;padding:12px 18px;margin:12px 0}
+.req li{margin:4px 0}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px}
+.wc{font-weight:600}
+.wc.low{color:var(--acc)}
+</style>
+
+<section class="screen" id="s-test" hidden>
+  <div class="steps"><span id="st1">1. Бліц</span><span id="st2">2. Мовна майстерня</span><span id="st3">3. Творча робота</span></div>
+
+  <div id="blk-blitz" hidden>
+    <div class="task">
+      <h2>Блок 1. Шевченкознавчий бліц</h2>
+      <p class="mut">Коротко дайте відповіді. На цей блок окремо відведено <b id="bMin"></b> хв (залишилось <b id="bLeft"></b>). Коли час мине, поля закриються автоматично. Кожна відповідь — 1 бал.</p>
+    </div>
+    <div id="blitzQ"></div>
+    <div class="bar"><span class="mut">Повернутися до бліцу після переходу не можна.</span><button class="main" id="toLang">Завершити бліц і перейти далі</button></div>
+  </div>
+
+  <div id="blk-lang" hidden>
+    <div class="task">
+      <h2>Блок 2. Мовна майстерня</h2>
+      <p id="poemT"></p>
+      <div class="poem" id="poem"></div>
+    </div>
+    <div id="langQ"></div>
+    <div class="bar"><span class="mut">До цього блоку можна повернутися пізніше.</span><button class="main" id="toCre">Перейти до творчої роботи</button></div>
+  </div>
+
+  <div id="blk-cre" hidden>
+    <div class="task">
+      <h2>Блок 3. Творча робота <span class="pts">24 б.</span></h2>
+      <p>Оберіть <b>одну</b> тему.</p>
+      <div class="topics" id="topics"></div>
+      <div class="req"><b>Мовні вимоги (обидві теми).</b> Позначте кожен елемент квадратними дужками, наприклад: [Тарасе Григоровичу].
+        <ul id="req"></ul>
+        Обсяг — не менше <b id="minW"></b> слів.</div>
+    </div>
+    <textarea data-k="essay" id="essay" rows="18" spellcheck="false" autocomplete="off" placeholder="Друкуйте свою роботу тут…"></textarea>
+    <div class="bar"><span class="wc" id="wc">0 слів</span>
+      <span style="display:flex;gap:10px;flex-wrap:wrap"><button id="backLang">← До мовної майстерні</button><button class="main" id="finish">Завершити й отримати звіт</button></span></div>
+  </div>
+</section>
+
+<style>
+.okbox{border:2px solid var(--ok);border-radius:14px;padding:16px 20px;margin:14px 0}
+.badbox{border:2px solid var(--acc);border-radius:14px;padding:16px 20px;margin:14px 0;background:var(--acc2)}
+#report,#vIn{font:14px/1.5 ui-monospace,Menlo,Consolas,monospace}
+</style>
+
+<section class="screen" id="s-done" hidden>
+  <h1>Роботу завершено</h1>
+  <p>Дякуємо! Тепер натисніть <b>«Скопіювати звіт»</b>, вставте його в повідомлення (Telegram, Viber, пошта чи Google Classroom) і надішліть викладачу. <b>Не змінюйте текст звіту</b>, інакше код перевірки не збіжеться.</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin:16px 0">
+    <button class="main" id="copyRep">Скопіювати звіт</button>
+    <span id="copyMsg" class="mut" style="align-self:center"></span>
+  </div>
+  <textarea id="report" rows="22" readonly></textarea>
+  <p class="mut" style="margin-top:22px;font-size:14px">Для викладача: <button id="nextStu">Новий учасник на цьому пристрої</button></p>
+</section>
+
+<section class="screen" id="s-teacher" hidden>
+  <h1>Кабінет викладача</h1>
+  <h3>Перевірити звіт</h3>
+  <p class="mut">Вставте звіт учня повністю. Сторінка перевірить, чи збігається код, тобто чи не змінювали текст після завершення роботи, і покаже зафіксовані порушення.</p>
+  <textarea id="vIn" rows="12"></textarea>
+  <div style="margin:12px 0"><button class="main" id="vBtn">Перевірити</button></div>
+  <div id="vOut"></div>
+  <h3 style="margin-top:34px">Новий учасник</h3>
+  <p class="mut">Очищує збережену на цьому пристрої роботу, щоб наступний учень почав із нуля. Спершу переконайтеся, що звіт попереднього учня надіслано.</p>
+  <label class="f" for="pin1">PIN викладача</label>
+  <input type="text" id="pin1" autocomplete="off" inputmode="numeric" style="max-width:200px">
+  <div style="margin:12px 0;display:flex;gap:10px;flex-wrap:wrap"><button id="reset">Очистити й почати заново</button><button id="home2">На головну</button></div>
+  <p id="rMsg" class="mut"></p>
+</section>
+
+</main>
+
+<style>
+.ov{position:fixed;inset:0;background:rgb(0 0 0 / .6);display:grid;place-items:center;z-index:50;padding:18px}
+.ov[hidden]{display:none}
+.ov .card{background:var(--bg);border-radius:16px;padding:24px;max-width:480px;width:100%;border-top:8px solid var(--acc)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;z-index:60;max-width:90vw}
+.toast[hidden]{display:none}
+</style>
+<div class="ov" id="ov" hidden><div class="card">
+  <h2 id="ovT">Увага</h2><p id="ovM"></p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end" id="ovB"></div>
+</div></div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+{
+/* ===== Налаштування для викладача ===== */
+const PIN='2026';
+const KEY='shev-xvii-1k-v1';
+const SALT='kobzar-xvii-1k';
+
+/* ===== Завдання за класами ===== */
+const CLS={
+ '1k':{label:'1 курс',total:120,blitz:8,minWords:300,
+  blitzQ:['Продовжте рядок: «Борітеся — поборете…»',
+   'Назвіть рік народження і рік смерті Тараса Шевченка.',
+   'Як звали героїню поеми, яку Шевченко присвятив Василю Жуковському?',
+   'Назвіть хоча б одне місце, де Шевченко відбував заслання.',
+   'Яким мистецтвом, окрім поезії, Шевченко займався професійно? Яке звання він отримав?',
+   'Продовжте рядок: «В своїй хаті — своя й правда…»'],
+  poemT:'Прочитайте рядки з поезії Тараса Шевченка «Садок вишневий коло хати», написаної 1847 року в казематі під час арешту.',
+  poem:'Садок вишневий коло хати,\nХрущі над вишнями гудуть,\nПлугатарі з плугами йдуть,\nСпівають ідучи дівчата,\nА матері вечерять ждуть.',
+  lang:[
+   ['Випишіть граматичні основи (підмет і присудок). Знайдіть у рядках дієприслівник.',2,3],
+   ['Які звуки й рухи «чує» і «бачить» читач у цих рядках? Чому, на вашу думку, поет, сидячи у в\'язниці, написав саме таку мирну картину (2–3 речення)?',2,4],
+   ['<b>«Мій садок вишневий».</b> Опишіть у 5–6 реченнях своє власне місце, яке для вас є таким самим «садком вишневим»: куточок дому, вулиці чи села, де вам спокійно. Назвіть конкретні звуки, запахи, кольори й людей, які там поруч.',4,8]],
+  topics:[
+   ['А. Шевченко і моя професія','Напишіть есе про фах, який ви обрали в коледжі. Розкажіть справжню історію: чому саме ця спеціальність, хто чи що вплинуло на ваш вибір. Поміркуйте, які риси Шевченка — поета, художника, людини, що вчилася все життя, — знадобляться у вашій професії. Використайте щонайменше 3 цитати з його творів.'],
+   ['Б. Лист Кобзареві з першого курсу','Напишіть лист Тарасові Шевченку про свій перший семестр у коледжі: що нового у вашому житті, що вдається, а що важко, хто поруч, як живе ваше місто цієї осені (конкретні деталі). Попросіть у поета поради і поясніть, як ви розумієте його заклик «І чужому научайтесь, й свого не цурайтесь». Використайте щонайменше 2 цитати.']],
+  req:['2 звертання (одне з них поширене)','2 риторичні запитання','1 речення з дієприслівниковим зворотом','1 складнопідрядне речення','1 складне безсполучникове речення','2 художні засоби (метафора, порівняння, епітет)']}
+};
+
+const $=s=>document.querySelector(s);
+let S=load(),C=null;
+
+function load(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function active(){return S&&['blitz','lang','cre'].includes(S.stage)}
+function tm(t){return new Date(t).toLocaleTimeString('uk-UA',{hour:'2-digit',minute:'2-digit',second:'2-digit'})}
+function dt(t){return new Date(t).toLocaleDateString('uk-UA')}
+function mmss(ms){ms=Math.max(0,ms);const s=Math.ceil(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function sec(ms){const s=Math.round(ms/1000);return s<60?s+' с':Math.floor(s/60)+' хв '+(s%60)+' с'}
+function log(msg){if(!S)return;S.log.push([Date.now(),msg]);save();flags()}
+function words(t){return (t.trim().match(/[A-Za-zА-Яа-яІіЇїЄєҐґ'’ʼ-]+/g)||[]).length}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function plain(h){return h.replace(/<[^>]+>/g,'')}
+function viol(){if(!S)return 0;const c=S.c;return c.leave+c.blur+c.paste+c.copy+c.big+c.fs}
+function label(k){if(k==='essay')return 'Творча робота';return (k[0]==='b'?'Бліц ':'Мовна ')+k.slice(1)}
+
+function show(id){document.querySelectorAll('.screen').forEach(e=>e.hidden=e.id!==id);window.scrollTo(0,0)}
+let tT;function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(tT);tT=setTimeout(()=>t.hidden=true,3500)}
+function dialog(title,msg,btns){$('#ovT').textContent=title;$('#ovM').textContent=msg;const b=$('#ovB');b.innerHTML='';
+ btns.forEach(([txt,fn,main])=>{const e=document.createElement('button');e.textContent=txt;if(main)e.className='main';e.onclick=()=>{$('#ov').hidden=true;fn&&fn()};b.appendChild(e)});$('#ov').hidden=false}
+function warn(msg){dialog('Порушення зафіксовано',msg,[['Зрозуміло, продовжую',goFs,true]])}
+function goFs(){try{const p=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();p&&p.then(()=>{S.fs=true;save()}).catch(()=>{})}catch(e){}}
+
+/* ===== Побудова завдань для класу ===== */
+function buildTasks(cls){
+ C=CLS[cls];
+ $('#bMin').textContent=C.blitz;$('#minW').textContent=C.minWords;
+ $('#blitzQ').innerHTML=C.blitzQ.map((q,i)=>`<div class="q"><div class="task"><p><b>${i+1}.</b> ${q} <span class="pts">1 б.</span></p></div><textarea data-k="b${i+1}" rows="2" spellcheck="false" autocomplete="off"></textarea></div>`).join('');
+ $('#poemT').textContent=C.poemT;$('#poem').textContent=C.poem;
+ $('#langQ').innerHTML=C.lang.map(([q,p,r],i)=>`<div class="q"><div class="task"><p><b>${i+1}.</b> ${q} <span class="pts">${p} б.</span></p></div><textarea data-k="l${i+1}" rows="${r}" spellcheck="false" autocomplete="off"></textarea></div>`).join('');
+ $('#topics').innerHTML=C.topics.map(([t,d])=>`<label class="topic"><input type="radio" name="topic" value="${esc(t)}"><b>${t}</b><br>${d}</label>`).join('');
+ $('#req').innerHTML=C.req.map(r=>`<li>${r}</li>`).join('');
+ document.querySelectorAll('input[name=topic]').forEach(r=>r.addEventListener('change',()=>{S.topic=r.value;log('Обрано тему: '+r.value)}));
+}
+
+/* ===== Реєстрація ===== */
+let regCls='1k';
+document.querySelectorAll('.cls[data-cls]').forEach(b=>b.onclick=()=>{location.hash='reiestratsiia'});
+function regView(cls){regCls=cls;const c=CLS[cls];$('#regH').textContent='Реєстрація учасника · '+c.label;$('#rTotal').textContent=c.total;$('#rBlitz').textContent=c.blitz;show('s-reg');regCheck()}
+function regCheck(){$('#start').disabled=!($('#nm').value.trim().split(/\s+/).length>=2&&$('#gr').value.trim()&&$('#agree').checked)}
+['#nm','#gr'].forEach(s=>$(s).addEventListener('input',regCheck));$('#agree').addEventListener('change',regCheck);
+$('#back').onclick=()=>{location.hash=''};
+$('#home2').onclick=()=>{location.hash=''};
+$('#start').onclick=()=>{
+ const t=Date.now(),c=CLS[regCls];
+ S={name:$('#nm').value.trim(),group:$('#gr').value.trim(),cls:regCls,start:t,blitzEnd:t+c.blitz*60000,end:null,stage:'blitz',a:{},topic:'',
+    c:{leave:0,leaveMs:0,blur:0,paste:0,copy:0,big:0,fs:0,reload:0,typed:0},log:[],fs:false};
+ log('Початок роботи · '+CLS[regCls].label);goFs();enterTest();
+};
+
+/* ===== Робота ===== */
+function enterTest(){
+ buildTasks(S.cls);
+ show('s-test');$('#clock').hidden=false;$('#who').textContent=S.name+' · '+S.group;
+ document.querySelectorAll('textarea[data-k]').forEach(t=>{t.value=S.a[t.dataset.k]||''});
+ if(S.topic)document.querySelectorAll('input[name=topic]').forEach(r=>{if(r.value===S.topic)r.checked=true});
+ stage(S.stage);flags();tick();
+}
+function stage(s){
+ S.stage=s;save();
+ $('#blk-blitz').hidden=s!=='blitz';$('#blk-lang').hidden=s!=='lang';$('#blk-cre').hidden=s!=='cre';
+ const i=['blitz','lang','cre'].indexOf(s);
+ ['#st1','#st2','#st3'].forEach((id,j)=>{$(id).className=j===i?'on':(j===0&&i>0?'done':'')});
+ if(s!=='blitz')document.querySelectorAll('#blitzQ textarea').forEach(t=>t.disabled=true);
+ wc();window.scrollTo(0,0);
+}
+$('#toLang').onclick=()=>dialog('Завершити бліц?','Після переходу повернутися до бліцу і змінити відповіді не можна.',[['Залишитися'],['Так, далі',()=>{log('Бліц завершено достроково');stage('lang')},true]]);
+$('#toCre').onclick=()=>stage('cre');
+$('#backLang').onclick=()=>stage('lang');
+function wc(){if(!C)return;const n=words($('#essay').value);const e=$('#wc');e.textContent=n+' слів (мінімум '+C.minWords+')';e.className='wc'+(n<C.minWords?' low':'')}
+$('#finish').onclick=()=>{
+ const n=words($('#essay').value);
+ const extra=(!S.topic?' Ви не обрали тему творчої роботи.':'')+(n<C.minWords?' У творчій роботі лише '+n+' слів із '+C.minWords+'.':'');
+ dialog('Завершити роботу?','Після завершення змінити відповіді буде неможливо.'+extra,[['Повернутися до роботи'],['Завершити',()=>finish(false),true]]);
+};
+function finish(auto){
+ if(!active())return;
+ log(auto?'Час вичерпано — роботу завершено автоматично':'Роботу завершено учасником');
+ S.end=Date.now();S.stage='done';S.report=build();save();
+ try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}
+ doneView();
+}
+
+/* ===== Таймер ===== */
+let warned10=false,warned1=false;
+function tick(){
+ if(!active())return;
+ const left=S.start+CLS[S.cls].total*60000-Date.now();
+ const t=$('#tmr');t.textContent='⏱ '+mmss(left);t.className='pill'+(left<60000?' hot':left<600000?' warn':'');
+ if(left<600000&&!warned10){warned10=true;toast('Залишилось 10 хвилин')}
+ if(left<60000&&!warned1){warned1=true;toast('Залишилась 1 хвилина!')}
+ if(S.stage==='blitz'){const bl=S.blitzEnd-Date.now();$('#bLeft').textContent=mmss(bl);if(bl<=0){log('Час бліцу вичерпано');stage('lang');toast('Час бліцу минув — переходимо до мовної майстерні')}}
+ if(left<=0)finish(true);
+}
+setInterval(tick,1000);
+function flags(){const n=viol();const f=$('#flags');f.textContent='Порушень: '+n;f.className='pill'+(n?' warn':'')}
+
+/* ===== Контроль самостійності ===== */
+const PASTE_MSG='Вставляти текст заборонено — друкуйте самостійно. Спробу записано у звіт.';
+['paste','drop'].forEach(ev=>document.addEventListener(ev,e=>{if(!active())return;e.preventDefault();S.c.paste++;log('Спроба вставити текст');warn(PASTE_MSG)},true));
+['copy','cut'].forEach(ev=>document.addEventListener(ev,e=>{if(!active())return;e.preventDefault();S.c.copy++;log('Спроба скопіювати текст');toast('Копіювання вимкнено. Спробу записано у звіт.')},true));
+document.addEventListener('beforeinput',e=>{if(active()&&/^insertFrom(Paste|Drop|Yank)/.test(e.inputType||''))e.preventDefault()},true);
+document.addEventListener('contextmenu',e=>{if(active())e.preventDefault()});
+document.addEventListener('dragstart',e=>{if(active())e.preventDefault()});
+document.addEventListener('keydown',e=>{if(!active())return;const k=(e.key||'').toLowerCase();if((e.ctrlKey||e.metaKey)&&['v','м','c','с','x','ч'].includes(k)){e.preventDefault();if(k==='v'||k==='м'){S.c.paste++;log('Спроба вставити текст (Ctrl+V)');warn(PASTE_MSG)}else{S.c.copy++;log('Спроба скопіювати текст');toast('Копіювання вимкнено. Спробу записано у звіт.')}}},true);
+document.addEventListener('input',e=>{
+ const t=e.target;if(!active()||!t.dataset||!t.dataset.k)return;
+ const k=t.dataset.k,prev=S.a[k]||'',d=t.value.length-prev.length;
+ if(e.data&&/^insert/.test(e.inputType||''))S.c.typed+=e.data.length;
+ if(d>30){S.c.big++;log('Раптово додано '+d+' символів у поле «'+label(k)+'»')}
+ S.a[k]=t.value;save();if(k==='essay')wc();
+},true);
+document.addEventListener('visibilitychange',()=>{
+ if(!active())return;
+ if(document.hidden){S.left=Date.now();S.hid=true;save()}
+ else if(S.left){const d=Date.now()-S.left;S.left=null;S.c.leave++;S.c.leaveMs+=d;log('Вихід зі сторінки на '+sec(d));warn('Ви залишали сторінку конкурсу на '+sec(d)+'. Це записано у звіт.')}
+});
+let blurAt=0;
+window.addEventListener('blur',()=>{if(active()){blurAt=Date.now();S.hid=false}});
+window.addEventListener('focus',()=>{if(!active()||!blurAt)return;const d=Date.now()-blurAt;blurAt=0;if(!S.hid&&d>3000){S.c.blur++;log('Вікно конкурсу було неактивне '+sec(d))}S.hid=false;save()});
+document.addEventListener('fullscreenchange',()=>{if(active()&&!document.fullscreenElement&&S.fs){S.c.fs++;log('Вихід із повноекранного режиму');warn('Ви вийшли з повноекранного режиму. Це записано у звіт. Натисніть кнопку, щоб повернутися.')}});
+
+/* ===== Звіт ===== */
+function norm(s){return s.replace(/\r\n?/g,'\n').replace(/[​-‍﻿]/g,'').split('\n').map(l=>l.replace(/\s+$/,'')).join('\n').trim()}
+function fnv(s){let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return h.toString(16).toUpperCase().padStart(8,'0')}
+function code(body){const b=norm(body);return fnv(SALT+b)+'-'+fnv(b+SALT).slice(0,4)}
+function build(){
+ const c=S.c,K=CLS[S.cls],chars=Object.values(S.a).join('').length,L=[];
+ L.push('ЗВІТ УЧАСНИКА');
+ L.push('І етап XVII Міжнародного мовно-літературного конкурсу імені Тараса Шевченка · '+K.label);
+ L.push('Учасник: '+S.name);
+ L.push('Група: '+S.group);
+ L.push('Дата: '+dt(S.start)+' · Початок: '+tm(S.start)+' · Завершення: '+tm(S.end)+' · Тривалість: '+sec(S.end-S.start));
+ L.push('');
+ L.push('КОНТРОЛЬ САМОСТІЙНОСТІ');
+ L.push('Виходи зі сторінки: '+c.leave+(c.leave?' (разом '+sec(c.leaveMs)+')':''));
+ L.push('Вікно неактивне понад 3 с: '+c.blur);
+ L.push('Спроби вставити текст: '+c.paste);
+ L.push('Спроби скопіювати текст: '+c.copy);
+ L.push('Раптові великі вставки тексту: '+c.big);
+ L.push('Виходи з повноекранного режиму: '+c.fs);
+ L.push('Перезавантаження сторінки: '+c.reload);
+ L.push('Надруковано символів: '+c.typed+' · символів у відповідях: '+chars);
+ L.push('Усього порушень: '+viol());
+ L.push('');
+ L.push('БЛОК 1. БЛІЦ');
+ K.blitzQ.forEach((q,i)=>L.push((i+1)+'. '+q+'\n   → '+(S.a['b'+(i+1)]||'—').trim()));
+ L.push('');
+ L.push('БЛОК 2. МОВНА МАЙСТЕРНЯ');
+ K.lang.forEach((q,i)=>L.push((i+1)+'. → '+(S.a['l'+(i+1)]||'—').trim()));
+ L.push('');
+ L.push('БЛОК 3. ТВОРЧА РОБОТА');
+ L.push('Тема: '+(S.topic||'не обрано'));
+ L.push('Кількість слів: '+words(S.a.essay||''));
+ L.push((S.a.essay||'—').trim());
+ L.push('');
+ L.push('ЖУРНАЛ ПОДІЙ');
+ S.log.forEach(([t,m])=>L.push(tm(t)+' — '+m));
+ const body=norm(L.join('\n'));
+ return body+'\n\nКод перевірки: '+code(body);
+}
+function doneView(){show('s-done');$('#clock').hidden=true;$('#report').value=S.report}
+$('#copyRep').onclick=()=>{
+ const r=$('#report');
+ const fb=()=>{r.focus();r.select();$('#copyMsg').textContent='Текст виділено — натисніть Ctrl+C (або «Копіювати» на телефоні).'};
+ try{navigator.clipboard.writeText(S.report).then(()=>{$('#copyMsg').textContent='Звіт скопійовано. Вставте його в повідомлення викладачу.'}).catch(fb)}catch(e){fb()}
+};
+$('#nextStu').onclick=()=>{location.hash='vchytel'};
+
+/* ===== Кабінет викладача ===== */
+$('#vBtn').onclick=()=>{
+ const txt=norm($('#vIn').value),o=$('#vOut');
+ const m=txt.match(/\n*Код перевірки:\s*([0-9A-F]{8}-[0-9A-F]{4})\s*$/);
+ if(!m){o.innerHTML='<div class="badbox">У тексті не знайдено рядка «Код перевірки». Вставте звіт повністю.</div>';return}
+ const body=txt.slice(0,m.index),ok=code(body)===m[1];
+ const g=re=>{const x=body.match(re);return x?x[1]:'?'};
+ const name=g(/Учасник:\s*(.+)/),cl=g(/Група:\s*(.+)/),v=g(/Усього порушень:\s*(\d+)/),w=g(/Кількість слів:\s*(\d+)/);
+ o.innerHTML=(ok?'<div class="okbox"><b>Код збігається.</b> Звіт не змінювали після завершення роботи.':'<div class="badbox"><b>Код НЕ збігається.</b> Текст звіту змінено після завершення (або скопійовано не повністю).')+
+  `<br>Учасник: <b>${esc(name)}</b> · Група: <b>${esc(cl)}</b> · Порушень: <b>${esc(v)}</b> · Слів у творчій роботі: <b>${esc(w)}</b></div>`;
+};
+$('#reset').onclick=()=>{
+ if($('#pin1').value.trim()!==PIN){$('#rMsg').textContent='Неправильний PIN.';return}
+ try{localStorage.removeItem(KEY)}catch(e){}
+ S=null;C=null;$('#pin1').value='';$('#rMsg').textContent='Готово. Пристрій очищено для нового учасника.';
+ ['#nm','#gr'].forEach(s=>$(s).value='');$('#agree').checked=false;regCheck();
+ ['#blitzQ','#langQ','#topics'].forEach(s=>$(s).innerHTML='');$('#essay').value='';
+};
+
+/* ===== Маршрут ===== */
+function route(){
+ const h=location.hash.slice(1);
+ if(h==='vchytel'){$('#clock').hidden=true;show('s-teacher');return}
+ if(S&&S.stage==='done'){doneView();return}
+ if(active()){enterTest();return}
+ $('#clock').hidden=true;
+ if(h==='reiestratsiia'){regView('1k');return}
+ show('s-home');
+}
+if(active()){S.c.reload++;S.left=null;log('Сторінку перезавантажено / відкрито повторно')}
+window.addEventListener('hashchange',()=>{if(active()&&location.hash.slice(1)==='vchytel'){location.hash='';return}route()});
+route();
+}
+</script>
+</body>
+</html>

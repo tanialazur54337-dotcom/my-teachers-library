@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Літературний марафон. Прокачай свої знання!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Philosopher:wght@400;700&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg1:#1d1452; --bg2:#4a1f7a; --gold:#ffc94a;
+  --parch:#fff6e0; --parch2:#f6e3b4; --ink:#2b1d0e;
+  --ok:#1fb86a; --bad:#e8455a;
+  --homer:#2f80ed; --tyrtaeus:#e74c3c; --virgil:#8e44ad; --bach:#0fb5a3;
+  --khayyam:#f39c12; --dante:#e84393; --mix:#27ae60; --final:#d4a017;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{font-family:'Rubik',system-ui,sans-serif;color:#fff;
+  background:radial-gradient(circle at 20% 10%,#6b2fa3 0%,transparent 45%),radial-gradient(circle at 85% 80%,#1f5fa8 0%,transparent 45%),linear-gradient(160deg,var(--bg1),var(--bg2));
+  background-attachment:fixed;-webkit-tap-highlight-color:transparent}
+button{font-family:inherit;cursor:pointer;border:none}
+button:disabled{cursor:not-allowed;opacity:.5}
+.wrap{max-width:1150px;margin:0 auto;padding:16px 14px 40px}
+
+header{text-align:center;padding:6px 0 14px}
+.temple{width:110px;height:auto;filter:drop-shadow(0 4px 10px rgba(0,0,0,.4))}
+h1{font-family:'Philosopher',serif;font-size:clamp(26px,5vw,46px);line-height:1.1;background:linear-gradient(90deg,#ffe08a,#ffc94a,#ff9f1c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.subtitle{font-size:clamp(15px,2.4vw,20px);opacity:.9;margin-top:4px}
+
+.game{display:grid;grid-template-columns:1fr 300px;gap:18px;align-items:start}
+@media (max-width:900px){.game{grid-template-columns:1fr}.panel{order:-1}}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.stat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:10px 6px;text-align:center;backdrop-filter:blur(6px)}
+.stat b{display:block;font-size:clamp(19px,3.2vw,28px);color:var(--gold);white-space:nowrap}
+.stat span{font-size:13px;opacity:.85}
+
+.board-card{background:linear-gradient(145deg,#fff8e6,#f3dfae);border-radius:26px;padding:14px;box-shadow:0 18px 40px rgba(0,0,0,.35),inset 0 0 0 4px #e5c27a,inset 0 0 0 8px #fff3d2}
+#boardWrap{position:relative}
+.start-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;gap:8px}
+#startPad{display:flex;align-items:center;gap:8px;background:linear-gradient(135deg,#ffd76a,#ff9f1c);color:#4a2500;font-weight:700;border-radius:14px;padding:8px 14px;min-height:52px;min-width:120px;justify-content:center;box-shadow:0 4px 0 #c96f00}
+.legend{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.legend i{font-style:normal;font-size:11px;color:#fff;padding:3px 8px;border-radius:20px;font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}
+.cell{position:relative;aspect-ratio:1/1;border-radius:16px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 4px;text-align:center;box-shadow:0 5px 0 rgba(0,0,0,.25),inset 0 0 0 3px rgba(255,255,255,.35);transition:transform .25s,box-shadow .25s,filter .25s;overflow:hidden}
+.cell::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.35),transparent 55%);pointer-events:none}
+.cell .num{position:absolute;top:5px;left:7px;font-weight:700;font-size:clamp(11px,1.8vw,15px);background:rgba(0,0,0,.25);border-radius:8px;padding:0 6px}
+.cell .emo{font-size:clamp(20px,4.6vw,38px);line-height:1;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
+.cell .ttl{font-size:clamp(8.5px,1.45vw,12.5px);font-weight:500;line-height:1.15;margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:100%}
+.cell .tag{position:absolute;top:5px;right:6px;font-size:clamp(9px,1.5vw,13px)}
+.cell .mark{position:absolute;bottom:4px;right:6px;font-size:clamp(11px,1.8vw,16px);font-weight:700;background:rgba(0,0,0,.25);border-radius:8px;padding:0 5px}
+.cell .mark:empty{display:none}
+.cell.locked{filter:saturate(.35) brightness(.85)}
+.cell.done{filter:saturate(.6) brightness(.95)}
+.cell.ok{box-shadow:0 5px 0 rgba(0,0,0,.25),inset 0 0 0 4px var(--ok)}
+.cell.no{box-shadow:0 5px 0 rgba(0,0,0,.25),inset 0 0 0 4px var(--bad)}
+.cell.current{transform:scale(1.07);z-index:2;filter:none;box-shadow:0 0 0 4px #fff,0 0 24px 6px rgba(255,201,74,.9)}
+.w-homer{background:linear-gradient(145deg,#4f9bff,var(--homer))}
+.w-tyrtaeus{background:linear-gradient(145deg,#ff6b5a,var(--tyrtaeus))}
+.w-virgil{background:linear-gradient(145deg,#b061d6,var(--virgil))}
+.w-bach{background:linear-gradient(145deg,#2fd6c3,var(--bach))}
+.w-khayyam{background:linear-gradient(145deg,#ffbb3d,var(--khayyam))}
+.w-dante{background:linear-gradient(145deg,#ff6fb0,var(--dante))}
+.w-mix{background:linear-gradient(145deg,#4fd087,var(--mix))}
+.w-final{background:linear-gradient(145deg,#ffe27a,#e6a700 60%,#b67b00)}
+.w-final .ttl,.w-final .num{color:#3b2500}
+#token{position:absolute;left:0;top:0;width:44px;height:44px;transform:translate(-50%,-62%);z-index:5;pointer-events:none;filter:drop-shadow(0 6px 6px rgba(0,0,0,.45))}
+#token .disc{width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#ffd34d 40%,#e08a00);border:3px solid #fff;display:flex;align-items:center;justify-content:center;font-size:24px}
+#token.hop .disc{animation:hop .45s ease}
+@keyframes hop{0%{transform:translateY(0)}45%{transform:translateY(-22px) scale(1.1)}100%{transform:translateY(0)}}
+
+/* panel */
+.panel{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:24px;padding:18px;backdrop-filter:blur(8px);display:flex;flex-direction:column;gap:14px;position:sticky;top:12px}
+@media (max-width:900px){.panel{position:static}}
+.panel h3{font-family:'Philosopher',serif;font-size:20px;color:var(--gold);margin-bottom:6px}
+.hearts{font-size:34px;letter-spacing:4px;line-height:1}
+.hearts span{display:inline-block;transition:transform .3s}
+.hearts span.lost{filter:grayscale(1);opacity:.35}
+.hearts span.pop{animation:heartpop .6s}
+@keyframes heartpop{0%{transform:scale(1)}40%{transform:scale(1.6)}100%{transform:scale(1)}}
+.streak{display:flex;gap:6px;align-items:center;font-size:14px;margin-top:8px;opacity:.95}
+.streak i{width:16px;height:16px;border-radius:50%;background:rgba(255,255,255,.2);display:inline-block}
+.streak i.on{background:linear-gradient(135deg,#ffe07a,#ff7a1c);box-shadow:0 0 8px #ff9f1c}
+.lf-list{display:flex;flex-direction:column;gap:6px}
+.lf-chip{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border-radius:12px;padding:8px 10px;font-size:15px}
+.lf-chip.used{opacity:.4;text-decoration:line-through}
+.lf-chip small{opacity:.75;font-size:12px;display:block;text-decoration:none}
+.progress .bar{height:12px;background:rgba(255,255,255,.18);border-radius:10px;overflow:hidden}
+.progress .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffe07a,#ff9f1c);transition:width .5s}
+.progress small{display:block;text-align:center;margin-top:5px;opacity:.85}
+@media (max-width:900px){.panel-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}}
+@media (max-width:520px){.panel-grid{grid-template-columns:1fr}}
+
+.btn{border-radius:16px;padding:14px 20px;font-size:18px;font-weight:700;transition:transform .15s,filter .15s}
+.btn:not(:disabled):hover{transform:translateY(-2px);filter:brightness(1.07)}
+.btn:not(:disabled):active{transform:translateY(2px)}
+.btn-ghost{background:rgba(255,255,255,.14);color:#fff;border:2px solid rgba(255,255,255,.35);font-size:16px;padding:11px 16px}
+.btn-main{background:linear-gradient(135deg,#7c4dff,#4a2bd1);color:#fff;box-shadow:0 6px 0 #2c1888}
+.btn-green{background:linear-gradient(135deg,#34d985,#17a35a);color:#fff;box-shadow:0 6px 0 #0d6e3b}
+.btn-red{background:linear-gradient(135deg,#ff6b7d,#d12f48);color:#fff;box-shadow:0 6px 0 #8c1527}
+
+/* overlays */
+.overlay{position:fixed;inset:0;background:rgba(15,8,40,.72);backdrop-filter:blur(5px);display:none;align-items:center;justify-content:center;padding:14px;z-index:50}
+.overlay.show{display:flex;animation:fade .25s}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.card{background:linear-gradient(180deg,var(--parch),var(--parch2));color:var(--ink);border-radius:24px;width:100%;max-width:660px;max-height:92vh;overflow:auto;box-shadow:0 25px 60px rgba(0,0,0,.5),inset 0 0 0 4px #e1bd6e,inset 0 0 0 8px #fff7de;animation:pop .35s cubic-bezier(.2,.9,.3,1.3)}
+@keyframes pop{from{transform:scale(.88) translateY(20px);opacity:0}to{transform:none;opacity:1}}
+.card-head{padding:18px 22px 14px;color:#fff;border-radius:22px 22px 0 0}
+.card-head .row{display:flex;align-items:center;gap:12px}
+.card-head .big{font-size:46px;line-height:1;filter:drop-shadow(0 3px 3px rgba(0,0,0,.3))}
+.card-head h2{font-family:'Philosopher',serif;font-size:clamp(22px,3.6vw,30px);line-height:1.1}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.badge{background:rgba(255,255,255,.25);border:1px solid rgba(255,255,255,.45);border-radius:20px;padding:3px 10px;font-size:13px;font-weight:500}
+.badge.gold{background:#ffe07a;color:#5a3500;border-color:#fff}
+.card-body{padding:20px 22px 24px}
+.topic{background:#fff;border:2px dashed #d9b46a;border-radius:14px;padding:12px 14px;font-size:17px;line-height:1.45;margin-bottom:14px}
+.bet-q{font-size:clamp(19px,2.8vw,23px);font-weight:700;text-align:center;margin:6px 0 14px}
+.bets{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media (max-width:520px){.bets{grid-template-columns:1fr}}
+.bet{background:#fff;border:3px solid #e6cf97;border-radius:18px;padding:14px 8px;text-align:center;color:var(--ink);transition:transform .15s,border-color .15s,box-shadow .15s}
+.bet:hover{transform:translateY(-3px);border-color:#a678ff;box-shadow:0 8px 18px rgba(91,43,181,.2)}
+.bet .e{font-size:36px;display:block}
+.bet b{display:block;font-size:18px;margin:4px 0 2px}
+.bet small{font-size:14px;color:#6d5a3a;line-height:1.3;display:block}
+@media (max-width:520px){.bet{display:flex;align-items:center;gap:12px;text-align:left;padding:10px 14px}.bet .e{font-size:30px}}
+.bet-note{font-size:14px;color:#6d5a3a;text-align:center;margin-top:12px;line-height:1.4}
+.lifelines{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.lf{background:#efe1ff;color:#4a2bd1;border:2px solid #cdb5ff;border-radius:12px;padding:8px 12px;font-size:15px;font-weight:700}
+.lf:not(:disabled):hover{background:#e2ccff}
+.lf.active{background:#ffe07a;border-color:#e0a800;color:#5a3500;animation:glow 1.2s infinite}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(255,201,74,.8)}50%{box-shadow:0 0 0 8px rgba(255,201,74,0)}}
+.muse{display:none;background:#f3ecff;border-left:5px solid #7c4dff;border-radius:10px;padding:10px 14px;margin-bottom:14px;font-size:16px;line-height:1.45}
+.muse.show{display:block;animation:pop .3s}
+.shield-msg{display:none;background:#fff4cf;border:2px solid #f0c65a;border-radius:12px;padding:10px 14px;margin-top:12px;font-weight:500}
+.shield-msg.show{display:block;animation:pop .3s}
+.question{font-size:clamp(18px,2.6vw,22px);font-weight:500;line-height:1.4;margin-bottom:16px}
+.options{display:flex;flex-direction:column;gap:10px}
+.opt{background:#fff;border:3px solid #e6cf97;border-radius:14px;padding:14px 16px;font-size:clamp(16px,2.3vw,19px);text-align:left;color:var(--ink);display:flex;gap:12px;align-items:center;transition:transform .15s,border-color .15s,background .15s,opacity .3s}
+.opt:not(:disabled):hover{border-color:#a678ff;transform:translateX(4px);background:#fbf7ff}
+.opt .let{flex:0 0 34px;height:34px;border-radius:50%;background:#efe1ff;color:#5b2bb5;font-weight:700;display:flex;align-items:center;justify-content:center}
+.opt.right{border-color:var(--ok);background:#e3fbef}
+.opt.right .let{background:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:#ffe8eb}
+.opt.wrong .let{background:var(--bad);color:#fff}
+.opt.gone{opacity:.3;text-decoration:line-through}
+.opt:disabled{opacity:1}.opt.gone:disabled{opacity:.3}
+.tf{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tf .opt{justify-content:center;font-weight:700;font-size:20px}
+.match-row{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;align-items:center;background:#fff;border:3px solid #e6cf97;border-radius:14px;padding:10px 12px;margin-bottom:10px}
+.match-row .l{font-weight:700;font-size:17px}
+.match-row select{width:100%;font-family:inherit;font-size:16px;padding:10px;border-radius:10px;border:2px solid #cdb27a;background:#fffdf6;color:var(--ink)}
+.match-row.right{border-color:var(--ok);background:#e3fbef}
+.match-row.wrong{border-color:var(--bad);background:#ffe8eb}
+.match-row .fix{grid-column:1/-1;font-size:14px;color:#0d6e3b;font-weight:500}
+@media (max-width:520px){.match-row{grid-template-columns:1fr}}
+.timer{display:flex;align-items:center;gap:10px;margin-bottom:14px;font-weight:700;color:#b3261e}
+.timer .bar{flex:1;height:12px;background:#f0d9a8;border-radius:10px;overflow:hidden}
+.timer .bar i{display:block;height:100%;background:linear-gradient(90deg,#ff5a5a,#ffb020);width:100%;transition:width 1s linear}
+.feedback{margin-top:18px;border-radius:16px;padding:16px 18px;display:none;animation:pop .3s}
+.feedback.show{display:block}
+.feedback.good{background:#dff8ea;border:3px solid var(--ok)}
+.feedback.badf{background:#ffe6ea;border:3px solid var(--bad)}
+.feedback h4{font-size:21px;margin-bottom:6px}
+.feedback .ans{font-weight:700;margin-bottom:6px}
+.feedback p{line-height:1.45;font-size:16.5px}
+.feedback .extra{margin-top:8px;font-weight:700}
+.actions{display:flex;justify-content:flex-end;gap:10px;margin-top:16px;flex-wrap:wrap}
+
+.intro{text-align:center}
+.intro .scroll{background:#fffaf0;border:2px dashed #d9b46a;border-radius:16px;padding:14px 16px;text-align:left;margin:14px 0;line-height:1.5;font-size:16px}
+.intro .scroll li{margin:5px 0 5px 20px}
+.intro input{width:100%;font-family:inherit;font-size:18px;padding:13px 14px;border-radius:14px;border:3px solid #e1bd6e;background:#fff;color:var(--ink);margin:6px 0 14px}
+.intro label{font-weight:500;display:block;text-align:left}
+.works{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px}
+.works span{font-size:13px;padding:4px 10px;border-radius:20px;color:#fff;font-weight:500}
+.res-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.res-grid div{background:#fff;border:3px solid #e6cf97;border-radius:16px;padding:12px 6px;text-align:center}
+.res-grid b{display:block;font-size:clamp(22px,4vw,32px);color:#5b2bb5}
+.res-grid span{font-size:13px}
+.res-more{background:#fff;border-radius:14px;padding:12px 16px;line-height:1.6;font-size:16px;border:2px solid #e6cf97;margin-bottom:14px}
+.verdict{font-size:19px;line-height:1.45;text-align:center;background:#fff4cf;border-radius:16px;padding:14px;border:2px solid #f0c65a}
+.verdict b{font-family:'Philosopher',serif;font-size:24px;display:block;color:#8a4b00;margin-bottom:4px}
+.trophy{font-size:72px;text-align:center;animation:bounce 1.4s infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.copy-msg{text-align:center;color:#0d6e3b;font-weight:700;min-height:22px;margin-top:8px}
+.mini{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin-top:12px}
+.mini span{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff}
+.confetti{position:fixed;top:-20px;width:10px;height:16px;z-index:100;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(140px);background:#2b1d0e;color:#fff;padding:12px 20px;border-radius:14px;z-index:120;transition:transform .35s;font-weight:500;max-width:90vw;text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0)}
+footer{text-align:center;opacity:.7;font-size:13px;margin-top:22px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <svg class="temple" viewBox="0 0 120 80" aria-hidden="true">
+      <defs><linearGradient id="g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffe9a8"/><stop offset="1" stop-color="#e2b04a"/></linearGradient></defs>
+      <polygon points="60,4 114,26 6,26" fill="url(#g)" stroke="#8a5a00" stroke-width="2"/>
+      <rect x="10" y="26" width="100" height="7" fill="#f5d27a" stroke="#8a5a00" stroke-width="2"/>
+      <g fill="#fff3cf" stroke="#8a5a00" stroke-width="1.6"><rect x="16" y="33" width="9" height="34"/><rect x="34" y="33" width="9" height="34"/><rect x="52" y="33" width="9" height="34"/><rect x="70" y="33" width="9" height="34"/><rect x="88" y="33" width="9" height="34"/></g>
+      <rect x="6" y="67" width="108" height="6" fill="#f5d27a" stroke="#8a5a00" stroke-width="2"/>
+      <rect x="2" y="73" width="116" height="6" fill="#e2b04a" stroke="#8a5a00" stroke-width="2"/>
+      <circle cx="60" cy="17" r="5" fill="#fff" stroke="#8a5a00" stroke-width="1.5"/>
+    </svg>
+    <h1>Літературний марафон</h1>
+    <div class="subtitle">Прокачай свої знання! · Зарубіжна література, 8 клас</div>
+  </header>
+
+  <div class="stats">
+    <div class="stat"><b id="sScore">0</b><span>балів</span></div>
+    <div class="stat"><b id="sCorrect">0</b><span>правильних</span></div>
+    <div class="stat"><b id="sPos">0/25</b><span>клітинка</span></div>
+    <div class="stat"><b id="sHearts">3</b><span>життя</span></div>
+  </div>
+
+  <div class="game">
+    <div class="board-card">
+      <div id="boardWrap">
+        <div class="start-row">
+          <div id="startPad">🚩 СТАРТ</div>
+          <div class="legend">
+            <i style="background:var(--homer)">Гомер</i><i style="background:var(--tyrtaeus)">Тіртей</i><i style="background:var(--virgil)">Вергілій</i>
+            <i style="background:var(--bach)">Р. Бах</i><i style="background:var(--khayyam)">О. Хаям</i><i style="background:var(--dante)">Данте</i>
+          </div>
+        </div>
+        <div class="grid" id="grid"></div>
+        <div id="token"><div class="disc">📖</div></div>
+      </div>
+    </div>
+
+    <aside class="panel">
+      <div class="panel-grid">
+        <div>
+          <h3>❤️ Життя</h3>
+          <div class="hearts" id="hearts"></div>
+          <div class="streak" id="streak"></div>
+        </div>
+        <div>
+          <h3>✨ Підказки</h3>
+          <div class="lf-list" id="lfList"></div>
+        </div>
+      </div>
+      <div class="progress"><div class="bar"><i id="progBar"></i></div><small id="progTxt">Пройдено 0 з 25 клітинок</small></div>
+      <button class="btn btn-ghost" id="restartBtn">🔄 Почати спочатку</button>
+    </aside>
+  </div>
+  <footer>Гомер · Тіртей · Вергілій · Річард Бах · Омар Хаям · Данте Аліг’єрі</footer>
+</div>
+
+<div class="overlay show" id="startOv">
+  <div class="card"><div class="card-body intro">
+    <div class="trophy">🏛️</div>
+    <h2 style="font-family:'Philosopher',serif;font-size:30px;color:#5b2bb5">Ласкаво просимо на марафон!</h2>
+    <div class="works">
+      <span style="background:var(--homer)">«Іліада»</span><span style="background:var(--tyrtaeus)">Тіртей</span><span style="background:var(--virgil)">«Енеїда»</span>
+      <span style="background:var(--bach)">«Чайка Джонатан Лівінгстон»</span><span style="background:var(--khayyam)">Рубаї</span><span style="background:var(--dante)">Сонет Данте</span>
+    </div>
+    <div class="scroll">
+      <b>📜 Правила марафону:</b>
+      <ul>
+        <li>Пройди 25 клітинок. На кожній — завдання.</li>
+        <li><b>🎯 Ставка.</b> Перед питанням ти бачиш лише тему. Вирішуй, наскільки ти впевнений: став <b>1, 2 або 3 бали</b>. Відповів правильно — отримуєш ставку. Помилився — втрачаєш її.</li>
+        <li><b>❤️ 3 життя.</b> Кожна помилка забирає одне життя. Утратиш усі три — марафон завершиться достроково.</li>
+        <li><b>🔥 Серія.</b> 3 правильні відповіді поспіль повертають одне втрачене життя.</li>
+        <li><b>✨ 3 підказки</b> на всю гру, кожна по одному разу:<br>
+          🌓 <b>50/50</b> — прибирає одну неправильну відповідь;<br>
+          🪶 <b>Порада Музи</b> — навідна підказка;<br>
+          🛡️ <b>Щит Ахілла</b> — якщо помилишся, отримаєш другу спробу без втрати життя.</li>
+        <li>⭐ Бонусні клітинки дають <b>+1 бал</b>, 👑 фінальна — <b>+2 бали</b> до ставки.</li>
+        <li>⚡ На бліц-питання — лише 20 секунд!</li>
+        <li>Наприкінці скопіюй результат і надішли вчителеві в Google Classroom.</li>
+      </ul>
+    </div>
+    <label for="nameInp">Твоє ім’я, прізвище та клас:</label>
+    <input id="nameInp" type="text" maxlength="60" placeholder="Напр.: Олена Коваль, 8-Б" autocomplete="off">
+    <button class="btn btn-main" id="startBtn" style="width:100%;font-size:20px">🚀 Почати марафон</button>
+  </div></div>
+</div>
+
+<div class="overlay" id="taskOv"><div class="card" id="taskCard"></div></div>
+<div class="overlay" id="finishOv"><div class="card"><div class="card-body" id="finishBody"></div></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+"use strict";
+
+const WORKS={
+  homer:{name:"Гомер · «Іліада»",cls:"w-homer"},
+  tyrtaeus:{name:"Тіртей · «Добре вмирати тому…»",cls:"w-tyrtaeus"},
+  virgil:{name:"Вергілій · «Енеїда»",cls:"w-virgil"},
+  bach:{name:"Річард Бах · «Чайка Джонатан Лівінгстон»",cls:"w-bach"},
+  khayyam:{name:"Омар Хаям · рубаї",cls:"w-khayyam"},
+  dante:{name:"Данте Аліг’єрі · сонет",cls:"w-dante"},
+  mix:{name:"Усі твори семестру",cls:"w-mix"},
+  final:{name:"Усі твори семестру",cls:"w-final"}
+};
+
+const TASKS=[
+{title:"Стіни Трої",emoji:"🏛️",work:"homer",type:"mc",label:"Тест",
+ q:"Про яку війну розповідає поема Гомера «Іліада»?",
+ options:["Троянську","Греко-перську","Пелопоннеську"],answer:"Троянську",
+ muse:"Подумай, від якого слова походить назва поеми. Іліон — це друга назва одного славетного міста.",
+ explain:"«Іліада» — поема про Троянську війну. Її назва походить від слова Іліон — другої назви Трої. Події охоплюють кілька тижнів десятого, останнього року облоги міста."},
+{title:"Гнів Ахілла",emoji:"⚔️",work:"homer",type:"mc",label:"Розуміння твору",
+ q:"Чому Ахілл відмовився битися проти троянців?",
+ options:["Агамемнон образив його, забравши полонянку Брисеїду","Ахілла тяжко поранив Гектор","Зевс заборонив йому воювати"],
+ answer:"Агамемнон образив його, забравши полонянку Брисеїду",
+ muse:"Поема починається зі сварки двох грецьких вождів, а не з поранення чи волі богів.",
+ explain:"Поема починається з «гніву Ахілла». Ображений Агамемноном, герой відходить від бою — і греки починають зазнавати поразок. Гомер показує, як особиста образа одного героя впливає на долю всього війська."},
+{title:"Захисник Трої",emoji:"🛡️",work:"homer",type:"mc",label:"Впізнай героя",
+ q:"Впізнай героя: троянський воїн, син царя Пріама, чоловік Андромахи. Він розуміє, що Троя може загинути, але виходить на бій, щоб захистити рідне місто й родину.",
+ options:["Гектор","Паріс","Еней"],answer:"Гектор",
+ muse:"Це старший син Пріама — не той, хто викрав Єлену. Саме з ним зійшовся в двобої Ахілл.",
+ explain:"Це Гектор — найхоробріший захисник Трої. Його прощання з Андромахою та маленьким сином — одна з найзворушливіших сцен «Іліади»."},
+{title:"Помста за друга",emoji:"🔥",work:"homer",type:"tf",label:"Правда чи неправда",
+ q:"Ахілл повернувся до бою, щоб помститися Гекторові за смерть свого друга Патрокла.",
+ answer:true,
+ muse:"Подумай: яка подія могла змусити ображеного героя забути про свою образу?",
+ explain:"Правда. Загибель Патрокла змусила Ахілла забути образу на Агамемнона. Він повернувся в бій і переміг Гектора у двобої."},
+{title:"Автори й твори",emoji:"📜",work:"mix",type:"match",label:"Встанови відповідність",
+ q:"Встанови відповідність між автором і твором.",
+ pairs:[["Гомер","«Іліада»"],["Вергілій","«Енеїда»"],["Річард Бах","«Чайка Джонатан Лівінгстон»"],["Данте Аліг’єрі","«В своїх очах вона несе Кохання…»"]],
+ muse:"Згадай, хто з авторів давній грек, хто римлянин, хто італієць-середньовічний поет, а хто американський льотчик-письменник.",
+ explain:"Гомер — давньогрецький епічний поет, Вергілій — давньоримський поет, Річард Бах — американський письменник ХХ століття, Данте Аліг’єрі — італійський поет кінця XIII – початку XIV століття."},
+{title:"Кузня богів",emoji:"🔨",work:"homer",type:"mc",label:"Бонусне питання",bonus:true,
+ q:"Хто з богів викував для Ахілла новий щит, на якому зображено цілий світ — міста, поля, весілля, війни?",
+ options:["Гефест","Арес","Аполлон"],answer:"Гефест",
+ muse:"Цей бог — коваль Олімпу, він працює біля вогню й горна.",
+ explain:"На прохання матері Ахілла, морської богині Фетіди, щит викував бог-коваль Гефест. Опис щита — це ціла картина життя людей у мирі та на війні."},
+{title:"Голос Спарти",emoji:"🗡️",work:"tyrtaeus",type:"mc",label:"Відгадай автора",
+ q:"Відгадай автора: давньогрецький поет VII ст. до н. е., чиї вірші-елегії надихали спартанців мужньо захищати рідну землю.",
+ options:["Тіртей","Гомер","Вергілій"],answer:"Тіртей",
+ muse:"Цей поет не писав великих епічних поем — лише короткі вірші-заклики до воїнів.",
+ explain:"Це Тіртей. За переказами, спартанські воїни співали його вірші в походах, і ці пісні додавали їм мужності."},
+{title:"Перші ряди",emoji:"🏺",work:"tyrtaeus",type:"mc",label:"Головна думка",
+ q:"Яка головна думка вірша Тіртея «Добре вмирати тому…»?",
+ options:["Найвища доблесть громадянина — мужньо захищати батьківщину, не відступаючи в бою","Війна безглузда, тому від неї краще втекти","Справжнє щастя — спокійне життя далеко від рідного міста"],
+ answer:"Найвища доблесть громадянина — мужньо захищати батьківщину, не відступаючи в бою",
+ muse:"Зверни увагу на назву вірша: кому, на думку поета, «добре» — і заради чого?",
+ explain:"Тіртей прославляє воїна, який хоробро б’ється в перших рядах за рідну землю. Слава такого героя безсмертна, а боягузтво й утеча — ганьба."},
+{title:"Доля вигнанця",emoji:"🚶",work:"tyrtaeus",type:"tf",label:"Правда чи неправда",
+ q:"У вірші Тіртея людина, яка покинула рідне місто, живе щасливо і всіма шанована.",
+ answer:false,
+ muse:"Чи може поет, який закликає до мужності, хвалити того, хто покинув свою батьківщину?",
+ explain:"Неправда. Тіртей показує, що той, хто покинув рідне місто й ниви, блукає світом жебраком разом із родиною і зазнає зневаги та ганьби."},
+{title:"Бліц: жанр",emoji:"⚡",work:"tyrtaeus",type:"blitz",label:"Бліц-запитання",
+ q:"До якого жанру належить вірш Тіртея «Добре вмирати тому…»?",
+ options:["Елегія","Сонет","Рубаї"],answer:"Елегія",
+ muse:"Це античний грецький жанр. Сонет з’явився в Італії, а рубаї — на Сході.",
+ explain:"Це елегія. В античній літературі елегією називали вірш, написаний елегійним дистихом, — зокрема й заклики до мужності, як у Тіртея."},
+{title:"Палаюча Троя",emoji:"🌋",work:"virgil",type:"mc",label:"Впізнай героя",
+ q:"Впізнай героя: коли Троя палала, він виніс із міста на плечах старого батька Анхіза і вів за руку малого сина.",
+ options:["Еней","Одіссей","Ахілл"],answer:"Еней",
+ muse:"Цей герой — троянець, а його мати — богиня кохання Венера.",
+ explain:"Це Еней — троянський герой, син Анхіза й богині Венери. Його відданість батькові, родині й богам — головна риса героя, за яку його називають «благочестивим»."},
+{title:"Цариця Карфагена",emoji:"👑",work:"virgil",type:"mc",label:"Бонусне питання",bonus:true,
+ q:"Яка цариця покохала Енея під час його мандрів?",
+ options:["Дідона","Андромаха","Єлена"],answer:"Дідона",
+ muse:"Андромаха — дружина Гектора, Єлена — причина Троянської війни. А ця цариця заснувала Карфаген.",
+ explain:"Це Дідона — цариця Карфагена. Коли Еней за велінням богів покинув її, вона не змогла пережити розлуки."},
+{title:"Обов’язок понад усе",emoji:"🧭",work:"virgil",type:"mc",label:"Розуміння твору",
+ q:"Чому Еней покидає Карфаген і кохану Дідону?",
+ options:["Боги нагадують йому про обов’язок — заснувати нове царство в Італії","Він розлюбив Дідону й захотів нових пригод","Карфагеняни силою вигнали троянців"],
+ answer:"Боги нагадують йому про обов’язок — заснувати нове царство в Італії",
+ muse:"Для Енея найважливіше — не особисте щастя, а місія перед своїм народом.",
+ explain:"Еней ставить обов’язок перед своїм народом і волю богів вище за особисте щастя. За поемою, саме від його нащадків походять римляни."},
+{title:"Українська «Енеїда»",emoji:"🌻",work:"virgil",type:"tf",label:"Правда чи неправда",
+ q:"Іван Котляревський написав українську «Енеїду», взявши за основу сюжет поеми Вергілія.",
+ answer:true,
+ muse:"Згадай поему, з якої почалася нова українська література, — у ній троянці стали козаками.",
+ explain:"Правда. Котляревський переробив сюжет Вергілія на гумористичний лад (бурлеск-травестія), перетворивши троянців на запорозьких козаків. Цей твір започаткував нову українську літературу."},
+{title:"Римська загадка",emoji:"🦅",work:"virgil",type:"mc",label:"Літературна загадка",
+ q:"Загадка: я жив у Римі за часів імператора Августа. Мій герой — троянець, від якого, за легендою, походить римський народ. Свою головну поему я не встиг остаточно завершити. Хто я?",
+ options:["Вергілій","Гомер","Тіртей"],answer:"Вергілій",
+ muse:"Гомер і Тіртей — греки. А тут ідеться про римського поета.",
+ explain:"Це Вергілій, автор «Енеїди». Він працював над поемою близько 11 років і перед смертю навіть просив її спалити, але імператор Август наказав видати твір."},
+{title:"Над хвилями",emoji:"🌊",work:"bach",type:"mc",label:"Відгадай твір",
+ q:"Відгадай твір за описом: птаха цікавить не їжа, а мистецтво польоту. Він тренується до знемоги, падає, але знову злітає — і стає вигнанцем у своїй зграї.",
+ options:["«Чайка Джонатан Лівінгстон»","«Маленький принц»","«Гидке каченя»"],answer:"«Чайка Джонатан Лівінгстон»",
+ muse:"Головний герой — морський птах, а автор твору сам був льотчиком.",
+ explain:"Це повість-притча Річарда Баха «Чайка Джонатан Лівінгстон» (1970). Сам автор був льотчиком, тому добре знав радість польоту."},
+{title:"Рада Зграї",emoji:"⚖️",work:"bach",type:"mc",label:"Тест",
+ q:"За що Зграя вигнала Джонатана?",
+ options:["За те, що він літав заради мрії й досконалості, а не лише заради їжі","За те, що він украв рибу у вожака","За те, що він відмовився вчити молодих чайок"],
+ answer:"За те, що він літав заради мрії й досконалості, а не лише заради їжі",
+ muse:"Згадай, навіщо, на думку Зграї, чайкам узагалі потрібні крила.",
+ explain:"Зграя жила за правилом: літати треба лише для того, щоб добувати їжу. Прагнення Джонатана до свободи й досконалості вона вважала безвідповідальністю, тому оголосила його Вигнанцем."},
+{title:"Старійшина",emoji:"🕊️",work:"bach",type:"mc",label:"Бонусне питання",bonus:true,
+ q:"Як звали Старійшину, який навчив Джонатана миттєво переноситися будь-куди?",
+ options:["Чанг","Флетчер","Салліван"],answer:"Чанг",
+ muse:"Флетчер — учень Джонатана. А Старійшина має найкоротше ім’я з усіх.",
+ explain:"Це Чанг. Він пояснив Джонатанові, що досконала швидкість — це бути там, де хочеш. Салліван — наставник Джонатана в новому світі, а Флетчер — його учень."},
+{title:"Небо без меж",emoji:"☁️",work:"bach",type:"mc",label:"Головна думка",
+ q:"Яка головна думка повісті-притчі «Чайка Джонатан Лівінгстон»?",
+ options:["Кожен здатний до безмежного самовдосконалення, якщо вірить у себе й прагне свободи","Найважливіше в житті — бути як усі й нічим не вирізнятися","Мрії шкідливі, бо заважають жити спокійно"],
+ answer:"Кожен здатний до безмежного самовдосконалення, якщо вірить у себе й прагне свободи",
+ muse:"Подумай: чому Джонатан не скорився Зграї і навіщо згодом повернувся до неї вчителем?",
+ explain:"Бах показує, що справжня свобода — у пошуку свого покликання й постійному вдосконаленні. Важливо й ділитися знаннями з іншими — тому Джонатан повертається, щоб навчати молодих чайок."},
+{title:"Мудрець із Нішапура",emoji:"🔭",work:"khayyam",type:"mc",label:"Відгадай автора",
+ q:"Відгадай автора: перський поет, математик і астроном XI–XII ст., який брав участь у створенні дуже точного календаря, а свої думки про життя вкладав у чотиривірші.",
+ options:["Омар Хаям","Данте Аліг’єрі","Вергілій"],answer:"Омар Хаям",
+ muse:"Цей поет жив у Персії, у місті Нішапур, а його чотиривірші називають рубаї.",
+ explain:"Це Омар Хаям. Він був видатним ученим свого часу, а світову славу поета здобув завдяки рубаї."},
+{title:"Чотири рядки",emoji:"📖",work:"khayyam",type:"mc",label:"Тест",
+ q:"Що таке рубаї?",
+ options:["Чотиривірш, у якому зазвичай римуються перший, другий і четвертий рядки","Вірш із чотирнадцяти рядків","Велика епічна поема про подвиги героїв"],
+ answer:"Чотиривірш, у якому зазвичай римуються перший, другий і четвертий рядки",
+ muse:"Назва жанру походить від арабського слова, що означає «чотири».",
+ explain:"Рубаї — жанр східної ліричної поезії: короткий філософський чотиривірш (схема рими ааба). У чотирьох рядках поет висловлює глибоку думку про життя."},
+{title:"Бліц: Хаям",emoji:"⚡",work:"khayyam",type:"blitz",label:"Бліц-запитання",
+ q:"Яка тема НЕ характерна для рубаї Омара Хаяма?",
+ options:["Заклик загинути в бою за Спарту","Роздуми про сенс життя і плинність часу","Радість земного життя тут і тепер"],
+ answer:"Заклик загинути в бою за Спарту",
+ muse:"Шукай тему, яка належить зовсім іншому поетові — давньогрецькому.",
+ explain:"Хаям роздумує про скороминущість життя, цінність кожної миті, засуджує лицемірство. А заклик до мужності в бою за Спарту — тема Тіртея."},
+{title:"Флорентійська муза",emoji:"🌹",work:"dante",type:"mc",label:"Впізнай героїню",
+ q:"Впізнай героїню: кохана Данте, якій він присвятив книгу «Нове життя» та сонет «В своїх очах вона несе Кохання…».",
+ options:["Беатріче","Лаура","Дідона"],answer:"Беатріче",
+ muse:"Дідона — героїня «Енеїди», а Лауру оспівував інший поет — Петрарка.",
+ explain:"Це Беатріче. Лаура — кохана іншого італійського поета, Франческо Петрарки, а Дідона — героїня «Енеїди»."},
+{title:"Сила кохання",emoji:"💖",work:"dante",type:"mc",label:"Головна думка",
+ q:"Яка головна думка сонета Данте «В своїх очах вона несе Кохання…»?",
+ options:["Кохання облагороджує: погляд коханої робить серця добрішими, проганяє гордість і гнів","Кохання — це лише біль і розчарування","Краса минає, тому не варто нею захоплюватися"],
+ answer:"Кохання облагороджує: погляд коханої робить серця добрішими, проганяє гордість і гнів",
+ muse:"Подумай, як змінюються люди, на яких поглянула Беатріче.",
+ explain:"Беатріче для поета — втілення світла й добра. Її погляд і усмішка роблять людей шляхетнішими. За формою це сонет — вірш із 14 рядків."},
+{title:"Олімп знань",emoji:"🏆",work:"final",type:"match",label:"Фінальне завдання",final:true,
+ q:"Встанови відповідність між героєм і твором, у якому він діє.",
+ pairs:[["Патрокл","«Іліада»"],["Анхіз","«Енеїда»"],["Чанг","«Чайка Джонатан Лівінгстон»"],["Беатріче","Сонет «В своїх очах вона несе Кохання…»"],["Воїн, що б’ється в перших рядах","«Добре вмирати тому…»"]],
+ muse:"Патрокл — друг Ахілла. Анхіза син виніс на плечах із палаючої Трої.",
+ explain:"Патрокл — друг Ахілла з «Іліади»; Анхіз — батько Енея; Чанг — Старійшина з повісті Баха; Беатріче — кохана Данте; хоробрий воїн у перших рядах — герой вірша Тіртея."}
+];
+const TOTAL=TASKS.length;
+const MAX_SCORE=TASKS.reduce((s,t)=>s+3+(t.bonus?1:0)+(t.final?2:0),0);
+const LIFELINES={
+  fifty:{icon:"🌓",name:"50/50",desc:"прибирає одну неправильну відповідь"},
+  muse:{icon:"🪶",name:"Порада Музи",desc:"навідна підказка"},
+  shield:{icon:"🛡️",name:"Щит Ахілла",desc:"друга спроба без втрати життя"}
+};
+const BETS=[
+  {v:1,e:"🤔",t:"Сумніваюся",d:"ризикую 1 балом"},
+  {v:2,e:"🙂",t:"Думаю, знаю",d:"ризикую 2 балами"},
+  {v:3,e:"🔥",t:"Точно знаю!",d:"ризикую 3 балами"}
+];
+
+const S={};
+function freshState(){
+  Object.assign(S,{pos:0,score:0,correct:0,results:{},hearts:3,streak:0,
+    lf:{fifty:true,muse:true,shield:true},shieldActive:false,answered:false,bet:0,
+    over:false,started:false,attempt:S.attempt||0,name:S.name||""});
+}
+freshState();
+
+const $=id=>document.getElementById(id);
+const grid=$("grid"),token=$("token"),boardWrap=$("boardWrap"),startPad=$("startPad");
+const cellEls=[null];
+let blitzTimer=null;
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+function balWord(n){n=Math.abs(n);const m10=n%10,m100=n%100;if(m10===1&&m100!==11)return"бал";if(m10>=2&&m10<=4&&(m100<12||m100>14))return"бали";return"балів";}
+
+/* ---------- board ---------- */
+function buildBoard(){
+  grid.innerHTML="";cellEls.length=1;
+  TASKS.forEach((t,i)=>{
+    const row=Math.floor(i/5),ci=i%5,col=row%2===0?ci+1:5-ci;
+    const el=document.createElement("div");
+    el.className="cell "+WORKS[t.work].cls;el.style.gridRow=row+1;el.style.gridColumn=col;
+    el.innerHTML='<span class="num">'+(i+1)+'</span>'+(t.bonus?'<span class="tag">⭐</span>':'')+(t.final?'<span class="tag">👑</span>':'')+
+      (t.type==="blitz"?'<span class="tag">⏱️</span>':'')+'<span class="emo">'+t.emoji+'</span><span class="ttl">'+esc(t.title)+'</span><span class="mark"></span>';
+    grid.appendChild(el);cellEls.push(el);
+  });
+}
+function placeToken(animate){
+  const target=S.pos===0?startPad:cellEls[S.pos];if(!target)return;
+  const wr=boardWrap.getBoundingClientRect(),r=target.getBoundingClientRect();
+  token.style.transition=animate?"left .5s ease, top .5s ease":"none";
+  token.style.left=(r.left-wr.left+r.width/2)+"px";token.style.top=(r.top-wr.top+r.height/2)+"px";
+  if(animate){token.classList.remove("hop");void token.offsetWidth;token.classList.add("hop");}
+  cellEls.forEach((c,i)=>{if(c)c.classList.toggle("current",i===S.pos);});
+}
+window.addEventListener("resize",()=>placeToken(false));
+
+/* ---------- HUD ---------- */
+function renderHUD(popHeart){
+  $("sScore").textContent=S.score;$("sCorrect").textContent=S.correct;
+  $("sPos").textContent=S.pos+"/"+TOTAL;$("sHearts").textContent=S.hearts+" ❤️";
+  let h="";for(let i=0;i<3;i++)h+='<span class="'+(i<S.hearts?"":"lost")+(popHeart&&i===S.hearts-1?" pop":"")+'">❤️</span>';
+  $("hearts").innerHTML=h;
+  const st=S.streak%3;let sd="Серія:";for(let i=0;i<3;i++)sd+='<i class="'+(i<st?"on":"")+'"></i>';
+  $("streak").innerHTML=sd+'<span style="margin-left:4px">'+(S.hearts<3?"→ +❤️":"")+'</span>';
+  let l="";for(const k in LIFELINES){const L=LIFELINES[k];l+='<div class="lf-chip'+(S.lf[k]?"":" used")+'"><span style="font-size:22px">'+L.icon+'</span><div>'+L.name+'<small>'+L.desc+'</small></div></div>';}
+  $("lfList").innerHTML=l;
+  const done=Object.keys(S.results).length;
+  $("progBar").style.width=(done/TOTAL*100)+"%";$("progTxt").textContent="Пройдено "+done+" з "+TOTAL+" клітинок";
+}
+
+/* ---------- flow ---------- */
+function openOv(id){$(id).classList.add("show");}
+function closeOv(id){$(id).classList.remove("show");}
+function goNext(){
+  S.pos++;placeToken(true);renderHUD();
+  const c=cellEls[S.pos];if(c&&c.scrollIntoView){try{c.scrollIntoView({block:"nearest",behavior:"smooth"});}catch(e){}}
+  setTimeout(()=>renderBet(S.pos),700);
+}
+function afterTask(){
+  closeOv("taskOv");
+  if(S.over){setTimeout(()=>finish(false),400);return;}
+  if(S.pos>=TOTAL){setTimeout(()=>finish(true),400);return;}
+  setTimeout(goNext,300);
+}
+
+function headHTML(t,n,extraBadge){
+  const w=WORKS[t.work];
+  let b='<span class="badge">'+esc(t.label)+'</span><span class="badge">'+esc(w.name)+'</span>';
+  if(t.bonus)b+='<span class="badge gold">⭐ Бонус +1</span>';
+  if(t.final)b+='<span class="badge gold">👑 Фінал +2</span>';
+  if(t.type==="blitz")b+='<span class="badge gold">⏱️ 20 секунд</span>';
+  if(extraBadge)b+=extraBadge;
+  return '<div class="card-head '+w.cls+'"><div class="row"><div class="big">'+t.emoji+'</div><div><div style="opacity:.9;font-weight:500">Клітинка '+n+' з '+TOTAL+'</div><h2>'+esc(t.title)+'</h2></div></div><div class="badges">'+b+'</div></div>';
+}
+
+function renderBet(n){
+  const t=TASKS[n-1],card=$("taskCard");
+  let extra="";if(t.bonus)extra=" Це бонусна клітинка: за правильну відповідь отримаєш ще <b>+1 бал</b>.";
+  if(t.final)extra=" Це фінальне завдання: за правильну відповідь отримаєш ще <b>+2 бали</b>.";
+  let h=headHTML(t,n)+'<div class="card-body"><div class="topic">📌 <b>Тема:</b> '+esc(WORKS[t.work].name)+'<br>📝 <b>Тип завдання:</b> '+esc(t.label)+'.'+extra+'</div>'+
+    '<div class="bet-q">🎯 Наскільки ти впевнений, що знаєш цю тему?</div><div class="bets">';
+  BETS.forEach(b=>{h+='<button class="bet" data-v="'+b.v+'"><span class="e">'+b.e+'</span><div><b>'+b.v+' '+balWord(b.v)+' · '+b.t+'</b><small>'+b.d+'</small></div></button>';});
+  h+='</div><div class="bet-note">Правильна відповідь — отримуєш ставку. Помилка — втрачаєш ставку і одне життя.</div></div>';
+  card.innerHTML=h;
+  card.querySelectorAll(".bet").forEach(btn=>btn.addEventListener("click",()=>{S.bet=+btn.dataset.v;renderQuestion(n);}));
+  openOv("taskOv");card.scrollTop=0;
+}
+
+function renderQuestion(n){
+  const t=TASKS[n-1],card=$("taskCard");
+  S.answered=false;S.shieldActive=false;
+  let h=headHTML(t,n,'<span class="badge gold">🎯 Ставка: '+S.bet+'</span>')+'<div class="card-body">';
+  h+='<div class="lifelines"><button class="lf" id="lfFifty">🌓 50/50</button><button class="lf" id="lfMuse">🪶 Порада Музи</button><button class="lf" id="lfShield">🛡️ Щит Ахілла</button></div>';
+  h+='<div class="muse" id="museBox"></div>';
+  if(t.type==="blitz")h+='<div class="timer">⏱️ <span id="tLeft">20</span> с<div class="bar"><i id="tBar"></i></div></div>';
+  h+='<div class="question">'+esc(t.q)+'</div><div id="ansArea"></div><div class="shield-msg" id="shieldMsg"></div>'+
+     '<div class="feedback" id="fb"></div><div class="actions"><button class="btn btn-green" id="nextBtn" style="display:none">Далі ➜</button></div></div>';
+  card.innerHTML=h;
+  const area=$("ansArea");
+  if(t.type==="mc"||t.type==="blitz"){
+    area.className="options";
+    shuffle(t.options).forEach((o,i)=>{
+      const b=document.createElement("button");b.className="opt";b.dataset.val=o;
+      b.innerHTML='<span class="let">'+"АБВ"[i]+'</span><span>'+esc(o)+'</span>';
+      b.addEventListener("click",()=>answerChoice(t,b));area.appendChild(b);
+    });
+    if(t.type==="blitz")startBlitz(t);
+  }else if(t.type==="tf"){
+    area.className="tf";
+    [["Правда",true,"✅"],["Неправда",false,"❌"]].forEach(([txt,val,ic])=>{
+      const b=document.createElement("button");b.className="opt";b.innerHTML=ic+" "+txt;b.dataset.val=String(val);
+      b.addEventListener("click",()=>answerTF(t,val));area.appendChild(b);
+    });
+  }else{
+    const rights=shuffle(t.pairs.map(p=>p[1]));
+    t.pairs.forEach((p,i)=>{
+      const row=document.createElement("div");row.className="match-row";
+      let sel='<select data-i="'+i+'"><option value="">— обери —</option>';
+      rights.forEach(r=>{sel+='<option value="'+esc(r)+'">'+esc(r)+'</option>';});
+      row.innerHTML='<div class="l">'+esc(p[0])+'</div>'+sel+'</select>';area.appendChild(row);
+    });
+    const chk=document.createElement("button");chk.className="btn btn-main";chk.id="checkBtn";chk.textContent="✔ Перевірити";chk.disabled=true;chk.style.cssText="margin-top:6px;width:100%";
+    area.appendChild(chk);
+    area.querySelectorAll("select").forEach(s=>s.addEventListener("change",updateCheck));
+    chk.addEventListener("click",()=>answerMatch(t));
+  }
+  $("lfFifty").addEventListener("click",()=>useFifty(t));
+  $("lfMuse").addEventListener("click",()=>useMuse(t));
+  $("lfShield").addEventListener("click",()=>useShield(t));
+  $("nextBtn").addEventListener("click",afterTask);
+  updateLifelineBtns(t);card.scrollTop=0;
+}
+function updateCheck(){const chk=$("checkBtn");if(!chk)return;chk.disabled=[...document.querySelectorAll("#ansArea select")].some(x=>!x.value);}
+
+/* ---------- lifelines ---------- */
+function updateLifelineBtns(t){
+  const f=$("lfFifty"),m=$("lfMuse"),s=$("lfShield");if(!f)return;
+  f.disabled=S.answered||!S.lf.fifty||t.type==="tf";
+  m.disabled=S.answered||!S.lf.muse;
+  s.disabled=S.answered||!S.lf.shield||t.type==="tf";
+  if(t.type==="tf"){f.title=s.title="Недоступно для «Правда чи неправда»";}
+  if(S.shieldActive){s.classList.add("active");s.textContent="🛡️ Щит активний";s.disabled=true;}
+}
+function useFifty(t){
+  if(!S.lf.fifty||S.answered)return;
+  if(t.type==="match"){
+    const free=[...document.querySelectorAll("#ansArea select")].filter(s=>!s.disabled);
+    if(free.length<2){toast("Тут уже нічого прибирати 🙂");return;}
+    const s=free[Math.floor(Math.random()*free.length)],i=+s.dataset.i;
+    s.value=t.pairs[i][1];s.disabled=true;s.closest(".match-row").classList.add("right");updateCheck();
+    toast("🌓 Одну пару заповнено правильно!");
+  }else{
+    const wrong=[...document.querySelectorAll("#ansArea .opt")].filter(b=>!b.disabled&&b.dataset.val!==t.answer);
+    if(wrong.length<1){toast("Тут уже нічого прибирати 🙂");return;}
+    const b=wrong[Math.floor(Math.random()*wrong.length)];b.disabled=true;b.classList.add("gone");
+    toast("🌓 Одну неправильну відповідь прибрано!");
+  }
+  S.lf.fifty=false;updateLifelineBtns(t);renderHUD();
+}
+function useMuse(t){
+  if(!S.lf.muse||S.answered)return;
+  const m=$("museBox");m.innerHTML="🪶 <b>Порада Музи:</b> "+esc(t.muse);m.classList.add("show");
+  S.lf.muse=false;updateLifelineBtns(t);renderHUD();
+}
+function useShield(t){
+  if(!S.lf.shield||S.answered)return;
+  S.lf.shield=false;S.shieldActive=true;updateLifelineBtns(t);renderHUD();
+  toast("🛡️ Щит Ахілла активовано: якщо помилишся, матимеш другу спробу");
+}
+function shieldSave(text){
+  S.shieldActive=false;
+  const m=$("shieldMsg");m.innerHTML="🛡️ "+text;m.classList.add("show");
+  const s=$("lfShield");if(s){s.classList.remove("active");s.textContent="🛡️ Щит використано";s.disabled=true;}
+}
+
+/* ---------- blitz ---------- */
+function startBlitz(t){
+  let left=20;const bar=$("tBar"),lbl=$("tLeft");
+  stopBlitz();
+  blitzTimer=setInterval(()=>{
+    left--;if(lbl)lbl.textContent=left;if(bar)bar.style.width=Math.max(0,left/20*100)+"%";
+    if(left<=0){stopBlitz();if(!S.answered){S.answered=true;lockOptions(t.answer,null);grade(t,false,t.answer,true);}}
+  },1000);
+}
+function stopBlitz(){if(blitzTimer){clearInterval(blitzTimer);blitzTimer=null;}}
+
+/* ---------- answers ---------- */
+function lockOptions(correctVal,chosenVal){
+  document.querySelectorAll("#ansArea .opt").forEach(b=>{
+    b.disabled=true;
+    if(b.dataset.val===correctVal){b.classList.remove("gone");b.classList.add("right");}
+    else if(chosenVal!==null&&b.dataset.val===chosenVal)b.classList.add("wrong");
+  });
+}
+function answerChoice(t,btn){
+  if(S.answered||btn.disabled)return;
+  const val=btn.dataset.val,ok=val===t.answer;
+  if(!ok&&S.shieldActive){
+    btn.classList.add("wrong");btn.disabled=true;
+    shieldSave("Щит Ахілла захистив тебе! Це неправильна відповідь, але ти маєш другу спробу.");
+    return;
+  }
+  S.answered=true;stopBlitz();lockOptions(t.answer,val);grade(t,ok,t.answer,false);
+}
+function answerTF(t,val){
+  if(S.answered)return;S.answered=true;
+  lockOptions(String(t.answer),String(val));grade(t,val===t.answer,t.answer?"Правда":"Неправда",false);
+}
+function answerMatch(t){
+  if(S.answered)return;
+  const sels=[...document.querySelectorAll("#ansArea select")];
+  const wrong=sels.filter(s=>s.value!==t.pairs[+s.dataset.i][1]);
+  if(wrong.length&&S.shieldActive){
+    sels.forEach(s=>{const row=s.closest(".match-row");
+      if(s.value===t.pairs[+s.dataset.i][1]){s.disabled=true;row.classList.add("right");}
+      else{s.value="";row.classList.remove("wrong");}});
+    updateCheck();
+    shieldSave("Щит Ахілла захистив тебе! Правильні пари зафіксовано (зелені). Виправ решту й перевір ще раз.");
+    return;
+  }
+  S.answered=true;
+  sels.forEach(s=>{const i=+s.dataset.i,right=t.pairs[i][1],row=s.closest(".match-row");s.disabled=true;
+    if(s.value===right)row.classList.add("right");
+    else{row.classList.add("wrong");const f=document.createElement("div");f.className="fix";f.textContent="✔ Правильно: "+right;row.appendChild(f);}});
+  $("checkBtn").style.display="none";
+  grade(t,wrong.length===0,t.pairs.map(p=>p[0]+" — "+p[1]).join("; "),false);
+}
+
+function grade(t,ok,correctText,timeout){
+  updateLifelineBtns(t);
+  const c=cellEls[S.pos];let delta,extraLine="",popHeart=false;
+  if(ok){
+    delta=S.bet+(t.bonus?1:0)+(t.final?2:0);S.score+=delta;S.correct++;S.streak++;
+    if(S.streak%3===0&&S.hearts<3){S.hearts++;popHeart=true;extraLine="🔥 Серія з 3 правильних відповідей! Тобі повертається одне життя ❤️";}
+    else if(S.streak%3===0){extraLine="🔥 Серія з 3 правильних відповідей! У тебе й так повні життя — так тримати!";}
+  }else{
+    const before=S.score;S.score=Math.max(0,S.score-S.bet);delta=S.score-before;
+    S.hearts--;S.streak=0;
+    if(S.hearts<=0){S.over=true;extraLine="💔 Життя закінчилися. Марафон завершується достроково.";}
+    else extraLine="💔 Мінус одне життя. Лишилося: "+"❤️".repeat(S.hearts);
+  }
+  S.results[S.pos]={ok:ok,bet:S.bet,delta:delta};
+  c.classList.add("done",ok?"ok":"no");c.querySelector(".mark").textContent=(ok?"+":"")+delta;
+  renderHUD(popHeart);
+  const fb=$("fb");let head;
+  if(ok){
+    const parts=["ставка "+S.bet];if(t.bonus)parts.push("бонус +1");if(t.final)parts.push("фінал +2");
+    head='<h4>🎉 Правильно! +'+delta+' '+balWord(delta)+'</h4><div style="font-size:14px;margin-bottom:6px">('+parts.join(", ")+')</div>';
+  }else{
+    head='<h4>'+(timeout?'⏰ Час вийшов!':'😕 Неправильно.')+' '+(delta<0?delta+' '+balWord(delta):'0 балів')+'</h4>';
+  }
+  fb.className="feedback show "+(ok?"good":"badf");
+  fb.innerHTML=head+'<div class="ans">Правильна відповідь: '+esc(correctText)+'</div><p>💡 '+esc(t.explain)+'</p>'+(extraLine?'<div class="extra">'+extraLine+'</div>':'');
+  const nb=$("nextBtn");nb.style.display="inline-block";
+  if(S.over){nb.textContent="💔 Подивитися результат";nb.className="btn btn-red";}
+  else if(S.pos>=TOTAL)nb.textContent="🏁 Дізнатися результат";
+  else nb.textContent="Далі ➜";
+  setTimeout(()=>{try{fb.scrollIntoView({block:"nearest",behavior:"smooth"});}catch(e){}},50);
+}
+
+/* ---------- finish ---------- */
+function percent(){return Math.round(S.correct/TOTAL*100);}
+function verdict(p,full){
+  if(!full){
+    if(p>=40)return["⚔️ Хоробрий учасник","Ти дійшов далеко, але життя закінчилися. Повтори твори, у яких були помилки, і спробуй пройти марафон до кінця!"];
+    return["🌱 Початок шляху","Марафон перервано. Перечитай твори семестру й обережніше роби ставки — і наступного разу дійдеш до фінішу!"];
+  }
+  if(p>=90)return["🏆 Літературний чемпіон!","Блискучий результат! Ти чудово знаєш твори семестру й глибоко розумієш їхній зміст."];
+  if(p>=75)return["🌟 Знавець літератури!","Дуже добре! Ти впевнено орієнтуєшся у творах, лишилося повторити кілька деталей."];
+  return["📚 Впевнений читач","Ти дійшов до фінішу! Основне ти знаєш, але варто ще раз переглянути твори, у яких були помилки."];
+}
+function betStats(){
+  let n3=0,ok3=0;for(const k in S.results){const r=S.results[k];if(r.bet===3){n3++;if(r.ok)ok3++;}}
+  return{n3,ok3};
+}
+function hintsUsed(){return Object.values(S.lf).filter(v=>!v).length;}
+function resultText(full){
+  const p=percent(),v=verdict(p,full),d=new Date(),bs=betStats();
+  const line=TASKS.map((t,i)=>{const r=S.results[i+1];return (i+1)+(r?(r.ok?"✅":"❌"):"—");}).join(" ");
+  return "📚 Літературний марафон — результат\n"+
+    "Учень: "+(S.name||"—")+"\n"+
+    "Дата: "+d.toLocaleDateString("uk-UA")+" "+d.toLocaleTimeString("uk-UA",{hour:"2-digit",minute:"2-digit"})+"\n"+
+    "Спроба: №"+S.attempt+"\n"+
+    "Статус: "+(full?"марафон пройдено повністю ✅":"перервано на клітинці "+S.pos+" з "+TOTAL+" (закінчилися життя)")+"\n"+
+    "Бали: "+S.score+" (максимум "+MAX_SCORE+")\n"+
+    "Правильних відповідей: "+S.correct+" з "+TOTAL+" ("+p+"%)\n"+
+    "Ставок «Точно знаю!»: "+bs.n3+", з них правильних: "+bs.ok3+"\n"+
+    "Використано підказок: "+hintsUsed()+" з 3\n"+
+    "Залишилося життів: "+S.hearts+" з 3\n"+
+    "Результат: "+v[0].replace(/^\S+\s/,"")+"\n"+
+    "Завдання: "+line;
+}
+function finish(full){
+  stopBlitz();
+  const p=percent(),v=verdict(p,full),bs=betStats();
+  let mini="";TASKS.forEach((t,i)=>{const r=S.results[i+1];mini+='<span style="background:'+(r?(r.ok?"var(--ok)":"var(--bad)"):"#b9a88a")+'">'+(i+1)+'</span>';});
+  $("finishBody").innerHTML=
+    '<div class="trophy">'+(full?"🏆":"💔")+'</div>'+
+    '<h2 style="font-family:Philosopher,serif;text-align:center;font-size:30px;color:#5b2bb5">'+(full?"Вітаємо":"Не здавайся")+(S.name?", "+esc(S.name):"")+'!</h2>'+
+    '<p style="text-align:center;font-size:18px;margin-top:4px">'+(full?"Ти пройшов «Літературний марафон» — усі 25 клітинок! 🎉":"Марафон перервано на клітинці "+S.pos+" з "+TOTAL+".")+'</p>'+
+    '<div class="res-grid"><div><b>'+S.score+'</b><span>балів (макс. '+MAX_SCORE+')</span></div><div><b>'+S.correct+'/'+TOTAL+'</b><span>правильних відповідей</span></div><div><b>'+p+'%</b><span>правильних</span></div></div>'+
+    '<div class="res-more">🔥 Ставок «Точно знаю!»: <b>'+bs.n3+'</b>, з них правильних: <b>'+bs.ok3+'</b><br>✨ Використано підказок: <b>'+hintsUsed()+' з 3</b><br>❤️ Залишилося життів: <b>'+S.hearts+' з 3</b><br>🔁 Спроба: <b>№'+S.attempt+'</b></div>'+
+    '<div class="verdict"><b>'+v[0]+'</b>'+v[1]+'</div><div class="mini">'+mini+'</div>'+
+    '<div class="actions" style="justify-content:center;margin-top:18px"><button class="btn btn-green" id="copyBtn">📋 Скопіювати результат</button><button class="btn btn-main" id="againBtn">🔄 Почати спочатку</button></div>'+
+    '<div class="copy-msg" id="copyMsg"></div><p style="text-align:center;font-size:14px;opacity:.8">Встав скопійований результат у коментар до завдання в Google Classroom.</p>';
+  $("copyBtn").addEventListener("click",()=>copyResult(full));
+  $("againBtn").addEventListener("click",()=>{closeOv("finishOv");resetGame();});
+  openOv("finishOv");if(full)confetti();
+}
+function copyResult(full){
+  const txt=resultText(full);
+  const done=()=>{$("copyMsg").textContent="✅ Результат скопійовано! Встав його в Google Classroom.";toast("Скопійовано!");};
+  const fallback=()=>{
+    const ta=document.createElement("textarea");ta.value=txt;ta.setAttribute("readonly","");ta.style.cssText="position:fixed;top:0;left:0;opacity:0";
+    document.body.appendChild(ta);ta.focus();ta.select();ta.setSelectionRange(0,txt.length);
+    let ok=false;try{ok=document.execCommand("copy");}catch(e){}
+    document.body.removeChild(ta);
+    if(ok)done();else $("copyMsg").innerHTML="Не вдалося скопіювати автоматично. Виділи текст нижче й скопіюй вручну:<textarea style='width:100%;height:170px;margin-top:8px;font-family:inherit'>"+esc(txt)+"</textarea>";
+  };
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(txt).then(done).catch(fallback);else fallback();
+}
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove("show"),2200);}
+function confetti(){
+  const colors=["#ffc94a","#ff6fb0","#4f9bff","#2fd6c3","#b061d6","#ff6b5a","#34d985"];
+  for(let i=0;i<90;i++){const c=document.createElement("div");c.className="confetti";c.style.left=Math.random()*100+"vw";c.style.background=colors[i%colors.length];
+    c.style.animationDuration=(2.5+Math.random()*2.5)+"s";c.style.animationDelay=(Math.random()*.8)+"s";c.style.borderRadius=Math.random()>.5?"50%":"2px";
+    document.body.appendChild(c);setTimeout(()=>c.remove(),6000);}
+}
+
+/* ---------- start / reset ---------- */
+function nextAttempt(){
+  let a=1;try{a=(parseInt(localStorage.getItem("litMarathonAttempts")||"0",10)||0)+1;localStorage.setItem("litMarathonAttempts",String(a));}catch(e){a=(S.attempt||0)+1;}
+  return a;
+}
+function resetGame(){
+  stopBlitz();freshState();closeOv("taskOv");closeOv("finishOv");
+  buildBoard();renderHUD();placeToken(false);openOv("startOv");
+}
+$("startBtn").addEventListener("click",()=>{
+  S.name=$("nameInp").value.trim();
+  if(!S.name){$("nameInp").focus();toast("Напиши, будь ласка, своє ім’я — так учитель знатиме, чий результат 🙂");return;}
+  S.attempt=nextAttempt();S.started=true;closeOv("startOv");
+  placeToken(false);setTimeout(goNext,500);
+});
+$("nameInp").addEventListener("keydown",e=>{if(e.key==="Enter")$("startBtn").click();});
+$("restartBtn").addEventListener("click",()=>{
+  const inProgress=S.started&&S.pos>0&&!$("finishOv").classList.contains("show");
+  if(inProgress&&!window.confirm("Почати марафон спочатку? Поточний прогрес буде втрачено, а нова гра рахуватиметься як наступна спроба."))return;
+  resetGame();
+});
+
+buildBoard();renderHUD();
+requestAnimationFrame(()=>placeToken(false));
+window.addEventListener("load",()=>placeToken(false));
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Кабінет ділового мовлення · 8 клас</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --wood-1:#2b1d14; --wood-2:#3a2719; --wood-3:#4a3220;
+  --navy:#1d2a44; --navy-2:#2a3b5f;
+  --brass:#c39a4b; --brass-2:#e2c27f; --brass-dark:#8d6a2a;
+  --paper:#fbf6ea; --paper-2:#f3ead3; --ink:#232323; --muted:#6b6558;
+  --stamp:#9b2d2d; --green:#2f6b4a; --line:#e3d7bb;
+  --sp-a:#2a4d8f; --sp-b:#8a3d2a;
+  --serif:"Playfair Display", Georgia, "Times New Roman", serif;
+  --sans:"Inter", "Segoe UI", Roboto, Arial, sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; font-family:var(--sans); color:var(--ink); line-height:1.55;
+  background:
+    repeating-linear-gradient(92deg, rgba(255,255,255,.018) 0 2px, transparent 2px 9px),
+    repeating-linear-gradient(88deg, rgba(0,0,0,.05) 0 1px, transparent 1px 23px),
+    radial-gradient(ellipse at 50% -10%, #5a3d27 0%, var(--wood-2) 45%, var(--wood-1) 100%);
+  background-attachment:fixed; min-height:100vh;
+}
+.wrap{max-width:1180px; margin:0 auto; padding:24px 18px 60px}
+
+/* ===== Табличка на дверях ===== */
+.door{display:flex; flex-wrap:wrap; gap:18px; align-items:center; justify-content:space-between; margin-bottom:22px}
+.plate{
+  position:relative; padding:18px 30px 16px; border-radius:6px;
+  background:linear-gradient(145deg,#f1d999 0%, var(--brass) 38%, #a57c34 62%, #e5c886 100%);
+  box-shadow:0 10px 25px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.6), inset 0 -2px 0 rgba(0,0,0,.25);
+  color:#2c1f0c;
+}
+.plate::before,.plate::after{content:""; position:absolute; top:50%; width:9px; height:9px; border-radius:50%;
+  background:radial-gradient(circle at 35% 35%, #fff3c9, #7c5a1e); transform:translateY(-50%); box-shadow:0 1px 1px rgba(0,0,0,.4)}
+.plate::before{left:10px}.plate::after{right:10px}
+.plate small{display:block; letter-spacing:.22em; text-transform:uppercase; font-size:11px; font-weight:700; opacity:.8}
+.plate h1{margin:2px 0 0; font-family:var(--serif); font-size:clamp(24px,4vw,36px); line-height:1.1; text-shadow:0 1px 0 rgba(255,255,255,.4)}
+.door-info{color:#ead9b4; font-size:14px; text-align:right}
+.door-info b{color:var(--brass-2); font-family:var(--serif); font-size:18px; display:block}
+
+/* ===== Вкладки-папки ===== */
+.tabs{display:flex; gap:6px; flex-wrap:wrap; padding-left:8px; position:relative; z-index:2}
+.tab{
+  border:0; cursor:pointer; font:600 14px var(--sans); color:#f3e6c7;
+  background:linear-gradient(#3d5078, var(--navy)); padding:11px 18px 13px; border-radius:10px 10px 0 0;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.15); transition:.2s; position:relative; top:4px
+}
+.tab:hover{top:1px; color:#fff}
+.tab.active{background:var(--paper); color:var(--navy); top:0; box-shadow:0 -3px 10px rgba(0,0,0,.25)}
+.tab .n{display:inline-grid; place-items:center; width:20px; height:20px; border-radius:50%; font-size:11px; margin-right:6px;
+  background:rgba(255,255,255,.15)}
+.tab.active .n{background:var(--brass); color:#fff}
+
+/* ===== Аркуш ===== */
+.sheet{
+  background:
+    linear-gradient(90deg, transparent 54px, rgba(155,45,45,.18) 54px 56px, transparent 56px),
+    var(--paper);
+  border-radius:4px 12px 12px 12px; padding:34px 34px 38px 76px; position:relative;
+  box-shadow:0 22px 50px rgba(0,0,0,.5), 0 2px 0 #e9dfc6, 0 4px 0 #ddd0b1, 0 6px 0 #cfc09d;
+}
+@media (max-width:720px){.sheet{padding:24px 18px 28px 26px; background:var(--paper)} .door-info{text-align:left}}
+.panel{display:none; animation:fade .35s ease}
+.panel.active{display:block}
+@keyframes fade{from{opacity:0; transform:translateY(6px)}to{opacity:1; transform:none}}
+
+h2{font-family:var(--serif); color:var(--navy); font-size:clamp(24px,3.2vw,32px); margin:0 0 6px}
+h3{font-family:var(--serif); color:var(--navy); font-size:21px; margin:26px 0 10px}
+.lead{color:var(--muted); margin:0 0 22px; font-size:16px}
+.doc-no{position:absolute; top:16px; right:22px; font-size:11px; letter-spacing:.15em; color:var(--muted); text-transform:uppercase}
+
+.grid{display:grid; gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+
+.card{background:#fff; border:1px solid var(--line); border-radius:10px; padding:18px 18px 16px; box-shadow:0 2px 0 var(--paper-2)}
+.card h4{margin:0 0 8px; font-size:16px; color:var(--navy); display:flex; align-items:center; gap:8px}
+.card p{margin:0}
+.card ul{margin:6px 0 0; padding-left:20px}
+.card li{margin:3px 0}
+.ico{font-size:20px}
+
+.definition{
+  border-left:5px solid var(--brass); background:linear-gradient(90deg,#fff7e3,#fffdf7);
+  padding:18px 22px; border-radius:0 10px 10px 0; font-size:17px; margin-bottom:22px
+}
+.definition b{color:var(--navy)}
+
+.tag{display:inline-block; padding:4px 10px; margin:3px 4px 3px 0; border-radius:20px; background:#eef1f7; color:var(--navy); font-size:13.5px; border:1px solid #d6dcea}
+.cliche{background:#fff3da; border-color:#ecd29a; color:#6a4a12}
+
+table{width:100%; border-collapse:collapse; background:#fff; border-radius:10px; overflow:hidden; border:1px solid var(--line); font-size:15px}
+th{background:var(--navy); color:#f6ead0; text-align:left; padding:10px 14px; font-weight:600}
+td{padding:9px 14px; border-top:1px solid var(--line); vertical-align:top}
+tr:nth-child(even) td{background:#fcf9f1}
+.ok{color:var(--green); font-weight:600}
+.bad{color:var(--stamp); text-decoration:line-through; text-decoration-thickness:1px}
+
+.steps{counter-reset:s; list-style:none; padding:0; margin:0; display:grid; gap:10px; grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.steps li{counter-increment:s; background:#fff; border:1px solid var(--line); border-radius:10px; padding:14px 14px 14px 54px; position:relative}
+.steps li::before{content:counter(s); position:absolute; left:14px; top:13px; width:28px; height:28px; border-radius:50%;
+  background:var(--navy); color:var(--brass-2); display:grid; place-items:center; font:700 14px var(--serif)}
+
+.rule{display:grid; grid-template-columns:minmax(150px,220px) 1fr; gap:0; background:#fff; border:1px solid var(--line); border-radius:10px; overflow:hidden; margin-bottom:10px}
+.rule .scheme{background:var(--navy); color:var(--brass-2); font:600 18px/1.3 var(--serif); padding:16px; display:flex; align-items:center; justify-content:center; text-align:center}
+.rule .ex{padding:14px 18px}
+.rule .ex p{margin:0 0 4px}
+.rule .ex .note{font-size:13.5px; color:var(--muted)}
+@media (max-width:600px){.rule{grid-template-columns:1fr}}
+mark{background:#ffe08a; padding:0 2px; border-radius:3px}
+.punct{color:var(--stamp); font-weight:800}
+
+.sample{background:#fff; border:1px dashed #cdbb8d; border-radius:10px; padding:16px 20px; font-size:15.5px}
+.sample p{margin:4px 0}
+.sample .who{font-size:12px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted)}
+
+.tip{display:flex; gap:12px; background:#eef4ef; border:1px solid #cfe1d4; border-radius:10px; padding:12px 16px; margin-top:16px; font-size:15px}
+.tip.warn{background:#fbefe9; border-color:#efcfc0}
+
+/* ===== Тест ===== */
+.q{background:#fff; border:1px solid var(--line); border-radius:12px; padding:16px 18px; margin-bottom:12px}
+.q .qt{font-weight:600; margin-bottom:10px}
+.q .qt span{color:var(--brass-dark); font-family:var(--serif); margin-right:6px}
+.opts{display:grid; gap:7px}
+.opt{text-align:left; border:1px solid #d9cfb7; background:#fffdf8; border-radius:8px; padding:9px 13px; cursor:pointer; font:15px var(--sans); color:var(--ink); transition:.15s}
+.opt:hover:not(:disabled){border-color:var(--navy); background:#f4f6fb}
+.opt.right{background:#e3f1e8; border-color:#7bb393; color:#1e4d33; font-weight:600}
+.opt.wrong{background:#f8e3e0; border-color:#d79a91; color:#7d2a22}
+.opt:disabled{cursor:default}
+.expl{font-size:14px; color:var(--muted); margin-top:8px; display:none}
+.expl.show{display:block}
+.score{position:sticky; bottom:12px; margin-top:16px; background:var(--navy); color:#f5e7c6; padding:12px 18px; border-radius:10px; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.score b{color:var(--brass-2); font-family:var(--serif); font-size:20px}
+
+/* ===== Кнопки, поля ===== */
+.btn{border:0; cursor:pointer; font:600 15px var(--sans); padding:11px 20px; border-radius:9px; transition:.15s; display:inline-flex; align-items:center; gap:8px; text-decoration:none}
+.btn-primary{background:var(--navy); color:#fff; box-shadow:0 3px 0 #0f1729}
+.btn-primary:hover{background:var(--navy-2)}
+.btn-brass{background:linear-gradient(#d9b467,var(--brass)); color:#2c1f0c; box-shadow:0 3px 0 var(--brass-dark)}
+.btn-brass:hover{filter:brightness(1.06)}
+.btn-ghost{background:#fff; color:var(--navy); border:1px solid #cbd2e1}
+.btn-ghost:hover{background:#f2f4f9}
+.btn:active{transform:translateY(2px)}
+.btn:disabled{opacity:.45; cursor:not-allowed; transform:none}
+.btn-sm{padding:7px 12px; font-size:13.5px}
+label.f{display:block; font-size:13px; font-weight:600; color:var(--muted); margin-bottom:5px}
+input[type=text], textarea{width:100%; font:15.5px var(--sans); color:var(--ink); border:1px solid #d4c9ae; border-radius:8px; padding:10px 12px; background:#fffef9; transition:.15s}
+input[type=text]:focus, textarea:focus{outline:none; border-color:var(--navy); box-shadow:0 0 0 3px rgba(42,59,95,.15); background:#fff}
+textarea{resize:vertical; min-height:58px; line-height:1.45}
+
+/* ===== Робочий стіл ===== */
+.stepper{display:flex; gap:0; margin:0 0 24px; flex-wrap:wrap}
+.stp{flex:1; min-width:140px; padding:10px 12px; background:#efe6cf; color:var(--muted); font-size:13.5px; font-weight:600; position:relative; border:0; text-align:left; cursor:pointer; font-family:var(--sans)}
+.stp:first-child{border-radius:8px 0 0 8px}.stp:last-child{border-radius:0 8px 8px 0}
+.stp .d{display:inline-grid; place-items:center; width:22px; height:22px; border-radius:50%; background:#d9ccad; color:#fff; font-size:12px; margin-right:7px}
+.stp.done{color:var(--green)} .stp.done .d{background:var(--green)}
+.stp.cur{background:var(--navy); color:#fff} .stp.cur .d{background:var(--brass)}
+.stp:disabled{cursor:not-allowed}
+
+.pass{display:grid; grid-template-columns:1fr 160px; gap:14px; background:#fff; border:1px solid var(--line); border-radius:12px; padding:16px; margin-bottom:22px; position:relative; overflow:hidden}
+.pass::before{content:"ПРОПУСК"; position:absolute; right:-28px; top:16px; transform:rotate(35deg); background:var(--brass); color:#fff; font:700 10px var(--sans); letter-spacing:.2em; padding:3px 36px}
+@media (max-width:560px){.pass{grid-template-columns:1fr}}
+
+.topic{cursor:pointer; text-align:left; background:#fff; border:2px solid var(--line); border-radius:14px; padding:18px; transition:.18s; font-family:var(--sans); color:var(--ink); position:relative}
+.topic:hover{border-color:var(--brass); transform:translateY(-3px); box-shadow:0 10px 20px rgba(60,40,10,.12)}
+.topic.sel{border-color:var(--navy); box-shadow:0 0 0 3px rgba(29,42,68,.15)}
+.topic.sel::after{content:"✓ Обрано"; position:absolute; top:12px; right:12px; background:var(--navy); color:#fff; font-size:12px; padding:3px 9px; border-radius:12px}
+.topic .big{font-size:34px}
+.topic h4{font-family:var(--serif); font-size:19px; margin:6px 0 6px; color:var(--navy)}
+.topic p{margin:0; font-size:14.5px; color:var(--muted)}
+
+.chips{display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 16px}
+.chip{cursor:pointer; border:1px solid #cdd4e3; background:#fff; color:var(--navy); padding:9px 14px; border-radius:24px; font:600 14.5px var(--sans); transition:.15s}
+.chip:hover{border-color:var(--navy)}
+.chip.a{background:var(--sp-a); color:#fff; border-color:var(--sp-a)}
+.chip.b{background:var(--sp-b); color:#fff; border-color:var(--sp-b)}
+.chip .lt{display:inline-grid; place-items:center; width:18px; height:18px; border-radius:50%; background:rgba(255,255,255,.25); font-size:11px; margin-right:6px}
+
+.situation{background:#fff7e1; border:1px solid #ecd59f; border-radius:10px; padding:14px 16px; font-size:15px; margin-bottom:18px}
+.situation b{color:var(--brass-dark)}
+
+.workspace{display:grid; grid-template-columns:1fr 300px; gap:20px; align-items:start}
+@media (max-width:920px){.workspace{grid-template-columns:1fr}}
+.row{display:grid; grid-template-columns:34px 1fr auto; gap:10px; align-items:start; background:#fff; border:1px solid var(--line); border-left:5px solid var(--sp-a); border-radius:10px; padding:12px; margin-bottom:10px}
+.row.sb{border-left-color:var(--sp-b)}
+.row.filled{background:#fffdf7}
+.row .num{font:700 15px var(--serif); color:var(--muted); padding-top:4px; text-align:center}
+.spk{border:0; cursor:pointer; font:600 13px var(--sans); color:#fff; background:var(--sp-a); padding:5px 11px; border-radius:16px; margin-bottom:7px}
+.spk.b{background:var(--sp-b)}
+.spk:hover{filter:brightness(1.1)}
+.spk::after{content:" ⇄"; opacity:.7}
+.author{margin-top:7px; font-size:14px !important; padding:7px 10px !important; background:#fbf8f0 !important}
+.del{border:0; background:none; cursor:pointer; font-size:18px; color:#b9ad92; padding:4px}
+.del:hover{color:var(--stamp)}
+.del:disabled{visibility:hidden}
+
+.bank{position:sticky; top:12px; background:var(--navy); color:#f1e5c9; border-radius:12px; padding:16px; max-height:calc(100vh - 24px); overflow:auto}
+.bank h4{font-family:var(--serif); color:var(--brass-2); margin:0 0 4px; font-size:18px}
+.bank .hint{font-size:12.5px; opacity:.8; margin:0 0 10px}
+.bank h5{margin:14px 0 6px; font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--brass-2)}
+.phr{display:block; width:100%; text-align:left; border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.06); color:#f8f0dc; padding:7px 10px; border-radius:7px; margin-bottom:5px; cursor:pointer; font:13.5px/1.35 var(--sans); transition:.12s}
+.phr:hover{background:rgba(226,194,127,.22); border-color:var(--brass)}
+
+.counter{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin:6px 0 16px}
+.bar{flex:1; min-width:160px; height:10px; background:#e8dfc8; border-radius:10px; overflow:hidden}
+.bar i{display:block; height:100%; background:linear-gradient(90deg,var(--brass),var(--green)); width:0; transition:width .3s}
+.counter span{font-size:14px; font-weight:600; color:var(--navy)}
+
+.nav-row{display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-top:20px}
+
+.checklist{list-style:none; padding:0; margin:0 0 18px; display:grid; gap:7px}
+.checklist li{background:#fff; border:1px solid var(--line); border-radius:8px; padding:9px 12px 9px 40px; position:relative; font-size:14.5px}
+.checklist li::before{position:absolute; left:12px; top:8px; font-size:16px}
+.checklist li.y::before{content:"✅"}
+.checklist li.n::before{content:"⚠️"}
+.checklist li.n{background:#fff6f2; border-color:#f0d3c6}
+
+.preview-wrap{position:relative}
+.preview{white-space:pre-wrap; background:#fff; border:1px solid var(--line); border-radius:10px; padding:22px 24px; font:15.5px/1.65 Georgia, "Times New Roman", serif; min-height:200px;
+  background-image:repeating-linear-gradient(transparent 0 25px, #eef0f6 25px 26px)}
+.stamp{position:absolute; right:22px; top:14px; border:3px solid var(--stamp); color:var(--stamp); font:800 13px var(--sans); letter-spacing:.12em; padding:6px 12px; border-radius:6px; transform:rotate(-9deg) scale(0); opacity:0; text-align:center; background:rgba(255,255,255,.7); transition:.4s cubic-bezier(.2,1.6,.4,1)}
+.stamp.on{transform:rotate(-9deg) scale(1); opacity:.9}
+.toggle{display:inline-flex; border:1px solid #cbd2e1; border-radius:9px; overflow:hidden; margin-bottom:12px}
+.toggle button{border:0; background:#fff; padding:8px 14px; cursor:pointer; font:600 13.5px var(--sans); color:var(--navy)}
+.toggle button.on{background:var(--navy); color:#fff}
+.actions{display:flex; gap:10px; flex-wrap:wrap; margin-top:16px}
+.toast{position:fixed; left:50%; bottom:26px; transform:translateX(-50%) translateY(120px); background:var(--green); color:#fff; padding:12px 22px; border-radius:10px; font-weight:600; box-shadow:0 10px 24px rgba(0,0,0,.3); transition:.35s; z-index:50}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.foot{text-align:center; color:#b9a37a; font-size:13px; margin-top:22px}
+.muted{color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="door">
+    <div class="plate">
+      <small>Українська мова · Розвиток мовлення</small>
+      <h1>Кабінет ділового мовлення</h1>
+    </div>
+    <div class="door-info">
+      <b>8 клас</b>
+      Повторення вивченого про офіційно-діловий стиль.<br>Усний діалог в офіційно-діловому стилі
+    </div>
+  </div>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="t1"><span class="n">1</span>Довідка про стиль</button>
+    <button class="tab" data-tab="t2"><span class="n">2</span>Ділове спілкування</button>
+    <button class="tab" data-tab="t3"><span class="n">3</span>Діалог і розділові знаки</button>
+    <button class="tab" data-tab="t4"><span class="n">4</span>Перевір себе</button>
+    <button class="tab" data-tab="t5"><span class="n">5</span>Робочий стіл</button>
+  </nav>
+
+  <main class="sheet">
+
+    <!-- ========== 1. ТЕОРІЯ ========== -->
+    <section class="panel active" id="t1">
+      <div class="doc-no">Документ № 1</div>
+      <h2>Що таке офіційно-діловий стиль</h2>
+      <p class="lead">Пригадаймо, де, навіщо і як ми говоримо та пишемо «по-діловому».</p>
+
+      <div class="definition">
+        <b>Офіційно-діловий стиль</b> — це стиль мовлення, який обслуговує сферу <b>офіційних, ділових стосунків</b> між людьми, установами, організаціями й державами: законодавство, роботу державних установ, діловодство.
+      </div>
+
+      <div class="grid g3">
+        <div class="card"><h4><span class="ico">🏛</span>Сфера використання</h4>
+          <p>Закони, накази, державні установи, школа (офіційна частина), ЦНАП, банк, бібліотека, ділове листування.</p></div>
+        <div class="card"><h4><span class="ico">🎯</span>Мета</h4>
+          <p>Регулювати офіційні стосунки, повідомляти точну інформацію, давати вказівки, фіксувати факти.</p></div>
+        <div class="card"><h4><span class="ico">🗣</span>Форма</h4>
+          <p>Переважно <b>писемна</b> (документи), але й <b>усна</b>: ділова розмова, звернення до посадової особи, співбесіда, нарада, телефонна розмова.</p></div>
+      </div>
+
+      <h3>Основні ознаки стилю</h3>
+      <div class="grid g2">
+        <div class="card"><h4>🎯 Точність і однозначність</h4><p>Кожне слово має лише одне значення, жодних двозначностей.</p></div>
+        <div class="card"><h4>✂️ Стислість</h4><p>Лише суть, без зайвих подробиць і «води».</p></div>
+        <div class="card"><h4>📋 Стандартизованість</h4><p>Використовуються усталені звороти — <b>мовні кліше</b> — та сталі форми документів.</p></div>
+        <div class="card"><h4>🧊 Нейтральність</h4><p>Немає емоційності, образності, розмовних і жаргонних слів.</p></div>
+        <div class="card"><h4>🔗 Логічність</h4><p>Чітка послідовність викладу, поділ на пункти (рубрикація).</p></div>
+        <div class="card"><h4>🎩 Ввічливість</h4><p>Шанобливі звертання, звертання на «Ви», етикетні формули.</p></div>
+      </div>
+
+      <h3>Мовні засоби</h3>
+      <table>
+        <tr><th style="width:28%">Рівень мови</th><th>Що характерно</th></tr>
+        <tr><td><b>Лексика</b></td><td>Офіційні слова й терміни: <i>заява, наказ, довідка, громадянин, установа, адміністративна послуга</i>; назви посад: <i>директор, адміністратор, секретар</i>.</td></tr>
+        <tr><td><b>Мовні кліше</b></td><td>
+          <span class="tag cliche">відповідно до</span><span class="tag cliche">згідно з</span><span class="tag cliche">у зв’язку з</span><span class="tag cliche">прошу дозволу</span><span class="tag cliche">доводимо до Вашого відома</span><span class="tag cliche">звертаюся до Вас із проханням</span><span class="tag cliche">взяти до уваги</span>
+        </td></tr>
+        <tr><td><b>Морфологія</b></td><td>Віддієслівні іменники (<i>виконання, оформлення, отримання</i>), складені прийменники (<i>відповідно до, згідно з</i>), дієслова на зразок <i>прошу, зобов’язуюся, повідомляю</i>.</td></tr>
+        <tr><td><b>Синтаксис</b></td><td>Переважно розповідні речення, прямий порядок слів, однорідні члени речення, складні речення.</td></tr>
+      </table>
+
+      <h3>Жанри офіційно-ділового стилю</h3>
+      <p>
+        <span class="tag">заява</span><span class="tag">автобіографія</span><span class="tag">резюме</span><span class="tag">оголошення</span><span class="tag">протокол</span><span class="tag">довідка</span><span class="tag">розписка</span><span class="tag">доручення</span><span class="tag">наказ</span><span class="tag">інструкція</span><span class="tag">закон</span><span class="tag">діловий лист</span><span class="tag">ділова розмова</span>
+      </p>
+    </section>
+
+    <!-- ========== 2. ДІЛОВЕ СПІЛКУВАННЯ ========== -->
+    <section class="panel" id="t2">
+      <div class="doc-no">Документ № 2</div>
+      <h2>Особливості ділового спілкування</h2>
+      <p class="lead">Ділове спілкування — це обмін інформацією для того, щоб розв’язати конкретне питання: отримати послугу, домовитися, подати прохання, узгодити дії.</p>
+
+      <h3>Структура ділової розмови</h3>
+      <ol class="steps">
+        <li><b>Початок.</b> Привітання, звертання, знайомство (назвіть себе), прохання про увагу.</li>
+        <li><b>Основна частина.</b> Чітко викладіть суть питання, поставте запитання, наведіть аргументи, вислухайте відповідь.</li>
+        <li><b>Завершення.</b> Підсумок (про що домовилися), подяка, прощання.</li>
+      </ol>
+
+      <h3>Правила ділового спілкування</h3>
+      <div class="grid g2">
+        <div class="card"><ul>
+          <li>Заздалегідь продумайте <b>мету</b> розмови.</li>
+          <li>Привітайтеся першим і <b>назвіться</b>.</li>
+          <li>Звертайтеся на <b>«Ви»</b>, на ім’я та по батькові або «пане / пані + ім’я».</li>
+          <li>Говоріть <b>чітко, коротко, по суті</b>.</li>
+        </ul></div>
+        <div class="card"><ul>
+          <li><b>Уважно слухайте</b>, не перебивайте співрозмовника.</li>
+          <li>Стежте за тоном, мімікою, жестами.</li>
+          <li>Не вживайте сленгу, суржику, грубих слів.</li>
+          <li>Наприкінці <b>подякуйте</b> й попрощайтеся.</li>
+        </ul></div>
+      </div>
+
+      <h3>Етикетні формули</h3>
+      <table>
+        <tr><th style="width:24%">Ситуація</th><th>Як сказати</th></tr>
+        <tr><td>Привітання</td><td>Добрий день! Доброго ранку! Вітаю Вас!</td></tr>
+        <tr><td>Звертання</td><td>Шановна Ірино Василівно! Пане директоре! Пані Олено! Шановний Андрію Петровичу!</td></tr>
+        <tr><td>Знайомство</td><td>Дозвольте відрекомендуватися… Мене звати… Я учень (учениця) 8-А класу.</td></tr>
+        <tr><td>Прохання</td><td>Прошу Вас… Чи не могли б Ви… Дозвольте звернутися… Будьте ласкаві…</td></tr>
+        <tr><td>Згода</td><td>Так, звичайно. Безперечно. Я не заперечую. Домовилися.</td></tr>
+        <tr><td>Відмова</td><td>На жаль, це неможливо, оскільки… Мушу Вам відмовити, тому що…</td></tr>
+        <tr><td>Вибачення</td><td>Перепрошую. Вибачте, будь ласка, що турбую.</td></tr>
+        <tr><td>Подяка</td><td>Щиро дякую! Дякую Вам за допомогу. Дякую, що приділили мені час.</td></tr>
+        <tr><td>Прощання</td><td>До побачення! До зустрічі! Усього найкращого!</td></tr>
+      </table>
+
+      <h3>Типові помилки в діловому мовленні</h3>
+      <table>
+        <tr><th>✗ Неправильно</th><th>✓ Правильно</th></tr>
+        <tr><td class="bad">згідно наказу, згідно до наказу</td><td class="ok">згідно з наказом, відповідно до наказу</td></tr>
+        <tr><td class="bad">Шановна Ольга Петрівна!</td><td class="ok">Шановна Ольго Петрівно! (кличний відмінок)</td></tr>
+        <tr><td class="bad">Дякую Вас</td><td class="ok">Дякую Вам</td></tr>
+        <tr><td class="bad">Вибачаюсь</td><td class="ok">Вибачте, перепрошую</td></tr>
+        <tr><td class="bad">приймати участь, приймати міри</td><td class="ok">брати участь, уживати заходів</td></tr>
+        <tr><td class="bad">по причині хвороби</td><td class="ok">через хворобу, у зв’язку з хворобою</td></tr>
+        <tr><td class="bad">слідуючий пункт</td><td class="ok">наступний пункт</td></tr>
+      </table>
+    </section>
+
+    <!-- ========== 3. ДІАЛОГ ========== -->
+    <section class="panel" id="t3">
+      <div class="doc-no">Документ № 3</div>
+      <h2>Діалог в офіційно-діловому стилі</h2>
+      <div class="definition">
+        <b>Діалог</b> — це розмова двох осіб. Розмову кількох осіб називають <b>полілогом</b>. Кожне висловлювання співрозмовника — це <b>репліка</b>.
+      </div>
+      <p>В <b>офіційному діалозі</b> співрозмовники мають чіткі ролі (наприклад, <i>відвідувач — посадова особа</i>), розмова має конкретну мету, дотримано мовного етикету, немає емоційних і розмовних слів.</p>
+
+      <h3>Як діалог виглядає на письмі</h3>
+      <div class="sample">
+        <p class="who">Зразок · У кабінеті директора</p>
+        <p>— Добрий день, Ольго Миколаївно! Дозвольте звернутися.</p>
+        <p>— Добрий день, Максиме. Я Вас слухаю.</p>
+        <p>— Від імені учнівського самоврядування прошу дозволу провести в школі благодійний ярмарок, — сказав Максим.</p>
+        <p>— Ідея слушна. Коли саме Ви плануєте його провести? — запитала директорка.</p>
+        <p>— Наступної п’ятниці, після уроків.</p>
+        <p>— Добре, я не заперечую. Подайте, будь ласка, план заходу до середи.</p>
+        <p>— Щиро дякую! До побачення.</p>
+      </div>
+
+      <h3>Розділові знаки в діалозі</h3>
+      <p class="muted" style="margin-top:-4px">П — пряма мова (репліка), а — слова автора.</p>
+
+      <div class="rule"><div class="scheme">— П.<br>— П?</div><div class="ex">
+        <p>Кожну репліку пишемо <b>з нового рядка</b>, перед нею ставимо <b>тире</b>.</p>
+        <p><span class="punct">—</span> Які документи потрібні?<br><span class="punct">—</span> Свідоцтво про народження.</p></div></div>
+
+      <div class="rule"><div class="scheme">— П, — а.</div><div class="ex">
+        <p>Якщо після розповідної репліки йдуть слова автора, ставимо <b>кому й тире</b>, а слова автора пишемо з малої букви.</p>
+        <p>— Я Вас слухаю<span class="punct">, —</span> сказала директорка.</p></div></div>
+
+      <div class="rule"><div class="scheme">— П? — а.<br>— П! — а.</div><div class="ex">
+        <p>Знак питання й знак оклику <b>зберігаються</b>, кома не ставиться.</p>
+        <p>— Можна увійти<span class="punct">? —</span> запитала Марія.<br>— Дякую за допомогу<span class="punct">! —</span> сказав Остап.</p></div></div>
+
+      <div class="rule"><div class="scheme">— П, — а. — П.</div><div class="ex">
+        <p>Слова автора розривають репліку, а після них починається нове речення.</p>
+        <p>— Ваша пропозиція слушна<span class="punct">, —</span> відповіла директорка<span class="punct">. —</span> Подайте, будь ласка, план.</p></div></div>
+
+      <div class="rule"><div class="scheme">А:<br>— П.</div><div class="ex">
+        <p>Слова автора перед реплікою: після них <b>двокрапка</b>, репліка — з нового рядка з тире.</p>
+        <p>Бібліотекарка ввічливо промовила<span class="punct">:</span><br>— Заповніть, будь ласка, формуляр.</p></div></div>
+
+      <h3>Що ще повторити в діловому діалозі</h3>
+      <div class="grid g2">
+        <div class="card"><h4>📣 Звертання</h4>
+          <p>Виділяємо <b>комами</b>; ставимо в <b>кличному відмінку</b>.</p>
+          <p style="margin-top:6px">Добрий день<span class="punct">,</span> <mark>Ірино Василівно</mark>!<br><mark>Пане директоре</mark><span class="punct">,</span> дозвольте звернутися.<br>Чи могли б Ви<span class="punct">,</span> <mark>пані Олено</mark><span class="punct">,</span> допомогти?</p></div>
+        <div class="card"><h4>🧩 Вставні слова</h4>
+          <p>Виділяємо комами: <i>на жаль, на щастя, звичайно, безперечно, по-перше, будь ласка, мабуть</i>.</p>
+          <p style="margin-top:6px"><mark>На жаль</mark><span class="punct">,</span> сьогодні прийому немає.<br>Зачекайте<span class="punct">,</span> <mark>будь ласка</mark><span class="punct">,</span> хвилинку.</p></div>
+        <div class="card"><h4>✅ Слова-речення</h4>
+          <p><i>Так, ні, добре, звичайно</i> на початку репліки відокремлюємо.</p>
+          <p style="margin-top:6px">— <mark>Так</mark><span class="punct">,</span> звичайно.<br>— <mark>Ні</mark><span class="punct">,</span> на жаль, ця книжка видана.</p></div>
+        <div class="card"><h4>🔠 Велика буква у «Ви»</h4>
+          <p>У діловому мовленні, звертаючись шанобливо до <b>однієї особи</b>, займенник <i>Ви (Вас, Вам, Ваш)</i> пишуть з великої букви.</p></div>
+      </div>
+      <div class="tip"><span>💡</span><span>Діловий діалог не буває «з порожнього місця»: у ньому є <b>привітання → суть → підсумок → подяка й прощання</b>.</span></div>
+    </section>
+
+    <!-- ========== 4. ТЕСТ ========== -->
+    <section class="panel" id="t4">
+      <div class="doc-no">Документ № 4</div>
+      <h2>Перевір себе</h2>
+      <p class="lead">Обери одну правильну відповідь. Пояснення з’явиться одразу.</p>
+      <div id="quiz"></div>
+      <div class="score"><span>Правильних відповідей: <b id="qScore">0</b> з <b id="qTotal">0</b></span><button class="btn btn-brass btn-sm" id="qReset">↻ Пройти знову</button></div>
+    </section>
+
+    <!-- ========== 5. РОБОЧИЙ СТІЛ ========== -->
+    <section class="panel" id="t5">
+      <div class="doc-no">Робочий стіл</div>
+      <h2>Складаємо ділову розмову</h2>
+      <p class="lead">Обери ситуацію й двох мовців, напиши 10–12 реплік, перевір оформлення та надішли діалог у Classroom.</p>
+
+      <div class="pass">
+        <div><label class="f" for="stName">Прізвище та ім’я учня / учениці</label><input type="text" id="stName" placeholder="Напр.: Коваленко Марія"></div>
+        <div><label class="f" for="stClass">Клас</label><input type="text" id="stClass" placeholder="8-А"></div>
+      </div>
+
+      <div class="stepper" id="stepper">
+        <button class="stp" data-go="1"><span class="d">1</span>Ситуація</button>
+        <button class="stp" data-go="2"><span class="d">2</span>Мовці</button>
+        <button class="stp" data-go="3"><span class="d">3</span>Репліки</button>
+        <button class="stp" data-go="4"><span class="d">4</span>Перевірка й надсилання</button>
+      </div>
+
+      <!-- Крок 1 -->
+      <div class="wstep" id="w1">
+        <h3 style="margin-top:0">Крок 1. Обери ситуацію спілкування</h3>
+        <div class="grid g3" id="topics"></div>
+        <div class="nav-row"><span></span><button class="btn btn-primary" id="to2" disabled>Далі: мовці →</button></div>
+      </div>
+
+      <!-- Крок 2 -->
+      <div class="wstep" id="w2" hidden>
+        <h3 style="margin-top:0">Крок 2. Обери двох мовців</h3>
+        <div class="situation" id="sit2"></div>
+        <p style="margin:0">Натисни на двох учасників розмови. <b>Перший обраний</b> починає діалог.</p>
+        <div class="chips" id="chips"></div>
+        <div class="grid g2" id="names"></div>
+        <div class="nav-row"><button class="btn btn-ghost" data-go="1">← Назад</button><button class="btn btn-primary" id="to3" disabled>Далі: пишемо репліки →</button></div>
+      </div>
+
+      <!-- Крок 3 -->
+      <div class="wstep" id="w3" hidden>
+        <h3 style="margin-top:0">Крок 3. Напиши репліки</h3>
+        <div class="situation" id="sit3"></div>
+        <div class="counter"><div class="bar"><i id="bar"></i></div><span id="cnt">0 з 10</span></div>
+        <div class="workspace">
+          <div>
+            <div id="rows"></div>
+            <div class="actions" style="margin-top:6px">
+              <button class="btn btn-ghost btn-sm" id="addRow">＋ Додати репліку</button>
+              <span class="muted" style="font-size:13.5px; align-self:center">Натисни на мовця, щоб змінити, хто говорить. Тире перед реплікою ставити не треба — програма додасть його сама.</span>
+            </div>
+          </div>
+          <aside class="bank" id="bank"></aside>
+        </div>
+        <div class="nav-row"><button class="btn btn-ghost" data-go="2">← Назад</button><button class="btn btn-primary" id="to4">Далі: перевірка →</button></div>
+      </div>
+
+      <!-- Крок 4 -->
+      <div class="wstep" id="w4" hidden>
+        <h3 style="margin-top:0">Крок 4. Самоперевірка й надсилання</h3>
+        <ul class="checklist" id="checks"></ul>
+        <div class="toggle" id="fmt">
+          <button data-f="classic" class="on">Діалог із тире</button>
+          <button data-f="script">З іменами мовців</button>
+        </div>
+        <div class="preview-wrap">
+          <div class="preview" id="preview"></div>
+          <div class="stamp" id="stamp">ДОКУМЕНТ<br>ОФОРМЛЕНО</div>
+        </div>
+        <div class="actions">
+          <button class="btn btn-brass" id="copy">📋 Скопіювати діалог</button>
+          <button class="btn btn-ghost" id="dl">⬇️ Завантажити .txt</button>
+          <a class="btn btn-primary" href="https://classroom.google.com" target="_blank" rel="noopener">🎓 Відкрити Google Classroom</a>
+        </div>
+        <div class="tip"><span>📨</span><span>Натисни «Скопіювати діалог», відкрий завдання в Classroom і встав текст (Ctrl+V) у поле відповіді або в документ. Потім натисни «Здати».</span></div>
+        <div class="nav-row"><button class="btn btn-ghost" data-go="3">← Повернутися до реплік</button><button class="btn btn-ghost" id="restart">🗂 Почати новий діалог</button></div>
+      </div>
+    </section>
+  </main>
+
+  <p class="foot">Кабінет ділового мовлення · Українська мова, 8 клас</p>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================= ВКЛАДКИ ================= */
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===t));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===t.dataset.tab));
+  window.scrollTo({top:0,behavior:'smooth'});
+}));
+const $=s=>document.querySelector(s);
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2600);}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+
+/* ================= ТЕСТ ================= */
+const QUIZ=[
+ {q:"Офіційно-діловий стиль обслуговує сферу…",o:["побутового спілкування з друзями","офіційних, ділових стосунків","художньої літератури","наукових досліджень"],a:1,e:"Сфера ОДС — законодавство, державні установи, діловодство, офіційні стосунки."},
+ {q:"Яка ознака НЕ характерна для офіційно-ділового стилю?",o:["точність і однозначність","стандартизованість (мовні кліше)","образність і емоційність","логічність викладу"],a:2,e:"Образність та емоційність притаманні художньому й розмовному стилям, а не діловому."},
+ {q:"Укажи правильне звертання.",o:["Шановна Ольга Петрівна!","Шановна Ольго Петрівна!","Шановна Ольго Петрівно!","Шановна Ольга Петрівно!"],a:2,e:"Звертання ставимо в кличному відмінку: Ольго Петрівно."},
+ {q:"Укажи правильний варіант.",o:["згідно наказу","згідно з наказом","згідно до наказу","по наказу"],a:1,e:"Правильно: згідно з наказом або відповідно до наказу."},
+ {q:"У якому реченні розділові знаки поставлено правильно?",o:["— Можна увійти?, — запитала Марія.","— Можна увійти, — запитала Марія?","— Можна увійти? — запитала Марія.","Можна увійти? — запитала Марія."],a:2,e:"Знак питання зберігається, кома не потрібна, перед реплікою — тире."},
+ {q:"Репліка — це…",o:["висловлювання одного зі співрозмовників у діалозі","слова автора перед прямою мовою","розмова кількох осіб","усталений діловий зворот"],a:0,e:"Діалог складається з реплік — висловлювань співрозмовників."},
+ {q:"Який жанр належить до офіційно-ділового стилю?",o:["байка","репортаж","заява","казка"],a:2,e:"Заява — типовий документ офіційно-ділового стилю."},
+ {q:"Укажи правильну етикетну формулу.",o:["Дякую Вас за допомогу.","Дякую Вам за допомогу.","Вибачаюсь за запізнення.","Приношу вибачення за запізнюванням."],a:1,e:"Дякувати кому? — Вам (давальний відмінок). Замість «вибачаюсь» кажемо «вибачте», «перепрошую»."},
+ {q:"Яка схема відповідає реченню: «— Ваша пропозиція слушна, — відповіла директорка.»?",o:["— П? — а.","А: — П.","— П, — а.","— П! — а."],a:2,e:"Розповідна репліка, після неї кома й тире, далі слова автора."},
+ {q:"Що з наведеного є мовним кліше ділового стилю?",o:["як грім серед ясного неба","доводимо до Вашого відома","ой, як чудово!","ну, коротше кажучи"],a:1,e:"«Доводимо до Вашого відома» — усталений вислів ділового мовлення."}
+];
+let qScore=0;
+function renderQuiz(){
+  qScore=0; $('#qScore').textContent=0; $('#qTotal').textContent=QUIZ.length;
+  $('#quiz').innerHTML=QUIZ.map((x,i)=>`<div class="q" data-i="${i}"><div class="qt"><span>${i+1}.</span>${esc(x.q)}</div>
+    <div class="opts">${x.o.map((o,j)=>`<button class="opt" data-j="${j}">${esc(o)}</button>`).join('')}</div>
+    <div class="expl">${esc(x.e)}</div></div>`).join('');
+}
+$('#quiz').addEventListener('click',e=>{
+  const b=e.target.closest('.opt'); if(!b) return;
+  const q=b.closest('.q'), i=+q.dataset.i, j=+b.dataset.j, ans=QUIZ[i].a;
+  q.querySelectorAll('.opt').forEach((o,k)=>{o.disabled=true; if(k===ans) o.classList.add('right');});
+  if(j===ans){qScore++; $('#qScore').textContent=qScore;} else b.classList.add('wrong');
+  q.querySelector('.expl').classList.add('show');
+  if(q.parentNode.querySelectorAll('.opt:not(:disabled)').length===0){
+    toast(qScore>=9?'Чудово! Ви — справжній фахівець із ділового мовлення 🏅':qScore>=6?'Добрий результат! Повторіть кілька правил.':'Перечитайте довідку й спробуйте ще раз.');
+  }
+});
+$('#qReset').addEventListener('click',renderQuiz);
+renderQuiz();
+
+/* ================= ДАНІ ДЛЯ КОНСТРУКТОРА ================= */
+const TOPICS=[
+ {id:'school',icon:'🏫',title:'У кабінеті директора школи',
+  short:'Учнівська ініціатива: дозвіл на благодійний ярмарок.',
+  situation:'Учнівське самоврядування хоче провести в школі благодійний ярмарок, а виручені кошти передати притулку для тварин. Тобі потрібно звернутися до директора (директорки) школи, пояснити ідею та отримати дозвіл.',
+  speakers:['Учень','Учениця','Директор школи','Директорка школи','Секретарка','Голова учнівського самоврядування'],
+  bank:{
+   'Початок':['Добрий день!','Дозвольте звернутися.','Вибачте, що турбую.','Мене звати …, я учень (учениця) 8-… класу.','Добрий день. Я Вас слухаю.','Проходьте, будь ласка, сідайте.'],
+   'Суть розмови':['Звертаюся до Вас від імені учнівського самоврядування.','Прошу Вас дозволити провести …','Ми плануємо …','Чи не могли б Ви …','Яка мета цього заходу?','Коли і де Ви плануєте його провести?','Хто відповідатиме за організацію?','Ідея слушна, проте …','Подайте, будь ласка, план заходу.','На жаль, …','Безперечно, …'],
+   'Завершення':['Отже, ми домовилися, що …','Дякую, що приділили мені час.','Щиро дякую за підтримку!','Бажаю успіху!','До побачення!']
+  }},
+ {id:'library',icon:'📚',title:'У міській бібліотеці',
+  short:'Оформлення читацького квитка й замовлення книжок для проєкту.',
+  situation:'Ти готуєш навчальний проєкт і вперше прийшов (прийшла) до міської бібліотеки. Потрібно записатися до бібліотеки (оформити читацький квиток), дізнатися правила користування й замовити потрібні книжки.',
+  speakers:['Читач','Читачка','Бібліотекар','Бібліотекарка','Завідувачка читальної зали'],
+  bank:{
+   'Початок':['Добрий день!','Доброго дня! Чим можу допомогти?','Перепрошую, можна до Вас звернутися?','Я хотів (хотіла) б записатися до бібліотеки.'],
+   'Суть розмови':['Які документи потрібні для оформлення читацького квитка?','Заповніть, будь ласка, формуляр.','Пред’явіть, будь ласка, …','Згідно з правилами бібліотеки …','Чи можна замовити …?','Я готую проєкт на тему …','Порадьте, будь ласка, літературу на тему …','На який термін можна взяти книжку?','На жаль, ця книжка зараз видана.','Ви можете попрацювати з нею в читальній залі.','Будь ласка, бережіть книжки.'],
+   'Завершення':['Дякую за консультацію!','Щиро дякую за допомогу!','Звертайтеся, будь ласка.','Успіхів Вам у роботі над проєктом!','До побачення!']
+  }},
+ {id:'cnap',icon:'🏛',title:'У ЦНАПі',
+  short:'Оформлення першого паспорта у формі ID-картки.',
+  situation:'Тобі виповнилося 14 років, і ти разом із мамою (татом) прийшов (прийшла) до Центру надання адміністративних послуг (ЦНАП), щоб оформити паспорт громадянина України у формі ID-картки. Потрібно дізнатися, які документи подати, і пройти оформлення.',
+  speakers:['Відвідувач','Відвідувачка','Адміністратор ЦНАП','Адміністраторка ЦНАП','Мама (законна представниця)','Тато (законний представник)'],
+  bank:{
+   'Початок':['Добрий день!','Вітаю! Слухаю Вас.','Доброго дня. Сідайте, будь ласка.','Я хотів (хотіла) б оформити паспорт у формі ID-картки.'],
+   'Суть розмови':['У зв’язку з досягненням 14-річного віку …','Які документи необхідно подати?','Пред’явіть, будь ласка, свідоцтво про народження.','Відповідно до законодавства …','Чи потрібна присутність батьків?','Перевірте, будь ласка, Ваші дані.','Підпишіть, будь ласка, заяву.','Зараз Вас сфотографують.','Коли можна буде отримати документ?','Вас повідомлять про готовність документа.','Чи потрібно сплатити адміністративний збір?'],
+   'Завершення':['Дякую за роз’яснення!','Щиро дякую за допомогу!','Отже, я прийду по документ …','Гарного дня!','До побачення!']
+  }}
+];
+
+/* ================= СТАН ================= */
+const KEY='ods8_dialog_v1';
+let S={topic:null,sp:[],names:['',''],rows:[],step:1,fmt:'classic',stName:'',stClass:''};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null'); if(s&&typeof s==='object') S=Object.assign(S,s);}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function blankRows(n){return Array.from({length:n},(_,i)=>({sp:i%2,text:'',author:''}));}
+if(!Array.isArray(S.rows)||S.rows.length<10) S.rows=blankRows(10);
+const T=()=>TOPICS.find(t=>t.id===S.topic);
+function label(i){const r=S.sp[i]; if(!r) return i?'Мовець 2':'Мовець 1'; const n=(S.names[i]||'').trim(); return n?`${r} (${n})`:r;}
+
+/* ================= ПРОПУСК ================= */
+$('#stName').value=S.stName||''; $('#stClass').value=S.stClass||'';
+$('#stName').addEventListener('input',e=>{S.stName=e.target.value;save();});
+$('#stClass').addEventListener('input',e=>{S.stClass=e.target.value;save();});
+
+/* ================= КРОКИ ================= */
+function canGo(n){
+  if(n<=1) return true;
+  if(n===2) return !!S.topic;
+  if(n===3) return !!S.topic && S.sp.length===2;
+  if(n===4) return !!S.topic && S.sp.length===2;
+  return false;
+}
+function go(n){
+  if(!canGo(n)) return;
+  S.step=n; save();
+  for(let i=1;i<=4;i++) $('#w'+i).hidden=(i!==n);
+  document.querySelectorAll('.stp').forEach(b=>{
+    const k=+b.dataset.go; b.classList.toggle('cur',k===n); b.classList.toggle('done',k<n); b.disabled=!canGo(k);
+  });
+  if(n===1) renderTopics();
+  if(n===2) renderSpeakers();
+  if(n===3) renderRows();
+  if(n===4) renderCheck();
+  const ws=$('#stepper'); if(ws && document.getElementById('t5').classList.contains('active')) ws.scrollIntoView({behavior:'smooth',block:'start'});
+}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]'); if(g&&!g.disabled) go(+g.dataset.go);});
+
+/* Крок 1 */
+function renderTopics(){
+  $('#topics').innerHTML=TOPICS.map(t=>`<button class="topic ${S.topic===t.id?'sel':''}" data-t="${t.id}">
+    <div class="big">${t.icon}</div><h4>${esc(t.title)}</h4><p>${esc(t.short)}</p></button>`).join('');
+  $('#to2').disabled=!S.topic;
+}
+$('#topics').addEventListener('click',e=>{
+  const b=e.target.closest('.topic'); if(!b) return;
+  if(S.topic!==b.dataset.t){S.topic=b.dataset.t; S.sp=[]; S.names=['',''];}
+  save(); renderTopics(); go(1);
+});
+$('#to2').addEventListener('click',()=>go(2));
+
+/* Крок 2 */
+function sitHTML(){const t=T(); return `<b>${t.icon} ${esc(t.title)}.</b> ${esc(t.situation)}`;}
+function renderSpeakers(){
+  const t=T(); $('#sit2').innerHTML=sitHTML();
+  $('#chips').innerHTML=t.speakers.map(s=>{const k=S.sp.indexOf(s); const c=k===0?'a':k===1?'b':'';
+    return `<button class="chip ${c}" data-s="${esc(s)}">${k>=0?`<span class="lt">${k+1}</span>`:''}${esc(s)}</button>`;}).join('');
+  $('#names').innerHTML=S.sp.map((s,i)=>`<div class="card" style="border-left:5px solid ${i?'var(--sp-b)':'var(--sp-a)'}">
+    <label class="f">Мовець ${i+1}: ${esc(s)} — ім’я (за бажанням)</label>
+    <input type="text" data-n="${i}" value="${esc(S.names[i]||'')}" placeholder="${/Директ|Адмін|Бібліот|Завід|Секрет/.test(s)?'Напр.: Ольга Миколаївна':'Напр.: Марія'}"></div>`).join('');
+  $('#to3').disabled=S.sp.length!==2;
+  document.querySelectorAll('.stp').forEach(b=>b.disabled=!canGo(+b.dataset.go));
+}
+$('#chips').addEventListener('click',e=>{
+  const b=e.target.closest('.chip'); if(!b) return; const s=b.dataset.s; const k=S.sp.indexOf(s);
+  if(k>=0){S.sp.splice(k,1); S.names.splice(k,1); S.names.push('');}
+  else if(S.sp.length<2){S.sp.push(s);}
+  else {toast('Можна обрати лише двох мовців. Зніми вибір з одного.'); return;}
+  save(); renderSpeakers();
+});
+$('#names').addEventListener('input',e=>{const i=e.target.dataset.n; if(i!==undefined){S.names[+i]=e.target.value; save();}});
+$('#to3').addEventListener('click',()=>go(3));
+
+/* Крок 3 */
+let lastTA=null;
+function renderRows(){
+  $('#sit3').innerHTML=sitHTML()+`<br><span style="font-size:13.5px">Дійові особи: <b style="color:var(--sp-a)">${esc(label(0))}</b> і <b style="color:var(--sp-b)">${esc(label(1))}</b>. План: привітання → суть → підсумок → подяка й прощання.</span>`;
+  $('#rows').innerHTML=S.rows.map((r,i)=>`<div class="row ${r.sp?'sb':''} ${r.text.trim()?'filled':''}" data-i="${i}">
+    <div class="num">${i+1}</div>
+    <div>
+      <button class="spk ${r.sp?'b':''}" data-sw="${i}" title="Змінити мовця">${esc(label(r.sp))}</button>
+      <textarea data-t="${i}" rows="2" placeholder="Репліка ${i+1}…">${esc(r.text)}</textarea>
+      <input type="text" class="author" data-a="${i}" value="${esc(r.author)}" placeholder="Слова автора (необов’язково), напр.: ввічливо привіталася Марія">
+    </div>
+    <button class="del" data-del="${i}" title="Видалити репліку" ${S.rows.length<=10?'disabled':''}>✕</button>
+  </div>`).join('');
+  $('#addRow').disabled=S.rows.length>=12;
+  const t=T();
+  $('#bank').innerHTML=`<h4>📎 Скарбничка фраз</h4><p class="hint">Постав курсор у репліку й натисни фразу — вона вставиться. Три крапки «…» заміни своїми словами.</p>`+
+    Object.entries(t.bank).map(([g,arr])=>`<h5>${esc(g)}</h5>`+arr.map(p=>`<button class="phr" data-p="${esc(p)}">${esc(p)}</button>`).join('')).join('')+
+    `<h5>Звертання (кличний відмінок)</h5>`+['Ольго Миколаївно','Іване Петровичу','пане директоре','пані Олено','шановна Ірино Василівно'].map(p=>`<button class="phr" data-p="${esc(p)}">${esc(p)}</button>`).join('');
+  updCount();
+}
+function updCount(){
+  const f=S.rows.filter(r=>r.text.trim()).length;
+  $('#cnt').textContent=`Заповнено ${f} з ${S.rows.length} (потрібно 10–12)`;
+  $('#bar').style.width=Math.min(100,f/10*100)+'%';
+}
+$('#rows').addEventListener('input',e=>{
+  const t=e.target;
+  if(t.dataset.t!==undefined){const i=+t.dataset.t; S.rows[i].text=t.value; t.closest('.row').classList.toggle('filled',!!t.value.trim()); updCount();}
+  if(t.dataset.a!==undefined){S.rows[+t.dataset.a].author=t.value;}
+  save();
+});
+$('#rows').addEventListener('focusin',e=>{if(e.target.tagName==='TEXTAREA') lastTA=e.target;});
+$('#rows').addEventListener('click',e=>{
+  const sw=e.target.closest('[data-sw]'); if(sw){const i=+sw.dataset.sw; S.rows[i].sp=1-S.rows[i].sp; save(); renderRows(); return;}
+  const d=e.target.closest('[data-del]'); if(d&&S.rows.length>10){S.rows.splice(+d.dataset.del,1); save(); renderRows();}
+});
+$('#addRow').addEventListener('click',()=>{
+  if(S.rows.length>=12) return;
+  const last=S.rows[S.rows.length-1]; S.rows.push({sp:last?1-last.sp:0,text:'',author:''}); save(); renderRows();
+  const tas=document.querySelectorAll('#rows textarea'); tas[tas.length-1].focus();
+});
+$('#bank').addEventListener('mousedown',e=>{if(e.target.closest('.phr')) e.preventDefault();});
+$('#bank').addEventListener('click',e=>{
+  const b=e.target.closest('.phr'); if(!b) return; const p=b.dataset.p;
+  let ta=lastTA && document.body.contains(lastTA) ? lastTA : null;
+  if(!ta){const i=S.rows.findIndex(r=>!r.text.trim()); ta=document.querySelector(`#rows textarea[data-t="${i<0?0:i}"]`);}
+  if(!ta) return;
+  const s=ta.selectionStart??ta.value.length, en=ta.selectionEnd??ta.value.length, v=ta.value;
+  const before=v.slice(0,s), after=v.slice(en);
+  const ins=(before && !/\s$/.test(before)?' ':'')+p+(after && !/^\s/.test(after)?' ':'');
+  ta.value=before+ins+after; const pos=(before+ins).length; ta.focus(); ta.setSelectionRange(pos,pos);
+  ta.dispatchEvent(new Event('input',{bubbles:true}));
+});
+$('#to4').addEventListener('click',()=>go(4));
+
+/* Крок 4: форматування */
+function clean(t){return t.replace(/\s+/g,' ').trim().replace(/^[—–\-]+\s*/,'');}
+function classicLine(r){
+  let p=clean(r.text); let a=clean(r.author||'');
+  if(!a) return '— '+p;
+  a=a.replace(/^[—–\-,]+\s*/,''); a=a.charAt(0).toLowerCase()+a.slice(1);
+  if(!/[.!?…]$/.test(a)) a+='.';
+  if(/[?!…]$/.test(p)) return `— ${p} — ${a}`;
+  p=p.replace(/[.,;:]+$/,'');
+  return `— ${p}, — ${a}`;
+}
+function buildText(){
+  const t=T(); const rows=S.rows.filter(r=>r.text.trim()); const L=[];
+  L.push('ДІАЛОГ В ОФІЦІЙНО-ДІЛОВОМУ СТИЛІ');
+  L.push(`Виконав (виконала): ${S.stName.trim()||'__________'}, ${S.stClass.trim()||'8'} клас`);
+  L.push(`Ситуація: ${t.title}`);
+  L.push(`Дійові особи: ${label(0)}; ${label(1)}`);
+  L.push('');
+  rows.forEach(r=>{
+    if(S.fmt==='script'){let line=`${label(r.sp)}: ${clean(r.text)}`; L.push(line);}
+    else L.push(classicLine(r));
+  });
+  L.push(''); L.push(`Кількість реплік: ${rows.length}`);
+  return L.join('\n');
+}
+function renderCheck(){
+  const rows=S.rows.map((r,i)=>({...r,n:i+1})).filter(r=>r.text.trim());
+  const c=[];
+  c.push([rows.length>=10&&rows.length<=12, rows.length>=10&&rows.length<=12?`Діалог містить ${rows.length} реплік.`:`Заповнено ${rows.length} реплік — потрібно від 10 до 12.`]);
+  const empty=S.rows.map((r,i)=>r.text.trim()?0:i+1).filter(Boolean);
+  if(empty.length && rows.length<10) c.push([false,`Порожні репліки: № ${empty.join(', ')}.`]);
+  const noEnd=rows.filter(r=>!/[.!?…]["»)]?$/.test(clean(r.text))).map(r=>r.n);
+  c.push([!noEnd.length, noEnd.length?`Наприкінці репліки має бути крапка, знак питання чи оклику. Перевір № ${noEnd.join(', ')}.`:'Усі репліки мають розділовий знак у кінці.']);
+  const noCap=rows.filter(r=>{const ch=clean(r.text).replace(/^[«"(]/,'').charAt(0); return ch && ch!==ch.toUpperCase();}).map(r=>r.n);
+  c.push([!noCap.length, noCap.length?`Репліку починаємо з великої букви. Перевір № ${noCap.join(', ')}.`:'Усі репліки починаються з великої букви.']);
+  const first=rows.slice(0,2).map(r=>r.text).join(' ');
+  const greet=/(добр(ий|ого)\s+(день|ранку|вечора|дня)|вітаю|здрастуйте|доброго)/i.test(first);
+  c.push([greet, greet?'Розмова починається з привітання.':'Додай привітання в одну з перших двох реплік.']);
+  const lastT=rows.slice(-2).map(r=>r.text).join(' ');
+  const bye=/(дякую|вдячн|до побачення|до зустрічі|усього найкращого|всього найкращого|гарного дня|на все добре)/i.test(lastT);
+  c.push([bye, bye?'Розмова завершується подякою або прощанням.':'Додай подяку й прощання в останні репліки.']);
+  const a=rows.filter(r=>r.sp===0).length, b=rows.filter(r=>r.sp===1).length;
+  c.push([a>=3&&b>=3, a>=3&&b>=3?`Обидва мовці беруть участь (${a} і ${b} реплік).`:'Кожен мовець має сказати щонайменше 3 репліки.']);
+  const all=rows.map(r=>r.text).join(' ');
+  const vy=/(^|[^А-Яа-яІіЇїЄєҐґ’'])(Ви|Вас|Вам|Вами|Ваш[а-яіїєґ]*)(?=$|[^А-Яа-яІіЇїЄєҐґ’'])/.test(all);
+  c.push([vy, vy?'Є шанобливе звертання на «Ви».':'Порада: у діловій розмові звертаються на «Ви» (з великої букви).']);
+  const slang=/(\bок\b|окей|прівєт|привіт|пасиба|спс|норм\b|короче|блін|чьо|шо\b)/i.test(' '+all+' ');
+  c.push([!slang, !slang?'Немає розмовних і сленгових слів.':'Схоже, трапилися розмовні або сленгові слова — заміни їх діловими.']);
+  $('#checks').innerHTML=c.map(([ok,t])=>`<li class="${ok?'y':'n'}">${esc(t)}</li>`).join('');
+  document.querySelectorAll('#fmt button').forEach(b=>b.classList.toggle('on',b.dataset.f===S.fmt));
+  $('#preview').textContent=buildText();
+  const pass=c.every(x=>x[0]);
+  $('#stamp').classList.toggle('on',pass);
+}
+$('#fmt').addEventListener('click',e=>{const b=e.target.closest('button'); if(!b) return; S.fmt=b.dataset.f; save(); renderCheck();});
+function copyText(txt){
+  if(navigator.clipboard && window.isSecureContext){return navigator.clipboard.writeText(txt).then(()=>true).catch(()=>fallback(txt));}
+  return Promise.resolve(fallback(txt));
+  function fallback(t){const ta=document.createElement('textarea'); ta.value=t; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); let ok=false; try{ok=document.execCommand('copy');}catch(e){} ta.remove(); return ok;}
+}
+$('#copy').addEventListener('click',()=>{
+  if(!S.stName.trim()){toast('Впиши прізвище та ім’я на «пропуску» вгорі.'); $('#stName').focus(); return;}
+  copyText(buildText()).then(ok=>toast(ok?'Діалог скопійовано! Встав його в Classroom (Ctrl+V).':'Не вдалося скопіювати — виділи текст вручну.'));
+});
+$('#dl').addEventListener('click',()=>{
+  const blob=new Blob([buildText()],{type:'text/plain;charset=utf-8'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob);
+  a.download=`Dialog_ODS_${(S.stName.trim()||'uchen').replace(/\s+/g,'_')}.txt`; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+});
+$('#restart').addEventListener('click',()=>{
+  if(!confirm('Почати новий діалог? Поточні репліки буде очищено.')) return;
+  S.topic=null; S.sp=[]; S.names=['','']; S.rows=blankRows(10); save(); go(1);
+});
+
+go(canGo(S.step)?S.step:1);
+</script>
+</body>
+</html>

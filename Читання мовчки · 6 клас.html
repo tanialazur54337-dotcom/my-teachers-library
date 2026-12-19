@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Читання мовчки · 6 клас</title>
+<meta name="claude:search" content="Вебзастосунок для перевірки читання мовчки в 6 класі: учень читає оповідання «Жовтий Соняшник», після чого текст зникає без можливості повернутися. Далі 12 тестових питань із миттєвою самоперевіркою, підсумковою оцінкою за 12-бальною шкалою та швидкістю читання. Синьо-жовте оформлення з малюнком човна на річці.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=Noto+Serif:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#08202f);--ink:light-dark(#0d2433,#e8f1f6);--river:light-dark(#0f3d5c,#0b3049);--sun:#ffc21a;--soft:light-dark(#eef5f9,#0f2c3f);--line:light-dark(#cfe0ea,#1f4660);--ok:light-dark(#1b7a3d,#5fd28a);--bad:light-dark(#b3261e,#ff8a80);--muted:light-dark(#4b6372,#a9c0cd)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:700;line-height:1.1;margin:0}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;min-height:48px;padding:10px 22px;font-weight:500}
+button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.primary{background:var(--sun);color:#1d1600}.primary:hover{filter:brightness(1.05)}
+.primary:disabled{opacity:.45;cursor:not-allowed}
+.ghost{background:transparent;color:inherit;border:2px solid currentColor}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--river);color:#fff}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-block:14px}
+header b{font-weight:700;font-size:18px}
+.steps{display:flex;gap:6px;font-size:14px}
+.steps span{padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.12)}
+.steps span.on{background:var(--sun);color:#1d1600;font-weight:500}
+</style>
+<header><div class="wrap"><b>Читання мовчки · 6 клас</b>
+<div class="steps"><span id="s1" class="on">1. Читання</span><span id="s2">2. Питання</span><span id="s3">3. Результат</span></div></div></header>
+
+<style>
+#start{background:var(--river);color:#fff;padding-bottom:40px}
+#start .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center}
+#start h1{font-size:clamp(32px,6vw,50px);margin:18px 0 14px}
+#start p{margin:0 0 14px;color:#d8e8f2}
+#start ol{margin:0 0 20px;padding-left:22px;color:#d8e8f2}
+#start label{display:block;font-size:15px;margin-bottom:6px}
+#start input{font:inherit;font-size:16px;width:100%;max-width:340px;padding:12px 14px;border-radius:12px;border:0;margin-bottom:14px;color:#0d2433;background:#fff}
+#start svg{width:100%;height:auto}
+@media(max-width:680px){#start .wrap{grid-template-columns:1fr}#start svg{order:-1;max-height:220px}}
+</style>
+<section id="start"><div class="wrap">
+<div>
+<h1>Оповідання «Синій човен»</h1>
+<p>Прочитай текст мовчки, уважно й один раз. Коли закінчиш, натисни «Я прочитав(-ла)».</p>
+<ol>
+<li>Після цього текст зникне назавжди — повернутися до нього не можна.</li>
+<li>Далі буде 12 питань. Після кожної відповіді одразу побачиш, чи вона правильна.</li>
+<li>Наприкінці — оцінка і твоя швидкість читання.</li>
+</ol>
+<label for="pupil">Твоє ім'я та прізвище</label>
+<input id="pupil" autocomplete="off" placeholder="Наприклад, Оксана Коваль">
+<br><button class="primary" id="go">Почати читання</button>
+</div>
+<svg viewBox="0 0 400 300" role="img" aria-label="Жовтий човен на річці під вечірнім небом">
+<circle cx="300" cy="95" r="46" fill="#ffc21a"/>
+<path d="M0 150 Q60 120 120 140 T240 132 T400 128 V170 H0Z" fill="#0b3049"/>
+<rect x="0" y="168" width="400" height="132" fill="#1d6a93"/>
+<g fill="#2f86b3"><rect x="40" y="200" width="90" height="4" rx="2"/><rect x="230" y="236" width="120" height="4" rx="2"/><rect x="90" y="268" width="70" height="4" rx="2"/><rect x="290" y="190" width="60" height="4" rx="2"/></g>
+<g stroke="#6aa84f" stroke-width="4" stroke-linecap="round"><path d="M20 172 V120"/><path d="M32 172 V108"/><path d="M44 172 V128"/><path d="M370 172 V112"/><path d="M382 172 V126"/></g>
+<path d="M110 200 H290 L262 236 H138Z" fill="#ffc21a" stroke="#1d1600" stroke-width="3"/>
+<path d="M124 214 H276" stroke="#e0a300" stroke-width="3"/>
+<circle cx="200" cy="176" r="11" fill="#f2c9a0"/><rect x="190" y="186" width="20" height="16" rx="4" fill="#d6453d"/>
+<path d="M160 210 L130 246 M240 210 L270 246" stroke="#7a4b24" stroke-width="5" stroke-linecap="round"/>
+</svg>
+</div></section>
+
+<style>
+#reading .wrap{padding-block:28px 48px}
+.bar{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-block:10px}
+.timer{font-variant-numeric:tabular-nums;font-weight:500;color:var(--muted)}
+#story{font-family:"Noto Serif",Georgia,serif;font-size:clamp(17px,2.2vw,19px);line-height:1.75;max-width:68ch;margin:0 auto;-webkit-user-select:none;user-select:none}
+#story h2{font-family:Rubik,sans-serif;font-size:clamp(28px,5vw,40px);margin:8px 0 22px;color:var(--river)}
+:root[data-theme=dark] #story h2{color:var(--sun)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) #story h2{color:var(--sun)}}
+#story p{margin:0 0 14px;text-indent:1.5em}
+.done{display:flex;justify-content:center;margin-top:28px}
+</style>
+<section id="reading" hidden>
+<div class="bar"><div class="wrap"><span class="timer">Час читання: <span id="clock">0:00</span></span><button class="primary" id="done1">Я прочитав(-ла)</button></div></div>
+<div class="wrap"><article id="story"></article><div class="done"><button class="primary" id="done2">Я прочитав(-ла) — перейти до питань</button></div></div>
+</section>
+
+<style>
+.modal{position:fixed;inset:0;background:rgba(4,20,30,.6);display:grid;place-items:center;padding:16px;z-index:9}
+.modal div{background:var(--bg);color:var(--ink);border-radius:18px;padding:26px;max-width:440px}
+.modal h3{font-size:24px;margin-bottom:10px}
+.modal p{margin:0 0 20px;color:var(--muted)}
+.modal .row{display:flex;gap:10px;flex-wrap:wrap}
+</style>
+<div class="modal" id="confirm" hidden role="dialog" aria-modal="true" aria-labelledby="ct"><div>
+<h3 id="ct">Готовий(-а) до питань?</h3>
+<p>Після переходу текст зникне і повернутися до нього вже не вийде.</p>
+<div class="row"><button class="primary" id="yes">Так, до питань</button><button class="ghost" id="no">Ще дочитаю</button></div>
+</div></div>
+
+<style>
+#quiz .wrap{padding-block:28px 56px}
+.prog{display:flex;gap:4px;margin-bottom:24px}
+.prog i{flex:1;height:8px;border-radius:4px;background:var(--soft)}
+.prog i.ok{background:var(--ok)}.prog i.bad{background:var(--bad)}.prog i.cur{background:var(--sun)}
+.qn{color:var(--muted);font-size:15px;margin-bottom:6px}
+#qtext{font-size:clamp(22px,3.6vw,30px);margin-bottom:22px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;background:var(--soft);color:var(--ink);border:2px solid var(--line);font-weight:400;padding:14px 16px}
+.opt:not(:disabled):hover{border-color:var(--river)}
+.opt b{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--bg);font-size:14px}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
+.opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--bg))}
+.opt:disabled{cursor:default}
+.fb{margin-top:18px;padding:16px 18px;border-radius:14px;border-left:6px solid}
+.fb.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--bg))}
+.fb.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 9%,var(--bg))}
+.fb strong{display:block;margin-bottom:4px}
+.next{margin-top:20px;display:flex;justify-content:flex-end}
+</style>
+<section id="quiz" hidden><div class="wrap">
+<div class="prog" id="prog"></div>
+<div class="qn" id="qn"></div>
+<h2 id="qtext"></h2>
+<div class="opts" id="opts"></div>
+<div id="fb"></div>
+<div class="next"><button class="primary" id="next" hidden>Далі</button></div>
+</div></section>
+
+<style>
+#result .top{background:var(--river);color:#fff}
+#result .top .wrap{padding-block:34px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center}
+.grade{width:150px;height:150px;border-radius:50%;background:var(--sun);color:#1d1600;display:grid;place-items:center;text-align:center;line-height:1}
+.grade b{font-size:60px;display:block}.grade small{font-size:14px}
+#result h2{font-size:clamp(28px,5vw,42px);margin-bottom:10px}
+.stats{display:flex;gap:26px;flex-wrap:wrap;color:#d8e8f2}
+.stats b{display:block;color:#fff;font-size:26px}
+#result .list{padding-block:28px 56px}
+.item{padding:14px 0;border-bottom:1px solid var(--line)}
+.item h3{font-size:17px;font-weight:500;margin-bottom:4px}
+.item p{margin:0;font-size:15px;color:var(--muted)}
+.item .y{color:var(--ok)}.item .n{color:var(--bad)}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+@media(max-width:560px){#result .top .wrap{grid-template-columns:1fr}.grade{width:120px;height:120px}.grade b{font-size:48px}}
+</style>
+<section id="result" hidden>
+<div class="top"><div class="wrap">
+<div class="grade"><div><b id="g"></b><small>балів із 12</small></div></div>
+<div><h2 id="rtitle"></h2>
+<div class="stats"><div><b id="rc"></b>правильних відповідей</div><div><b id="rt"></b>час читання</div><div><b id="rs"></b>слів за хвилину</div></div></div>
+</div></div>
+<div class="wrap list"><h3 style="font-size:22px;margin-bottom:6px">Перевір свої відповіді</h3><div id="items"></div>
+<div class="acts"><button class="ghost" id="copy">Скопіювати результат</button><button class="primary" id="again">Пройти ще раз</button></div>
+<p id="copied" style="color:var(--muted);font-size:15px" hidden>Скопійовано — можна вставити в повідомлення вчителеві.</p>
+</div>
+</section>
+
+<script>
+{
+const STORY = `Синій човен
+Того літа Марко вперше поїхав до дідуся Остапа сам. Автобус довіз його до села Вербівка, що стояло на березі широкої річки. Дідусь уже чекав на зупинці з велосипедом, до багажника якого був прив'язаний старий плетений кошик.
+— Ну, мандрівнику, маю для тебе роботу, — усміхнувся дідусь. — Будемо лагодити човна.
+Човен лежав у дворі під грушею догори дном. Колись він був синій, але фарба облізла, а в одній дошці зяяла щілина завширшки з палець. Марко недовірливо оглянув його і подумав, що такому човну місце хіба що в печі.
+Наступні два тижні вони працювали щоранку, поки не ставало спекотно. Дідусь показував, як рівно стругати рубанком, як забивати цвяхи, щоб не розколоти дерево, і як конопатити шви клоччям. Марко спершу нудьгував і кілька разів хотів кинути роботу, але дідусь щоразу казав одне й те саме: «Поспіх рибу не ловить». Згодом хлопець і сам помітив, що йому подобається запах свіжої стружки і те, як під його руками стара шорстка дошка стає гладенькою.
+Коли латку поставили, а шви просмолили, дідусь дістав із комори банку фарби. Вона була не синя, а яскраво-жовта.
+— Синьої в крамниці не було, — розвів руками дідусь. — Та хіба це важливо?
+Марко засміявся й назвав човна «Соняшником».
+Першого ж вечора, коли фарба висохла, вони спустили «Соняшника» на воду. Човен ішов легко й рівно і не пропускав ані краплини. Марко сидів на веслах і почувався справжнім капітаном.
+Раптом з-за острова долинув крик. Біля очерету перекинулася надувна лодка, і двоє хлопчаків-сусідів, Петрик і Сашко, трималися за неї з останніх сил. Течія тягнула їх на середину річки.
+— Греби, Марку, сильніше! — скомандував дідусь.
+Марко налягав на весла так, що аж пекли долоні. За кілька хвилин «Соняшник» порівнявся з лодкою. Дідусь витягнув із води Сашка, а Марко подав весло Петрикові й допоміг йому перелізти через борт. Хлопці тремтіли, мокрі й перелякані, але були живі.
+Увечері до дідусевої хати прийшла мати Петрика й Сашка з глечиком молока і великим пирогом з вишнями. Вона довго дякувала, а Марко червонів і не знав, куди подіти руки.
+Коли гості пішли, дідусь сів поруч з онуком на ґанку.
+— Бачиш, — сказав він, — якби ми поспішали й залатали човна абияк, він би сьогодні протікав. Добре зроблена справа колись обов'язково знадобиться.
+Марко дивився на жовтий човен, що виднівся у вечірніх сутінках біля берега, і думав, що це найкраще літо в його житті.`;
+
+const Q = [
+ ["Як звали дідуся Марка?", ["Остап","Петро","Іван","Степан"], "Дідусь Остап — так його називають уже в першому реченні."],
+ ["Як називалося село, у якому жив дідусь?", ["Вербівка","Вишнівка","Березівка","Соснівка"], "Автобус довіз Марка до села Вербівка на березі річки."],
+ ["Де лежав старий човен, коли Марко його вперше побачив?", ["У дворі під грушею, догори дном","Біля річки під вербою","У коморі за дверима","У сараї на полиці"], "Човен лежав у дворі під грушею догори дном."],
+ ["Що було не так із човном?", ["У дошці була щілина завширшки з палець","Зламалося одне весло","Не було керма","Човен був занадто важкий"], "Фарба облізла, а в одній дошці зяяла щілина завширшки з палець."],
+ ["Скільки часу Марко з дідусем лагодили човна?", ["Два тижні","Три дні","Цілий місяць","Один вечір"], "Вони працювали щоранку наступні два тижні."],
+ ["Які слова повторював дідусь, коли Марко хотів кинути роботу?", ["«Поспіх рибу не ловить»","«Без труда нема плода»","«Тише їдеш — далі будеш»","«Діло майстра величає»"], "Дідусь щоразу казав: «Поспіх рибу не ловить»."],
+ ["Чому човен пофарбували в жовтий колір?", ["У крамниці не було синьої фарби","Марко попросив жовтий","Жовтий човен краще видно вночі","Так був пофарбований сусідський човен"], "Дідусь пояснив, що синьої фарби в крамниці не було."],
+ ["Як Марко назвав відремонтований човен?", ["«Соняшник»","«Капітан»","«Промінь»","«Жовтець»"], "Марко засміявся й назвав човна «Соняшником»."],
+ ["Що трапилося з хлопчиками-сусідами?", ["Біля очерету перекинулася їхня надувна лодка","Вони заблукали на острові","Їхній човен сів на мілину","Вони впали з містка"], "Біля очерету перекинулася надувна лодка, і течія тягнула хлопців на середину річки."],
+ ["Як саме Марко допоміг під час порятунку?", ["Подав весло Петрикові й допоміг перелізти через борт","Кинув Сашкові рятувальне коло","Сам стрибнув у воду","Побіг кликати дорослих"], "Дідусь витягнув Сашка, а Марко подав весло Петрикові й допоміг йому перелізти через борт."],
+ ["Що принесла ввечері мати хлопчиків?", ["Глечик молока і пиріг з вишнями","Кошик яблук і мед","Нову фарбу для човна","Вудку і гачки"], "Вона прийшла з глечиком молока і великим пирогом з вишнями."],
+ ["Яка основна думка оповідання?", ["Добре і старанно зроблена справа колись обов'язково знадобиться","Влітку краще відпочивати, ніж працювати","Колір човна важливіший за його міцність","На річці завжди небезпечно, тому не варто туди ходити"], "Дідусь каже про це наприкінці: якби човна залатали абияк, він би протікав саме тоді, коли треба було рятувати хлопців."]
+];
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const lines = STORY.split("\n");
+const WORDS = STORY.split(/\s+/).filter(w => /[А-Яа-яІіЇїЄєҐґA-Za-z]/.test(w)).length;
+const KEY = "chytannia-sinii-choven";
+
+let S = {stage:"start", name:"", t0:0, readMs:0, i:0, order:[], ans:[]};
+
+function save(){ try{ sessionStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+function fmt(ms){ const s=Math.round(ms/1000); return Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); }
+function steps(n){ ["s1","s2","s3"].forEach((id,k)=>$(id).classList.toggle("on",k===n)); }
+function show(id){ ["start","reading","quiz","result"].forEach(x=>$(x).hidden = x!==id); window.scrollTo(0,0); }
+
+let tick;
+function startReading(){
+  S.name = $("pupil").value.trim();
+  S.stage = "reading"; S.t0 = Date.now(); save(); renderReading();
+}
+function renderReading(){
+  $("story").innerHTML = "<h2>"+esc(lines[0])+"</h2>" + lines.slice(1).map(l=>"<p>"+esc(l)+"</p>").join("");
+  show("reading"); steps(0);
+  clearInterval(tick);
+  tick = setInterval(()=>{ $("clock").textContent = fmt(Date.now()-S.t0); }, 500);
+}
+function finishReading(){
+  clearInterval(tick);
+  S.readMs = Date.now()-S.t0;
+  S.stage = "quiz"; S.i = 0; S.ans = [];
+  S.order = Q.map(q => shuffle(q[1].map((_,k)=>k)));
+  $("story").innerHTML = "";               // текст повністю прибирається зі сторінки
+  $("confirm").hidden = true;
+  save(); renderQuiz();
+}
+
+function renderQuiz(){
+  $("story").innerHTML = "";
+  show("quiz"); steps(1);
+  const i = S.i, q = Q[i], answered = S.ans[i] !== undefined;
+  $("prog").innerHTML = Q.map((_,k)=>{
+    let c = k===i ? "cur" : ""; if(S.ans[k]!==undefined && (k!==i || answered)) c = S.ans[k]===0 ? "ok" : "bad";
+    return '<i class="'+c+'"></i>';
+  }).join("");
+  $("qn").textContent = "Питання " + (i+1) + " з " + Q.length;
+  $("qtext").textContent = q[0];
+  $("opts").innerHTML = S.order[i].map((k,n)=>{
+    let c = "";
+    if(answered){ if(k===0) c=" ok"; else if(k===S.ans[i]) c=" bad"; }
+    return '<button class="opt'+c+'" data-k="'+k+'"'+(answered?" disabled":"")+'><b>'+"АБВГ"[n]+'</b><span>'+esc(q[1][k])+'</span></button>';
+  }).join("");
+  if(answered){
+    const ok = S.ans[i]===0;
+    $("fb").innerHTML = '<div class="fb '+(ok?"ok":"bad")+'"><strong>'+(ok?"Правильно!":"Неправильно. Правильна відповідь: "+esc(q[1][0]))+'</strong>'+esc(q[2])+'</div>';
+    $("next").hidden = false;
+    $("next").textContent = i===Q.length-1 ? "Побачити результат" : "Наступне питання";
+    $("next").focus();
+  } else { $("fb").innerHTML = ""; $("next").hidden = true; }
+}
+function answer(k){
+  if(S.ans[S.i]!==undefined) return;
+  S.ans[S.i] = k; save(); renderQuiz();
+}
+function next(){
+  if(S.i < Q.length-1){ S.i++; save(); renderQuiz(); }
+  else { S.stage = "result"; save(); renderResult(); }
+}
+
+function score(){ return S.ans.filter(a=>a===0).length; }
+function renderResult(){
+  $("story").innerHTML = "";
+  show("result"); steps(2);
+  const c = score();
+  const wpm = S.readMs ? Math.round(WORDS/(S.readMs/60000)) : 0;
+  $("g").textContent = c;
+  $("rc").textContent = c + " / 12";
+  $("rt").textContent = fmt(S.readMs);
+  $("rs").textContent = wpm;
+  const who = S.name ? S.name + ", " : "";
+  $("rtitle").textContent = who + (c>=10 ? "чудове розуміння тексту!" : c>=7 ? "добрий результат!" : c>=4 ? "непогано, але варто читати уважніше." : "спробуй читати повільніше й уважніше.");
+  $("items").innerHTML = Q.map((q,k)=>{
+    const ok = S.ans[k]===0;
+    return '<div class="item"><h3>'+(k+1)+'. '+esc(q[0])+'</h3><p class="'+(ok?"y":"n")+'">'+(ok?"✓ ":"✗ ")+'Твоя відповідь: '+esc(q[1][S.ans[k]])+'</p>'+(ok?"":'<p>Правильно: '+esc(q[1][0])+'</p>')+'</div>';
+  }).join("");
+}
+function summary(){
+  const wpm = S.readMs ? Math.round(WORDS/(S.readMs/60000)) : 0;
+  return "Читання мовчки, 6 клас — «Синій човен»\n" + (S.name ? "Учень/учениця: " + S.name + "\n" : "") +
+    "Правильних відповідей: " + score() + " з 12\nОцінка: " + score() + " балів\nЧас читання: " + fmt(S.readMs) + " (" + wpm + " слів/хв)\n" +
+    "Помилки в питаннях: " + (Q.map((_,k)=>S.ans[k]===0?null:k+1).filter(Boolean).join(", ") || "немає");
+}
+
+$("go").addEventListener("click", startReading);
+$("done1").addEventListener("click", ()=>{ $("confirm").hidden=false; $("yes").focus(); });
+$("done2").addEventListener("click", ()=>{ $("confirm").hidden=false; $("yes").focus(); });
+$("no").addEventListener("click", ()=>{ $("confirm").hidden=true; });
+$("yes").addEventListener("click", finishReading);
+$("opts").addEventListener("click", e=>{ const b=e.target.closest(".opt"); if(b) answer(+b.dataset.k); });
+$("next").addEventListener("click", next);
+$("again").addEventListener("click", ()=>{ S = {stage:"start", name:S.name, t0:0, readMs:0, i:0, order:[], ans:[]}; save(); $("pupil").value=S.name; show("start"); steps(0); });
+$("copy").addEventListener("click", async ()=>{ try{ await navigator.clipboard.writeText(summary()); $("copied").hidden=false; }catch(e){ $("copied").hidden=false; $("copied").textContent = summary(); } });
+document.addEventListener("keydown", e=>{
+  if(S.stage!=="quiz") return;
+  const n = "1234абвгАБВГ".indexOf(e.key) % 4;
+  if(n>=0 && S.ans[S.i]===undefined && e.key.length===1){ const b=$("opts").children[n]; if(b) b.click(); }
+});
+["copy","cut","contextmenu"].forEach(ev=>$("story").addEventListener(ev, e=>e.preventDefault()));
+
+// кнопка «Назад» у браузері не повертає до тексту
+try{ history.pushState(null,"",location.href); addEventListener("popstate", ()=>{ history.pushState(null,"",location.href); }); }catch(e){}
+
+window.claude?.hot?.snapshot?.(()=>S);
+function boot(d){
+  let saved = d && d.stage ? d : null;
+  if(!saved){ try{ saved = JSON.parse(sessionStorage.getItem(KEY)||"null"); }catch(e){} }
+  if(saved && saved.stage) S = saved;
+  $("pupil").value = S.name || "";
+  if(S.stage==="reading") renderReading();
+  else if(S.stage==="quiz") renderQuiz();
+  else if(S.stage==="result") renderResult();
+  else { show("start"); steps(0); }
+}
+window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Будова опису приміщення</title>
+<meta name="claude:search" content="Інтерактивний онлайн-урок української мови для 6 класу на тему «Будова опису приміщення. Редагування тексту». Учень розглядає ілюстровану кімнату, вивчає зачин, основну частину й кінцівку, виконує вправи з перевіркою, редагує текст із повторами, проходить тест і пише власний опис з автоаналізатором. Яскрава синьо-жовта сторінка-тренажер, схожа на шкільний робочий зошит.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1629);--ink:light-dark(#14213d,#eef2ff);--soft:light-dark(#4a5878,#aab6d3);--card:light-dark(#f1f5fd,#17213a);--line:light-dark(#d3dcef,#2b3a5e);--blue:light-dark(#1f5fbf,#6ea0ff);--deep:light-dark(#1a4fa0,#16294f);--sun:#ffcf33;--coral:light-dark(#d9482a,#ff8a6b);--ok:light-dark(#16804a,#52d48f);--bad:light-dark(#c62f37,#ff7b80);--okbg:light-dark(#e3f6ea,#123524);--badbg:light-dark(#fde6e7,#3a1a20)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Rubik,system-ui,sans-serif;line-height:1.08;margin:0 0 .5em}
+h2{font-size:clamp(28px,4vw,40px);font-weight:800}h3{font-size:21px;font-weight:600}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+section.band{padding:48px 0;border-top:1px solid var(--line)}
+.lead{color:var(--soft);max-width:68ch;margin:0 0 22px}
+button,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:12px;border:2px solid var(--blue);background:var(--blue);color:#fff;padding:8px 18px;font-weight:800}
+button.ghost{background:transparent;color:var(--blue)}
+button:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.fb{margin-top:14px;padding:12px 16px;border-radius:12px;font-weight:600;display:none}
+.fb.show{display:block}.fb.good{background:var(--okbg);color:var(--ok)}.fb.mid{background:var(--card);color:var(--ink)}
+.ok{color:var(--ok)}.no{color:var(--bad)}
+html{scroll-padding-top:72px}.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--deep);color:#fff;padding:28px 0 36px}
+.hero .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;align-items:center}
+.hero h1{font-size:clamp(34px,5vw,52px);font-weight:800;margin-bottom:14px}
+.hero p{margin:0 0 12px;color:#dbe6ff}
+.tag{display:inline-block;background:var(--sun);color:#14213d;font-weight:800;border-radius:999px;padding:3px 14px;font-size:14px;margin-bottom:14px}
+.goals{margin:16px 0 0;padding:0;list-style:none}.goals li{padding-left:26px;position:relative;margin:6px 0;color:#eef3ff}
+.goals li::before{content:"";position:absolute;left:4px;top:.55em;width:10px;height:10px;border-radius:50%;background:var(--sun)}
+.room{background:#fff;border-radius:18px;padding:10px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.room svg{width:100%;height:auto;display:block}
+.obj{cursor:pointer}.obj:hover,.obj:focus{filter:brightness(1.08) drop-shadow(0 0 6px #ffcf33)}
+.obj.seen{filter:drop-shadow(0 0 3px #1f5fbf)}
+.say{margin-top:10px;background:#fff8dc;color:#14213d;border-radius:12px;padding:12px 14px;min-height:72px;font-size:17px}
+.say b{color:#1f5fbf}.say small{display:block;color:#5c6680;font-size:14px}
+@media(max-width:860px){.hero .grid{grid-template-columns:minmax(0,1fr)}}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.tabs .scroll{display:flex;gap:6px;padding:8px 18px;max-width:1180px;margin:0 auto;white-space:nowrap}
+nav.tabs a{flex:none;text-decoration:none;color:var(--ink);font-weight:700;padding:8px 14px;border-radius:999px;background:var(--card);font-size:15px}
+nav.tabs a:hover{background:var(--sun);color:#14213d}
+@media(max-width:900px){nav.tabs{position:static}}
+</style>
+<header class="hero">
+ <div class="wrap grid">
+  <div>
+   <span class="tag">Українська мова · 6 клас</span>
+   <h1>Будова опису приміщення. Редагування тексту</h1>
+   <p>Розминка: натискай на предмети в кімнаті й читай, як про них можна сказати в описі. Зверни увагу на слова, що вказують <b>де</b> і <b>як</b> розташовано предмет.</p>
+   <ul class="goals">
+    <li>знати, з яких частин складається опис приміщення;</li>
+    <li>вживати слова на позначення місця та точні дієслова;</li>
+    <li>знаходити й виправляти недоліки в тексті-описі.</li>
+   </ul>
+  </div>
+  <div class="room">
+   <svg viewBox="0 0 600 380" role="img" aria-label="Малюнок кімнати з предметами, на які можна натиснути">
+    <rect width="600" height="270" fill="#fdf1d2"/>
+    <polygon points="0,270 600,270 600,380 0,380" fill="#c98b4f"/>
+    <g stroke="#b07740" stroke-width="2"><line x1="0" y1="300" x2="600" y2="300"/><line x1="0" y1="335" x2="600" y2="335"/></g>
+    <g class="obj" data-k="window" tabindex="0" role="button" aria-label="Вікно">
+     <rect x="225" y="45" width="150" height="125" fill="#bfe3ff" stroke="#fff" stroke-width="8"/>
+     <line x1="300" y1="45" x2="300" y2="170" stroke="#fff" stroke-width="6"/><line x1="225" y1="105" x2="375" y2="105" stroke="#fff" stroke-width="6"/>
+     <rect x="205" y="35" width="28" height="150" rx="6" fill="#6f9fe8"/><rect x="367" y="35" width="28" height="150" rx="6" fill="#6f9fe8"/>
+     <rect x="200" y="30" width="200" height="8" rx="4" fill="#8a5a2b"/>
+    </g>
+    <g class="obj" data-k="shelf" tabindex="0" role="button" aria-label="Полиця">
+     <rect x="45" y="128" width="130" height="9" fill="#8a5a2b"/>
+     <rect x="55" y="96" width="12" height="32" fill="#e4572e"/><rect x="69" y="100" width="10" height="28" fill="#1f5fbf"/><rect x="81" y="92" width="14" height="36" fill="#ffcf33"/><rect x="97" y="102" width="10" height="26" fill="#16804a"/><rect x="112" y="108" width="40" height="20" rx="3" fill="#7d4fb0"/>
+    </g>
+    <g class="obj" data-k="desk" tabindex="0" role="button" aria-label="Письмовий стіл">
+     <rect x="35" y="205" width="160" height="14" fill="#8a5a2b"/><rect x="45" y="219" width="12" height="70" fill="#6f4520"/><rect x="173" y="219" width="12" height="70" fill="#6f4520"/>
+     <rect x="120" y="219" width="60" height="34" fill="#9b6a38"/><circle cx="150" cy="236" r="3" fill="#ffcf33"/>
+    </g>
+    <g class="obj" data-k="lamp" tabindex="0" role="button" aria-label="Лампа">
+     <rect x="62" y="198" width="30" height="7" rx="3" fill="#444"/><line x1="77" y1="198" x2="77" y2="165" stroke="#444" stroke-width="4"/><polygon points="60,170 94,170 85,150 69,150" fill="#ffcf33"/>
+    </g>
+    <g class="obj" data-k="plant" tabindex="0" role="button" aria-label="Вазон">
+     <path d="M206 290 h30 l-4 -30 h-22z" fill="#d9482a"/><ellipse cx="221" cy="248" rx="9" ry="20" fill="#2f9e5b"/><ellipse cx="208" cy="252" rx="7" ry="16" fill="#38b26a" transform="rotate(-25 208 252)"/><ellipse cx="234" cy="252" rx="7" ry="16" fill="#38b26a" transform="rotate(25 234 252)"/>
+    </g>
+    <g class="obj" data-k="clock" tabindex="0" role="button" aria-label="Годинник">
+     <circle cx="405" cy="95" r="26" fill="#fff" stroke="#1f5fbf" stroke-width="6"/><line x1="405" y1="95" x2="405" y2="78" stroke="#14213d" stroke-width="3"/><line x1="405" y1="95" x2="417" y2="101" stroke="#14213d" stroke-width="3"/>
+    </g>
+    <g class="obj" data-k="bed" tabindex="0" role="button" aria-label="Ліжко">
+     <rect x="315" y="190" width="14" height="105" rx="4" fill="#6f4520"/>
+     <rect x="325" y="240" width="160" height="40" rx="6" fill="#e4572e"/>
+     <g stroke="#ffcf33" stroke-width="3" opacity=".8"><line x1="365" y1="240" x2="365" y2="280"/><line x1="405" y1="240" x2="405" y2="280"/><line x1="445" y1="240" x2="445" y2="280"/><line x1="325" y1="260" x2="485" y2="260"/></g>
+     <rect x="332" y="222" width="46" height="22" rx="10" fill="#fff"/>
+     <rect x="330" y="280" width="10" height="16" fill="#6f4520"/><rect x="470" y="280" width="10" height="16" fill="#6f4520"/>
+    </g>
+    <g class="obj" data-k="wardrobe" tabindex="0" role="button" aria-label="Шафа">
+     <rect x="500" y="80" width="92" height="215" fill="#a0693a"/><line x1="546" y1="84" x2="546" y2="291" stroke="#6f4520" stroke-width="3"/>
+     <circle cx="538" cy="190" r="4" fill="#ffcf33"/><circle cx="554" cy="190" r="4" fill="#ffcf33"/>
+    </g>
+    <g class="obj" data-k="rug" tabindex="0" role="button" aria-label="Килимок">
+     <ellipse cx="290" cy="335" rx="120" ry="28" fill="#1f5fbf"/><ellipse cx="290" cy="335" rx="95" ry="19" fill="none" stroke="#ffcf33" stroke-width="4" stroke-dasharray="10 8"/>
+    </g>
+   </svg>
+   <div class="say" id="say" aria-live="polite"><small>Натисни на будь-який предмет у кімнаті.</small></div>
+  </div>
+ </div>
+</header>
+
+<nav class="tabs" aria-label="Етапи уроку"><div class="scroll">
+ <a href="#teoria">1. Теорія</a><a href="#poriadok">2. Склади текст</a><a href="#chastyny">3. Частини опису</a><a href="#slova">4. Слова місця</a><a href="#redaguvannia">5. Редагування</a><a href="#test">6. Тест</a><a href="#tvir">7. Мій опис</a><a href="#pidsumok">8. Підсумок</a>
+</div></nav>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:8px 0 26px}
+.step{border-radius:16px;padding:20px;background:var(--card);border-top:8px solid var(--c)}
+.step .n{font:800 15px Rubik,sans-serif;color:var(--c)}
+.step h3{margin-top:4px}.step p{margin:6px 0;color:var(--soft)}
+.step .ex{margin-top:10px;font-style:italic;color:var(--ink)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.box{border:2px solid var(--line);border-radius:16px;padding:18px 20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{background:var(--card);border-radius:999px;padding:4px 12px;font-weight:700;font-size:15px}
+.chip.v{background:#ffcf3333}
+.order{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.order span{background:var(--blue);color:#fff;border-radius:10px;padding:6px 12px;font-weight:700;font-size:15px}
+.order i{font-style:normal;color:var(--soft);font-weight:800}
+@media(max-width:760px){.steps,.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="teoria"><div class="wrap">
+ <h2>Опис приміщення складається з трьох частин</h2>
+ <p class="lead"><b>Опис приміщення</b> — це текст типу мовлення «опис», у якому послідовно розповідають, яке приміщення, що в ньому є і де саме розташовані предмети. Головне — допомогти читачеві «побачити» кімнату.</p>
+ <div class="steps">
+  <div class="step" style="--c:var(--blue)"><div class="n">Частина 1</div><h3>Зачин</h3><p>Називаємо приміщення й передаємо загальне враження: розмір, освітлення, настрій.</p><p class="ex">«Моя кімната невелика, але світла й затишна».</p></div>
+  <div class="step" style="--c:#e0a800"><div class="n">Частина 2</div><h3>Основна частина</h3><p>Описуємо предмети та їхнє розташування в певному порядку, додаємо цікаві деталі (колір, форма, матеріал).</p><p class="ex">«Навпроти дверей — широке вікно. Ліворуч від нього стоїть письмовий стіл…»</p></div>
+  <div class="step" style="--c:var(--coral)"><div class="n">Частина 3</div><h3>Кінцівка</h3><p>Висловлюємо своє ставлення до приміщення, почуття, враження.</p><p class="ex">«Я люблю свою кімнату, бо тут мені завжди спокійно».</p></div>
+ </div>
+ <div class="two">
+  <div class="box">
+   <h3>Мовні засоби опису</h3>
+   <p style="margin:0">Слова, що вказують на місце:</p>
+   <div class="chips"><span class="chip">ліворуч</span><span class="chip">праворуч</span><span class="chip">посередині</span><span class="chip">у кутку</span><span class="chip">навпроти</span><span class="chip">уздовж стіни</span><span class="chip">над</span><span class="chip">під</span><span class="chip">біля</span><span class="chip">поруч</span></div>
+   <p style="margin:14px 0 0">Замість одноманітних «є» і «стоїть» — точні дієслова:</p>
+   <div class="chips"><span class="chip v">висить</span><span class="chip v">лежить</span><span class="chip v">розташований</span><span class="chip v">височіє</span><span class="chip v">тягнеться</span><span class="chip v">примостився</span><span class="chip v">зеленіє</span><span class="chip v">виблискує</span></div>
+  </div>
+  <div class="box">
+   <h3>Порядок огляду</h3>
+   <p style="margin:0">Предмети описуємо послідовно, ніби ведемо читача кімнатою. Найчастіше так:</p>
+   <div class="order"><span>від входу</span><i>→</i><span>за годинниковою стрілкою</span><i>→</i><span>від великого до дрібного</span></div>
+   <p style="margin:14px 0 0">Часто в описі приміщення є речення без дієслова-присудка: <i>«Навпроти дверей — вікно»</i>. Тире заміняє пропущене слово. А щоб уникнути повторів, використовуємо займенники й синоніми: <i>стіл → він, біля нього</i>.</p>
+  </div>
+ </div>
+</div></section>
+
+<style>
+.para{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border-radius:14px;padding:12px 14px;margin:10px 0;border:2px solid transparent}
+.para .num{font:800 20px Rubik,sans-serif;color:var(--blue);width:28px;text-align:center}
+.para .mv{display:flex;gap:6px}.para .mv button{min-width:44px;padding:4px}
+.para.r{border-color:var(--ok)}.para.w{border-color:var(--bad)}
+</style>
+<section class="band" id="poriadok"><div class="wrap">
+ <h2>Вправа 1. Склади текст у правильному порядку</h2>
+ <p class="lead">Абзаци тексту «Моя кімната» переплуталися. Розстав їх стрілками так, щоб вийшли зачин, основна частина й кінцівка, а предмети описувалися послідовно.</p>
+ <div id="ex1"></div>
+ <div class="row" style="margin-top:12px"><button id="ex1c">Перевірити</button><button class="ghost" id="ex1r">Почати знову</button></div>
+ <div class="fb" id="ex1f"></div>
+</div></section>
+
+<style>
+.cls{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{background:transparent;color:var(--ink);border-color:var(--line);font-weight:700;padding:6px 12px}
+.seg button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.seg button.r{background:var(--ok);border-color:var(--ok);color:#fff}.seg button.w{background:var(--bad);border-color:var(--bad);color:#fff}
+@media(max-width:700px){.cls{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="chastyny"><div class="wrap">
+ <h2>Вправа 2. Яка це частина опису?</h2>
+ <p class="lead">Прочитай речення з різних описів приміщень і визнач, до якої частини тексту воно найімовірніше належить.</p>
+ <div id="ex2"></div>
+ <div class="row" style="margin-top:16px"><button id="ex2c">Перевірити</button><button class="ghost" id="ex2r">Очистити</button></div>
+ <div class="fb" id="ex2f"></div>
+</div></section>
+
+<style>
+.txt{background:var(--card);border-radius:16px;padding:20px 22px;font-size:18px;line-height:2.1;max-width:880px}
+.txt select{font-size:16px;min-height:40px;border-radius:10px;border:2px solid var(--blue);background:var(--bg);padding:2px 8px;font-weight:700}
+.txt select.r{border-color:var(--ok);background:var(--okbg)}.txt select.w{border-color:var(--bad);background:var(--badbg)}
+.txt h3{text-align:center;line-height:1.3}
+</style>
+<section class="band" id="slova"><div class="wrap">
+ <h2>Вправа 3. Встав слова, що вказують на місце</h2>
+ <p class="lead">Обери з переліку потрібне слово для кожного пропуску. Кожне слово використовується один раз.</p>
+ <div class="txt" id="ex3"></div>
+ <div class="row" style="margin-top:16px"><button id="ex3c">Перевірити</button><button class="ghost" id="ex3r">Очистити</button></div>
+ <div class="fb" id="ex3f"></div>
+</div></section>
+
+<style>
+#redaguvannia{background:#ffcf3322}
+.edit{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:22px;align-items:start}
+.paper{background:var(--bg);border:2px solid var(--line);border-radius:16px;padding:22px 24px;font-size:18px;line-height:2.2}
+.paper h3{text-align:center}
+.paper select{font-size:16px;min-height:40px;border-radius:10px;border:2px dashed var(--coral);background:#ffcf3333;padding:2px 6px;font-weight:700;max-width:100%}
+.paper select.r{border:2px solid var(--ok);background:var(--okbg)}.paper select.w{border:2px solid var(--bad);background:var(--badbg)}
+.hints{background:var(--card);border-radius:16px;padding:18px 20px}
+.hints ol{margin:8px 0 0;padding-left:22px}.hints li{margin:6px 0}
+.notes{margin-top:16px;display:none}.notes.show{display:block}
+.notes li{margin:8px 0}
+.final{margin-top:16px;background:var(--okbg);border-radius:16px;padding:18px 22px;display:none}
+.final.show{display:block}.final p{margin:0 0 10px}
+@media(max-width:860px){.edit{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="redaguvannia"><div class="wrap">
+ <h2>Вправа 4. Відредагуй текст «Наша кухня»</h2>
+ <p class="lead">Учень написав опис, але в ньому є повтори, неточні слова та зайве речення. Пунктирні поля — це місця з недоліками. Обери в кожному кращий варіант.</p>
+ <div class="edit">
+  <div class="paper" id="ex4"></div>
+  <div class="hints">
+   <h3>Пам'ятка редактора</h3>
+   <ol>
+    <li>Чи є зачин із загальним враженням?</li>
+    <li>Чи не повторюються слова <b>є</b>, <b>стоїть</b>, <b>біля</b>?</li>
+    <li>Чи точно дієслово передає положення предмета (стоїть, висить, лежить)?</li>
+    <li>Чи всі речення стосуються теми опису?</li>
+    <li>Чи висловлено в кінцівці ставлення до приміщення?</li>
+   </ol>
+   <div class="row" style="margin-top:14px"><button id="ex4c">Перевірити</button><button class="ghost" id="ex4r">Скинути</button></div>
+  </div>
+ </div>
+ <div class="fb" id="ex4f"></div>
+ <ul class="notes" id="ex4n"></ul>
+ <div class="final" id="ex4t"><h3>Відредагований текст</h3><div id="ex4tx"></div></div>
+</div></section>
+
+<style>
+.qs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.q{background:var(--card);border-radius:16px;padding:18px}
+.q p{margin:0 0 10px;font-weight:800}
+.q label{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:10px;cursor:pointer;margin:4px 0;border:2px solid transparent}
+.q input{width:20px;height:20px;margin-top:3px;accent-color:var(--blue);flex:none}
+.q label.r{border-color:var(--ok);background:var(--okbg)}.q label.w{border-color:var(--bad);background:var(--badbg)}
+@media(max-width:760px){.qs{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="test"><div class="wrap">
+ <h2>Вправа 5. Перевір себе</h2>
+ <p class="lead">Обери одну правильну відповідь у кожному питанні.</p>
+ <div class="qs" id="ex5"></div>
+ <div class="row" style="margin-top:16px"><button id="ex5c">Перевірити тест</button><button class="ghost" id="ex5r">Пройти знову</button></div>
+ <div class="fb" id="ex5f"></div>
+</div></section>
+
+<style>
+.write{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:22px;align-items:start}
+textarea{width:100%;min-height:300px;border-radius:16px;border:2px solid var(--line);background:var(--bg);padding:16px;font-size:17px;line-height:1.7;resize:vertical}
+.an{background:var(--card);border-radius:16px;padding:18px 20px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.stat{background:var(--bg);border-radius:12px;padding:10px 12px}
+.stat b{display:block;font:800 28px Rubik,sans-serif}.stat span{font-size:14px;color:var(--soft)}
+.warn{color:var(--bad);font-weight:700}.an ul{margin:6px 0;padding-left:20px}
+.check label{display:flex;gap:10px;align-items:flex-start;margin:6px 0;cursor:pointer}
+.check input{width:20px;height:20px;margin-top:3px;accent-color:var(--blue);flex:none}
+@media(max-width:860px){.write{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="tvir"><div class="wrap">
+ <h2>Вправа 6. Напиши власний опис</h2>
+ <p class="lead">Опиши свою кімнату, класну кімнату або кухню (6–10 речень). Аналізатор праворуч підкаже, чи є повтори та чи вжив ти слова на позначення місця. Потім відредагуй текст і перевір себе за списком.</p>
+ <div class="write">
+  <div>
+   <textarea id="essay" placeholder="Наш клас просторий і світлий…" aria-label="Мій опис приміщення"></textarea>
+   <div class="row" style="margin-top:10px"><button id="copy">Скопіювати текст</button><span id="copied" style="color:var(--ok);font-weight:700"></span></div>
+  </div>
+  <div class="an">
+   <div class="stats">
+    <div class="stat"><b id="sW">0</b><span>слів</span></div>
+    <div class="stat"><b id="sS">0</b><span>речень</span></div>
+    <div class="stat"><b id="sP">0</b><span>слів місця</span></div>
+    <div class="stat"><b id="sR">0</b><span>повторів «є / стоїть»</span></div>
+   </div>
+   <div id="tips"></div>
+   <div class="check">
+    <h3 style="margin-top:14px">Самоперевірка</h3>
+    <label><input type="checkbox" id="c1">Є зачин із загальним враженням</label>
+    <label><input type="checkbox" id="c2">Предмети описано послідовно</label>
+    <label><input type="checkbox" id="c3">Є деталі: колір, форма, матеріал</label>
+    <label><input type="checkbox" id="c4">Є кінцівка з моїм ставленням</label>
+    <label><input type="checkbox" id="c5">Я виправив повтори й помилки</label>
+   </div>
+  </div>
+ </div>
+</div></section>
+
+<style>
+#pidsumok{background:var(--deep);color:#fff;border:0}
+#pidsumok .lead{color:#dbe6ff}
+.score{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:10px 0 26px}
+.sc{background:rgba(255,255,255,.1);border-radius:14px;padding:14px}
+.sc span{font-size:14px;color:#dbe6ff;display:block}.sc b{font:800 30px Rubik,sans-serif}
+.bar{height:8px;border-radius:4px;background:rgba(255,255,255,.2);margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--sun);width:0;transition:width .4s}
+.refl{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.refl button{background:transparent;border-color:#fff;color:#fff}.refl button[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#14213d}
+.hw{background:#fff;color:#14213d;border-radius:16px;padding:18px 22px;margin-top:24px}
+.hw ol{margin:6px 0 0;padding-left:22px}
+@media(max-width:860px){.score{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band" id="pidsumok"><div class="wrap">
+ <h2>Підсумок уроку</h2>
+ <p class="lead">Тут зібрано твої результати за вправами. Бали з'являються після натискання «Перевірити».</p>
+ <div class="score" id="score"></div>
+ <h3>Як тобі сьогодні працювалося?</h3>
+ <div class="refl" id="refl">
+  <button aria-pressed="false" data-v="Усе зрозуміло, можу пояснити іншим">Усе зрозуміло, можу пояснити іншим</button>
+  <button aria-pressed="false" data-v="Зрозуміло, але ще помиляюся">Зрозуміло, але ще помиляюся</button>
+  <button aria-pressed="false" data-v="Потрібно ще повторити">Потрібно ще повторити</button>
+ </div>
+ <div class="hw">
+  <h3>Домашнє завдання</h3>
+  <ol>
+   <li>Повторити будову опису приміщення та мовні засоби опису.</li>
+   <li>Відредагувати власний опис із вправи 6 і переписати його в зошит.</li>
+   <li>За бажанням: намалювати план своєї кімнати й підписати предмети словами на позначення місця.</li>
+  </ol>
+ </div>
+</div></section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const S={ex1:null,ex2:{},ex3:{},ex4:{},ex5:{},essay:'',checks:{},refl:'',res:{}};
+
+/* ---------- Розминка: кімната ---------- */
+const ROOM={
+ window:'<b>Навпроти дверей</b> — широке вікно з блакитними шторами.',
+ desk:'<b>Ліворуч від вікна</b> <b>розташований</b> письмовий стіл із шухлядою.',
+ shelf:'<b>Над столом</b> <b>висить</b> полиця з улюбленими книжками.',
+ lamp:'<b>На столі</b> <b>світить</b> настільна лампа з жовтим абажуром.',
+ plant:'<b>Біля столу</b> <b>зеленіє</b> вазон із кімнатною рослиною.',
+ clock:'<b>Над ліжком</b> <b>висить</b> круглий годинник.',
+ bed:'<b>Уздовж правої стіни</b> <b>стоїть</b> ліжко, застелене картатим пледом.',
+ wardrobe:'<b>У правому кутку</b> <b>височіє</b> шафа для одягу.',
+ rug:'<b>Посередині кімнати</b> <b>лежить</b> м’який синій килимок.'
+};
+const seen=new Set();
+document.querySelectorAll('.obj').forEach(g=>{
+ const go=()=>{seen.add(g.dataset.k);g.classList.add('seen');$('say').innerHTML=ROOM[g.dataset.k]+`<small>Виділено слово місця та дієслово. Переглянуто предметів: ${seen.size} з ${Object.keys(ROOM).length}.</small>`};
+ g.addEventListener('click',go);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});
+});
+
+/* ---------- Вправа 1 ---------- */
+const P1=[
+ 'Моя кімната невелика, але світла й затишна. Тут я навчаюся, відпочиваю та мрію.',
+ 'Навпроти дверей — широке вікно з легкими блакитними шторами. Ліворуч від вікна розташований письмовий стіл, а над ним висить полиця з улюбленими книжками.',
+ 'Уздовж правої стіни стоїть ліжко, застелене картатим пледом. Біля ліжка лежить м’який килимок, а в кутку примостилася висока шафа для одягу.',
+ 'Я дуже люблю свою кімнату, бо в ній мені завжди спокійно й радісно.'
+];
+const START1=[2,0,3,1];
+function draw1(marks){
+ $('ex1').innerHTML=S.ex1.map((p,i)=>`<div class="para ${marks?(p===i?'r':'w'):''}"><span class="num">${i+1}</span><span>${P1[p]}</span><span class="mv"><button class="ghost" data-u="${i}" aria-label="Вгору" ${i?'':'disabled'}>↑</button><button class="ghost" data-d="${i}" aria-label="Вниз" ${i<3?'':'disabled'}>↓</button></span></div>`).join('');
+}
+$('ex1').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const i=+(b.dataset.u??b.dataset.d),j=b.dataset.u!=null?i-1:i+1;
+ [S.ex1[i],S.ex1[j]]=[S.ex1[j],S.ex1[i]];draw1();save();
+});
+$('ex1c').onclick=()=>{
+ const n=S.ex1.filter((p,i)=>p===i).length;S.res.ex1=[n,4];draw1(true);
+ fb('ex1f',n===4?'Чудово! Зачин → основна частина (вікно, стіл ліворуч, потім права стіна) → кінцівка.':`Правильно розташовано ${n} з 4 абзаців. Пам’ятай: спочатку загальне враження, у кінці — ставлення автора.`,n===4);score();save();
+};
+$('ex1r').onclick=()=>{S.ex1=[...START1];delete S.res.ex1;draw1();hide('ex1f');score();save()};
+
+/* ---------- Вправа 2 ---------- */
+const P2=[['Наш клас просторий і світлий.','З'],['Біля дошки стоїть учительський стіл.','О'],['Мені подобається приходити сюди щоранку.','К'],['На підвіконнях зеленіють вазони з квітами.','О'],['Кухня в бабусі невелика, але дуже охайна.','З'],['Тому ця кімната стала для мене найріднішою.','К'],['Уздовж стіни вишикувалися книжкові шафи.','О'],['Вітальня — найбільша кімната в нашій квартирі.','З']];
+const L2={З:'Зачин',О:'Основна частина',К:'Кінцівка'};
+function draw2(marks){
+ $('ex2').innerHTML=P2.map(([t,a],i)=>`<div class="cls"><span>${i+1}. ${t}</span><span class="seg">${Object.keys(L2).map(k=>{const on=S.ex2[i]===k;let c='';if(marks&&on)c=k===a?'r':'w';return `<button data-i="${i}" data-k="${k}" aria-pressed="${on}" class="${c}">${L2[k]}</button>`}).join('')}</span></div>`).join('');
+}
+$('ex2').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.ex2[b.dataset.i]=b.dataset.k;draw2();save()});
+$('ex2c').onclick=()=>{const n=P2.filter(([t,a],i)=>S.ex2[i]===a).length;S.res.ex2=[n,P2.length];draw2(true);fb('ex2f',n===P2.length?'Усе правильно! Ти добре розрізняєш частини опису.':`Правильно: ${n} з ${P2.length}. Підказка: зачин називає приміщення, основна частина — про предмети, кінцівка — про почуття.`,n===P2.length);score();save()};
+$('ex2r').onclick=()=>{S.ex2={};delete S.res.ex2;draw2();hide('ex2f');score();save()};
+
+/* ---------- Вправа 3 ---------- */
+const W3=['Посередині','Уздовж','Праворуч','Над','У кутку'];
+const T3=['Шкільна бібліотека розташована на другому поверсі. Тут завжди тихо й світло. ',0,' зали стоять два довгі столи для читання. ',1,' стін тягнуться високі стелажі з книжками. ',2,' від входу — стіл бібліотекарки. ',3,' ним висить великий круглий годинник. ',4,' зеленіє розлогий фікус. Мені подобається приходити сюди на перерві.'];
+function draw3(marks){
+ $('ex3').innerHTML='<h3>Шкільна бібліотека</h3>'+T3.map(x=>typeof x==='string'?x:`<select data-i="${x}" aria-label="Пропуск ${x+1}" class="${marks&&S.ex3[x]?(S.ex3[x]===W3[x]?'r':'w'):''}"><option value="">…</option>${[...W3].sort().map(w=>`<option ${S.ex3[x]===w?'selected':''}>${w}</option>`).join('')}</select>`).join('');
+}
+$('ex3').addEventListener('change',e=>{S.ex3[e.target.dataset.i]=e.target.value;e.target.className='';save()});
+$('ex3c').onclick=()=>{const n=W3.filter((w,i)=>S.ex3[i]===w).length;S.res.ex3=[n,5];draw3(true);fb('ex3f',n===5?'Молодець! Усі слова на своїх місцях.':`Правильно: ${n} з 5. Зверни увагу на слова після пропуску: «від входу», «ним», «стін».`,n===5);score();save()};
+$('ex3r').onclick=()=>{S.ex3={};delete S.res.ex3;draw3();hide('ex3f');score();save()};
+
+/* ---------- Вправа 4: редагування ---------- */
+const E4=[
+ {o:['є невелика','невелика, але світла й затишна','є маленька'],a:[1],n:'Зачин має передати загальне враження, а слово «є» тут зайве.'},
+ {o:['є','знайдеться','лежить'],a:[1],n:'Друге «є» поспіль — повтор. «Знайдеться» звучить природніше.'},
+ {o:['стоїть','розташувався','висить'],a:[0,1],n:'Стіл справді стоїть — тут дієслово точне.'},
+ {o:['Біля столу','Довкола нього','Над ним'],a:[1],n:'Повтор слова «стіл» і прийменника «біля» замінюємо займенником: «довкола нього».'},
+ {o:['стоїть','розміщена','лежить'],a:[1],n:'Щоб не повторювати «стоїть», беремо синонім «розміщена».'},
+ {o:['біля плити','поряд із нею','під нею'],a:[1],n:'Знову «біля» і повтор слова «плита» — краще «поряд із нею».'},
+ {o:['стоїть','височіє','висить'],a:[1],n:'Високий холодильник «височіє» — точне й образне слово без повтору.'},
+ {o:['є','висить','стоїть'],a:[1],n:'Полиця на стіні не «є», а висить.'},
+ {o:['Вчора я їв на сніданок вареники.','(вилучити речення)'],a:[1],n:'Речення про сніданок не стосується опису кухні — його вилучаємо.'},
+ {o:['Мені подобається наша кухня.','Тут завжди пахне маминими пиріжками, тому вся родина любить збиратися саме на кухні.','Кухня.'],a:[1],n:'Кінцівка має розкрити ставлення та почуття автора, а не просто повторити думку.'}
+];
+const T4=['Наша кухня ',0,'. У ній ',1,' все необхідне для приготування смачних страв. Біля вікна ',2,' обідній стіл, накритий вишитою скатертиною. ',3,' стоять чотири дерев’яні стільці. Ліворуч ',4,' плита, а ',5,' ',6,' білий холодильник. На стіні ',7,' полиця з яскравим посудом. ',8,' ',9];
+function sel4(i,marks){const it=E4[i],v=S.ex4[i]??0;let c='';if(marks)c=it.a.includes(+v)?'r':'w';return `<select data-i="${i}" aria-label="Місце для редагування ${i+1}" class="${c}">${it.o.map((o,k)=>`<option value="${k}" ${+v===k?'selected':''}>${o}</option>`).join('')}</select>`}
+function draw4(marks){$('ex4').innerHTML='<h3>Наша кухня</h3>'+T4.map(x=>typeof x==='string'?x:sel4(x,marks)).join('')}
+function plain4(){
+ let t=T4.map(x=>{if(typeof x==='string')return x;const o=E4[x].o[S.ex4[x]??0];return o.startsWith('(')?'':o}).join('');
+ return t.replace(/\s+/g,' ').replace(/\s+([.,])/g,'$1').trim();
+}
+$('ex4').addEventListener('change',e=>{S.ex4[e.target.dataset.i]=e.target.value;e.target.className='';save()});
+$('ex4c').onclick=()=>{
+ const ok=E4.map((it,i)=>it.a.includes(+(S.ex4[i]??0)));const n=ok.filter(Boolean).length;S.res.ex4=[n,E4.length];draw4(true);
+ fb('ex4f',n===E4.length?'Блискуче редагування! Текст став точним, образним і без повторів.':`Вдалих виправлень: ${n} з ${E4.length}. Подивись пояснення нижче й спробуй ще раз.`,n===E4.length);
+ $('ex4n').innerHTML=E4.map((it,i)=>`<li class="${ok[i]?'ok':'no'}"><b>${i+1}.</b> ${ok[i]?'✓':'✗'} ${it.n}</li>`).join('');$('ex4n').classList.add('show');
+ if(n===E4.length){$('ex4tx').textContent=plain4();$('ex4t').classList.add('show')}else $('ex4t').classList.remove('show');
+ score();save();
+};
+$('ex4r').onclick=()=>{S.ex4={};delete S.res.ex4;draw4();hide('ex4f');$('ex4n').classList.remove('show');$('ex4t').classList.remove('show');score();save()};
+
+/* ---------- Вправа 5: тест ---------- */
+const Q5=[
+ ['Опис приміщення належить до типу мовлення…',['розповідь','опис','роздум'],1],
+ ['Що зазвичай містить зачин опису приміщення?',['назву приміщення й загальне враження','перелік усіх меблів','висновок автора'],0],
+ ['Про що йдеться в основній частині?',['про почуття автора','про предмети та їхнє розташування','про події, що відбулися в кімнаті'],1],
+ ['Які слова допомагають показати розташування предметів?',['швидко, весело, голосно','ліворуч, у кутку, навпроти','учора, згодом, потім'],1],
+ ['Яке дієслово найточніше в реченні «На стіні … картина»?',['стоїть','висить','лежить'],1],
+ ['Як найкраще описувати предмети в приміщенні?',['у довільному порядку','послідовно, наприклад від входу за годинниковою стрілкою','лише найменші предмети'],1],
+ ['Що висловлює автор у кінцівці опису?',['своє ставлення й враження','розміри кімнати','перелік предметів'],0],
+ ['Який спосіб допомагає уникнути повтору слова «стіл»?',['ще раз написати «стіл»','замінити його займенником «він» або синонімом','пропустити речення'],1]
+];
+function draw5(marks){
+ $('ex5').innerHTML=Q5.map(([q,o,a],i)=>`<div class="q"><p>${i+1}. ${q}</p>${o.map((t,k)=>{const on=S.ex5[i]==k;let c='';if(marks){if(k===a&&on)c='r';else if(on)c='w'}return `<label class="${c}"><input type="radio" name="q${i}" value="${k}" ${on?'checked':''}>${t}</label>`}).join('')}</div>`).join('');
+}
+$('ex5').addEventListener('change',e=>{const i=e.target.name.slice(1);S.ex5[i]=+e.target.value;e.target.closest('.q').querySelectorAll('label').forEach(l=>l.className='');save()});
+$('ex5c').onclick=()=>{const n=Q5.filter(([q,o,a],i)=>S.ex5[i]===a).length;S.res.ex5=[n,Q5.length];draw5(true);fb('ex5f',`Твій результат: ${n} з ${Q5.length}. `+(n===Q5.length?'Відмінно!':n>=6?'Добре, але переглянь помилки.':'Повтори теорію на початку уроку й спробуй ще раз.'),n===Q5.length);score();save()};
+$('ex5r').onclick=()=>{S.ex5={};delete S.res.ex5;draw5();hide('ex5f');score();save()};
+
+/* ---------- Вправа 6: власний опис ---------- */
+const PLACE=['ліворуч','праворуч','посередині','навпроти','уздовж','вздовж','над','під','біля','поруч','поряд','у кутку','в кутку','за','перед','між','довкола','навколо','на стіні','на підлозі','на підвіконні'];
+function analyse(){
+ const t=S.essay=$('essay').value;const low=t.toLowerCase();
+ const words=low.match(/[a-zа-яіїєґ’'-]+/gi)||[];
+ const sent=(t.match(/[^.!?…]+[.!?…]+/g)||[]).length+(/[^.!?…\s]\s*$/.test(t)?1:0);
+ const found=PLACE.filter(p=>new RegExp('(^|[^а-яіїєґ])'+p+'(?=[^а-яіїєґ]|$)','i').test(low));
+ const ye=words.filter(w=>w==='є').length;const st=words.filter(w=>/^сто(ї|я)ть$/.test(w)).length;const zn=words.filter(w=>/^знаход/.test(w)).length;
+ $('sW').textContent=words.length;$('sS').textContent=t.trim()?sent:0;$('sP').textContent=found.length;$('sR').textContent=Math.max(0,ye-1)+Math.max(0,st-1);
+ const freq={};words.filter(w=>w.length>3).forEach(w=>freq[w]=(freq[w]||0)+1);
+ const rep=Object.entries(freq).filter(([w,c])=>c>=3).map(([w,c])=>`«${w}» — ${c} рази`);
+ const tips=[];
+ if(!t.trim())tips.push('Почни з назви приміщення та загального враження.');
+ else{
+  if(ye>1)tips.push(`<span class="warn">Слово «є» вжито ${ye} рази.</span> Заміни частину на «розташований», «знайдеться» або речення з тире.`);
+  if(st>1)tips.push(`<span class="warn">«Стоїть / стоять» — ${st} рази.</span> Спробуй: височіє, примостився, розміщений.`);
+  if(zn>1)tips.push(`<span class="warn">«Знаходиться» — ${zn} рази.</span> Краще: розташований, міститься.`);
+  if(rep.length)tips.push('<span class="warn">Часті повтори:</span> '+rep.join(', ')+'. Заміни займенниками чи синонімами.');
+  if(found.length<3)tips.push('Додай більше слів на позначення місця (ліворуч, навпроти, у кутку…).');
+  if(sent&&sent<6)tips.push(`Речень поки ${sent}. Постарайся написати 6–10.`);
+  if(!tips.length)tips.push('<span class="ok">Чудово! Повторів не знайдено, слів місця достатньо. Перевір текст за списком нижче.</span>');
+ }
+ $('tips').innerHTML='<ul>'+tips.map(x=>`<li>${x}</li>`).join('')+'</ul>'+(found.length?`<p style="margin:6px 0 0;font-size:15px">Знайдено: ${found.join(', ')}</p>`:'');
+}
+$('essay').addEventListener('input',()=>{analyse();save()});
+document.querySelectorAll('.check input').forEach(c=>c.addEventListener('change',()=>{S.checks[c.id]=c.checked;score();save()}));
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('essay').value);$('copied').textContent='Скопійовано!'}catch(e){$('essay').select();$('copied').textContent='Виділено — натисни Ctrl+C'}setTimeout(()=>$('copied').textContent='',2500)};
+
+/* ---------- Підсумок ---------- */
+const NAMES=[['ex1','Склади текст'],['ex2','Частини опису'],['ex3','Слова місця'],['ex4','Редагування'],['ex5','Тест']];
+function score(){
+ $('score').innerHTML=NAMES.map(([k,n])=>{const r=S.res[k];return `<div class="sc"><span>${n}</span><b>${r?r[0]+' / '+r[1]:'—'}</b><div class="bar"><i style="width:${r?Math.round(r[0]/r[1]*100):0}%"></i></div></div>`}).join('');
+}
+$('refl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.refl=b.dataset.v;$('refl').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+
+function fb(id,msg,good){const f=$(id);f.textContent=msg;f.className='fb show '+(good?'good':'mid')}
+function hide(id){$(id).className='fb'}
+function save(){}
+
+function start(d){
+ Object.assign(S,d||{});if(!S.ex1)S.ex1=[...START1];
+ draw1();draw2();draw3();draw4();draw5();
+ $('essay').value=S.essay||'';analyse();
+ for(const [k,v] of Object.entries(S.checks||{})){const c=$(k);if(c)c.checked=v}
+ $('refl').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===S.refl));
+ score();
+}
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>

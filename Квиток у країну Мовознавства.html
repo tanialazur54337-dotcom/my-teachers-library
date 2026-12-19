@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Квиток у країну Мовознавства</title>
+<meta name="claude:search" content="Інтерактивна гра-презентація для підсумкового онлайн-уроку української мови в 5 класі. Клас подорожує потягом трьома станціями (Лексикологія, Будова слова, Фонетика) і змагається з чаклуном Помилкусом. Слайди з завданнями, кнопкою показу відповіді, табло балів і рятівними колами. Зимове новорічне оформлення: нічне небо, снігопад, ялинки, гірлянда і потяг, що їде від станції до станції. Нагадує вікторину або квест для демонстрації екрана.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#1b2433;--card:#fffdf8;--red:#d62839;--green:#1f7a4d;--ice:#e3f1ff;--sun:#ffcf3f;--muted:#5d6878;--line:#dfe6ef;--night:#0d2747}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:linear-gradient(#0b1f3a,#16406e 60%,#2a5f93);background-attachment:fixed;color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh;display:flex;flex-direction:column}
+.flake{position:fixed;top:-12px;color:#fff;pointer-events:none;z-index:0;animation:fall linear infinite;opacity:.85}
+@keyframes fall{to{transform:translate(var(--dx),105vh) rotate(360deg)}}
+h1,h2,h3{font-family:Rubik,system-ui,sans-serif;line-height:1.08;margin:0}
+button{font:700 16px Rubik,system-ui,sans-serif;border:0;border-radius:12px;min-height:44px;padding:0 18px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:relative;z-index:1;color:#fff}
+.sky{position:relative;height:clamp(190px,24vw,230px);max-width:1240px;margin:0 auto;overflow:hidden}
+.sky h1{position:absolute;left:16px;top:12px;font-size:clamp(20px,3vw,30px);text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.sky h1 span{color:var(--sun)}
+.hills{position:absolute;inset:auto 0 0 0;width:100%;height:60%}
+.fir{position:absolute;bottom:30%;width:clamp(26px,3.6vw,44px)}
+.rails{position:absolute;left:0;right:0;bottom:24%;height:8px;background:repeating-linear-gradient(90deg,#6b4a2b 0 6px,transparent 6px 22px);border-top:3px solid #9aa7b8}
+.st{position:absolute;bottom:27%;transform:translateX(-50%);text-align:center;font:700 12px Rubik;width:96px}
+.st svg{width:40px;display:block;margin:0 auto}
+.st .win{fill:#3b4b63}.st.on .win{fill:var(--sun)}
+.st span{position:absolute;left:0;right:0;top:calc(100% + 12px);background:rgba(11,31,58,.8);color:#fff;border-radius:8px;padding:1px 6px;line-height:1.25}
+.st.now span{background:var(--red)}
+.train{position:absolute;bottom:25.5%;width:clamp(120px,16vw,190px);transform:translateX(-92%);transition:left 1.4s cubic-bezier(.5,0,.3,1);z-index:2}
+.puff{animation:puff 2.4s ease-out infinite;transform-box:fill-box;transform-origin:center}
+.puff:nth-child(2){animation-delay:.8s}.puff:nth-child(3){animation-delay:1.6s}
+@keyframes puff{0%{opacity:.9;transform:translate(0,0) scale(.5)}100%{opacity:0;transform:translate(-30px,-26px) scale(1.6)}}
+@media(max-width:640px){.st span{display:none}.st.now span{display:block}}
+</style>
+<header><div class="sky" id="sky">
+<h1>Мовознавство-<span>експрес</span> ❄</h1>
+<svg class="hills" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true"><circle cx="900" cy="-40" r="0"/><path d="M0 70 Q150 20 300 60 T620 50 T1000 55 V120 H0Z" fill="#cfe2f5"/><path d="M0 90 Q200 60 420 85 T1000 80 V120 H0Z" fill="#fff"/></svg>
+<div id="firs"></div>
+<div class="rails"></div>
+<div id="stops"></div>
+<svg class="train" id="train" viewBox="0 0 220 90" aria-label="Потяг"><g fill="#fff"><circle class="puff" cx="182" cy="14" r="9"/><circle class="puff" cx="182" cy="14" r="9"/><circle class="puff" cx="182" cy="14" r="9"/></g>
+<rect x="2" y="34" width="62" height="38" rx="6" fill="#1f7a4d"/><rect x="10" y="42" width="14" height="12" rx="2" fill="#ffcf3f"/><rect x="30" y="42" width="14" height="12" rx="2" fill="#ffcf3f"/><path d="M2 36 q31 -10 62 0" stroke="#fff" stroke-width="5" fill="none"/>
+<rect x="68" y="34" width="62" height="38" rx="6" fill="#2a6fc9"/><rect x="76" y="42" width="14" height="12" rx="2" fill="#ffcf3f"/><rect x="96" y="42" width="14" height="12" rx="2" fill="#ffcf3f"/><path d="M68 36 q31 -10 62 0" stroke="#fff" stroke-width="5" fill="none"/>
+<rect x="134" y="38" width="72" height="34" rx="6" fill="#d62839"/><rect x="134" y="20" width="34" height="26" rx="4" fill="#d62839"/><rect x="140" y="25" width="22" height="13" rx="2" fill="#ffcf3f"/><rect x="176" y="18" width="12" height="22" fill="#2b2b33"/><rect x="172" y="14" width="20" height="6" rx="2" fill="#2b2b33"/><path d="M206 64 l12 8 h-14z" fill="#ffcf3f"/><circle cx="200" cy="50" r="5" fill="#fff3b0"/><path d="M134 22 q17 -8 34 0" stroke="#fff" stroke-width="5" fill="none"/>
+<rect x="64" y="58" width="4" height="4" fill="#333"/><rect x="130" y="58" width="4" height="4" fill="#333"/>
+<g fill="#2b2b33"><circle cx="16" cy="76" r="8"/><circle cx="50" cy="76" r="8"/><circle cx="82" cy="76" r="8"/><circle cx="116" cy="76" r="8"/><circle cx="150" cy="76" r="9"/><circle cx="190" cy="76" r="9"/></g><g fill="#9aa7b8"><circle cx="16" cy="76" r="3"/><circle cx="50" cy="76" r="3"/><circle cx="82" cy="76" r="3"/><circle cx="116" cy="76" r="3"/><circle cx="150" cy="76" r="3"/><circle cx="190" cy="76" r="3"/></g></svg>
+</div></header>
+
+<style>
+main{position:relative;z-index:1;flex:1;display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:20px;max-width:1240px;width:100%;margin:0 auto;padding:20px 16px}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}}
+.slide{background:var(--card);border-radius:22px;padding:clamp(34px,4vw,52px) clamp(20px,4vw,44px) clamp(20px,4vw,44px);box-shadow:0 14px 40px rgba(0,0,0,.3);min-height:440px;display:flex;flex-direction:column;gap:16px;position:relative;overflow:hidden;border-top:10px solid #fff}
+.slide::before{content:"";position:absolute;left:0;right:0;top:0;height:26px;background:radial-gradient(circle at 12px 16px,#d62839 5px,transparent 6px) 0 0/96px 26px,radial-gradient(circle at 36px 16px,#ffcf3f 5px,transparent 6px) 0 0/96px 26px,radial-gradient(circle at 60px 16px,#1f7a4d 5px,transparent 6px) 0 0/96px 26px,radial-gradient(circle at 84px 16px,#2a6fc9 5px,transparent 6px) 0 0/96px 26px,radial-gradient(ellipse 60px 14px at 48px 0,transparent 12px,#3a5a3a 13px 14px,transparent 15px) 0 0/48px 26px;animation:blink 1.6s steps(2) infinite}
+@keyframes blink{50%{filter:brightness(1.35) saturate(1.3)}}
+.slide::after{content:"";position:absolute;right:14px;bottom:10px;width:64px;height:80px;opacity:.14;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 50'%3E%3Cpath d='M20 0 L34 18 H27 L38 32 H26 L40 46 H0 L14 32 H2 L13 18 H6Z' fill='%231f7a4d'/%3E%3C/svg%3E") no-repeat center/contain}
+.withwiz::after{display:none}
+.tag{font:700 14px Rubik;color:var(--red)}
+.slide h2{font-size:clamp(28px,4vw,46px)}
+.slide .q{font-size:clamp(19px,2.2vw,24px)}
+.slide ul{margin:0;padding-left:1.2em;font-size:clamp(18px,2vw,22px)}
+.slide li{margin:6px 0}
+.ans{display:none;background:var(--ice);border-radius:16px;padding:16px 20px;font-size:clamp(17px,1.9vw,21px)}
+.ans.show{display:block;animation:pop .35s ease}
+@keyframes pop{from{transform:scale(.96);opacity:0}}
+.ans b,.slide mark{color:var(--red);background:none}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:8px}
+.b-red{background:var(--red);color:#fff}.b-sun{background:var(--sun);color:#1d1a22}.b-soft{background:var(--ice);color:var(--ink)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.chip{background:var(--ice);border-radius:14px;padding:12px 16px;font:700 clamp(18px,2vw,22px) Rubik;text-align:center}
+.quote{border-left:6px solid var(--red);padding:12px 18px;font-size:clamp(19px,2.1vw,23px);font-style:italic;background:light-dark(#fff3f6,#2c1a24);border-radius:0 14px 14px 0}
+table.t{border-collapse:collapse;width:100%;font-size:clamp(16px,1.8vw,20px)}
+.t td,.t th{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left}
+.t th{font:700 15px Rubik;color:var(--muted)}
+.big{font-size:clamp(40px,7vw,80px);font:800 clamp(40px,7vw,80px) Rubik;color:var(--red)}
+.wiz{position:absolute;right:-10px;bottom:-10px;width:clamp(110px,18vw,190px);opacity:.95;pointer-events:none}
+.withwiz{padding-right:clamp(0px,14vw,170px)}
+@media(max-width:600px){.wiz{width:90px;opacity:.35}.withwiz{padding-right:0}}
+</style>
+<main>
+<section class="slide" id="slide" aria-live="polite"></section>
+
+<style>
+aside{display:flex;flex-direction:column;gap:14px}
+.score{background:var(--card);border-radius:20px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.25);border-top:6px solid #fff;position:relative}
+.score:first-child{border-top-color:var(--red)}
+.score h3{font-size:15px;color:var(--muted);margin-bottom:10px}
+.team{display:grid;grid-template-columns:52px minmax(0,1fr) auto;align-items:center;gap:10px;padding:8px 0}
+.team+.team{border-top:1px dashed var(--line)}
+.team svg{width:52px;height:52px}
+.team .n{font:700 16px Rubik}
+.team .pts{font:800 34px Rubik}
+.team .btns{grid-column:1/-1;display:flex;gap:8px}
+.team .btns button{flex:1;padding:0 8px}
+.life{display:flex;gap:8px;align-items:center}
+.life button{width:48px;padding:0;font-size:22px;background:var(--ice)}
+.life button.used{opacity:.25;text-decoration:line-through}
+.nav{display:flex;gap:10px}.nav button{flex:1}
+.cnt{text-align:center;font:500 14px Rubik;color:var(--muted)}
+@media(max-width:860px){aside{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}}
+</style>
+<aside>
+  <div class="score">
+    <h3>Табло подорожі</h3>
+    <div class="team">
+      <svg viewBox="0 0 52 52" aria-hidden="true"><rect x="4" y="12" width="44" height="28" rx="6" fill="#c81d4e"/><circle cx="4" cy="26" r="5" fill="var(--card)"/><circle cx="48" cy="26" r="5" fill="var(--card)"/><path d="M15 21h22M15 27h16M15 33h10" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>
+      <div class="n">Мовознавці<br><small style="font-weight:400;color:var(--muted)">наш клас</small></div>
+      <div class="pts" id="pa">0</div>
+      <div class="btns"><button class="b-red" data-s="a1">+1</button><button class="b-soft" data-s="a-1" aria-label="Відняти бал Мовознавцям">−1</button></div>
+    </div>
+    <div class="team">
+      <svg viewBox="0 0 52 52" aria-hidden="true"><path d="M26 2 L40 30 H12 Z" fill="#5b2a86"/><circle cx="30" cy="14" r="2.5" fill="#ffc93c"/><circle cx="23" cy="22" r="2" fill="#ffc93c"/><circle cx="26" cy="37" r="10" fill="#f1c9a5"/><circle cx="22" cy="36" r="1.8" fill="#1d1a22"/><circle cx="30" cy="36" r="1.8" fill="#1d1a22"/><path d="M21 42 q5 -3 10 0" stroke="#1d1a22" stroke-width="2" fill="none"/><path d="M16 44 q10 10 20 0" fill="#ddd"/></svg>
+      <div class="n">Помилкус<br><small style="font-weight:400;color:var(--muted)">чаклун помилок</small></div>
+      <div class="pts" id="pb">0</div>
+      <div class="btns"><button class="b-sun" data-s="b1">+1</button><button class="b-soft" data-s="b-1" aria-label="Відняти бал Помилкусу">−1</button></div>
+    </div>
+  </div>
+  <div class="score">
+    <h3>Рятівні кола (підказки)</h3>
+    <div class="life" id="life"></div>
+  </div>
+  <div class="score">
+    <div class="nav"><button class="b-soft" id="prev">← Назад</button><button class="b-red" id="next">Далі →</button></div>
+    <p class="cnt" id="cnt"></p>
+  </div>
+</aside>
+</main>
+
+<script>
+{
+const WIZ=`<svg class="wiz" viewBox="0 0 200 240" aria-hidden="true"><path d="M100 8 L150 120 H50 Z" fill="#5b2a86"/><path d="M100 8 L118 40" stroke="#7d45ad" stroke-width="6"/><text x="80" y="95" font-family="Rubik" font-weight="800" font-size="22" fill="#ffc93c">Аб?</text><ellipse cx="100" cy="120" rx="70" ry="12" fill="#43205f"/><circle cx="100" cy="150" r="36" fill="#f1c9a5"/><circle cx="87" cy="145" r="5" fill="#1d1a22"/><circle cx="113" cy="145" r="5" fill="#1d1a22"/><path d="M80 134 l14 4 M120 134 l-14 4" stroke="#1d1a22" stroke-width="4" stroke-linecap="round"/><path d="M86 165 q14 -8 28 0" stroke="#1d1a22" stroke-width="4" fill="none"/><path d="M66 168 q34 70 68 0 q-10 20 -34 22 q-24 -2 -34 -22z" fill="#e8e8ee"/><path d="M40 240 q10 -50 60 -60 q50 10 60 60z" fill="#5b2a86"/><path d="M160 130 l26 -40" stroke="#8a5a2b" stroke-width="7" stroke-linecap="round"/><circle cx="188" cy="86" r="8" fill="#ffc93c"/></svg>`;
+
+const STOPS=['Вокзал','Місто Слів','Майстерня Слова','Звукове містечко','Канікули'];
+const X=[8,29,50,71,92];
+const FIR=`<svg viewBox="0 0 40 50" aria-hidden="true"><path d="M20 0 L34 18 H27 L38 32 H26 L40 46 H0 L14 32 H2 L13 18 H6Z" fill="#1f7a4d"/><path d="M20 0 L27 9 H13Z M13 18 h14 l-3 3 h-8z M2 32 h36 l-3 3 H5z" fill="#fff"/><rect x="17" y="46" width="6" height="4" fill="#6b4a2b"/></svg>`;
+document.getElementById('firs').innerHTML=[3,18,24,39,44,60,64,82,86,97].map((l,k)=>`<div class="fir" style="left:${l}%;transform:scale(${.7+k%3*.18});transform-origin:bottom">${FIR}</div>`).join('');
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.body.insertAdjacentHTML('afterbegin',Array.from({length:45},()=>`<span class="flake" style="left:${Math.random()*100}%;font-size:${8+Math.random()*14}px;animation-duration:${8+Math.random()*10}s;animation-delay:-${Math.random()*18}s;--dx:${Math.random()*80-40}px">❄</span>`).join(''));
+
+const S=[
+ {st:0,h:`<div class="tag">Квиток № 5-А · Зимовий рейс</div>
+  <h2>Квиток у країну Мовознавства</h2>
+  <p class="q">Пасажири: учні 5 класу<br>Маршрут: Лексикологія → Будова слова → Фонетика → <mark>Канікули</mark><br>Час у дорозі: 35 хвилин</p>
+  <div class="grid2"><div class="chip">Місто Слів</div><div class="chip">Майстерня Слова</div><div class="chip">Звукове містечко</div></div>`},
+ {st:0,h:`<div class="tag">Перед відправленням</div><h2>Збираємо валізу</h2>
+  <p class="q">Уявіть, що ви пакуєте валізу на канікули. Але покласти в неї можна лише <mark>одне слово</mark>.</p>
+  <p class="q"><b>Яке слово ви візьмете з собою і чому?</b> Напишіть його в чат.</p>
+  <p style="color:var(--muted)">Запам’ятайте своє слово: наприкінці подорожі ми до нього повернемося.</p>`},
+ {st:0,wiz:1,h:`<div class="tag">Термінове повідомлення</div><h2>Лист від Помилкуса</h2>
+  <div class="quote">«Ха-ха! Я — чаклун Помилкус! Я заплутав слова, сховав закінчення і переплутав звуки в країні Мовознавства. Тепер усі поїдуть на канікули з помилками! Хіба що... ви пройдете мої три станції. Але ви не впораєтеся: ви ж усе забули за семестр!»</div>
+  <p class="q">Доведемо Помилкусу, що ми нічого не забули?</p>`},
+ {st:0,h:`<div class="tag">Правила подорожі</div><h2>Як ми граємо</h2>
+  <ul><li>Увесь клас — одна команда <mark>«Мовознавці»</mark>.</li><li>Відповідаємо в чаті або піднімаємо руку ✋ і вмикаємо мікрофон.</li><li>Правильна відповідь — бал нам.</li><li>Помилка або тиша — бал Помилкусу.</li><li>Маємо 3 рятівні кола — це підказки вчителя.</li></ul>`},
+
+ {st:0,blitz:1,h:`<div class="tag">Перевірка квитків · Правда чи вигадка? 1/5</div><h2>Лексикологія вивчає звуки мови.</h2><p class="q">Пишіть у чат: <b>П</b> — правда, <b>В</b> — вигадка.</p>`,a:`<b>Вигадка.</b> Лексикологія вивчає слова та їхні значення. Звуки вивчає фонетика.`},
+ {st:0,blitz:1,h:`<div class="tag">Перевірка квитків · 2/5</div><h2>Корінь — це спільна частина спільнокореневих слів.</h2>`,a:`<b>Правда.</b>`},
+ {st:0,blitz:1,h:`<div class="tag">Перевірка квитків · 3/5</div><h2>У слові «кіно» нульове закінчення.</h2>`,a:`<b>Вигадка.</b> «Кіно» — незмінне слово, закінчення в ньому немає.`},
+ {st:0,blitz:1,h:`<div class="tag">Перевірка квитків · 4/5</div><h2>В українському алфавіті 33 букви.</h2>`,a:`<b>Правда.</b>`},
+ {st:0,blitz:1,h:`<div class="tag">Перевірка квитків · 5/5</div><h2>Синоніми — це слова з протилежним значенням.</h2>`,a:`<b>Вигадка.</b> Це антоніми. Синоніми — слова, близькі або однакові за значенням.`},
+
+ {st:1,h:`<div class="tag">Станція 1 · Лексикологія</div><h2>Місто Слів</h2><p class="q">Тут живуть слова з різними значеннями. Помилкус переплутав усі таблички. Попереду 7 завдань.</p><div class="grid2"><div class="chip">значення слова</div><div class="chip">синоніми</div><div class="chip">антоніми</div><div class="chip">омоніми</div><div class="chip">пароніми</div><div class="chip">правильне вживання</div></div>`},
+ {st:1,h:`<div class="tag">Місто Слів · Завдання 1</div><h2>Відгадай слово за значенням</h2><ul><li>Документ, що дає право на проїзд або вхід.</li><li>Людина, яка подорожує, мандрує.</li><li>Будівля, звідки відправляються і куди прибувають потяги.</li></ul>`,a:`<b>квиток, мандрівник, вокзал</b>.<br>Те, що означає слово, — це його <b>лексичне значення</b>.`},
+ {st:1,h:`<div class="tag">Місто Слів · Завдання 2</div><h2>Пряме чи переносне?</h2><div class="grid2"><div class="chip">золоте кільце</div><div class="chip">золоті руки</div><div class="chip">золота осінь</div></div><p class="q">Бонус: слово «крило» (птаха, літака, будинку) — однозначне чи багатозначне?</p>`,a:`золоте кільце — <b>пряме</b>; золоті руки — <b>переносне</b> (вмілі); золота осінь — <b>переносне</b>.<br>«Крило» — <b>багатозначне</b> слово.`},
+ {st:1,h:`<div class="tag">Місто Слів · Завдання 3</div><h2>Знайди зайве</h2><div class="grid2"><div class="chip">сміливий</div><div class="chip">хоробрий</div><div class="chip">відважний</div><div class="chip">боязкий</div></div><p class="q">Бонус: доберіть синонім до слова «мандрувати».</p>`,a:`Зайве — <b>боязкий</b>: решта слів — синоніми, а «боязкий» — їхній антонім.<br>Мандрувати — <b>подорожувати</b>.`},
+ {st:1,h:`<div class="tag">Місто Слів · Завдання 4</div><h2>Один «тихий» — різні антоніми</h2><div class="grid2"><div class="chip">тихий голос</div><div class="chip">тиха річка</div><div class="chip">тиха дитина</div></div><p class="q">Докінчіть прислів’я: «Корінь навчання гіркий, а плід його...»</p>`,a:`тихий голос — <b>гучний</b>; тиха річка — <b>бурхлива</b>; тиха дитина — <b>галаслива</b> (непосидюча).<br>Плід навчання — <b>солодкий</b>.`},
+ {st:1,h:`<div class="tag">Місто Слів · Завдання 5</div><h2>Омоніми чи багатозначне слово?</h2><p class="q">Дівоча <mark>коса</mark> — гостра <mark>коса</mark> — піщана <mark>коса</mark></p>`,a:`Це <b>омоніми</b>: слова звучать і пишуться однаково, але значення в них зовсім різні.<br>Ще приклад: <b>лисички</b>-гриби і <b>лисички</b>-звірята.`},
+ {st:1,h:`<div class="tag">Місто Слів · Завдання 6</div><h2>Не сплутай! (пароніми)</h2><ul><li>(Ефектна / ефективна) сукня</li><li>(Ефектний / ефективний) спосіб навчання</li><li>Земельна (ділянка / дільниця)</li><li>Виборча (ділянка / дільниця)</li><li>Напиши свою поштову (адресу / адрес)</li></ul>`,a:`<b>ефектна</b> сукня · <b>ефективний</b> спосіб · земельна <b>ділянка</b> · виборча <b>дільниця</b> · поштову <b>адресу</b>`},
+ {st:1,wiz:1,h:`<div class="tag">Місто Слів · Завдання 7</div><h2>Виправ оголошення Помилкуса</h2><div class="quote">«Слідуюча станція — Будова слова. Пасажири, які приймають участь у подорожі, займіть свої місця. На протязі поїздки ведіть себе вірно!»</div><p class="q">Знайдіть 4 помилки.</p>`,a:`«<b>Наступна</b> станція — Будова слова. Пасажири, які <b>беруть участь</b> у подорожі, займіть свої місця. <b>Протягом</b> поїздки <b>поводьтеся правильно (чемно)</b>!»`},
+
+ {st:1,h:`<div class="tag">Зупинка на перепочинок</div><h2>Антонімна зарядка</h2><p class="q">Я називаю слово, а ви показуєте рухом його антонім!</p><div class="grid2"><div class="chip">Сидіти!</div><div class="chip">Вниз!</div><div class="chip">Вузько!</div><div class="chip">Відкрити очі!</div><div class="chip">Сумний!</div></div>`},
+
+ {st:2,h:`<div class="tag">Станція 2 · Будова слова. Орфографія</div><h2>Майстерня Слова</h2><p class="q">Помилкус розібрав слова на частини і сховав закінчення. Складімо все на місце! Попереду 4 завдання.</p><div class="grid2"><div class="chip">закінчення</div><div class="chip">корінь</div><div class="chip">префікс</div><div class="chip">суфікс</div></div>`},
+ {st:2,h:`<div class="tag">Майстерня Слова · Завдання 1</div><h2>Хто без закінчення?</h2><div class="grid2"><div class="chip">стіл</div><div class="chip">кіно</div><div class="chip">ніч</div><div class="chip">пальто</div><div class="chip">кенгуру</div></div><p class="q">У яких словах нульове закінчення, а в яких закінчення немає взагалі?</p>`,a:`<b>Нульове закінчення:</b> стіл, ніч (стола, ночі).<br><b>Закінчення немає:</b> кіно, пальто, кенгуру — це незмінні слова.`},
+ {st:2,wiz:1,h:`<div class="tag">Майстерня Слова · Завдання 2</div><h2>Рідня чи ні?</h2><div class="grid2"><div class="chip">вода</div><div class="chip">водяний</div><div class="chip">водиця</div><div class="chip">води</div><div class="chip">водій</div></div><p class="q">Де спільнокореневі слова, а де форма слова? Обережно: є пастка Помилкуса!</p>`,a:`<b>Спільнокореневі:</b> вода, водяний, водиця.<br><b>Форма слова:</b> води.<br><b>Пастка:</b> водій — не спільнокореневе слово, воно пов’язане з «водити».`},
+ {st:2,h:`<div class="tag">Майстерня Слова · Завдання 3</div><h2>Розбери слово за будовою</h2><div class="grid2"><div class="chip">підберезовик</div><div class="chip">засніжений</div></div>`,a:`<b>під</b>- (префікс) <b>берез</b> (корінь) -<b>ов</b>-, -<b>ик</b> (суфікси), нульове закінчення.<br><b>за</b>- (префікс) <b>сніж</b> (корінь) -<b>ен</b>- (суфікс) -<b>ий</b> (закінчення).`},
+ {st:2,h:`<div class="tag">Майстерня Слова · Завдання 4</div><h2>Пре-, при- чи прі-?</h2><div class="grid2"><div class="chip">пр..красний</div><div class="chip">пр..шкільний</div><div class="chip">пр..звище</div><div class="chip">пр..бігти</div><div class="chip">пр..мудрий</div><div class="chip">пр..рва</div></div><p class="q">Як називається місце в слові, де можна помилитися?</p>`,a:`<b>прекрасний</b>, <b>премудрий</b> (пре- = дуже) · <b>пришкільний</b>, <b>прибігти</b> (при- = близькість, наближення) · <b>прізвище</b>, <b>прірва</b> (прі- під наголосом).<br>Це місце — <b>орфограма</b>.`},
+
+ {st:3,h:`<div class="tag">Станція 3 · Фонетика. Графіка</div><h2>Звукове містечко</h2><p class="q">Помилкус змішав звуки й букви. Пам’ятаймо: звуки ми чуємо й вимовляємо, а букви бачимо й пишемо. Попереду 4 завдання.</p><div class="grid2"><div class="chip">звуки і букви</div><div class="chip">дзвінкі та глухі</div><div class="chip">алфавіт</div><div class="chip">склад і перенос</div></div>`},
+ {st:3,h:`<div class="tag">Звукове містечко · Завдання 1</div><h2>Букви чи звуки?</h2><p class="q">Скільки букв і скільки звуків у кожному слові?</p><div class="grid2"><div class="chip">їжак</div><div class="chip">щастя</div><div class="chip">джміль</div><div class="chip">сім’я</div></div>`,a:`<table class="t"><tr><th>Слово</th><th>Букв</th><th>Звуків</th></tr><tr><td>їжак</td><td>4</td><td>5 (ї = [йі])</td></tr><tr><td>щастя</td><td>5</td><td>6 (щ = [шч])</td></tr><tr><td>джміль</td><td>6</td><td>4 ([дж] — один звук, ь звука не позначає)</td></tr><tr><td>сім’я</td><td>4</td><td>5 (я = [йа]; апостроф — не буква)</td></tr></table>`},
+ {st:3,h:`<div class="tag">Звукове містечко · Завдання 2</div><h2>Зайвий звук</h2><ul><li>[б], [д], [з], [п] — який зайвий?</li><li>Доберіть пару: [ж] — ?, [з] — ?, [дз] — ?</li><li>У яких словах останній приголосний м’який: кінь, сон, сіль, дуб?</li></ul>`,a:`Зайвий <b>[п]</b> — він глухий, решта дзвінкі.<br>[ж] — <b>[ш]</b>, [з] — <b>[с]</b>, [дз] — <b>[ц]</b>.<br>М’який останній приголосний: <b>кінь, сіль</b>.`},
+ {st:3,h:`<div class="tag">Звукове містечко · Завдання 3</div><h2>Алфавітний потяг</h2><p class="q">Розставте вагони за алфавітом:</p><div class="grid2"><div class="chip">груша · ґанок · гірка · ґудзик</div><div class="chip">дятел · джміль · дзвін</div></div>`,a:`<b>гірка, груша, ґанок, ґудзик</b> (г стоїть перед ґ).<br><b>джміль, дзвін, дятел</b> (у словнику дж і дз — це дві букви; ж стоїть перед з, а я — остання).`},
+ {st:3,h:`<div class="tag">Звукове містечко · Завдання 4</div><h2>Склади і перенос</h2><ul><li>Скільки складів у слові «Мовознавство»?</li><li>Яке слово не можна переносити: осінь, канікули, бджола?</li><li>Як правильно: «бдж-ола» чи «бджо-ла»?</li><li>Як правильно: «сіл-ьський» чи «сіль-ський»?</li></ul>`,a:`<b>4 склади</b> (скільки голосних, стільки й складів).<br><b>осінь</b> — не можна залишати чи переносити одну букву.<br><b>бджо-ла</b> — дж, що позначає один звук, не розриваємо.<br><b>сіль-ський</b> — м’який знак не відриваємо.`},
+
+ {st:4,fin:1},
+ {st:4,h:`<div class="tag">Зворотний квиток</div><h2>Рефлексія</h2><p class="q">Продовжте в чаті одне речення:</p><ul><li>«Найлегшою станцією для мене була...»</li><li>«Найскладнішим було...»</li><li>«Сьогодні я згадав(-ла), що...»</li><li>«Я пишаюся тим, що...»</li></ul><p class="q">Пам’ятаєте слово з валізи? Хочете замінити його? Доберіть до нього синонім або антонім!</p>`},
+ {st:4,last:1,h:`<div class="tag">Кінцева станція</div><h2>Квиток на канікули</h2>
+  <div class="grid2"><div class="chip">❄️ було цікаво і легко</div><div class="chip">⛄ цікаво, але дещо повторю</div><div class="chip">🎄 хочу ще таких подорожей!</div></div>
+  <p class="q">Мовознавці, ви перемогли! Ми разом пройшли лексикологію, будову слова і фонетику. Ставимо <mark>крапку</mark> в першому семестрі.</p>
+  <p class="q">Відпочивайте, читайте добрі книжки й говоріть красивою українською. Щасливих свят і до зустрічі в новому році!</p>
+  <p style="color:var(--muted)">Домашнє завдання (за бажанням): 3–4 речення про зимові свята з парою синонімів і парою антонімів.</p>`}
+];
+
+let st={i:0,a:0,b:0,life:[0,0,0],shown:{}};
+const $=id=>document.getElementById(id);
+const slide=$('slide');
+
+function fin(){
+ const win=st.a>st.b, tie=st.a===st.b;
+ return `<div class="tag">Підсумок подорожі</div><h2>${win?'Перемога Мовознавців!':tie?'Нічия! Розв’язуємо додатковим питанням':'Помилкус попереду... Ще одна спроба!'}</h2>
+ <div class="grid2"><div class="chip">Мовознавці<div class="big">${st.a}</div></div><div class="chip">Помилкус<div class="big" style="color:#5b2a86">${st.b}</div></div></div>
+ ${win?`<div class="quote">«Ох-ох... Я думав, що за семестр ви все забули. А ви знаєте і синоніми, і пароніми, і навіть де ховається дж! Мої чари розвіялися. Добре, їдьте на канікули. Але я ще повернуся в січні... Тож не забувайте правил!»</div>`
+ :tie?`<p class="q">Додаткове питання: доберіть антонім до слова «початок».</p><div class="ans" id="ans">Антонім — <b>кінець</b> (завершення). Саме ним ми й закінчуємо семестр!</div>`
+ :`<p class="q">Учитель ставить ще одне питання: доберіть синонім до слова «радість».</p><div class="ans" id="ans">Синонім — <b>веселість</b>, <b>втіха</b>. Помилкусе, ми не здаємося!</div>`}`;
+}
+
+function draw(){
+ const s=S[st.i];
+ let h=s.fin?fin():s.h;
+ if(s.a) h+=`<div class="ans${st.shown[st.i]?' show':''}" id="ans">${s.a}</div>`;
+ const hasAns=s.a||(s.fin&&st.a<=st.b);
+ h+=`<div class="ctrl">${hasAns?`<button class="b-sun" id="show">${st.shown[st.i]?'Сховати відповідь':'Показати відповідь'}</button>`:''}${st.i===0?'<button class="b-red" id="go">Почати подорож</button>':''}${s.last?'<button class="b-soft" id="again">Почати знову</button>':''}</div>`;
+ if(s.wiz||(s.fin&&st.a>st.b)){h+=WIZ;slide.classList.add('withwiz')}else slide.classList.remove('withwiz');
+ slide.innerHTML=h;
+ if(s.fin&&st.shown[st.i]) $('ans')?.classList.add('show');
+ $('pa').textContent=st.a;$('pb').textContent=st.b;
+ $('cnt').textContent=`Слайд ${st.i+1} з ${S.length}`;
+ $('prev').disabled=st.i===0;$('next').disabled=st.i===S.length-1;
+ $('stops').innerHTML=STOPS.map((n,k)=>`<div class="st${k<=s.st?' on':''}${k===s.st?' now':''}" style="left:${X[k]}%"><svg viewBox="0 0 40 34" aria-hidden="true"><path d="M2 14 L20 2 L38 14Z" fill="#fff"/><rect x="6" y="14" width="28" height="18" fill="#8b5a3c"/><rect class="win" x="11" y="18" width="7" height="7"/><rect class="win" x="22" y="18" width="7" height="7"/><path d="M0 15 q20 -6 40 0" stroke="#fff" stroke-width="4" fill="none"/></svg><span>${n}</span></div>`).join('');
+ $('train').style.left=`max(${X[s.st]}%, clamp(120px,16vw,190px))`;
+ $('life').innerHTML=st.life.map((u,k)=>`<button class="${u?'used':''}" data-l="${k}" aria-label="Рятівне коло ${k+1}">🛟</button>`).join('')+'<span style="color:var(--muted);font-size:14px">натисніть, коли використали</span>';
+}
+function go(d){st.i=Math.max(0,Math.min(S.length-1,st.i+d));draw();slide.scrollIntoView({block:'nearest'})}
+
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button');if(!t)return;
+ if(t.id==='next'||t.id==='go')go(1);
+ else if(t.id==='prev')go(-1);
+ else if(t.id==='show'){st.shown[st.i]=!st.shown[st.i];draw()}
+ else if(t.id==='again'){st={i:0,a:0,b:0,life:[0,0,0],shown:{}};draw()}
+ else if(t.dataset.s){const w=t.dataset.s[0],v=+t.dataset.s.slice(1);st[w]=Math.max(0,st[w]+v);draw()}
+ else if(t.dataset.l){const k=+t.dataset.l;st.life[k]=st.life[k]?0:1;draw()}
+});
+document.addEventListener('keydown',e=>{
+ if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1);
+ else if(e.key===' '&&S[st.i].a){e.preventDefault();st.shown[st.i]=!st.shown[st.i];draw()}
+});
+
+function start(d){if(d&&typeof d.i==='number')st=Object.assign(st,d);draw()}
+window.claude?.hot?.snapshot?.(()=>st);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>

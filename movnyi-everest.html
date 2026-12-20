@@ -1,0 +1,1469 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Мовний Еверест: Місія — вершина знань!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&family=Unbounded:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --turq:#14b8a6; --turq-d:#0f766e; --sky:#38bdf8; --blue:#0284c7; --deep:#0c4a6e;
+  --green:#22c55e; --forest:#166534; --sun:#fbbf24; --sun-d:#d97706;
+  --ink:#0b2a3c; --muted:#476676; --card:rgba(255,255,255,.92);
+  --ok:#16a34a; --warn:#ea580c;
+  --head:'Unbounded','Nunito','Segoe UI',system-ui,sans-serif;
+  --body:'Nunito','Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:var(--body);color:var(--ink);min-height:100vh;overflow-x:hidden;-webkit-tap-highlight-color:transparent;font-size:17px;line-height:1.5}
+body.is-dragging, body.is-dragging *{cursor:grabbing!important}
+button{font-family:inherit}
+[hidden]{display:none!important}
+
+/* ---------- ПЕЙЗАЖ ---------- */
+#bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:linear-gradient(180deg,#7dd3fc 0%,#bae6fd 42%,#ecfeff 100%)}
+#bg .high{position:absolute;inset:0;background:linear-gradient(180deg,#075985 0%,#0ea5e9 45%,#e0f2fe 100%);opacity:calc(var(--alt,0) * .16);transition:opacity 1.6s ease}
+#bg .sun{position:absolute;top:7vh;right:10vw;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,#fffbe6 0,#fde047 42%,#fbbf24 68%,rgba(251,191,36,0) 71%);filter:drop-shadow(0 0 40px rgba(253,224,71,.8));animation:sunpulse 6s ease-in-out infinite}
+@keyframes sunpulse{50%{transform:scale(1.06)}}
+#bg svg.range{position:absolute;left:0;bottom:0;width:100%;height:64vh;transform:translateY(calc(var(--alt,0) * 5vh));transition:transform 1.8s cubic-bezier(.2,.8,.2,1)}
+.cloud{position:absolute;left:0;width:170px;height:52px;background:#fff;border-radius:60px;opacity:.88;animation:drift linear infinite}
+.cloud::before,.cloud::after{content:'';position:absolute;background:#fff;border-radius:50%}
+.cloud::before{width:76px;height:76px;top:-38px;left:24px}
+.cloud::after{width:96px;height:96px;top:-52px;left:66px}
+@keyframes drift{from{transform:translateX(-260px) scale(var(--s,1))}to{transform:translateX(calc(100vw + 60px)) scale(var(--s,1))}}
+
+/* ---------- ВЕРХНЯ ПАНЕЛЬ ---------- */
+#top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:14px;padding:10px clamp(10px,3vw,24px);background:rgba(255,255,255,.78);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 6px 24px rgba(12,74,110,.12)}
+.brand{font-family:var(--head);font-weight:800;font-size:15px;color:var(--deep);white-space:nowrap;cursor:pointer;background:none;border:none;padding:6px}
+.track{flex:1;display:flex;align-items:center;min-width:0}
+.tnode{flex:0 0 auto;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:18px;background:#e2f3f9;border:3px solid #cbe7f1;position:relative;transition:.4s}
+.tnode.done{background:linear-gradient(135deg,#5eead4,#14b8a6);border-color:#0f766e}
+.tnode.cur{background:#fff7d6;border-color:var(--sun);animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(251,191,36,.6)}70%{box-shadow:0 0 0 12px rgba(251,191,36,0)}100%{box-shadow:0 0 0 0 rgba(251,191,36,0)}}
+.tline{flex:1;height:6px;border-radius:6px;background:#d6edf5;margin:0 4px;overflow:hidden;min-width:10px}
+.tline i{display:block;height:100%;width:0;background:linear-gradient(90deg,#14b8a6,#fbbf24);transition:width 1.2s ease}
+.tline.done i{width:100%}
+.altbadge{font-family:var(--head);font-size:12px;font-weight:700;color:#fff;background:var(--deep);padding:7px 11px;border-radius:999px;white-space:nowrap}
+.iconbtn{width:44px;height:44px;border-radius:14px;border:2px solid #bae6fd;background:#fff;font-size:20px;cursor:pointer;display:grid;place-items:center;flex:0 0 auto}
+.iconbtn:hover{transform:translateY(-2px)}
+
+/* ---------- ЗАГАЛЬНЕ ---------- */
+#app{position:relative;z-index:2;max-width:1100px;margin:0 auto;padding:22px clamp(12px,3vw,28px) 80px}
+.card{background:var(--card);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:28px;box-shadow:0 22px 60px rgba(12,74,110,.18),0 2px 0 rgba(255,255,255,.6) inset;padding:clamp(18px,3.4vw,38px);border:1px solid rgba(255,255,255,.7)}
+h1,h2,h3{font-family:var(--head);line-height:1.2;margin:0 0 .4em;color:var(--deep)}
+h2{font-size:clamp(22px,3.4vw,34px)}
+h3{font-size:clamp(17px,2.3vw,22px)}
+.muted{color:var(--muted)}
+.fade-in{animation:fadeUp .55s cubic-bezier(.2,.8,.2,1)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+.btn{font-family:var(--head);font-weight:700;font-size:clamp(14px,1.8vw,16px);border:none;border-radius:16px;padding:14px 22px;cursor:pointer;transition:transform .15s, box-shadow .15s, filter .15s;display:inline-flex;align-items:center;gap:8px;line-height:1.2}
+.btn:active{transform:translateY(3px)}
+.btn-primary{background:linear-gradient(135deg,#14b8a6,#0ea5e9);color:#fff;box-shadow:0 5px 0 #0f766e}
+.btn-primary:active{box-shadow:0 2px 0 #0f766e}
+.btn-sun{background:linear-gradient(135deg,#fde047,#f59e0b);color:#3b1d02;box-shadow:0 5px 0 #b45309}
+.btn-sun:active{box-shadow:0 2px 0 #b45309}
+.btn-ghost{background:#fff;color:var(--deep);border:2px solid #bae6fd;box-shadow:0 4px 0 #bae6fd}
+.btn-small{padding:9px 14px;font-size:13px;border-radius:12px}
+.btn:hover{filter:brightness(1.05);transform:translateY(-2px)}
+.btnrow{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:18px}
+
+/* ---------- СТАРТ ---------- */
+.start{min-height:calc(100vh - 60px);display:flex;align-items:center;justify-content:center;text-align:center}
+.start .card{max-width:760px;width:100%;padding:clamp(24px,5vw,54px)}
+.kicker{display:inline-block;font-family:var(--head);font-size:12px;letter-spacing:.14em;font-weight:700;color:#fff;background:linear-gradient(135deg,#0f766e,#0284c7);padding:8px 16px;border-radius:999px;margin-bottom:18px}
+.mega{font-family:var(--head);font-weight:800;font-size:clamp(34px,7.4vw,72px);line-height:1.02;margin:6px 0 6px;background:linear-gradient(135deg,#0c4a6e 0%,#0e7490 45%,#14b8a6 75%,#f59e0b 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 rgba(255,255,255,.6))}
+.mega-emoji{font-size:clamp(54px,10vw,92px);display:block;animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+.sub{font-family:var(--head);font-weight:700;color:var(--turq-d);font-size:clamp(17px,2.6vw,24px);margin-bottom:18px}
+.lead{font-size:clamp(17px,2.2vw,20px);max-width:580px;margin:0 auto 10px}
+.lead strong{color:var(--deep)}
+.namebox{margin:24px auto 6px;max-width:420px;text-align:left}
+.namebox label{font-weight:800;color:var(--deep);display:block;margin-bottom:6px}
+.txt{width:100%;font-family:var(--body);font-size:18px;font-weight:700;padding:14px 16px;border-radius:16px;border:2.5px solid #bae6fd;background:#fff;color:var(--ink);outline:none;transition:border-color .2s, box-shadow .2s}
+.txt:focus{border-color:var(--turq);box-shadow:0 0 0 5px rgba(20,184,166,.18)}
+.start .btnrow{justify-content:center}
+.bigbtn{font-size:clamp(16px,2.4vw,21px);padding:18px 30px;border-radius:20px}
+
+/* ---------- КАРТА ---------- */
+.mapgrid{display:grid;grid-template-columns:1.25fr 1fr;gap:22px;align-items:start}
+.mapsvg{width:100%;height:auto;display:block;border-radius:22px;background:linear-gradient(180deg,#bfe9fb,#e8fbff)}
+.climber{transition:transform 1.8s cubic-bezier(.45,.05,.3,1)}
+.stlist{display:flex;flex-direction:column;gap:12px}
+.stcard{display:flex;gap:14px;align-items:center;text-align:left;width:100%;padding:14px 16px;border-radius:20px;border:2.5px solid #d4eef7;background:#fff;cursor:pointer;transition:.2s;color:var(--ink)}
+.stcard:hover:not(:disabled){transform:translateX(4px);border-color:var(--turq)}
+.stcard:disabled{opacity:.55;cursor:not-allowed}
+.stcard .ico{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-size:28px;background:#e0f2fe;flex:0 0 auto}
+.stcard.done .ico{background:linear-gradient(135deg,#99f6e4,#5eead4)}
+.stcard.next{border-color:var(--sun);box-shadow:0 0 0 5px rgba(251,191,36,.2)}
+.stcard .t1{font-family:var(--head);font-weight:700;font-size:15px;color:var(--deep)}
+.stcard .t2{font-size:14px;color:var(--muted)}
+.stcard .st{margin-left:auto;font-size:13px;font-weight:800;white-space:nowrap}
+.toast{display:flex;gap:12px;align-items:center;background:linear-gradient(135deg,#ecfdf5,#fefce8);border:2px solid #86efac;border-radius:18px;padding:14px 18px;margin-bottom:18px;font-weight:700}
+.toast .big{font-size:32px}
+
+/* ---------- СТАНЦІЯ ---------- */
+.st-head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.st-badge{font-family:var(--head);font-size:12px;font-weight:700;letter-spacing:.08em;color:#0f766e;background:#ccfbf1;padding:7px 13px;border-radius:999px}
+.st-nav{display:flex;gap:8px;flex-wrap:wrap}
+.st-title{display:flex;align-items:center;gap:14px;margin:12px 0 4px}
+.st-title .emo{font-size:clamp(40px,6vw,58px);filter:drop-shadow(0 6px 8px rgba(0,0,0,.12))}
+.st-title h2{margin:0}
+.st-title small{display:block;font-family:var(--body);font-weight:800;color:var(--turq-d);font-size:clamp(14px,1.8vw,17px);letter-spacing:.02em}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 6px}
+.sdot{border:2px solid #cfe8f1;background:#fff;color:var(--muted);font-weight:800;font-size:13px;padding:7px 12px;border-radius:999px;cursor:pointer}
+.sdot.cur{background:var(--deep);border-color:var(--deep);color:#fff}
+.sdot.visited:not(.cur){border-color:var(--turq);color:var(--turq-d)}
+.sdot:disabled{cursor:default;opacity:.6}
+.task-head{margin:18px 0 12px}
+.task-num{display:inline-block;font-family:var(--head);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#7c2d12;background:#fde68a;padding:5px 11px;border-radius:999px;margin-bottom:8px}
+.task-num.alt{background:#bae6fd;color:#0c4a6e}
+.subtask{margin-top:26px;padding-top:22px;border-top:3px dashed #cfe8f1}
+
+/* ---------- ФІШКИ ---------- */
+.chip{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:14px;background:#fff;border:2.5px solid #cbe6f0;font-weight:800;font-size:clamp(16px,2.2vw,20px);color:var(--ink);box-shadow:0 4px 0 #b9dceb;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;transition:transform .15s, border-color .15s, box-shadow .15s, opacity .15s;line-height:1.15}
+.chip:hover{transform:translateY(-2px)}
+.chip.selected{border-color:var(--sun);box-shadow:0 0 0 5px rgba(251,191,36,.45),0 4px 0 #d9a514;transform:translateY(-3px)}
+.chip.dragging{opacity:.3}
+.chip.right{border-color:#22c55e;background:#f0fdf4}
+.chip.wrong{border-color:#f97316;background:#fff7ed;animation:shake .45s}
+@keyframes shake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+.ghost{position:fixed!important;pointer-events:none;z-index:9999;margin:0;transform:rotate(-3deg) scale(1.08);box-shadow:0 18px 36px rgba(12,74,110,.3)!important;opacity:.96}
+.zone{transition:background .2s, outline-color .2s;outline:3px dashed transparent;outline-offset:-3px}
+.zone.over{outline-color:var(--turq);background:rgba(20,184,166,.1)!important}
+.locked .chip{cursor:default}
+
+.line{min-height:84px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:16px;border-radius:20px;background:linear-gradient(180deg,#f0fbff,#fff);border:3px solid #a5e3f5}
+.line .placeholder{color:#7aa0b0;font-weight:700}
+.line .tail{display:inline-flex;align-items:flex-end;white-space:nowrap}
+.line .dot{font-size:30px;font-weight:900;color:var(--deep);margin-left:-4px}
+.bank{min-height:76px;display:flex;flex-wrap:wrap;gap:10px;padding:16px;border-radius:20px;background:repeating-linear-gradient(135deg,#fef9e7,#fef9e7 14px,#fdf3d0 14px,#fdf3d0 28px);border:3px dashed #f5d97a;margin-top:12px}
+.zlabel{font-weight:800;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:14px 0 6px}
+
+/* граматична основа */
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.tool{border:2.5px solid #cfe8f1;background:#fff;border-radius:14px;padding:10px 14px;font-weight:800;cursor:pointer;display:flex;align-items:center;gap:10px;font-size:15px;color:var(--ink)}
+.tool.active{border-color:var(--deep);background:#e0f2fe;box-shadow:0 0 0 4px rgba(12,74,110,.12)}
+.tool .sample{display:inline-block;width:34px;height:10px}
+.sample.s1{border-bottom:3px solid var(--deep)}
+.sample.s2{border-bottom:7px double #b91c1c}
+.mark-row{display:flex;flex-wrap:wrap;gap:10px;padding:16px;border-radius:20px;background:#f8fdff;border:2px solid #d6eef7}
+.mw{font-weight:800;font-size:clamp(17px,2.3vw,21px);padding:8px 10px 10px;border-radius:10px;border:none;background:transparent;cursor:pointer;color:var(--ink);border-bottom:4px solid transparent}
+.mw:hover{background:#e6f6fc}
+.mw.subj{border-bottom:3px solid var(--deep)}
+.mw.pred{border-bottom:8px double #b91c1c}
+.choice{margin-top:16px}
+.choice .q{font-weight:800;color:var(--deep);margin-bottom:8px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{border:2.5px solid #cfe8f1;background:#fff;border-radius:999px;padding:9px 16px;font-weight:800;cursor:pointer;font-size:15px;color:var(--ink)}
+.pill.on{background:var(--deep);border-color:var(--deep);color:#fff}
+.pill:disabled{cursor:default}
+
+/* детектив */
+.sent-display{font-size:clamp(20px,3vw,28px);font-weight:800;line-height:2.1;padding:16px 20px;background:#fff;border-radius:20px;border:2px solid #d6eef7;margin:0 0 6px}
+.sent-display .w{padding:0 2px;text-underline-offset:7px;text-decoration-thickness:3px;transition:color .3s}
+.u-base{color:#0c4a6e;text-decoration:underline;text-decoration-color:#0c4a6e}
+.u-oznach{color:#15803d;text-decoration:underline wavy #15803d}
+.u-prykl{color:#db2777;text-decoration:underline wavy #db2777}
+.u-dodatok{color:#7c3aed;text-decoration:underline dashed #7c3aed}
+.u-obst_m{color:#ea580c;text-decoration:underline dotted #ea580c}
+.u-obst_s{color:#b45309;text-decoration:underline dotted #b45309}
+.u-obst_meta{color:#0891b2;text-decoration:underline dotted #0891b2}
+.u-porivn{color:#2563eb;background:#dbeafe;border-radius:8px;text-decoration:underline dotted #2563eb}
+.pool{min-height:70px;display:flex;flex-wrap:wrap;gap:10px;padding:14px;border-radius:20px;background:repeating-linear-gradient(135deg,#fef9e7,#fef9e7 14px,#fdf3d0 14px,#fdf3d0 28px);border:3px dashed #f5d97a}
+.buckets{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+.bucket{border-radius:18px;background:#fff;border:2.5px solid var(--c);min-height:110px;padding:10px;cursor:pointer;display:flex;flex-direction:column;gap:8px}
+.bucket .bh{font-weight:900;font-size:13px;color:var(--c);display:flex;gap:6px;align-items:center;line-height:1.2}
+.bucket .bi{display:flex;flex-wrap:wrap;gap:6px}
+.bucket .chip{font-size:15px;padding:7px 11px}
+.legend-hint{font-size:14px;color:var(--muted);margin-top:8px}
+
+/* помилки */
+.err-item{display:grid;grid-template-columns:40px 1fr auto;gap:12px;align-items:center;background:#fff;border:2.5px solid #d6eef7;border-radius:18px;padding:12px 14px;margin-bottom:10px}
+.err-item .n{width:36px;height:36px;border-radius:50%;background:#fde68a;display:grid;place-items:center;font-weight:900}
+.err-item .stat{font-size:24px;width:32px;text-align:center}
+.err-item.ok{border-color:#86efac;background:#f0fdf4}
+.err-item.no{border-color:#fdba74;background:#fff7ed}
+.err-item .note{grid-column:2 / 4;font-size:15px;color:#5b3a12}
+.err-item.ok .note{color:#14532d}
+.err-item .txt{font-size:17px}
+
+/* перевал */
+.pairgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.col{display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:20px;background:#f6fcff;border:2px solid #d6eef7}
+.col h4{margin:0 0 4px;font-family:var(--head);font-size:13px;color:var(--muted);font-weight:700}
+.lcard{font-weight:900;font-size:clamp(16px,2.2vw,20px);padding:12px 16px;border-radius:14px;border:2.5px solid #93c5fd;background:#eff6ff;cursor:pointer;color:#1e3a8a;text-align:left}
+.lcard.selected{border-color:var(--sun);box-shadow:0 0 0 5px rgba(251,191,36,.45)}
+.col .chip{justify-content:flex-start}
+.pairwrap{display:inline-flex;align-items:center;gap:4px}
+.unpair{width:30px;height:30px;border-radius:50%;border:2px solid #fecaca;background:#fff;color:#b91c1c;font-weight:900;cursor:pointer;font-size:14px}
+.tents{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+.tent{border-radius:20px;padding:14px;min-height:130px;border:3px solid var(--c);background:linear-gradient(180deg,var(--bg),#fff);cursor:pointer}
+.tent .th{font-family:var(--head);font-weight:700;font-size:14px;color:var(--c);margin-bottom:4px}
+.tent .tf{font-size:13px;color:var(--muted);margin-bottom:10px}
+.tent .bi{display:flex;flex-wrap:wrap;gap:8px}
+.ref-sent{font-size:clamp(18px,2.6vw,24px);font-weight:800;padding:14px 18px;background:#fff;border-radius:16px;border:2px solid #d6eef7;margin-bottom:12px}
+.ref-sent small{display:block;font-size:13px;color:var(--muted);font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+.compare{font-size:clamp(19px,2.8vw,26px);font-weight:800;line-height:1.6;background:#fff;border-radius:20px;border:2px solid #d6eef7;padding:18px 20px}
+.compare .conj{color:#2563eb;background:#dbeafe;border-radius:8px;padding:0 6px}
+.compare input{font-size:inherit;font-weight:800;font-family:inherit;border:none;border-bottom:4px dashed #60a5fa;background:#f0f7ff;padding:4px 8px;border-radius:8px 8px 0 0;min-width:220px;width:min(100%,420px);color:#1e3a8a;outline:none}
+.compare input:focus{border-bottom-style:solid;background:#e0efff}
+.ideas{margin-top:12px;font-size:15px;color:var(--muted)}
+
+/* вершина */
+.conds{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:12px 0 16px}
+.cond{border-radius:16px;padding:12px 14px;background:#fff;border:2.5px solid var(--c);position:relative}
+.cond b{color:var(--c);display:block;font-size:15px}
+.cond span{font-size:14px;color:var(--muted)}
+.cond.found{background:linear-gradient(135deg,#fff,#f0fdf4)}
+.cond.found::after{content:'✓';position:absolute;top:8px;right:12px;font-weight:900;color:#16a34a;font-size:20px}
+.cond.tool{cursor:pointer}
+.cond.tool.active{box-shadow:0 0 0 5px rgba(12,74,110,.15);transform:translateY(-2px)}
+textarea.masterpiece{width:100%;min-height:170px;font-family:var(--body);font-size:clamp(19px,2.6vw,24px);font-weight:700;line-height:1.55;padding:20px 22px;border-radius:24px;border:3px solid #a5e3f5;background:linear-gradient(180deg,#fff, #f4fcff);background-image:repeating-linear-gradient(180deg,transparent,transparent 36px,#e0f2fe 36px,#e0f2fe 37px);color:var(--ink);resize:vertical;outline:none}
+textarea.masterpiece:focus{border-color:var(--turq);box-shadow:0 0 0 6px rgba(20,184,166,.15)}
+.inspo{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.inspo button{border:2px dashed #fcd34d;background:#fffbeb;border-radius:999px;padding:7px 13px;font-weight:800;font-size:14px;cursor:pointer;color:#78350f}
+.inspo button:hover{background:#fef3c7}
+.mwords{display:flex;flex-wrap:wrap;gap:6px;padding:18px;border-radius:22px;background:#fff;border:3px solid #a5e3f5}
+.mwords .mw{font-size:clamp(18px,2.5vw,23px)}
+.mw.c-subj{border-bottom:3px solid #0c4a6e}
+.mw.c-pred{border-bottom:8px double #b91c1c}
+.mw.c-prykl{text-decoration:underline wavy #db2777;text-underline-offset:6px;color:#9d174d}
+.mw.c-obst{text-decoration:underline dotted #ea580c;text-decoration-thickness:3px;text-underline-offset:6px;color:#9a3412}
+.mw.c-porivn{background:#dbeafe;color:#1e3a8a}
+.scope{margin-top:14px;padding:14px 18px;border-radius:18px;background:#f0f9ff;border:2px solid #bae6fd}
+.scope ul{margin:6px 0 0;padding-left:20px}
+
+/* зворотний зв'язок */
+.fbbox:empty{display:none}
+.fbbox{margin-top:16px}
+.fb{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border-radius:20px;animation:fadeUp .4s}
+.fb .fb-ico{font-size:34px;line-height:1}
+.fb b.msg{display:block;font-family:var(--head);font-size:clamp(14px,1.9vw,17px);margin-bottom:6px;line-height:1.35}
+.fb.ok{background:linear-gradient(135deg,#dcfce7,#f0fdf4);border:2.5px solid #4ade80}
+.fb.ok b.msg{color:#14532d}
+.fb.bad{background:linear-gradient(135deg,#ffedd5,#fff7ed);border:2.5px solid #fb923c}
+.fb.bad b.msg{color:#7c2d12}
+.fb.note{background:#f0f9ff;border:2.5px solid #7dd3fc}
+.fb.reveal{background:linear-gradient(135deg,#ede9fe,#f5f3ff);border:2.5px solid #a78bfa}
+.fb.reveal b.msg{color:#4c1d95}
+.fb-more{font-size:16px}
+
+/* фінал */
+.final{text-align:center}
+.final .card{max-width:880px;margin:0 auto}
+.final h1{font-size:clamp(26px,5vw,48px);background:linear-gradient(135deg,#0057B7 0%,#0284c7 50%,#d4a000 100%);-webkit-background-clip:text;background-clip:text;color:transparent;margin:16px 0 10px}
+.finalsvg{width:100%;max-width:680px;height:auto;border-radius:26px;display:block;margin:0 auto}
+.flag{transform-origin:0 50%;animation:wave 2.2s ease-in-out infinite}
+@keyframes wave{0%,100%{transform:skewY(0) scaleX(1)}50%{transform:skewY(-5deg) scaleX(.93)}}
+.motto{font-size:clamp(17px,2.3vw,21px);max-width:680px;margin:12px auto;font-weight:700;color:#164e63}
+.mp-card{margin:20px auto;max-width:680px;padding:18px 22px;border-radius:22px;background:linear-gradient(135deg,#fffbeb,#ecfeff);border:2.5px solid #fcd34d;font-size:clamp(17px,2.3vw,21px);font-weight:800;font-style:italic;color:#0c4a6e}
+.mp-card small{display:block;font-style:normal;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#a16207;margin-bottom:6px}
+.final .btnrow{justify-content:center}
+
+/* модальне вікно */
+#modal{position:fixed;inset:0;z-index:60;background:rgba(8,47,73,.55);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:16px}
+#modal .mbox{background:#fff;border-radius:28px;max-width:760px;width:100%;max-height:90vh;overflow:auto;padding:clamp(20px,3.5vw,36px);position:relative;animation:fadeUp .35s}
+#modal .close{position:absolute;top:14px;right:14px}
+.rules h4{font-family:var(--head);color:var(--deep);margin:18px 0 6px;font-size:15px}
+.rules p,.rules li{font-size:16px;margin:4px 0}
+.rules ul{padding-left:20px;margin:4px 0}
+.rules .ex{color:#0f766e;font-weight:800}
+
+/* диплом */
+.diploma{border-radius:22px;padding:clamp(22px,4vw,44px);text-align:center;background:radial-gradient(circle at 50% 0,#fffbeb,#fff 60%);border:10px double #d4a000;position:relative}
+.diploma .seal{font-size:54px}
+.diploma h2{font-size:clamp(20px,3.6vw,30px);color:#7c5800;letter-spacing:.04em}
+.diploma .who{font-family:var(--head);font-size:clamp(22px,4vw,34px);color:#0057B7;border-bottom:2px solid #d4a000;display:inline-block;min-width:60%;padding:4px 12px;margin:10px 0;outline:none}
+.diploma .stations{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:14px 0}
+.diploma .stations span{background:#ecfeff;border:2px solid #99f6e4;border-radius:999px;padding:6px 12px;font-weight:800;font-size:14px}
+.diploma .date{color:var(--muted);font-weight:700;margin-top:10px}
+.ua-stripe{height:10px;border-radius:6px;background:linear-gradient(180deg,#0057B7 50%,#FFD700 50%);max-width:220px;margin:12px auto}
+
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:80}
+
+@media (max-width:860px){
+  .mapgrid{grid-template-columns:1fr}
+  .buckets{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .brand span{display:none}
+  .altbadge{display:none}
+  .tnode{width:30px;height:30px;font-size:14px;border-width:2px}
+  .tline{margin:0 2px}
+  .pairgrid,.tents{grid-template-columns:1fr}
+  .err-item{grid-template-columns:32px 1fr 30px;padding:10px}
+  .err-item .note{grid-column:1 / 4}
+  .chip{padding:9px 13px}
+  .card{border-radius:22px}
+  .btn{padding:13px 18px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.2s!important}
+}
+@media print{
+  body *{visibility:hidden!important}
+  #printArea, #printArea *{visibility:visible!important}
+  #printArea{position:absolute;left:0;top:0;width:100%}
+  #modal{background:none;backdrop-filter:none}
+  #modal .mbox{max-height:none;box-shadow:none}
+}
+</style>
+</head>
+<body>
+
+<div id="bg" aria-hidden="true">
+  <div class="high"></div>
+  <div class="sun"></div>
+  <div class="cloud" style="top:12vh;animation-duration:70s;animation-delay:-10s;--s:1"></div>
+  <div class="cloud" style="top:22vh;animation-duration:95s;animation-delay:-50s;--s:.7"></div>
+  <div class="cloud" style="top:6vh;animation-duration:120s;animation-delay:-80s;--s:.5"></div>
+  <div class="cloud" style="top:30vh;animation-duration:85s;animation-delay:-30s;--s:.85"></div>
+  <svg class="range" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMax slice">
+    <defs>
+      <linearGradient id="gFar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd4ec"/><stop offset="1" stop-color="#c7e9f6"/></linearGradient>
+      <linearGradient id="gPeak" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a90b8"/><stop offset="1" stop-color="#2b6f8f"/></linearGradient>
+      <linearGradient id="gMid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2aa198"/><stop offset="1" stop-color="#1b7d74"/></linearGradient>
+      <linearGradient id="gNear" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22a454"/><stop offset="1" stop-color="#14703a"/></linearGradient>
+    </defs>
+    <path d="M0,330 L120,240 L210,290 L330,180 L430,260 L560,150 L640,220 L760,170 L880,250 L1000,140 L1120,230 L1240,170 L1360,250 L1440,210 L1440,600 L0,600Z" fill="url(#gFar)"/>
+    <path d="M360,600 L560,300 L640,230 L720,70 L800,210 L880,280 L1100,600Z" fill="url(#gPeak)"/>
+    <path d="M720,70 L760,140 L742,132 L728,152 L712,130 L696,150 L684,134 L668,148Z" fill="#fff"/>
+    <path d="M720,70 L800,210 L880,280 L1100,600 L900,600 L780,300Z" fill="#000" opacity=".08"/>
+    <path d="M0,420 C120,360 220,380 330,340 C450,300 520,360 640,350 C760,340 840,300 960,320 C1080,340 1180,300 1300,330 C1380,350 1420,340 1440,335 L1440,600 L0,600Z" fill="url(#gMid)"/>
+    <path d="M0,500 C150,450 260,470 400,455 C560,440 650,480 800,470 C960,460 1060,430 1200,450 C1320,465 1400,455 1440,450 L1440,600 L0,600Z" fill="url(#gNear)"/>
+    <g id="firs"></g>
+  </svg>
+</div>
+
+<header id="top" hidden></header>
+<main id="app"></main>
+<div id="modal" hidden></div>
+<canvas id="confetti"></canvas>
+<noscript><p style="position:relative;z-index:5;background:#fff;padding:20px;margin:20px;border-radius:16px">Для гри потрібно увімкнути JavaScript у браузері.</p></noscript>
+
+<script>
+'use strict';
+/* =========================================================
+   МОВНИЙ ЕВЕРЕСТ — інтерактивна гра-експедиція
+   ========================================================= */
+const KEY = 'movnyi-everest-v1';
+const $ = (s, r = document) => r.querySelector(s);
+
+function el(tag, props, ...kids) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (v == null || v === false) continue;
+    if (k === 'class') n.className = v;
+    else if (k === 'html') n.innerHTML = v;
+    else if (k === 'style' && typeof v === 'object') { for (const [sk, sv] of Object.entries(v)) { if (sk.startsWith('--')) n.style.setProperty(sk, sv); else n.style[sk] = sv; } }
+    else if (k.startsWith('on') && typeof v === 'function') n.addEventListener(k.slice(2).toLowerCase(), v);
+    else if (k === 'value') n.value = v;
+    else n.setAttribute(k, v === true ? '' : v);
+  }
+  for (const c of kids.flat(Infinity)) {
+    if (c == null || c === false) continue;
+    n.append(c.nodeType ? c : document.createTextNode(String(c)));
+  }
+  return n;
+}
+const cap = s => s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function shuffleDiff(a, ref) { let r, k = 0; do { r = shuffle(a.slice()); k++; } while (k < 30 && r.join() === ref.join()); return r; }
+const sameSet = (a, b) => a.length === b.length && a.every(x => b.includes(x));
+const sentence = arr => cap(arr.join(' ')) + '.';
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+/* ---------- Стан і збереження (у межах сесії) ---------- */
+let S = { name: '', done: [false, false, false, false], screen: 'start', masterpiece: '' };
+function save() { try { sessionStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* сховище недоступне — гра працює далі */ } }
+function load() { try { const r = sessionStorage.getItem(KEY); if (r) return JSON.parse(r); } catch (e) {} return null; }
+
+const STATIONS = [
+  { n: 1, emoji: '🥾', name: 'Підніжжя гори', title: 'Мовний конструктор', alt: 600, desc: 'Склади речення зі слів і знайди граматичну основу.' },
+  { n: 2, emoji: '🔎', name: 'Скеля граматики', title: 'Мовний детектив', alt: 1200, desc: 'Розкрий таємниці другорядних членів і виправ помилки в прикладках.' },
+  { n: 3, emoji: '🧭', name: 'Гірський перевал', title: 'Майстерня речень', alt: 1650, desc: 'Збери присудки, зміни маршрут речення й вигадай порівняння.' },
+  { n: 4, emoji: '🚩', name: 'Вершина', title: 'Створи мовний шедевр', alt: 2061, desc: 'Склади власне речення на тему «Моя вершина знань».' }
+];
+const doneCount = () => S.done.filter(Boolean).length;
+const isOpen = n => n === 1 || S.done[n - 2] || S.done[n - 1];
+
+/* ---------- Перетягування (миша + дотик) ---------- */
+function zoneAt(x, y) {
+  const list = document.elementsFromPoint(x, y);
+  for (const n of list) {
+    if (n.classList && n.classList.contains('ghost')) continue;
+    const z = n.closest && n.closest('[data-zone]');
+    if (z) return z;
+  }
+  return null;
+}
+function makeDraggable(node, h) {
+  node.addEventListener('pointerdown', e => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    if (h.disabled && h.disabled()) return;
+    if (e.pointerType === 'mouse') e.preventDefault();
+    const sx = e.clientX, sy = e.clientY, rect = node.getBoundingClientRect();
+    const ox = sx - rect.left, oy = sy - rect.top;
+    let ghost = null, over = null;
+    try { node.setPointerCapture(e.pointerId); } catch (_) {}
+    const move = ev => {
+      if (!ghost) {
+        if (Math.hypot(ev.clientX - sx, ev.clientY - sy) < 7) return;
+        ghost = node.cloneNode(true);
+        ghost.classList.add('ghost'); ghost.classList.remove('selected', 'dragging');
+        ghost.style.width = rect.width + 'px'; ghost.style.height = rect.height + 'px';
+        document.body.appendChild(ghost);
+        node.classList.add('dragging'); document.body.classList.add('is-dragging');
+      }
+      ghost.style.left = (ev.clientX - ox) + 'px'; ghost.style.top = (ev.clientY - oy) + 'px';
+      const z = zoneAt(ev.clientX, ev.clientY);
+      if (z !== over) { if (over) over.classList.remove('over'); over = z; if (over) over.classList.add('over'); }
+      if (ev.clientY < 80) window.scrollBy(0, -14); else if (ev.clientY > innerHeight - 70) window.scrollBy(0, 14);
+    };
+    const end = ev => {
+      node.removeEventListener('pointermove', move);
+      node.removeEventListener('pointerup', end);
+      node.removeEventListener('pointercancel', end);
+      if (over) over.classList.remove('over');
+      if (ghost) {
+        ghost.remove(); node.classList.remove('dragging'); document.body.classList.remove('is-dragging');
+        node._dragEnd = Date.now();
+        if (ev.type === 'pointerup' && h.onDrop) h.onDrop(zoneAt(ev.clientX, ev.clientY), ev.clientX, ev.clientY);
+      }
+    };
+    node.addEventListener('pointermove', move);
+    node.addEventListener('pointerup', end);
+    node.addEventListener('pointercancel', end);
+  });
+  node.addEventListener('click', e => {
+    e.stopPropagation();
+    if (node._dragEnd && Date.now() - node._dragEnd < 400) return;
+    if (h.disabled && h.disabled()) return;
+    if (h.onTap) h.onTap(e);
+  });
+}
+/* місце вставки в рядок за координатами */
+function insertIndex(zone, x, y, dragged) {
+  const chips = [...zone.querySelectorAll('.chip')].filter(c => c !== dragged);
+  for (let i = 0; i < chips.length; i++) {
+    const r = chips[i].getBoundingClientRect();
+    if (y < r.top) return i;
+    if (y <= r.bottom && x < r.left + r.width / 2) return i;
+  }
+  return chips.length;
+}
+
+/* ---------- Зворотний зв'язок ---------- */
+const MSG_OK = 'Чудово! Ти впевнено долаєш цей підйом!';
+const MSG_BAD = 'Не зупиняйся! Спробуй ще раз. Кожна помилка — це ще один крок до вершини.';
+function showFb(box, kind, html) {
+  box.innerHTML = '';
+  const ico = { ok: '🌟', bad: '🧗', note: '💡', reveal: '🗝️' }[kind];
+  const title = { ok: MSG_OK, bad: MSG_BAD, note: '', reveal: 'Ось підказка провідника. Розглянь її уважно — і рушай далі!' }[kind];
+  box.append(el('div', { class: 'fb ' + kind },
+    el('div', { class: 'fb-ico' }, ico),
+    el('div', {}, title ? el('b', { class: 'msg' }, title) : null, html ? el('div', { class: 'fb-more', html }) : null)));
+  setTimeout(() => {
+    const r = box.getBoundingClientRect();
+    if (r.bottom > innerHeight || r.top < 70) box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }, 60);
+}
+/* Кнопки перевірки: «Перевірити», «Показати розв'язок» (після 2 спроб), «Далі» (після першої спроби) */
+function Controls(o) {
+  let attempts = 0, solved = false;
+  const fb = el('div', { class: 'fbbox', 'aria-live': 'polite' });
+  const bCheck = el('button', { class: 'btn btn-primary', type: 'button' }, '✔ Перевірити');
+  const bReveal = el('button', { class: 'btn btn-ghost', type: 'button', hidden: true }, '🗝️ Показати розв’язок');
+  const bNext = el('button', { class: 'btn btn-sun', type: 'button', hidden: true }, o.nextLabel || 'Далі →');
+  bCheck.onclick = () => {
+    const r = o.check();
+    if (!r) return;
+    if (r.incomplete) { showFb(fb, 'note', r.incomplete); return; }
+    attempts++;
+    if (r.ok) {
+      solved = true; showFb(fb, 'ok', r.html); bReveal.hidden = true;
+      if (!o.keepCheck) bCheck.hidden = true;
+      Confetti.burst(70, innerWidth / 2, innerHeight * 0.6, 0.8);
+      if (o.onSolved) o.onSolved();
+    } else {
+      showFb(fb, 'bad', r.html);
+      if (attempts >= 2 && o.reveal) bReveal.hidden = false;
+    }
+    if (o.next) bNext.hidden = false;
+  };
+  bReveal.onclick = () => {
+    const html = o.reveal();
+    showFb(fb, 'reveal', html);
+    bReveal.hidden = true; bCheck.hidden = true; solved = true;
+    if (o.onSolved) o.onSolved();
+    if (o.next) bNext.hidden = false;
+  };
+  bNext.onclick = () => o.next();
+  const node = el('div', { class: 'controls' }, el('div', { class: 'btnrow' }, bCheck, bReveal, bNext), fb);
+  return { node, fb, get solved() { return solved; } };
+}
+
+/* ---------- Конфеті ---------- */
+const Confetti = (() => {
+  const cv = $('#confetti'), ctx = cv.getContext('2d');
+  let parts = [], raf = null;
+  const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function resize() { const d = window.devicePixelRatio || 1; cv.width = innerWidth * d; cv.height = innerHeight * d; ctx.setTransform(d, 0, 0, d, 0, 0); }
+  addEventListener('resize', resize); resize();
+  const COLORS = ['#0057B7', '#FFD700', '#14b8a6', '#22c55e', '#38bdf8', '#fbbf24', '#ffffff', '#f472b6'];
+  function add(p) { parts.push(Object.assign({ g: .28, s: 6 + Math.random() * 8, r: Math.random() * 6, vr: (Math.random() - .5) * .3, c: COLORS[Math.random() * COLORS.length | 0], life: 0, max: 170 + Math.random() * 90, shape: Math.random() < .6 ? 'r' : 'c' }, p)); }
+  function burst(n = 140, x = innerWidth / 2, y = innerHeight * .35, spread = 1) {
+    if (reduce) n = Math.min(n, 25);
+    for (let i = 0; i < n; i++) add({ x, y, vx: (Math.random() - .5) * 16 * spread, vy: -Math.random() * 13 - 3 });
+    if (!raf) loop();
+  }
+  function rain(n = 200) {
+    if (reduce) n = 30;
+    for (let i = 0; i < n; i++) add({ x: Math.random() * innerWidth, y: -20 - Math.random() * innerHeight * .8, vx: (Math.random() - .5) * 2, vy: Math.random() * 2, max: 400 });
+    if (!raf) loop();
+  }
+  function loop() {
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+    for (const p of parts) {
+      p.vy = Math.min(p.vy + p.g, 6.5); p.vx *= .985;
+      p.x += p.vx + Math.sin((p.life + p.s * 10) / 12) * .7; p.y += p.vy; p.r += p.vr; p.life++;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r);
+      ctx.globalAlpha = Math.max(0, Math.min(1, 1.4 - p.life / p.max));
+      ctx.fillStyle = p.c;
+      if (p.shape === 'r') ctx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2);
+      else { ctx.beginPath(); ctx.arc(0, 0, p.s / 3, 0, 7); ctx.fill(); }
+      ctx.restore();
+    }
+    parts = parts.filter(p => p.life < p.max && p.y < innerHeight + 40);
+    if (parts.length) raf = requestAnimationFrame(loop);
+    else { raf = null; ctx.clearRect(0, 0, innerWidth, innerHeight); }
+  }
+  return { burst, rain };
+})();
+
+/* ---------- Ялинки на пейзажі ---------- */
+(function firs() {
+  const g = $('#firs'); let s = '';
+  const NS = 'http://www.w3.org/2000/svg';
+  for (let i = 0; i < 46; i++) {
+    const x = (i / 46) * 1440 + Math.random() * 20;
+    const base = 470 + Math.sin(i * 0.7) * 18 + Math.random() * 30;
+    const h = 40 + Math.random() * 46, w = h * 0.46;
+    const c = Math.random() < .5 ? '#0f5a2e' : '#14532d';
+    s += `<path d="M${x},${base - h} L${x + w},${base} L${x - w},${base}Z" fill="${c}"/><path d="M${x},${base - h * .7} L${x + w * .8},${base - h * .15} L${x - w * .8},${base - h * .15}Z" fill="#166534" opacity=".7"/><rect x="${x - 2.5}" y="${base}" width="5" height="9" fill="#3f2a14"/>`;
+  }
+  g.innerHTML = s;
+})();
+
+/* =========================================================
+   НАВІГАЦІЯ
+   ========================================================= */
+let mapFlash = null;
+function go(screen, opts) {
+  S.screen = screen; save();
+  mapFlash = (opts && opts.justDone) || null;
+  render();
+  window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
+}
+function setAlt(a) { document.documentElement.style.setProperty('--alt', a); }
+
+function render() {
+  const app = $('#app'); app.innerHTML = '';
+  const top = $('#top');
+  const scr = S.screen;
+  top.hidden = scr === 'start';
+  if (!top.hidden) renderTop(top);
+  let view;
+  if (scr === 'start') { setAlt(0); view = StartScreen(); }
+  else if (scr === 'map') { setAlt(doneCount()); view = MapScreen(); }
+  else if (scr === 'final') { setAlt(5); view = FinalScreen(); }
+  else { const n = +scr; setAlt(n); view = [null, Station1, Station2, Station3, Station4][n](); }
+  view.classList.add('fade-in');
+  app.append(view);
+}
+
+function renderTop(top) {
+  top.innerHTML = '';
+  const track = el('div', { class: 'track', 'aria-label': 'Маршрут сходження' });
+  const cur = typeof S.screen === 'number' || /^\d$/.test(S.screen) ? +S.screen : null;
+  const nodes = [{ e: '🏕️', t: 'Базовий табір' }, ...STATIONS.map(s => ({ e: s.emoji, t: s.name }))];
+  nodes.forEach((nd, i) => {
+    if (i > 0) track.append(el('div', { class: 'tline' + (S.done[i - 1] ? ' done' : '') }, el('i')));
+    let cls = 'tnode';
+    if (i === 0 || S.done[i - 1]) cls += ' done';
+    if (cur === i) cls += ' cur';
+    track.append(el('div', { class: cls, title: nd.t }, S.done[i - 1] && i > 0 ? '✓' : nd.e));
+  });
+  const altv = S.screen === 'final' ? 2061 : cur ? STATIONS[cur - 1].alt : (doneCount() ? STATIONS[doneCount() - 1].alt : 400);
+  top.append(
+    el('button', { class: 'brand', type: 'button', onclick: () => go('map'), title: 'До карти маршруту' }, '🏔️', el('span', {}, ' Мовний Еверест')),
+    track,
+    el('div', { class: 'altbadge' }, '⛰ ' + altv + ' м'),
+    el('button', { class: 'iconbtn', type: 'button', title: 'Рюкзак правил', 'aria-label': 'Рюкзак правил', onclick: openRules }, '🎒'),
+    el('button', { class: 'iconbtn', type: 'button', title: 'Карта маршруту', 'aria-label': 'Карта маршруту', onclick: () => go('map') }, '🗺️')
+  );
+}
+
+/* =========================================================
+   СТАРТОВИЙ ЕКРАН
+   ========================================================= */
+function StartScreen() {
+  const hasProgress = doneCount() > 0;
+  const name = el('input', { class: 'txt', id: 'nm', type: 'text', maxlength: 40, placeholder: 'Наприклад: Олена', value: S.name, autocomplete: 'off' });
+  const start = () => { S.name = name.value.trim(); save(); go('map'); };
+  name.addEventListener('keydown', e => { if (e.key === 'Enter') start(); });
+  return el('section', { class: 'start' },
+    el('div', { class: 'card' },
+      el('div', { class: 'kicker' }, 'ФІНАЛЬНИЙ УРОК · 8 КЛАС'),
+      el('span', { class: 'mega-emoji', 'aria-hidden': 'true' }, '🏔️'),
+      el('h1', { class: 'mega' }, 'МОВНИЙ ЕВЕРЕСТ'),
+      el('div', { class: 'sub' }, 'Місія — вершина знань!'),
+      el('p', { class: 'lead' }, 'Ми вже пройшли довгий шлях. Час озирнутися, пригадати вивчене й перевірити, наскільки високо ми змогли піднятися!'),
+      el('p', { class: 'lead' }, el('strong', {}, 'Готовий до сходження? Твоя вершина чекає на тебе!')),
+      el('div', { class: 'namebox' }, el('label', { for: 'nm' }, '🧗 Як звати учасника експедиції?'), name),
+      el('div', { class: 'btnrow' },
+        el('button', { class: 'btn btn-sun bigbtn', type: 'button', onclick: start }, hasProgress ? '▶ ПРОДОВЖИТИ СХОДЖЕННЯ' : '🚀 РОЗПОЧАТИ ЕКСПЕДИЦІЮ'),
+        hasProgress ? el('button', { class: 'btn btn-ghost', type: 'button', onclick: () => { if (confirm('Почати сходження з самого початку?')) { S = { name: name.value.trim(), done: [false, false, false, false], screen: 'map', masterpiece: '' }; save(); go('map'); } } }, '↺ Почати спочатку') : null
+      ),
+      el('p', { class: 'muted', style: { marginTop: '22px', fontSize: '15px' } }, '4 висотні станції · складай, перетягуй, шукай і твори · без оцінок — лише пригода!')
+    ));
+}
+
+/* =========================================================
+   КАРТА МАРШРУТУ
+   ========================================================= */
+const NODES = [[70, 390], [160, 335], [262, 262], [348, 175], [420, 64]];
+function mapSVG(pos) {
+  const segs = ['M70,390 Q118,380 160,335', 'M160,335 Q222,318 262,262', 'M262,262 Q326,240 348,175', 'M348,175 Q398,135 420,64'];
+  const labels = [['Базовий табір', 70, 418, 'middle'], ['1 · Підніжжя', 182, 352, 'start'], ['2 · Скеля граматики', 284, 278, 'start'], ['3 · Гірський перевал', 370, 192, 'start'], ['4 · Вершина · 2061 м', 446, 60, 'start']];
+  let trees = '';
+  for (let i = 0; i < 18; i++) { const x = 14 + i * 34 + (i % 3) * 6, y = 418 - (i % 4) * 6; trees += `<path d="M${x},${y - 26} L${x + 10},${y} L${x - 10},${y}Z" fill="${i % 2 ? '#166534' : '#15803d'}"/>`; }
+  const [px, py] = NODES[pos];
+  return `<svg class="mapsvg" viewBox="0 0 600 440" role="img" aria-label="Карта сходження на Мовний Еверест">
+  <defs><linearGradient id="mpk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b9fc4"/><stop offset="1" stop-color="#2f7e72"/></linearGradient>
+  <linearGradient id="mpk2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9d9ee"/><stop offset="1" stop-color="#cdebf5"/></linearGradient></defs>
+  <circle cx="530" cy="70" r="34" fill="#fde047" opacity=".9"/>
+  <path d="M0,300 L90,220 L170,260 L250,190 L300,230 L520,120 L600,170 L600,440 L0,440Z" fill="url(#mpk2)"/>
+  <path d="M0,440 L0,370 L80,340 L140,310 L210,250 L262,225 L300,170 L350,120 L392,80 L420,46 L452,88 L490,128 L530,170 L600,230 L600,440Z" fill="url(#mpk)"/>
+  <path d="M392,80 L420,46 L452,88 L440,98 L428,84 L414,100 L402,88Z" fill="#fff"/>
+  <path d="M0,440 C80,400 160,410 260,400 C360,390 460,410 600,395 L600,440Z" fill="#22a454"/>
+  ${trees}
+  ${segs.map((d, i) => `<path d="${d}" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".55"/><path d="${d}" fill="none" stroke="${S.done[i] ? '#fbbf24' : '#e0f2fe'}" stroke-width="5" stroke-linecap="round" ${S.done[i] ? '' : 'stroke-dasharray="2 10"'}/>`).join('')}
+  ${NODES.map(([x, y], i) => {
+    const done = i === 0 || S.done[i - 1];
+    const e = i === 0 ? '🏕️' : STATIONS[i - 1].emoji;
+    return `<circle cx="${x}" cy="${y}" r="17" fill="${done ? '#14b8a6' : '#ffffff'}" stroke="${done ? '#0f766e' : '#7dd3fc'}" stroke-width="4"/><text x="${x}" y="${y + 6}" text-anchor="middle" font-size="16">${i > 0 && S.done[i - 1] ? '✓' : e}</text>`;
+  }).join('')}
+  ${labels.map(([t, x, y, a]) => `<text x="${x}" y="${y}" text-anchor="${a}" font-family="Nunito,sans-serif" font-weight="900" font-size="13" fill="#0c4a6e" stroke="#fff" stroke-width="4" paint-order="stroke">${t}</text>`).join('')}
+  <g transform="translate(420,64)"><line x1="0" y1="-17" x2="0" y2="-52" stroke="#334155" stroke-width="3"/><rect x="1" y="-52" width="30" height="10" fill="#0057B7"/><rect x="1" y="-42" width="30" height="10" fill="#FFD700"/></g>
+  <g class="climber" id="climber" style="transform:translate(${px}px,${py}px)"><circle r="20" cx="0" cy="-30" fill="#fff" stroke="#fbbf24" stroke-width="4"/><text x="0" y="-21" text-anchor="middle" font-size="24">🧗</text></g>
+</svg>`;
+}
+function MapScreen() {
+  const dc = doneCount();
+  const flash = mapFlash; mapFlash = null;
+  const startPos = flash ? flash - 1 : dc;
+  const wrap = el('section', { class: 'card' });
+  const greet = S.name ? `${S.name}, ` : '';
+  wrap.append(el('div', { class: 'st-head' }, el('span', { class: 'st-badge' }, '🗺️ КАРТА ЕКСПЕДИЦІЇ'), el('div', { class: 'st-nav' }, el('button', { class: 'btn btn-ghost btn-small', type: 'button', onclick: openRules }, '🎒 Рюкзак правил'))));
+  if (flash) {
+    const st = STATIONS[flash - 1];
+    wrap.append(el('div', { class: 'toast' }, el('span', { class: 'big' }, '🎉'), el('div', {}, `Станцію «${st.name}» пройдено! Висоту ${st.alt} м підкорено. Ти вже багато знаєш — рухаймося вище!`)));
+  }
+  wrap.append(el('h2', {}, dc === 0 ? greet + 'маршрут чекає на тебе!' : dc === 4 ? 'Вершину підкорено! 🇺🇦' : greet + 'продовжуймо сходження!'));
+  wrap.append(el('p', { class: 'muted' }, 'Обери станцію. Кожна нова станція відкривається, коли ти пройдеш попередню. До пройдених станцій можна повертатися будь-коли.'));
+  const svgBox = el('div', { html: mapSVG(startPos) });
+  const list = el('div', { class: 'stlist' });
+  STATIONS.forEach(st => {
+    const done = S.done[st.n - 1], open = isOpen(st.n), next = open && !done;
+    list.append(el('button', { class: 'stcard' + (done ? ' done' : '') + (next ? ' next' : ''), type: 'button', disabled: !open, onclick: () => go(st.n) },
+      el('div', { class: 'ico' }, st.emoji),
+      el('div', {}, el('div', { class: 't1' }, `${st.n}. ${st.name}`), el('div', { class: 't2' }, `«${st.title}» · ${st.alt} м`)),
+      el('div', { class: 'st', style: { color: done ? '#0f766e' : next ? '#b45309' : '#64748b' } }, done ? '✓ пройдено' : next ? '▶ вперед' : '🔒')));
+  });
+  if (dc === 4) list.append(el('button', { class: 'btn btn-sun', type: 'button', onclick: () => go('final'), style: { justifyContent: 'center', marginTop: '6px' } }, '🎉 До святкування на вершині'));
+  wrap.append(el('div', { class: 'mapgrid' }, svgBox, list));
+  if (flash) {
+    setTimeout(() => {
+      const c = svgBox.querySelector('#climber');
+      if (c) { const [x, y] = NODES[flash]; c.style.transform = `translate(${x}px,${y}px)`; }
+    }, 350);
+  }
+  return wrap;
+}
+
+/* =========================================================
+   ОБОЛОНКА СТАНЦІЇ
+   ========================================================= */
+function StationShell(n, intro, steps) {
+  const st = STATIONS[n - 1];
+  let cur = 0, maxReached = 0;
+  const dots = el('div', { class: 'steps', role: 'tablist' });
+  const body = el('div', {});
+  const nav = el('div', { class: 'st-nav' },
+    n > 1 ? el('button', { class: 'btn btn-ghost btn-small', type: 'button', onclick: () => go(n - 1) }, '← Попередня станція') : null,
+    el('button', { class: 'btn btn-ghost btn-small', type: 'button', onclick: () => go('map') }, '🗺️ Карта'));
+  const wrap = el('section', { class: 'card station' },
+    el('div', { class: 'st-head' }, el('span', { class: 'st-badge' }, `СТАНЦІЯ ${n} · ${st.alt} м`), nav),
+    el('div', { class: 'st-title' }, el('span', { class: 'emo' }, st.emoji), el('div', {}, el('small', {}, st.name.toUpperCase()), el('h2', {}, st.title))),
+    el('p', { class: 'muted', style: { fontSize: '17px', margin: '6px 0 0' } }, intro),
+    dots, body);
+  function renderDots() {
+    dots.innerHTML = '';
+    steps.forEach((s, i) => dots.append(el('button', {
+      class: 'sdot' + (i === cur ? ' cur' : '') + (i <= maxReached ? ' visited' : ''), type: 'button', disabled: i > maxReached,
+      onclick: () => show(i)
+    }, (i < maxReached || (i === maxReached && S.done[n - 1])) && i !== cur ? '✓ ' + s.label : s.label)));
+  }
+  function show(i) {
+    cur = i; maxReached = Math.max(maxReached, i); renderDots();
+    body.innerHTML = '';
+    const b = el('div', { class: 'fade-in' }); body.append(b);
+    steps[i].render(b, () => {
+      if (i + 1 < steps.length) { show(i + 1); wrap.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      else completeStation(n);
+    });
+  }
+  if (S.done[n - 1]) maxReached = steps.length - 1;
+  show(0);
+  return wrap;
+}
+function completeStation(n) {
+  S.done[n - 1] = true; save();
+  Confetti.burst(180, innerWidth / 2, innerHeight * .4, 1.1);
+  if (n === 4) setTimeout(() => go('final'), 500);
+  else setTimeout(() => go('map', { justDone: n }), 500);
+}
+function taskHead(num, title, hint, alt) {
+  return el('div', { class: 'task-head' }, el('span', { class: 'task-num' + (alt ? ' alt' : '') }, num), el('h3', {}, title), hint ? el('p', { class: 'muted', style: { margin: 0 } }, hint) : null);
+}
+/* Група вибору (одна відповідь) */
+function ChoiceGroup(q, options) {
+  let val = null, locked = false;
+  const pills = el('div', { class: 'pills' });
+  const btns = options.map(o => {
+    const b = el('button', { class: 'pill', type: 'button', onclick: () => { if (locked) return; set(o.v); } }, o.t);
+    pills.append(b); return b;
+  });
+  function set(v) { val = v; btns.forEach((b, i) => b.classList.toggle('on', options[i].v === v)); }
+  return { node: el('div', { class: 'choice' }, el('div', { class: 'q' }, q), pills), get value() { return val; }, set, lock() { locked = true; btns.forEach(b => b.disabled = true); } };
+}
+
+/* =========================================================
+   СТАНЦІЯ 1 — МОВНИЙ КОНСТРУКТОР
+   ========================================================= */
+const S1 = [
+  {
+    words: ['на', 'вершину', 'відважні', 'туристи', 'піднялися', 'рано'],
+    canonical: ['відважні', 'туристи', 'рано', 'піднялися', 'на', 'вершину'],
+    rules: [
+      { a: 'на', b: 'вершину', type: 'next', hint: 'Прийменник «на» стоїть безпосередньо перед словом, з яким він пов’язаний: на (що?) …' },
+      { a: 'відважні', b: 'туристи', type: 'adj', hint: 'Прикметник «відважні» пояснює, які саме туристи. Постав його поруч зі словом, яке він описує.' }
+    ],
+    why: 'Прийменник «на» стоїть перед іменником, а прикметник «відважні» — поруч зі словом «туристи». В українській мові порядок слів досить вільний, тому правильних варіантів може бути кілька!',
+    subj: ['туристи'], pred: ['піднялися'], predOpt: [], subjType: 'noun', predType: 'simple',
+    explain: '<b>туристи</b> — підмет (хто?), виражений <b>іменником</b>.<br><b>піднялися</b> — <b>простий дієслівний присудок</b>: одне дієслово, яке називає дію.'
+  },
+  {
+    words: ['небо', 'над', 'горами', 'стало', 'надзвичайно', 'прозорим'],
+    canonical: ['небо', 'над', 'горами', 'стало', 'надзвичайно', 'прозорим'],
+    rules: [
+      { a: 'над', b: 'горами', type: 'next', hint: 'Прийменник «над» має стояти просто перед словом, з яким він пов’язаний: над (чим?) …' },
+      { a: 'надзвичайно', b: 'прозорим', type: 'next', hint: 'Прислівник «надзвичайно» підсилює ознаку — постав його безпосередньо перед словом «прозорим».' }
+    ],
+    why: 'Прийменник «над» пов’язаний зі словом «горами», а «надзвичайно» підсилює ознаку «прозорим».',
+    subj: ['небо'], pred: ['стало', 'прозорим'], predOpt: ['надзвичайно'], subjType: 'noun', predType: 'nominal',
+    explain: '<b>небо</b> — підмет (що?), виражений <b>іменником</b>.<br><b>стало прозорим</b> — <b>складений іменний присудок</b>: дієслово-зв’язка <i>стало</i> + іменна частина, виражена прикметником <i>прозорим</i>. Слово «надзвичайно» уточнює, наскільки прозорим.'
+  },
+  {
+    words: ['учні', 'прагнуть', 'відкривати', 'нові', 'горизонти'],
+    canonical: ['учні', 'прагнуть', 'відкривати', 'нові', 'горизонти'],
+    rules: [
+      { a: 'нові', b: 'горизонти', type: 'adj', hint: 'Слово «нові» пояснює, які саме горизонти, — постав його поруч зі словом «горизонти».' },
+      { a: 'прагнуть', b: 'відкривати', type: 'before', hint: 'Спершу прагнемо, а потім — що робити? Дієслово «прагнуть» має стояти перед інфінітивом «відкривати».' }
+    ],
+    why: 'Слово «нові» стоїть поруч з іменником «горизонти», а «прагнуть» — перед інфінітивом «відкривати».',
+    subj: ['учні'], pred: ['прагнуть', 'відкривати'], predOpt: [], subjType: 'noun', predType: 'verbal',
+    explain: '<b>учні</b> — підмет (хто?), виражений <b>іменником</b>.<br><b>прагнуть відкривати</b> — <b>складений дієслівний присудок</b>: допоміжне дієслово <i>прагнуть</i> + неозначена форма дієслова (інфінітив) <i>відкривати</i>.'
+  }
+];
+function checkRules(line, rules) {
+  const hints = [];
+  for (const r of rules) {
+    const ia = line.indexOf(r.a), ib = line.indexOf(r.b);
+    let ok = true;
+    if (r.type === 'next') ok = ib === ia + 1;
+    else if (r.type === 'adj') ok = Math.abs(ia - ib) === 1;
+    else if (r.type === 'before') ok = ia < ib;
+    if (!ok) hints.push(r.hint);
+  }
+  return hints;
+}
+
+function Station1() {
+  return StationShell(1, 'Біля підніжжя кожен альпініст перевіряє спорядження. Наше спорядження — слова! Збери з них речення, а потім знайди його «каркас» — граматичну основу.',
+    S1.map((set, i) => ({ label: 'Речення ' + (i + 1), render: (box, next) => s1Step(box, set, i, next) })));
+}
+function s1Step(box, set, idx, next) {
+  box.append(taskHead(`Етап 1 · Набір слів ${idx + 1} з 3`, 'Склади речення з поданих слів',
+    'Перетягни слова в рядок або просто торкнися слова. Щоб змінити порядок, перетягни слово в рядку на нове місце. Велика літера й крапка з’являться самі.'));
+  let bank = shuffleDiff(set.words, set.canonical), line = [], locked = false;
+  const lineZone = el('div', { class: 'zone line', 'data-zone': 'line' });
+  const bankZone = el('div', { class: 'zone bank', 'data-zone': 'bank' });
+  function mk(w, from, i) {
+    const c = el('button', { class: 'chip', type: 'button' }, from === 'line' && i === 0 ? cap(w) : w);
+    makeDraggable(c, {
+      disabled: () => locked,
+      onTap() { if (from === 'bank') { bank.splice(i, 1); line.push(w); } else { line.splice(i, 1); bank.push(w); } draw(); },
+      onDrop(z, x, y) {
+        if (!z) return;
+        if (z === lineZone) {
+          const at = insertIndex(lineZone, x, y, c);
+          if (from === 'bank') bank.splice(i, 1); else line.splice(i, 1);
+          line.splice(at, 0, w);
+        } else if (z === bankZone && from === 'line') { line.splice(i, 1); bank.push(w); }
+        draw();
+      }
+    });
+    return c;
+  }
+  function draw() {
+    lineZone.innerHTML = ''; bankZone.innerHTML = '';
+    if (!line.length) lineZone.append(el('span', { class: 'placeholder' }, '⬇ Перетягни сюди слова, щоб скласти речення…'));
+    line.forEach((w, i) => {
+      const c = mk(w, 'line', i);
+      lineZone.append(i === line.length - 1 ? el('span', { class: 'tail' }, c, el('span', { class: 'dot' }, '.')) : c);
+    });
+    bank.forEach((w, i) => bankZone.append(mk(w, 'bank', i)));
+    if (!bank.length && !locked) bankZone.append(el('span', { class: 'muted', style: { fontWeight: 700 } }, 'Усі слова в реченні! Натисни «Перевірити».'));
+  }
+  const ctr = Controls({
+    check() {
+      if (bank.length) return { incomplete: 'Використай усі слова з набору — кожне з них знадобиться в реченні.' };
+      const hints = checkRules(line, set.rules);
+      if (!hints.length) return { ok: true, html: `Твоє речення: <b>${esc(sentence(line))}</b><br>${set.why}<br><br>👇 Тепер — наступний етап: знайди граматичну основу.` };
+      return { ok: false, html: 'Підказки провідника:<br>' + hints.map(h => '• ' + h).join('<br>') };
+    },
+    reveal() { line = set.canonical.slice(); bank = []; draw(); return `Один із правильних варіантів: <b>${esc(sentence(line))}</b><br>${set.why}`; },
+    onSolved() { locked = true; lineZone.classList.add('locked'); bankZone.hidden = true; zl2.hidden = true; draw(); openBasis(); }
+  });
+  const zl2 = el('div', { class: 'zlabel' }, '🎒 Рюкзак зі словами');
+  box.append(el('div', { class: 'zlabel' }, '🧩 Твоє речення'), lineZone, zl2, bankZone, ctr.node);
+  draw();
+  function openBasis() {
+    const part = s1Basis(set, line.slice(), next, idx === S1.length - 1);
+    box.append(part);
+    setTimeout(() => part.scrollIntoView({ behavior: 'smooth', block: 'start' }), 900);
+  }
+}
+function s1Basis(set, words, next, last) {
+  const marks = {}; let tool = 'subj', locked = false;
+  const wrap = el('div', { class: 'subtask fade-in' });
+  wrap.append(taskHead('Етап 2', 'Знайди граматичну основу', 'Обери «олівець» і торкнися потрібних слів. Підмет підкреслюємо однією лінією, присудок — двома. Повторний дотик стирає позначку.', true));
+  const tSubj = el('button', { class: 'tool active', type: 'button' }, el('span', { class: 'sample s1' }), 'Підмет (хто? що?)');
+  const tPred = el('button', { class: 'tool', type: 'button' }, el('span', { class: 'sample s2' }), 'Присудок (що робить? яким є?)');
+  tSubj.onclick = () => { tool = 'subj'; tSubj.classList.add('active'); tPred.classList.remove('active'); };
+  tPred.onclick = () => { tool = 'pred'; tPred.classList.add('active'); tSubj.classList.remove('active'); };
+  const row = el('div', { class: 'mark-row' });
+  function draw() {
+    row.innerHTML = '';
+    words.forEach((w, i) => row.append(el('button', {
+      class: 'mw' + (marks[w] ? ' ' + marks[w] : ''), type: 'button',
+      onclick: () => { if (locked) return; marks[w] = marks[w] === tool ? null : tool; draw(); }
+    }, i === 0 ? cap(w) : w)));
+    row.append(el('span', { class: 'mw', style: { cursor: 'default' } }, '.'));
+  }
+  draw();
+  const g1 = ChoiceGroup('Підмет виражений…', [{ v: 'noun', t: 'іменником' }, { v: 'pron', t: 'займенником' }, { v: 'num', t: 'числівником' }, { v: 'inf', t: 'неозначеною формою дієслова' }]);
+  const g2 = ChoiceGroup('Тип присудка…', [{ v: 'simple', t: 'простий дієслівний' }, { v: 'verbal', t: 'складений дієслівний' }, { v: 'nominal', t: 'складений іменний' }]);
+  const ctr = Controls({
+    nextLabel: last ? 'Завершити станцію 🏁' : 'Наступне речення →',
+    check() {
+      const subj = words.filter(w => marks[w] === 'subj'), pred = words.filter(w => marks[w] === 'pred');
+      if (!subj.length || !pred.length) return { incomplete: 'Познач і підмет (одна лінія), і присудок (дві лінії).' };
+      if (!g1.value || !g2.value) return { incomplete: 'Обери, чим виражений підмет і який тип присудка.' };
+      const subjOK = sameSet(subj, set.subj);
+      const predOK = set.pred.every(w => pred.includes(w)) && pred.every(w => set.pred.includes(w) || set.predOpt.includes(w));
+      const stOK = g1.value === set.subjType, ptOK = g2.value === set.predType;
+      if (subjOK && predOK && stOK && ptOK) return { ok: true, html: set.explain };
+      const h = [];
+      h.push(subjOK ? '✅ Підмет знайдено правильно.' : '🔸 Підмет: знайди слово, яке відповідає на питання <i>хто?</i> або <i>що?</i> і називає того, хто діє.');
+      h.push(predOK ? '✅ Присудок знайдено правильно.' : '🔸 Присудок: що робить (що зробив, яким став) підмет? Перевір, чи всі частини присудка позначено і чи немає зайвих слів.');
+      if (!stOK) h.push('🔸 Подумай, до якої частини мови належить підмет.');
+      if (!ptOK) h.push('🔸 Порахуй, зі скількох слів складається присудок і яке з них несе головне значення.');
+      return { ok: false, html: h.join('<br>') };
+    },
+    reveal() {
+      words.forEach(w => { marks[w] = set.subj.includes(w) ? 'subj' : set.pred.includes(w) ? 'pred' : null; });
+      draw(); g1.set(set.subjType); g2.set(set.predType); return set.explain;
+    },
+    onSolved() { locked = true; g1.lock(); g2.lock(); },
+    next
+  });
+  wrap.append(el('div', { class: 'tools' }, tSubj, tPred), row, g1.node, g2.node, ctr.node);
+  return wrap;
+}
+
+/* =========================================================
+   СТАНЦІЯ 2 — МОВНИЙ ДЕТЕКТИВ
+   ========================================================= */
+const CATS = [
+  { id: 'base', name: 'Граматична основа', ico: '🧱', c: '#0c4a6e' },
+  { id: 'oznach', name: 'Означення', ico: '🌿', c: '#15803d' },
+  { id: 'dodatok', name: 'Додаток', ico: '🎒', c: '#7c3aed' },
+  { id: 'prykl', name: 'Прикладка', ico: '🏷️', c: '#db2777' },
+  { id: 'obst_m', name: 'Обставина місця', ico: '📍', c: '#ea580c' },
+  { id: 'obst_s', name: 'Обставина способу дії', ico: '🌀', c: '#b45309' },
+  { id: 'obst_meta', name: 'Обставина мети', ico: '🎯', c: '#0891b2' },
+  { id: 'porivn', name: 'Порівняльний зворот', ico: '🪞', c: '#2563eb' }
+];
+const S2 = [
+  {
+    segs: [['Маленька', 'a'], ['стежина', 'b'], ['вела', 'c'], ['до', 'd'], ['високої', 'e'], ['гори', 'd'], ['.']],
+    ans: { a: ['oznach'], b: ['base'], c: ['base'], d: ['obst_m'], e: ['oznach'] },
+    hints: { a: 'постав питання від слова «стежина»: стежина (яка?)', b: 'про що йдеться в реченні? (що?)', c: 'що робила стежина?', d: 'постав питання від присудка: вела (куди?)', e: 'постав питання від слова «гори»: гори (якої?)' },
+    explain: '<b>стежина вела</b> — граматична основа.<br><b>Маленька, високої</b> — узгоджені означення (яка? якої?).<br><b>до гори</b> — обставина місця (вела куди?). Прийменник завжди «мандрує» разом зі своїм іменником.'
+  },
+  {
+    segs: [['Озеро', 'a'], ['Синевир', 'b'], ['виблискувало', 'c'], [','], ['наче дзеркало', 'd'], ['.']],
+    ans: { a: ['base'], b: ['prykl'], c: ['base'], d: ['porivn', 'obst_s'] },
+    hints: { a: 'що виблискувало?', b: 'це ще одна назва того самого предмета — озера. Який другорядний член дає предметові іншу назву?', c: 'що робило озеро?', d: 'виблискувало (як?) — і зверни увагу на слово «наче».' },
+    explain: '<b>Озеро виблискувало</b> — граматична основа.<br><b>Синевир</b> — прикладка: власна географічна назва при загальній (пишемо без лапок і без дефіса).<br><b>наче дзеркало</b> — порівняльний зворот; у реченні він виконує роль обставини способу дії і виділяється комою.'
+  },
+  {
+    segs: [['Мандрівники', 'a'], ['зупинилися', 'b'], ['перепочити', 'c'], ['біля джерела', 'd'], ['.']],
+    ans: { a: ['base'], b: ['base'], c: ['obst_meta'], d: ['obst_m'] },
+    hints: { a: 'хто зупинився?', b: 'що зробили мандрівники?', c: 'зупинилися (з якою метою? навіщо?)', d: 'зупинилися (де?)' },
+    explain: '<b>Мандрівники зупинилися</b> — граматична основа.<br><b>перепочити</b> — обставина мети (навіщо зупинилися?). Увага, пастка! Це <i>не</i> складений присудок: «зупинилися» не є допоміжним дієсловом, а інфінітив називає мету.<br><b>біля джерела</b> — обставина місця (де?).'
+  },
+  {
+    segs: [['Досвідчений', 'a'], ['провідник', 'b'], ['уважно', 'c'], ['розглядав', 'd'], ['карту', 'e'], ['маршруту', 'f'], ['.']],
+    ans: { a: ['oznach'], b: ['base'], c: ['obst_s'], d: ['base'], e: ['dodatok'], f: ['oznach'] },
+    hints: { a: 'провідник (який?)', b: 'хто розглядав?', c: 'розглядав (як?)', d: 'що робив провідник?', e: 'розглядав (що?) — це питання знахідного відмінка', f: 'карту (яку саме? чого?) — це слово вказує на ознаку карти' },
+    explain: '<b>провідник розглядав</b> — граматична основа.<br><b>Досвідчений</b> — узгоджене означення (який?).<br><b>уважно</b> — обставина способу дії (як?).<br><b>карту</b> — додаток (що?).<br><b>маршруту</b> — неузгоджене означення (карту якого? чого? — маршруту).'
+  }
+];
+function Station2() {
+  const steps = S2.map((d, i) => ({ label: 'Справа №' + (i + 1), render: (box, next) => s2Step(box, d, i, next) }));
+  steps.push({ label: '🕵️ Знайди помилку', render: (box, next) => s2Errors(box, next) });
+  return StationShell(2, 'На скелі граматики сховалися другорядні члени речення. Стань детективом: розклади кожне слово на його «поличку» — і таємниця розкриється!', steps);
+}
+function s2Step(box, data, idx, next) {
+  box.append(taskHead(`Справа №${idx + 1} з ${S2.length}`, 'Розклади слова речення по поличках',
+    'Перетягни слово на поличку або торкнися слова, а потім — полички. Щоб перекласти слово, просто обери його знову. Прийменник завжди йде разом зі своїм іменником.'));
+  const ids = [], groups = {};
+  data.segs.forEach((s, i) => { if (s[1]) { if (!groups[s[1]]) { groups[s[1]] = []; ids.push(s[1]); } groups[s[1]].push(i); } });
+  const label = id => { const ix = groups[id]; const contiguous = ix.every((v, k) => k === 0 || v === ix[k - 1] + 1); return ix.map(i => data.segs[i][0]).join(contiguous ? ' ' : ' … '); };
+  const assign = {}, status = {}; let selected = null, locked = false;
+  const disp = el('p', { class: 'sent-display' });
+  const pool = el('div', { class: 'zone pool', 'data-zone': 'pool' });
+  const grid = el('div', { class: 'buckets' });
+  const bucketItems = {};
+  function place(id, zid) { if (locked) return; assign[id] = zid === 'pool' ? null : zid; delete status[id]; selected = null; draw(); }
+  pool.addEventListener('click', () => { if (selected) place(selected, 'pool'); });
+  CATS.forEach(c => {
+    const bi = el('div', { class: 'bi' });
+    bucketItems[c.id] = bi;
+    const b = el('div', { class: 'zone bucket', 'data-zone': c.id, style: { '--c': c.c }, role: 'button', tabindex: '0', 'aria-label': 'Поличка: ' + c.name },
+      el('div', { class: 'bh' }, el('span', {}, c.ico), c.name), bi);
+    b.addEventListener('click', () => { if (selected) place(selected, c.id); });
+    b.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && selected) { e.preventDefault(); place(selected, c.id); } });
+    grid.append(b);
+  });
+  function chip(id) {
+    const c = el('button', { class: 'chip' + (selected === id ? ' selected' : '') + (status[id] ? ' ' + status[id] : ''), type: 'button' }, label(id));
+    makeDraggable(c, {
+      disabled: () => locked,
+      onTap() {
+        if (selected && selected !== id && assign[id] && assign[selected] !== assign[id]) { place(selected, assign[id]); return; }
+        selected = selected === id ? null : id; draw();
+      },
+      onDrop(z) { if (z) place(id, z.dataset.zone); }
+    });
+    return c;
+  }
+  function draw() {
+    disp.innerHTML = '';
+    data.segs.forEach((s, i) => {
+      if (!s[1]) { disp.append(s[0]); return; }
+      if (i > 0) disp.append(' ');
+      const cat = assign[s[1]];
+      disp.append(el('span', { class: 'w' + (cat ? ' u-' + cat : '') }, s[0]));
+    });
+    pool.innerHTML = '';
+    Object.values(bucketItems).forEach(b => b.innerHTML = '');
+    ids.forEach(id => { if (assign[id]) bucketItems[assign[id]].append(chip(id)); else pool.append(chip(id)); });
+    if (!pool.children.length) pool.append(el('span', { class: 'muted', style: { fontWeight: 700 } }, locked ? '🔍 Справу розкрито!' : 'Усі слова розкладено! Натисни «Перевірити».'));
+  }
+  const ctr = Controls({
+    nextLabel: 'Наступна справа →',
+    check() {
+      if (ids.some(id => !assign[id])) return { incomplete: 'Розклади по поличках усі слова — навіть підмет і присудок (для них є поличка «Граматична основа»).' };
+      const wrong = ids.filter(id => !data.ans[id].includes(assign[id]));
+      ids.forEach(id => status[id] = wrong.includes(id) ? 'wrong' : 'right');
+      draw();
+      if (!wrong.length) return { ok: true, html: data.explain };
+      return { ok: false, html: 'Слова з помаранчевою рамкою ще шукають свою поличку. Підказки детектива:<br>' + wrong.map(id => `• <b>${esc(label(id))}</b>: ${data.hints[id]}`).join('<br>') };
+    },
+    reveal() { ids.forEach(id => { assign[id] = data.ans[id][0]; status[id] = 'right'; }); draw(); return data.explain; },
+    onSolved() { locked = true; selected = null; draw(); },
+    next
+  });
+  box.append(el('div', { class: 'zlabel' }, '📜 Речення-загадка'), disp,
+    el('div', { class: 'zlabel' }, '🔎 Слова-сліди'), pool,
+    el('div', { class: 'zlabel' }, '🗄️ Полички детектива'), grid,
+    el('div', { class: 'legend-hint' }, 'Колір і лінія в реченні змінюються так, як ми підкреслюємо члени речення в зошиті: означення — хвиляста, додаток — пунктир, обставина — крапки.'),
+    ctr.node);
+  draw();
+}
+const ERR = [
+  { wrong: 'Біля водоспаду співала дівчина красуня.', right: 'Біля водоспаду співала дівчина-красуня.',
+    hint: 'Тут поруч стоять дві загальні назви, що називають ту саму особу. Як їх поєднати на письмі?',
+    rule: 'Дві загальні назви (означуване слово + прикладка) пишемо через дефіс: <b>дівчина-красуня</b>.' },
+  { wrong: 'Наша експедиція стартувала в місті-Києві.', right: 'Наша експедиція стартувала в місті Києві.',
+    hint: 'Загальна назва стоїть ПЕРЕД власною. Чи потрібен тут дефіс?',
+    rule: 'Якщо загальна назва стоїть перед власною, дефіс не ставимо: <b>у місті Києві</b>.' },
+  { wrong: 'Мандрівники милувалися Дніпром рікою.', right: 'Мандрівники милувалися Дніпром-рікою.',
+    hint: 'Тут загальна назва стоїть ПІСЛЯ власної. Що ставимо між ними?',
+    rule: 'Якщо загальна назва стоїть після власної, пишемо дефіс: <b>Дніпром-рікою</b>.' },
+  { wrong: 'Найвища точка України — гора-Говерла.', right: 'Найвища точка України — гора Говерла.',
+    hint: 'Слово «гора» — загальна назва, і стоїть вона перед власною. Що тут зайве?',
+    rule: 'Загальна назва перед власною географічною — без дефіса і без лапок: <b>гора Говерла</b>.' },
+  { wrong: 'У рюкзаку лежав журнал Пізнайко.', right: 'У рюкзаку лежав журнал «Пізнайко».',
+    hint: 'Це умовна назва журналу. Як ми виділяємо такі назви на письмі?',
+    rule: 'Умовні назви журналів, газет, фільмів, книжок беремо в лапки: <b>журнал «Пізнайко»</b>. А от географічні назви — без лапок.' }
+];
+function normSent(s) {
+  return s.replace(/[\u2018\u2019\u02BC`]/g, '\'')
+    .replace(/["\u201C\u201E\u201D]\s*([^"\u201C\u201E\u201D«»]+?)\s*["\u201D\u201C]/g, '«$1»')
+    .replace(/[\u2010\u2011]/g, '-')
+    .replace(/\s+/g, ' ').trim().replace(/[.!]+$/, '').toLowerCase();
+}
+function s2Errors(box, next) {
+  box.append(taskHead('Міні-випробування', '🕵️ Знайди мовну помилку',
+    'У кожному реченні сховалася помилка в написанні прикладки. Виправ речення просто в полі: додай або прибери дефіс, постав лапки «…».'));
+  const items = ERR.map((e, i) => {
+    const inp = el('input', { class: 'txt', type: 'text', value: e.wrong, spellcheck: 'false', autocomplete: 'off', autocapitalize: 'off', 'aria-label': 'Речення ' + (i + 1) });
+    const stat = el('div', { class: 'stat' }, '✏️');
+    const note = el('div', { class: 'note', hidden: true });
+    const row = el('div', { class: 'err-item' }, el('div', { class: 'n' }, i + 1), inp, stat, note);
+    const reset = el('button', { class: 'btn btn-ghost btn-small', type: 'button', style: { marginTop: '4px' }, onclick: () => { inp.value = e.wrong; row.classList.remove('ok', 'no'); stat.textContent = '✏️'; note.hidden = true; } }, '↺ Повернути');
+    return { e, inp, stat, note, row, reset };
+  });
+  const list = el('div', {});
+  items.forEach(it => list.append(it.row));
+  box.append(list, el('div', { class: 'btnrow', style: { marginTop: '0' } },
+    el('button', { class: 'btn btn-ghost btn-small', type: 'button', onclick: () => items.forEach(it => it.reset.click()) }, '↺ Повернути всі речення до початкового вигляду')));
+  const ctr = Controls({
+    nextLabel: 'Завершити станцію 🏁', keepCheck: false,
+    check() {
+      let allOk = true;
+      items.forEach(it => {
+        const ok = normSent(it.inp.value) === normSent(it.e.right);
+        const same = normSent(it.inp.value) === normSent(it.e.wrong);
+        it.row.classList.toggle('ok', ok); it.row.classList.toggle('no', !ok);
+        it.stat.textContent = ok ? '✅' : '🔸';
+        it.note.hidden = false;
+        it.note.innerHTML = ok ? '✔ ' + it.e.rule : (same ? 'Речення ще не змінене. ' : '') + '💡 ' + it.e.hint;
+        if (!ok) allOk = false;
+      });
+      if (allOk) return { ok: true, html: 'Усі прикладки записано правильно — справжня детективна робота!' };
+      return { ok: false, html: 'Подивися на речення з помаранчевою позначкою і прочитай підказку під ним.' };
+    },
+    reveal() {
+      items.forEach(it => { it.inp.value = it.e.right; it.row.classList.add('ok'); it.row.classList.remove('no'); it.stat.textContent = '✅'; it.note.hidden = false; it.note.innerHTML = '✔ ' + it.e.rule; });
+      return 'Правильні варіанти — у полях вище, а під кожним реченням є правило.';
+    },
+    onSolved() { items.forEach(it => it.inp.readOnly = true); },
+    next
+  });
+  box.append(ctr.node);
+}
+
+/* =========================================================
+   СТАНЦІЯ 3 — МАЙСТЕРНЯ РЕЧЕНЬ
+   ========================================================= */
+const P_LEFT = ['почав', 'хотів', 'прагнув', 'був', 'став'];
+const P_RIGHT = ['навчатися', 'працювати', 'перемогти', 'щасливий', 'досвідченим'];
+const P_VALID = { почав: ['навчатися', 'працювати'], хотів: ['навчатися', 'працювати', 'перемогти'], прагнув: ['навчатися', 'працювати', 'перемогти'], був: ['щасливий', 'досвідченим'], став: ['досвідченим'] };
+const P_KIND = { навчатися: 'sdp', працювати: 'sdp', перемогти: 'sdp', щасливий: 'sip', досвідченим: 'sip' };
+const P_CANON = [['хотів', 'навчатися'], ['почав', 'працювати'], ['прагнув', 'перемогти'], ['був', 'щасливий'], ['став', 'досвідченим']];
+
+function Station3() {
+  return StationShell(3, 'Гірський перевал — це майстерня, де речення збирають, перебудовують і прикрашають. Бери інструменти!', [
+    { label: '🔧 Збери присудок', render: s3Pairs },
+    { label: '🔀 Зміни маршрут', render: s3Inversion },
+    { label: '✨ Порівняй і здивуй', render: s3Compare }
+  ]);
+}
+function s3Pairs(box, next) {
+  box.append(taskHead('Вправа 1', '🔧 Збери присудок',
+    'Крок 1: з’єднай картки в пари — торкнися картки зліва, потім справа (або перетягни праву картку на ліву). Крок 2: перенеси кожен зібраний присудок у потрібний намет.'));
+  let pairs = [], selL = null, selR = null, selP = null, locked = false, status = {};
+  const rightOrder = shuffle(P_RIGHT.slice());
+  const colL = el('div', { class: 'col' }), colR = el('div', { class: 'col' });
+  const pool = el('div', { class: 'zone pool', 'data-zone': 'pool' });
+  const tents = {};
+  const mkTent = (id, title, formula, c, bg) => {
+    const bi = el('div', { class: 'bi' });
+    tents[id] = bi;
+    const t = el('div', { class: 'zone tent', 'data-zone': id, style: { '--c': c, '--bg': bg } }, el('div', { class: 'th' }, title), el('div', { class: 'tf' }, formula), bi);
+    t.addEventListener('click', () => { if (selP !== null) moveP(selP, id); });
+    return t;
+  };
+  const tentBox = el('div', { class: 'tents' },
+    mkTent('sdp', '⛺ Складений дієслівний', 'допоміжне дієслово + інфінітив (що робити?)', '#0e7490', '#ecfeff'),
+    mkTent('sip', '⛺ Складений іменний', 'дієслово-зв’язка + іменна частина (який? ким?)', '#a16207', '#fefce8'));
+  pool.addEventListener('click', () => { if (selP !== null) moveP(selP, null); });
+  const usedL = () => pairs.map(p => p.l), usedR = () => pairs.map(p => p.r);
+  function makePair(l, r) { if (locked) return; pairs.push({ l, r, bin: null }); selL = selR = null; draw(); }
+  function moveP(i, bin) { if (locked) return; pairs[i].bin = bin; delete status[pairs[i].l]; selP = null; draw(); }
+  function pairChip(p, i) {
+    const c = el('button', { class: 'chip' + (selP === i ? ' selected' : '') + (status[p.l] ? ' ' + status[p.l] : ''), type: 'button' }, `${p.l} ${p.r}`);
+    makeDraggable(c, {
+      disabled: () => locked,
+      onTap() { selP = selP === i ? null : i; draw(); },
+      onDrop(z) { if (!z) return; const id = z.dataset.zone; if (id === 'sdp' || id === 'sip') moveP(i, id); else if (id === 'pool') moveP(i, null); }
+    });
+    const x = el('button', { class: 'unpair', type: 'button', title: 'Роз’єднати пару', 'aria-label': 'Роз’єднати пару', onclick: e => { e.stopPropagation(); if (locked) return; pairs.splice(i, 1); delete status[p.l]; selP = null; draw(); } }, '✕');
+    return el('span', { class: 'pairwrap' }, c, locked ? null : x);
+  }
+  function draw() {
+    colL.innerHTML = ''; colR.innerHTML = '';
+    colL.append(el('h4', {}, 'ПОЧАТОК ПРИСУДКА'));
+    colR.append(el('h4', {}, 'ДРУГА ЧАСТИНА'));
+    P_LEFT.filter(w => !usedL().includes(w)).forEach(w => {
+      colL.append(el('button', { class: 'lcard zone' + (selL === w ? ' selected' : ''), 'data-zone': 'L:' + w, type: 'button', onclick: () => { if (locked) return; if (selR) makePair(w, selR); else { selL = selL === w ? null : w; draw(); } } }, w));
+    });
+    P_RIGHT.filter(w => !usedR().includes(w)).sort((a, b) => rightOrder.indexOf(a) - rightOrder.indexOf(b)).forEach(w => {
+      const c = el('button', { class: 'chip' + (selR === w ? ' selected' : ''), type: 'button' }, w);
+      makeDraggable(c, {
+        disabled: () => locked,
+        onTap() { if (selL) makePair(selL, w); else { selR = selR === w ? null : w; draw(); } },
+        onDrop(z) { if (z && z.dataset.zone.startsWith('L:')) makePair(z.dataset.zone.slice(2), w); }
+      });
+      colR.append(c);
+    });
+    if (colL.children.length === 1) colL.append(el('span', { class: 'muted', style: { fontWeight: 700 } }, 'Усі картки з’єднано ✓'));
+    if (colR.children.length === 1) colR.append(el('span', { class: 'muted', style: { fontWeight: 700 } }, 'Усі картки з’єднано ✓'));
+    pool.innerHTML = ''; tents.sdp.innerHTML = ''; tents.sip.innerHTML = '';
+    pairs.forEach((p, i) => (p.bin ? tents[p.bin] : pool).append(pairChip(p, i)));
+    if (!pool.children.length) pool.append(el('span', { class: 'muted', style: { fontWeight: 700 } }, pairs.length ? 'Тут з’являтимуться зібрані присудки.' : 'Тут з’являться присудки, які ти збереш.'));
+  }
+  const ctr = Controls({
+    check() {
+      if (pairs.length < 5) return { incomplete: 'З’єднай усі картки в пари — має вийти п’ять присудків.' };
+      if (pairs.some(p => !p.bin)) return { incomplete: 'Розсели всі зібрані присудки по двох наметах.' };
+      const h = [];
+      pairs.forEach(p => {
+        const valid = P_VALID[p.l].includes(p.r), binOk = p.bin === P_KIND[p.r];
+        status[p.l] = valid && binOk ? 'right' : 'wrong';
+        if (!valid) {
+          if (p.l === 'почав' && p.r === 'перемогти') h.push('• «почав перемогти» — так не кажуть: після «почав» уживаємо дієслово недоконаного виду (що робити?).');
+          else if ((p.l === 'був' || p.l === 'став') && P_KIND[p.r] === 'sdp') h.push(`• «${p.l} ${p.r}» — дієслово-зв’язка «${p.l}» поєднується з прикметником чи іменником, а не з інфінітивом.`);
+          else if (P_KIND[p.r] === 'sip') h.push(`• «${p.l} ${p.r}» — після «${p.l}» потрібна неозначена форма дієслова (що робити? що зробити?).`);
+          else h.push(`• «${p.l} ${p.r}» — після «став» у сучасній мові вживаємо орудний відмінок: став (яким?) …`);
+        } else if (!binOk) h.push(`• «${p.l} ${p.r}» — подивись на другу частину: це інфінітив чи прикметник/іменник? Від цього залежить намет.`);
+      });
+      draw();
+      if (!h.length) return { ok: true, html: '<b>Складений дієслівний присудок</b> = допоміжне дієслово (<i>хотів, почав, прагнув</i>) + інфінітив.<br><b>Складений іменний присудок</b> = дієслово-зв’язка (<i>був, став</i>) + іменна частина (прикметник, іменник).' };
+      return { ok: false, html: h.join('<br>') };
+    },
+    reveal() {
+      pairs = P_CANON.map(([l, r]) => ({ l, r, bin: P_KIND[r] }));
+      pairs.forEach(p => status[p.l] = 'right'); selL = selR = selP = null; draw();
+      return '<b>хотів навчатися, почав працювати, прагнув перемогти</b> — складені дієслівні (допоміжне дієслово + інфінітив).<br><b>був щасливий, став досвідченим</b> — складені іменні (зв’язка + прикметник).';
+    },
+    onSolved() { locked = true; selL = selR = selP = null; draw(); },
+    next
+  });
+  box.append(el('div', { class: 'pairgrid' }, colL, colR), el('div', { class: 'zlabel' }, '🧰 Зібрані присудки'), pool, el('div', { class: 'zlabel' }, '🏕️ Табір присудків'), tentBox, ctr.node);
+  draw();
+}
+const INV_ORIG = ['золотаве', 'сонце', 'освітлювало', 'вершини', 'гір'];
+function s3Inversion(box, next) {
+  box.append(taskHead('Вправа 2', '🔀 Зміни маршрут речення',
+    'Перебудуй речення так, щоб утворилася інверсія — непрямий порядок слів. Перетягуй слова на нове місце або торкнися двох слів, щоб поміняти їх місцями.'));
+  box.append(el('div', { class: 'ref-sent' }, el('small', {}, 'Прямий порядок слів'), 'Золотаве сонце освітлювало вершини гір.'));
+  let line = INV_ORIG.slice(), sel = null, locked = false;
+  const zone = el('div', { class: 'zone line', 'data-zone': 'inv' });
+  function draw() {
+    zone.innerHTML = '';
+    line.forEach((w, i) => {
+      const c = el('button', { class: 'chip' + (sel === i ? ' selected' : ''), type: 'button' }, i === 0 ? cap(w) : w);
+      makeDraggable(c, {
+        disabled: () => locked,
+        onTap() { if (sel === null) sel = i; else if (sel === i) sel = null; else { [line[sel], line[i]] = [line[i], line[sel]]; sel = null; } draw(); },
+        onDrop(z, x, y) { if (z !== zone) return; const at = insertIndex(zone, x, y, c); line.splice(i, 1); line.splice(at, 0, w); sel = null; draw(); }
+      });
+      zone.append(i === line.length - 1 ? el('span', { class: 'tail' }, c, el('span', { class: 'dot' }, '.')) : c);
+    });
+  }
+  draw();
+  const describe = () => {
+    const ix = w => line.indexOf(w), f = [];
+    if (ix('освітлювало') < ix('сонце')) f.push('присудок <i>освітлювало</i> стоїть перед підметом <i>сонце</i>');
+    if (ix('сонце') < ix('золотаве')) f.push('узгоджене означення <i>золотаве</i> стоїть після означуваного слова');
+    if (ix('вершини') < ix('освітлювало')) f.push('додаток <i>вершини</i> стоїть перед присудком');
+    if (ix('гір') < ix('вершини')) f.push('неузгоджене означення <i>гір</i> стоїть перед означуваним словом');
+    return f;
+  };
+  const ctr = Controls({
+    check() {
+      if (line.join() === INV_ORIG.join()) return { ok: false, html: 'Поки що порядок слів прямий. Спробуй, наприклад, поставити присудок перед підметом або додаток на початок речення.' };
+      const h = [];
+      if (Math.abs(line.indexOf('золотаве') - line.indexOf('сонце')) !== 1) h.push('• «золотаве» і «сонце» — нерозлучні друзі: означення має стояти поруч зі словом, яке воно пояснює.');
+      if (Math.abs(line.indexOf('вершини') - line.indexOf('гір')) !== 1) h.push('• «вершини» і «гір» теж мають іти поруч: «гір» пояснює, які саме вершини.');
+      if (h.length) return { ok: false, html: h.join('<br>') };
+      const f = describe();
+      return { ok: true, html: `Твоє речення: <b>${esc(sentence(line))}</b><br>У ньому інверсія, бо ${f.join('; ')}.<br>Інверсія робить мовлення виразнішим та емоційнішим — нею часто користуються поети.` };
+    },
+    reveal() {
+      line = ['вершини', 'гір', 'освітлювало', 'золотаве', 'сонце']; sel = null; draw();
+      return `Наприклад: <b>Вершини гір освітлювало золотаве сонце.</b><br>Тут присудок стоїть перед підметом, а додаток — на початку речення. Ще один варіант: <b>Сонце золотаве освітлювало вершини гір</b> (означення після іменника).`;
+    },
+    onSolved() { locked = true; sel = null; draw(); },
+    next
+  });
+  box.append(el('div', { class: 'zlabel' }, '🧭 Новий маршрут речення'), zone,
+    el('div', { class: 'btnrow', style: { marginTop: '10px' } }, el('button', { class: 'btn btn-ghost btn-small', type: 'button', onclick: () => { if (locked) return; line = INV_ORIG.slice(); sel = null; draw(); } }, '↺ Повернути початковий порядок')),
+    ctr.node);
+}
+function s3Compare(box, next) {
+  box.append(taskHead('Вправа 3', '✨ Порівняй і здивуй',
+    'Доповни речення власним порівнянням. Обери сполучник і допиши, на що були схожі гірські вершини. Будь сміливим — тут немає єдиної правильної відповіді!'));
+  let conj = 'наче';
+  const conjs = ['наче', 'мов', 'ніби', 'неначе', 'немов', 'як'];
+  const conjSpan = el('span', { class: 'conj' }, conj);
+  const pills = el('div', { class: 'pills', style: { marginBottom: '12px' } });
+  const pbtns = conjs.map(c => { const b = el('button', { class: 'pill' + (c === conj ? ' on' : ''), type: 'button', onclick: () => { conj = c; conjSpan.textContent = c; pbtns.forEach((x, i) => x.classList.toggle('on', conjs[i] === c)); } }, c); pills.append(b); return b; });
+  const inp = el('input', { type: 'text', maxlength: 80, placeholder: 'допиши своє порівняння…', autocomplete: 'off', 'aria-label': 'Твоє порівняння' });
+  const ctr = Controls({
+    keepCheck: true, nextLabel: 'Завершити станцію 🏁',
+    check() {
+      let t = inp.value.trim().replace(/^[,\s]+/, '').replace(/[.!…\s]+$/, '');
+      const re = new RegExp('^(' + conjs.join('|') + ')\\s+', 'i');
+      t = t.replace(re, '');
+      if (t.length < 2) return { incomplete: 'Допиши порівняння: на що були схожі вершини?' };
+      if (!/[а-яіїєґ]/i.test(t)) return { incomplete: 'Напиши порівняння українськими словами.' };
+      const full = `Гірські вершини здіймалися над хмарами, ${conj} ${t}.`;
+      return { ok: true, html: `Твоє речення: <b>${esc(full)}</b><br>«${esc(conj + ' ' + t)}» — <b>порівняльний зворот</b>. Він виділяється комами й виконує роль <b>обставини способу дії</b>.<br>Хочеш — придумай ще одне порівняння і знову натисни «Перевірити».` };
+    },
+    next
+  });
+  box.append(el('div', { class: 'zlabel' }, '🔗 Обери сполучник'), pills,
+    el('div', { class: 'compare' }, 'Гірські вершини здіймалися над хмарами, ', conjSpan, ' ', inp, '.'),
+    el('div', { class: 'ideas' }, '💡 Підказка, якщо бракує натхнення: подумай про велетнів, вартових, кораблі, білі шапки, сходинки до неба…'),
+    ctr.node);
+  inp.addEventListener('keydown', e => { if (e.key === 'Enter') ctr.node.querySelector('.btn-primary').click(); });
+}
+
+/* =========================================================
+   СТАНЦІЯ 4 — СТВОРИ МОВНИЙ ШЕДЕВР
+   ========================================================= */
+const CONDS = [
+  { id: 'subj', name: 'Складений підмет', c: '#0c4a6e', ex: 'ми з однокласниками, кожен із нас, двоє друзів' },
+  { id: 'pred', name: 'Складений присудок', c: '#b91c1c', ex: 'почали підкорювати, стали сильнішими, прагнемо пізнати' },
+  { id: 'prykl', name: 'Прикладка', c: '#db2777', ex: 'учителька-наставниця, гора Говерла, мова-скарбниця' },
+  { id: 'obst', name: 'Обставина', c: '#ea580c', ex: 'щодня, наполегливо, на вершину, крок за кроком' },
+  { id: 'porivn', name: 'Порівняльний зворот', c: '#2563eb', ex: 'наче справжні альпіністи, мов орли' }
+];
+const INSPO = ['Ми з однокласниками', 'Кожен із нас', 'крок за кроком', 'наполегливо', 'почали підкорювати', 'стали досвідченішими', 'з учителькою-наставницею', 'вершину знань', 'наче справжні альпіністи', 'мов орли над Говерлою', 'рідну мову-скарбницю'];
+function Station4() {
+  return StationShell(4, 'Ти на вершині! Залишилася фінальна творча місія — створити власне речення, гідне цієї висоти. Експериментуй, грайся словами — тут немає неправильних шедеврів.', [
+    { label: '✍️ Напиши шедевр', render: s4Write }
+  ]);
+}
+function s4Write(box, next) {
+  box.append(taskHead('Фінальна місія', 'Тема: «Моя вершина знань»',
+    'Склади одне (або кілька) речень. Спробуй використати якнайбільше конструкцій зі списку. Торкнися підказки знизу — і вона з’явиться в тексті.'));
+  const conds = el('div', { class: 'conds' }, CONDS.map(c => el('div', { class: 'cond', style: { '--c': c.c } }, el('b', {}, c.name), el('span', {}, 'наприклад: ' + c.ex))));
+  const ta = el('textarea', { class: 'masterpiece', placeholder: 'Наприклад: Ми з однокласниками, наче справжні альпіністи, крок за кроком почали підкорювати вершину знань разом з учителькою-наставницею.', 'aria-label': 'Твій мовний шедевр', maxlength: 600 });
+  ta.value = S.masterpiece || '';
+  const inspo = el('div', { class: 'inspo' }, INSPO.map(w => el('button', { type: 'button', onclick: () => {
+    const s = ta.selectionStart ?? ta.value.length, e = ta.selectionEnd ?? ta.value.length;
+    const before = ta.value.slice(0, s), after = ta.value.slice(e);
+    const pad = before && !/\s$/.test(before) ? ' ' : '';
+    ta.value = before + pad + w + (after && !/^\s/.test(after) ? ' ' : '') + after;
+    ta.focus(); const pos = (before + pad + w).length; ta.setSelectionRange(pos, pos);
+    S.masterpiece = ta.value; save();
+  } }, '+ ' + w)));
+  ta.addEventListener('input', () => { S.masterpiece = ta.value; save(); });
+  const fb = el('div', { class: 'fbbox' });
+  const analyzeBox = el('div', {});
+  const bGo = el('button', { class: 'btn btn-primary', type: 'button' }, '🔭 Розглянути свій шедевр');
+  bGo.onclick = () => {
+    const t = ta.value.trim();
+    if (t.split(/\s+/).filter(Boolean).length < 4) { showFb(fb, 'note', 'Напиши хоча б одне речення з кількох слів — вершина чекає на твій шедевр!'); return; }
+    fb.innerHTML = ''; S.masterpiece = t; save();
+    writeBox.hidden = true;
+    analyzeBox.innerHTML = ''; analyzeBox.append(s4Analyze(t, () => { writeBox.hidden = false; analyzeBox.innerHTML = ''; ta.focus(); }, next));
+    setTimeout(() => analyzeBox.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
+  };
+  const writeBox = el('div', {}, conds, ta, el('div', { class: 'zlabel' }, '🪄 Слова-натхнення'), inspo, el('div', { class: 'btnrow' }, bGo), fb);
+  box.append(writeBox, analyzeBox);
+}
+function s4Analyze(text, back, next) {
+  const words = text.split(/\s+/).filter(Boolean);
+  const marks = {}; let tool = 'subj';
+  const wrap = el('div', { class: 'fade-in' });
+  wrap.append(taskHead('Етап 2', '🔍 Знайди конструкції у своєму реченні', 'Обери конструкцію (картку), а потім торкнися слів, які до неї належать. Знайди стільки, скільки вийде, — це твоє дослідження, а не контрольна!', true));
+  const condEls = {};
+  const condRow = el('div', { class: 'conds' }, CONDS.map(c => {
+    const d = el('div', { class: 'cond tool' + (c.id === tool ? ' active' : ''), style: { '--c': c.c }, role: 'button', tabindex: '0' }, el('b', {}, c.name), el('span', {}, 'наприклад: ' + c.ex));
+    const pick = () => { tool = c.id; Object.values(condEls).forEach(x => x.classList.remove('active')); d.classList.add('active'); };
+    d.addEventListener('click', pick); d.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
+    condEls[c.id] = d; return d;
+  }));
+  const row = el('div', { class: 'mwords' });
+  function draw() {
+    row.innerHTML = '';
+    words.forEach((w, i) => row.append(el('button', { class: 'mw' + (marks[i] ? ' c-' + marks[i] : ''), type: 'button', onclick: () => { marks[i] = marks[i] === tool ? null : tool; draw(); } }, w)));
+    const found = new Set(Object.values(marks).filter(Boolean));
+    CONDS.forEach(c => condEls[c.id].classList.toggle('found', found.has(c.id)));
+  }
+  draw();
+  // «Підзорна труба» — м'які підказки
+  const t = ' ' + text.toLowerCase().replace(/[’ʼ']/g, '\'') + ' ';
+  const tips = [];
+  const C = '(наче|мов|немов|ніби|неначе|немовби|мовби|неначебто|як)';
+  if (new RegExp('[\\s,]' + C + '\\s').test(t)) {
+    tips.push('Бачу порівняльний сполучник — схоже, у тебе є порівняльний зворот! 🌈');
+    if (!new RegExp(',\\s*' + C + '\\s').test(t)) tips.push('Перевір, чи виділено порівняльний зворот комами.');
+  } else tips.push('Порівняльного звороту поки не видно. Може, додаси «наче…» або «мов…»?');
+  if (/[а-яіїєґ']+-[а-яіїєґ']+/i.test(t)) tips.push('Слово з дефісом — можливо, це прикладка? 👀');
+  if (/\s(ми|я|ти|він|вона|вони|ви|брат|сестра|друг|подруга|клас|учні)\s+(з|із|зі)\s/.test(t) || /\s(двоє|троє|четверо|п'ятеро|кілька|декілька|багато|кожен|кожна|кожний|хтось|ніхто)\s/.test(t)) tips.push('Тут, здається, є складений підмет. 💪');
+  if (/\s(почав|почала|почали|починаю|починаємо|став|стала|стали|стало|стаю|стаємо|був|була|були|буду|будемо|хочу|хочемо|хотів|хотіла|хотіли|прагну|прагнемо|прагнув|прагнула|прагнули|мрію|мріємо|можу|можемо|змогли|зміг|змогла|продовжую|продовжуємо|вирішив|вирішила|вирішили|навчився|навчилася|навчилися|намагаюся|намагаємося|вміємо|вмію|люблю|любимо)\s/.test(t)) tips.push('Помічаю дієслово, з якого часто починається складений присудок. 🧗');
+  const scope = el('div', { class: 'scope' }, el('b', {}, '🔭 Підзорна труба провідника помітила:'), el('ul', {}, tips.map(x => el('li', {}, x))));
+  const fb = el('div', { class: 'fbbox' });
+  const bFin = el('button', { class: 'btn btn-sun', type: 'button', onclick: () => {
+    const found = new Set(Object.values(marks).filter(Boolean)).size;
+    const msg = found === 0 ? 'Твій шедевр готовий! Позначати конструкції не обов’язково — головне, що ти творив.' : found >= 4 ? 'Ого! Ти знайшов у своєму реченні майже всі конструкції. Справжній майстер слова!' : 'Чудове дослідження! Кожна знайдена конструкція — ще один крок до вершини.';
+    showFb(fb, 'ok', msg);
+    bFin.disabled = true;
+    setTimeout(next, 1400);
+  } }, '🚩 Встановити прапор на вершині');
+  wrap.append(condRow, row, scope, el('div', { class: 'btnrow' }, el('button', { class: 'btn btn-ghost', type: 'button', onclick: back }, '✏️ Повернутися до редагування'), bFin), fb);
+  return wrap;
+}
+
+/* =========================================================
+   ФІНАЛ
+   ========================================================= */
+function finalSVG() {
+  let trees = '';
+  for (let i = 0; i < 22; i++) { const x = 10 + i * 28 + (i % 2) * 8, y = 340 - (i % 3) * 5; trees += `<path d="M${x},${y - 34} L${x + 12},${y} L${x - 12},${y}Z" fill="${i % 2 ? '#14532d' : '#166534'}"/>`; }
+  return `<svg class="finalsvg" viewBox="0 0 600 340" role="img" aria-label="Вершина Говерли з українським прапором">
+  <defs><linearGradient id="fsk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#e0f2fe"/></linearGradient>
+  <linearGradient id="fpk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f9bc4"/><stop offset="1" stop-color="#2a7a6c"/></linearGradient></defs>
+  <rect width="600" height="340" fill="url(#fsk)"/>
+  <circle cx="500" cy="70" r="40" fill="#fde047"/><circle cx="500" cy="70" r="58" fill="#fde047" opacity=".25"/>
+  <g fill="#fff" opacity=".9"><ellipse cx="110" cy="80" rx="50" ry="16"/><ellipse cx="140" cy="70" rx="30" ry="18"/><ellipse cx="420" cy="140" rx="46" ry="13"/></g>
+  <path d="M0,250 L80,190 L150,220 L230,160 L300,200 L380,150 L470,210 L540,170 L600,200 L600,340 L0,340Z" fill="#a5d8ef"/>
+  <path d="M90,340 L220,200 L300,96 L380,200 L520,340Z" fill="url(#fpk)"/>
+  <path d="M300,96 L330,140 L318,136 L306,150 L294,134 L282,146 L272,138Z" fill="#fff"/>
+  <path d="M0,340 C120,300 220,318 330,306 C440,294 520,316 600,300 L600,340Z" fill="#22a454"/>
+  ${trees}
+  <line x1="300" y1="96" x2="300" y2="28" stroke="#334155" stroke-width="4" stroke-linecap="round"/>
+  <g transform="translate(302,30)"><g class="flag"><rect width="66" height="21" fill="#0057B7"/><rect y="21" width="66" height="21" fill="#FFD700"/></g></g>
+  <text x="300" y="122" text-anchor="middle" font-family="Unbounded,Nunito,sans-serif" font-weight="800" font-size="13" fill="#fff" stroke="#0c4a6e" stroke-width="3" paint-order="stroke">ГОВЕРЛА · 2061 м</text>
+</svg>`;
+}
+function FinalScreen() {
+  const mp = S.masterpiece && S.masterpiece.trim();
+  const sec = el('section', { class: 'final' }, el('div', { class: 'card' },
+    el('div', { html: finalSVG() }),
+    el('h1', {}, 'ВІТАЄМО! ТИ ПІДКОРИВ МОВНИЙ ЕВЕРЕСТ!'),
+    el('p', { class: 'motto' }, 'Ти пройшов довгий шлях, пригадав важливі правила, попрацював із реченнями та створив власний мовний шедевр. Пам’ятай: знання — це не вершина, на якій потрібно зупинитися, а шлях, яким цікаво йти далі!'),
+    mp ? el('div', { class: 'mp-card' }, el('small', {}, '✍️ Твій мовний шедевр на вершині'), '«' + mp + '»') : null,
+    el('div', { class: 'btnrow' },
+      el('button', { class: 'btn btn-sun bigbtn', type: 'button', onclick: () => { Confetti.rain(260); Confetti.burst(160); openDiploma(); } }, '🏆 Я ПІДКОРИВ МОВНИЙ ЕВЕРЕСТ!')),
+    el('div', { class: 'btnrow' },
+      el('button', { class: 'btn btn-ghost btn-small', type: 'button', onclick: () => go('map') }, '🗺️ Переглянути маршрут'),
+      el('button', { class: 'btn btn-ghost btn-small', type: 'button', onclick: () => { if (confirm('Почати нове сходження? Прогрес цієї експедиції буде скинуто.')) { S = { name: S.name, done: [false, false, false, false], screen: 'start', masterpiece: '' }; save(); go('start'); } } }, '↺ Нове сходження'))
+  ));
+  setTimeout(() => { Confetti.rain(220); Confetti.burst(120, innerWidth / 2, innerHeight * .3); }, 300);
+  return sec;
+}
+
+/* ---------- Модальні вікна ---------- */
+function openModal(content) {
+  const m = $('#modal'); m.innerHTML = '';
+  const close = () => { m.hidden = true; m.innerHTML = ''; };
+  const box = el('div', { class: 'mbox', role: 'dialog', 'aria-modal': 'true' },
+    el('button', { class: 'iconbtn close', type: 'button', 'aria-label': 'Закрити', onclick: close }, '✕'), content);
+  m.append(box); m.hidden = false;
+  m.onclick = e => { if (e.target === m) close(); };
+  document.addEventListener('keydown', function k(e) { if (e.key === 'Escape') { close(); document.removeEventListener('keydown', k); } });
+  return close;
+}
+function openRules() {
+  openModal(el('div', { class: 'rules', html: `
+  <h2>🎒 Рюкзак правил</h2>
+  <p class="muted">Короткі нотатки експедиції — заглядай сюди будь-коли.</p>
+  <h4>🧱 Граматична основа</h4>
+  <p><b>Підмет</b> (хто? що?) підкреслюємо однією лінією, <b>присудок</b> (що робить? який є? ким є?) — двома.</p>
+  <h4>🧗 Типи присудків</h4>
+  <ul>
+    <li><b>Простий дієслівний</b> — одне дієслово: <span class="ex">туристи піднялися</span>.</li>
+    <li><b>Складений дієслівний</b> — допоміжне дієслово + інфінітив: <span class="ex">почав працювати, прагнуть відкривати</span>.</li>
+    <li><b>Складений іменний</b> — дієслово-зв’язка + іменна частина: <span class="ex">став досвідченим, був щасливий</span>.</li>
+  </ul>
+  <h4>🌿 Другорядні члени речення</h4>
+  <ul>
+    <li><b>Означення</b> (який? чий? котрий?) — хвиляста лінія. Буває узгоджене (<span class="ex">висока гора</span>) і неузгоджене (<span class="ex">карта маршруту</span>).</li>
+    <li><b>Прикладка</b> — означення, виражене іменником: <span class="ex">озеро Синевир, дівчина-красуня</span>.</li>
+    <li><b>Додаток</b> (питання непрямих відмінків: кого? чого? кому? що? ким? чим?…) — пунктир.</li>
+    <li><b>Обставина</b> (де? куди? коли? як? навіщо? чому?) — крапка з тире. Види: місця, часу, способу дії, мети, причини, міри і ступеня.</li>
+  </ul>
+  <h4>🏷️ Правопис прикладок</h4>
+  <ul>
+    <li>Дві загальні назви — через дефіс: <span class="ex">дівчина-красуня, місто-герой</span>.</li>
+    <li>Загальна назва після власної — через дефіс: <span class="ex">Дніпро-ріка</span>.</li>
+    <li>Загальна назва перед власною — без дефіса: <span class="ex">річка Дніпро, гора Говерла</span>.</li>
+    <li>Умовні назви (журналів, газет, фільмів) — у лапках: <span class="ex">журнал «Пізнайко»</span>. Географічні назви — без лапок.</li>
+  </ul>
+  <h4>🔀 Порядок слів</h4>
+  <p><b>Прямий:</b> підмет перед присудком, узгоджене означення перед означуваним словом, додаток після присудка. <b>Інверсія</b> — непрямий порядок слів для виразності: <span class="ex">Вершини гір освітлювало золотаве сонце.</span></p>
+  <h4>🪞 Порівняльний зворот</h4>
+  <p>Приєднується сполучниками <i>як, мов, немов, наче, неначе, ніби</i>, виділяється комами і в реченні є обставиною способу дії: <span class="ex">Озеро виблискувало, наче дзеркало.</span></p>` }));
+}
+function openDiploma() {
+  const today = new Date().toLocaleDateString('uk-UA', { day: 'numeric', month: 'long', year: 'numeric' });
+  const who = el('div', { class: 'who', contenteditable: 'true', spellcheck: 'false', title: 'Можна вписати ім’я' }, S.name || 'Відважний учасник експедиції');
+  who.addEventListener('input', () => { S.name = who.textContent.trim(); save(); });
+  const mp = S.masterpiece && S.masterpiece.trim();
+  openModal(el('div', {},
+    el('div', { id: 'printArea' }, el('div', { class: 'diploma' },
+      el('div', { class: 'seal' }, '🏔️'),
+      el('h2', {}, 'ДИПЛОМ ПІДКОРЮВАЧА МОВНОЇ ВЕРШИНИ'),
+      el('div', { class: 'ua-stripe' }),
+      el('p', { style: { fontWeight: 700, margin: '8px 0 0' } }, 'Цей диплом засвідчує, що'),
+      who,
+      el('p', { style: { fontWeight: 700, maxWidth: '520px', margin: '6px auto' } }, 'успішно здійснює сходження на Мовний Еверест і підкорює висоту 2061 м знань з української мови!'),
+      el('div', { class: 'stations' }, STATIONS.map(s => el('span', {}, '✓ ' + s.emoji + ' ' + s.title))),
+      mp ? el('p', { style: { fontStyle: 'italic', fontWeight: 700, color: '#0c4a6e', maxWidth: '560px', margin: '10px auto' } }, '«' + mp + '»') : null,
+      el('div', { class: 'date' }, today))),
+    el('p', { class: 'muted', style: { fontSize: '14px', textAlign: 'center' } }, '✏️ Ім’я в дипломі можна змінити — просто торкнися його.'),
+    el('div', { class: 'btnrow', style: { justifyContent: 'center' } },
+      el('button', { class: 'btn btn-primary', type: 'button', onclick: () => window.print() }, '🖨️ Роздрукувати / зберегти PDF'))
+  ));
+}
+
+/* ---------- Запуск ---------- */
+(function init() {
+  const saved = load();
+  if (saved && Array.isArray(saved.done)) {
+    S = Object.assign(S, saved);
+    if (S.screen !== 'start' && S.screen !== 'map' && S.screen !== 'final' && !isOpen(+S.screen)) S.screen = 'map';
+  }
+  render();
+})();
+</script>
+</body>
+</html>

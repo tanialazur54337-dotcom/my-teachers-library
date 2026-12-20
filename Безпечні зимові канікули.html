@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Зимові канікули без халепи</title>
+<meta name="claude:search" content="Інтерактивний плакат для учнів 8 класу про безпечну поведінку під час зимових канікул. Учні натискають на яскраві літери слів «ЗИМА» та «КАНІКУЛИ», і з кожної відкривається правило з ілюстрацією: газ, електроприлади, ожеледиця, бурульки, лід, ГРВІ, повітряні тривоги, інтернет, алкоголь та енергетики. Наприкінці є тест «Перевір себе» і телефони екстрених служб.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800;900&family=Manrope:wght@500;700;800&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#170a1c);--ink:light-dark(#1b0f24,#fff4fa);--soft:light-dark(#fff1f7,#241029);--hero:light-dark(#ffe14d,#2a1033);--line:light-dark(#1b0f24,#ffe14d);--pink:#ff2e7e;--orange:#ff7a00;--yellow:#ffd400;--violet:#7b3cff;--mint:#14d9a4;--coral:#ff5a4e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,Manrope,sans-serif;line-height:1.05;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--hero);border-bottom:4px solid var(--line);position:relative;overflow:hidden;padding:34px 0 46px}
+.flake{position:absolute;color:var(--pink);opacity:.55;pointer-events:none;animation:fall 9s linear infinite}
+@keyframes fall{from{transform:translateY(-30px) rotate(0)}to{transform:translateY(110px) rotate(180deg)}}
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;position:relative}
+.top h1{font-size:clamp(30px,5.4vw,54px);font-weight:900;max-width:14ch}
+.tag{display:inline-block;background:var(--ink);color:var(--hero);font:800 14px/1 Manrope;padding:8px 12px;border-radius:99px;margin-bottom:14px}
+.prog{background:var(--bg);border:3px solid var(--line);border-radius:18px;padding:12px 16px;min-width:230px;box-shadow:5px 5px 0 var(--line)}
+.prog b{font:900 28px/1 Unbounded}
+.bar{height:12px;background:var(--soft);border-radius:9px;margin-top:8px;overflow:hidden;border:2px solid var(--line)}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--orange),var(--yellow));transition:width .5s}
+.hint{margin:22px 0 10px;font:800 18px/1.3 Manrope;position:relative}
+.word{display:grid;gap:clamp(5px,1.2vw,14px);margin-top:14px;position:relative}
+.w4{grid-template-columns:repeat(4,minmax(0,1fr));max-width:620px}
+.w8{grid-template-columns:repeat(8,minmax(0,1fr))}
+.L{aspect-ratio:.86;border:clamp(2px,.45vw,4px) solid var(--line);border-radius:clamp(10px,1.6vw,22px);background:var(--c);color:#fff;font:900 clamp(26px,8.6vw,112px)/1 Unbounded;display:grid;place-items:center;position:relative;box-shadow:clamp(3px,.7vw,7px) clamp(3px,.7vw,7px) 0 var(--line);transform:rotate(var(--r));transition:transform .2s,box-shadow .2s;text-shadow:0 3px 0 rgba(0,0,0,.18);padding:0}
+.L:hover{transform:rotate(0) translateY(-6px) scale(1.04)}
+.L:active{transform:scale(.94)}
+.L small{position:absolute;left:0;right:0;bottom:7%;font:800 clamp(7px,1.05vw,13px)/1.1 Manrope;text-shadow:none;padding:0 4px;opacity:.95}
+.L.done::after{content:"✓";position:absolute;top:-10px;right:-10px;width:clamp(22px,3vw,36px);height:clamp(22px,3vw,36px);border-radius:50%;background:var(--mint);color:#08251c;border:3px solid var(--line);font:900 clamp(12px,1.6vw,18px)/1 Manrope;display:grid;place-items:center}
+.L.yl{color:#1b0f24}
+.spark{position:fixed;width:14px;height:14px;border-radius:4px;pointer-events:none;z-index:50;animation:pop .7s ease-out forwards}
+@keyframes pop{from{transform:translate(0,0) rotate(0) scale(1);opacity:1}to{transform:translate(var(--dx),var(--dy)) rotate(260deg) scale(.3);opacity:0}}
+@media(max-width:600px){.L small{display:none}}
+</style>
+<header class="hero">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <span class="tag">8 клас · правила безпеки</span>
+        <h1>Зимові канікули без халепи</h1>
+      </div>
+      <div class="prog" aria-live="polite"><div>Відкрито правил: <b id="cnt">0</b> / 12</div><div class="bar"><i id="barI"></i></div></div>
+    </div>
+    <p class="hint">Тисни на будь-яку літеру: з кожної вилітає правило, яке варто запам'ятати.</p>
+    <div class="word w4" id="w1"></div>
+    <div class="word w8" id="w2"></div>
+  </div>
+</header>
+
+<style>
+dialog{border:4px solid var(--line);border-radius:28px;padding:0;width:min(880px,94vw);max-height:92vh;background:var(--bg);color:var(--ink);box-shadow:10px 10px 0 var(--line);overflow:auto}
+dialog::backdrop{background:rgba(27,15,36,.6);backdrop-filter:blur(3px)}
+dialog[open]{animation:up .35s cubic-bezier(.2,1.4,.4,1)}
+@keyframes up{from{transform:translateY(40px) scale(.94);opacity:0}}
+.mh{background:var(--c);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);align-items:center;gap:8px 18px;padding:20px 22px;border-bottom:4px solid var(--line);color:#fff}
+.mh.yl{color:#1b0f24}
+.mh svg{width:100%;height:auto;max-height:220px;display:block}
+.mh .big{font:900 64px/1 Unbounded;opacity:.35}
+.mh h2{font-size:clamp(24px,3.6vw,38px)}
+.mh p{margin:10px 0 0;font-weight:700}
+.x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:3px solid var(--line);background:var(--bg);font:900 20px/1 Manrope}
+.mb{padding:20px 22px 24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.col h3{font-size:17px;margin-bottom:10px;display:flex;gap:8px;align-items:center}
+.col h3 span{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;font:900 15px Manrope;border:2px solid var(--line)}
+.col ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.col li{background:var(--soft);border:2px solid var(--line);border-radius:14px;padding:9px 12px;font-size:16px;line-height:1.4;opacity:0;animation:fly .45s forwards;animation-delay:calc(var(--i)*70ms + .15s)}
+@keyframes fly{from{opacity:0;transform:translate(-30px,10px) rotate(-3deg)}to{opacity:1;transform:none}}
+.key{grid-column:1/-1;background:var(--yellow);color:#1b0f24;border:3px solid var(--line);border-radius:18px;padding:14px 16px;font:800 17px/1.4 Manrope;box-shadow:5px 5px 0 var(--line)}
+.key b{font-family:Unbounded;display:block;font-size:13px;margin-bottom:4px}
+.nav{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+.btn{min-height:48px;padding:10px 20px;border-radius:99px;border:3px solid var(--line);background:var(--bg);font-weight:800;box-shadow:4px 4px 0 var(--line)}
+.btn.go{background:var(--pink);color:#fff}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--line)}
+@media(max-width:640px){.mh{grid-template-columns:1fr}.mh svg{max-height:150px}.mb{grid-template-columns:1fr}.mh .big{display:none}}
+</style>
+<dialog id="dlg" aria-labelledby="mt">
+  <div style="position:relative">
+    <button class="x" id="xBtn" aria-label="Закрити">✕</button>
+    <div class="mh" id="mh"></div>
+    <div class="mb" id="mb"></div>
+  </div>
+</dialog>
+
+<style>
+.sos{background:var(--pink);color:#fff;border-block:4px solid var(--line);padding:38px 0}
+.sos h2{font-size:clamp(26px,4vw,44px);margin-bottom:20px}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.num{background:var(--bg);color:var(--ink);border:3px solid var(--line);border-radius:20px;padding:14px 16px;box-shadow:5px 5px 0 var(--line)}
+.num b{display:block;font:900 clamp(30px,4vw,42px)/1 Unbounded;color:var(--pink)}
+.num:nth-child(2) b{color:var(--orange)}.num:nth-child(3) b{color:var(--violet)}.num:nth-child(4) b{color:var(--coral)}.num:nth-child(5) b{color:var(--mint)}
+.num span{font-weight:700;font-size:15px}
+</style>
+<section class="sos">
+  <div class="wrap">
+    <h2>Номери, які мають бути в голові</h2>
+    <div class="nums">
+      <div class="num"><b>101</b><span>Пожежа, рятувальники (ДСНС)</span></div>
+      <div class="num"><b>102</b><span>Поліція</span></div>
+      <div class="num"><b>103</b><span>Швидка допомога</span></div>
+      <div class="num"><b>104</b><span>Аварійна газова служба</span></div>
+      <div class="num"><b>112</b><span>Єдиний номер екстреної допомоги</span></div>
+      <div class="num"><b style="font-size:clamp(24px,3vw,32px)">116 111</b><span>Дитяча гаряча лінія, безкоштовно й анонімно</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.quiz{padding:46px 0 60px}
+.quiz h2{font-size:clamp(28px,4.4vw,48px)}
+.quiz .sub{margin:10px 0 24px;font-weight:700}
+.qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:16px}
+.q{border:3px solid var(--line);border-radius:22px;padding:18px;background:var(--soft);box-shadow:5px 5px 0 var(--line)}
+.q p{margin:0 0 12px;font-weight:800}
+.q p em{font:900 13px Unbounded;font-style:normal;color:var(--pink);display:block;margin-bottom:4px}
+.opt{display:block;width:100%;text-align:left;min-height:46px;margin-top:8px;padding:10px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);font-weight:700;font-size:16px}
+.opt.ok{background:var(--mint);color:#08251c}
+.opt.no{background:var(--coral);color:#fff}
+.opt:disabled{cursor:default}
+.why{margin:10px 0 0;font-size:15px;font-weight:700}
+.score{margin-top:26px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;font:900 22px/1.2 Unbounded}
+.score span{background:var(--yellow);color:#1b0f24;border:3px solid var(--line);border-radius:16px;padding:10px 16px}
+footer{border-top:4px solid var(--line);padding:22px 0;font-size:14px;font-weight:700;background:var(--hero)}
+</style>
+<section class="quiz">
+  <div class="wrap">
+    <h2>Перевір себе</h2>
+    <p class="sub">10 ситуацій із реального життя. Обирай відповідь і одразу бачиш, чи правильно.</p>
+    <div class="qs" id="qs"></div>
+    <div class="score"><span id="sc">0 / 10</span><button class="btn" id="rst">Пройти ще раз</button></div>
+  </div>
+</section>
+<footer><div class="wrap">Гарних і безпечних канікул! Якщо щось трапилося, не соромся одразу сказати дорослим, яким довіряєш.</div></footer>
+
+<script>
+{
+const S={
+gas:`<svg viewBox="0 0 220 170"><rect x="30" y="70" width="120" height="86" rx="10" fill="#fff" stroke="#1b0f24" stroke-width="4"/><rect x="30" y="58" width="120" height="18" rx="6" fill="#ffd400" stroke="#1b0f24" stroke-width="4"/><rect x="48" y="92" width="84" height="48" rx="6" fill="#1b0f24"/><circle cx="62" cy="66" r="4" fill="#1b0f24"/><circle cx="118" cy="66" r="4" fill="#1b0f24"/><path d="M75 58c0-12 10-14 6-26 10 6 14 16 8 26" fill="#ff7a00" stroke="#1b0f24" stroke-width="3"/><path d="M105 58c0-9 8-11 5-20 8 5 10 12 6 20" fill="#ffd400" stroke="#1b0f24" stroke-width="3"/><g transform="translate(150 22)"><path d="M10 40c-12 0-14-18-2-20 0-14 22-16 26-4 12-2 18 14 6 20z" fill="#e9dff0" stroke="#1b0f24" stroke-width="3"/><text x="20" y="34" font-family="Unbounded" font-weight="900" font-size="13" fill="#1b0f24">CO</text></g><path d="M178 80l22 38h-44z" fill="#ffd400" stroke="#1b0f24" stroke-width="4" stroke-linejoin="round"/><rect x="176" y="92" width="4" height="14" fill="#1b0f24"/><circle cx="178" cy="111" r="2.6" fill="#1b0f24"/></svg>`,
+el:`<svg viewBox="0 0 220 170"><rect x="20" y="40" width="66" height="78" rx="14" fill="#fff" stroke="#1b0f24" stroke-width="4"/><circle cx="42" cy="78" r="6" fill="#1b0f24"/><circle cx="64" cy="78" r="6" fill="#1b0f24"/><path d="M86 80c30 0 30 40 60 40" fill="none" stroke="#1b0f24" stroke-width="5"/><rect x="132" y="70" width="70" height="80" rx="10" fill="#ff7a00" stroke="#1b0f24" stroke-width="4"/><g stroke="#1b0f24" stroke-width="4"><line x1="146" y1="82" x2="146" y2="138"/><line x1="160" y1="82" x2="160" y2="138"/><line x1="174" y1="82" x2="174" y2="138"/><line x1="188" y1="82" x2="188" y2="138"/></g><path d="M150 60q6-10 0-20M168 60q6-10 0-20M186 60q6-10 0-20" fill="none" stroke="#ff2e7e" stroke-width="4" stroke-linecap="round"/><path d="M104 22l-12 24h14l-10 24 26-32h-14l10-16z" fill="#ffd400" stroke="#1b0f24" stroke-width="3" stroke-linejoin="round"/></svg>`,
+frost:`<svg viewBox="0 0 220 170"><rect x="150" y="18" width="26" height="110" rx="13" fill="#fff" stroke="#1b0f24" stroke-width="4"/><circle cx="163" cy="136" r="20" fill="#ff2e7e" stroke="#1b0f24" stroke-width="4"/><rect x="158" y="96" width="10" height="34" fill="#ff2e7e"/><g stroke="#1b0f24" stroke-width="3"><line x1="176" y1="40" x2="186" y2="40"/><line x1="176" y1="60" x2="186" y2="60"/><line x1="176" y1="80" x2="186" y2="80"/></g><text x="190" y="102" font-family="Unbounded" font-weight="900" font-size="14" fill="#1b0f24">−20°</text><path d="M40 150V92c0-26 14-36 30-36s24 10 24 26v12l16-12c10-8 22 4 14 14l-24 30v24z" fill="#7b3cff" stroke="#1b0f24" stroke-width="4" stroke-linejoin="round"/><rect x="36" y="138" width="66" height="18" rx="6" fill="#ffd400" stroke="#1b0f24" stroke-width="4"/><g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M60 20v28M46 34h28M50 24l20 20M70 24l-20 20"/></g><g fill="none" stroke="#ff2e7e" stroke-width="3" stroke-linecap="round"><path d="M118 30v18M109 39h18"/></g></svg>`,
+alarm:`<svg viewBox="0 0 220 170"><rect x="22" y="14" width="82" height="146" rx="16" fill="#1b0f24"/><rect x="30" y="28" width="66" height="118" rx="8" fill="#fff"/><rect x="36" y="40" width="54" height="40" rx="8" fill="#ff2e7e"/><path d="M63 48l14 24H49z" fill="#ffd400" stroke="#1b0f24" stroke-width="3" stroke-linejoin="round"/><rect x="61.5" y="56" width="3" height="8" fill="#1b0f24"/><circle cx="63" cy="68" r="2" fill="#1b0f24"/><rect x="36" y="88" width="54" height="8" rx="4" fill="#1b0f24"/><rect x="36" y="102" width="40" height="8" rx="4" fill="#d9cde3"/><path d="M128 158V84l36-26 36 26v74z" fill="#ffd400" stroke="#1b0f24" stroke-width="4" stroke-linejoin="round"/><rect x="150" y="108" width="28" height="50" rx="4" fill="#14d9a4" stroke="#1b0f24" stroke-width="4"/><path d="M108 132h30m-10-10l10 10-10 10" fill="none" stroke="#ff2e7e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M118 40q10-12 0-24M130 46q16-18 0-36" fill="none" stroke="#ff2e7e" stroke-width="4" stroke-linecap="round"/></svg>`,
+ice:`<svg viewBox="0 0 220 170"><path d="M0 138h220v32H0z" fill="#e6f7ff"/><path d="M0 138h220" stroke="#1b0f24" stroke-width="4"/><path d="M30 150l40-4M110 156l50-6M170 146l30 2" stroke="#fff" stroke-width="5" stroke-linecap="round"/><g transform="rotate(-14 110 96)"><path d="M70 60h52v40l40 12c10 3 12 20 0 22H66c-6 0-8-6-8-12V72c0-8 4-12 12-12z" fill="#ff2e7e" stroke="#1b0f24" stroke-width="4" stroke-linejoin="round"/><path d="M60 128h108" stroke="#1b0f24" stroke-width="10"/><g stroke="#ffd400" stroke-width="4"><line x1="72" y1="128" x2="72" y2="136"/><line x1="92" y1="128" x2="92" y2="136"/><line x1="112" y1="128" x2="112" y2="136"/><line x1="132" y1="128" x2="132" y2="136"/><line x1="152" y1="128" x2="152" y2="136"/></g><rect x="66" y="50" width="62" height="14" rx="6" fill="#ffd400" stroke="#1b0f24" stroke-width="4"/></g><path d="M20 120q14-6 26 0M180 114q12-6 22 0" fill="none" stroke="#7b3cff" stroke-width="4" stroke-linecap="round"/></svg>`,
+roof:`<svg viewBox="0 0 220 170"><path d="M0 20h220v34H0z" fill="#ff7a00" stroke="#1b0f24" stroke-width="4"/><path d="M0 54h220" stroke="#1b0f24" stroke-width="4"/><path d="M0 46q30-10 60 0t60 0 60 0 40 0v8H0z" fill="#fff"/><g fill="#fff" stroke="#1b0f24" stroke-width="3" stroke-linejoin="round"><path d="M18 54l7 40 7-40z"/><path d="M48 54l6 62 6-62z"/><path d="M82 54l5 30 5-30z"/><path d="M112 54l7 70 7-70z"/><path d="M150 54l5 36 5-36z"/><path d="M182 54l7 52 7-52z"/></g><path d="M160 112l34 0 0 6-34 0z" fill="#1b0f24"/><g transform="translate(150 118)"><rect x="0" y="0" width="54" height="10" fill="#ff2e7e" stroke="#1b0f24" stroke-width="3"/><rect x="10" y="10" width="4" height="34" fill="#1b0f24"/><rect x="40" y="10" width="4" height="34" fill="#1b0f24"/></g><circle cx="56" cy="148" r="16" fill="#ffd400" stroke="#1b0f24" stroke-width="4"/><text x="49" y="155" font-family="Unbounded" font-weight="900" font-size="20" fill="#1b0f24">!</text></svg>`,
+lake:`<svg viewBox="0 0 220 170"><ellipse cx="110" cy="122" rx="104" ry="40" fill="#bdf2ff" stroke="#1b0f24" stroke-width="4"/><path d="M78 110l18 10-8 14 20 6M96 120l20-12 16 8" fill="none" stroke="#1b0f24" stroke-width="3" stroke-linejoin="round"/><ellipse cx="110" cy="122" rx="20" ry="7" fill="#1b0f24" opacity=".85"/><g transform="translate(40 12)"><rect x="56" y="0" width="8" height="70" fill="#1b0f24"/><circle cx="60" cy="0" r="34" fill="#fff" stroke="#ff2e7e" stroke-width="10"/><path d="M38 -22l44 44" stroke="#ff2e7e" stroke-width="10"/><g fill="#1b0f24"><circle cx="58" cy="-14" r="5"/><path d="M52 -6h12l4 18h-6l-2 12h-6l-2-12h-6z"/></g></g></svg>`,
+flu:`<svg viewBox="0 0 220 170"><path d="M30 76h72v58c0 14-10 22-22 22H52c-12 0-22-8-22-22z" fill="#ff2e7e" stroke="#1b0f24" stroke-width="4"/><path d="M102 92c18 0 18 30 0 30" fill="none" stroke="#1b0f24" stroke-width="5"/><path d="M50 64q6-10 0-20M70 64q6-10 0-20" fill="none" stroke="#ff7a00" stroke-width="4" stroke-linecap="round"/><circle cx="54" cy="108" r="7" fill="#fff"/><path d="M128 30h40v90h-40z" fill="#14d9a4" stroke="#1b0f24" stroke-width="4"/><rect x="138" y="16" width="20" height="16" rx="4" fill="#fff" stroke="#1b0f24" stroke-width="4"/><path d="M128 60h40" stroke="#1b0f24" stroke-width="3"/><g fill="#fff" stroke="#1b0f24" stroke-width="3"><circle cx="186" cy="40" r="12"/><circle cx="196" cy="70" r="8"/><circle cx="176" cy="88" r="6"/></g><rect x="110" y="132" width="100" height="22" rx="11" fill="#ffd400" stroke="#1b0f24" stroke-width="4"/><text x="124" y="148" font-family="Manrope" font-weight="800" font-size="13" fill="#1b0f24">мило · 20 сек</text></svg>`,
+fire:`<svg viewBox="0 0 220 170"><path d="M70 12l44 64H90l34 44H96l30 40H14l30-40H16l34-44H26z" fill="#14d9a4" stroke="#1b0f24" stroke-width="4" stroke-linejoin="round"/><path d="M40 60q30 18 62 4M30 104q40 20 84 2M22 144q50 18 100 0" fill="none" stroke="#1b0f24" stroke-width="3"/><g stroke="#1b0f24" stroke-width="2"><circle cx="52" cy="68" r="6" fill="#ffd400"/><circle cx="84" cy="70" r="6" fill="#ff2e7e"/><circle cx="46" cy="112" r="6" fill="#ff7a00"/><circle cx="96" cy="112" r="6" fill="#ffd400"/><circle cx="40" cy="150" r="6" fill="#ff2e7e"/><circle cx="104" cy="150" r="6" fill="#7b3cff"/></g><path d="M70 2l5 10 11 1-8 7 3 11-11-6-10 6 3-11-8-7 11-1z" fill="#ffd400" stroke="#1b0f24" stroke-width="3"/><g transform="translate(140 64)"><rect x="12" y="30" width="44" height="18" rx="4" fill="#ff2e7e" stroke="#1b0f24" stroke-width="3" transform="rotate(-20 34 39)"/><path d="M54 22q10-10 6-20" fill="none" stroke="#1b0f24" stroke-width="3"/><circle cx="34" cy="38" r="40" fill="none" stroke="#ff2e7e" stroke-width="9"/><path d="M6 10l56 56" stroke="#ff2e7e" stroke-width="9"/></g></svg>`,
+bomb:`<svg viewBox="0 0 220 170"><path d="M0 128q60-22 120-6t100-4v52H0z" fill="#fff" stroke="#1b0f24" stroke-width="4"/><g transform="rotate(-18 80 118)"><rect x="40" y="104" width="76" height="26" rx="13" fill="#7a7d5a" stroke="#1b0f24" stroke-width="4"/><path d="M116 108l18 5v8l-18 5z" fill="#5d6044" stroke="#1b0f24" stroke-width="3"/><rect x="58" y="104" width="6" height="26" fill="#1b0f24"/></g><g transform="translate(140 18)"><path d="M18 76V28c0-6 10-6 10 0v30-38c0-6 10-6 10 0v38-34c0-6 10-6 10 0v36-26c0-6 10-6 10 0v44c0 20-10 30-28 30-14 0-22-8-28-20l-12-22c-4-6 4-12 10-6z" fill="#ffd400" stroke="#1b0f24" stroke-width="4" stroke-linejoin="round"/></g><path d="M20 30l22 38h-44z" transform="translate(16 0)" fill="#ff2e7e" stroke="#1b0f24" stroke-width="4" stroke-linejoin="round"/><text x="31" y="62" font-family="Unbounded" font-weight="900" font-size="20" fill="#fff">!</text></svg>`,
+net:`<svg viewBox="0 0 220 170"><rect x="56" y="8" width="96" height="156" rx="18" fill="#1b0f24"/><rect x="64" y="22" width="80" height="128" rx="10" fill="#fff"/><rect x="72" y="34" width="56" height="22" rx="10" fill="#ffd400" stroke="#1b0f24" stroke-width="2"/><text x="78" y="49" font-family="Manrope" font-weight="800" font-size="10" fill="#1b0f24">Ти виграв iPhone!</text><rect x="88" y="62" width="48" height="20" rx="10" fill="#e9dff0"/><text x="94" y="76" font-family="Manrope" font-weight="800" font-size="10" fill="#1b0f24">а де живеш?</text><path d="M78 34c-10 0-18 12-10 22" fill="none" stroke="#ff2e7e" stroke-width="4"/><path d="M68 56l-6-2 4 6z" fill="#ff2e7e"/><g transform="translate(150 70)"><rect x="0" y="24" width="56" height="46" rx="10" fill="#ff2e7e" stroke="#1b0f24" stroke-width="4"/><path d="M12 24V14a16 16 0 0 1 32 0v10" fill="none" stroke="#1b0f24" stroke-width="6"/><circle cx="28" cy="44" r="6" fill="#1b0f24"/><rect x="25" y="46" width="6" height="12" fill="#1b0f24"/></g><g transform="translate(8 96)"><circle cx="26" cy="26" r="24" fill="#14d9a4" stroke="#1b0f24" stroke-width="4"/><path d="M14 26l9 9 17-18" fill="none" stroke="#1b0f24" stroke-width="5" stroke-linecap="round"/></g></svg>`,
+drink:`<svg viewBox="0 0 220 170"><rect x="22" y="40" width="44" height="96" rx="8" fill="#14d9a4" stroke="#1b0f24" stroke-width="4"/><rect x="22" y="40" width="44" height="12" fill="#1b0f24"/><path d="M40 72l-8 22h12l-6 22 18-28H44l6-16z" fill="#ffd400" stroke="#1b0f24" stroke-width="2"/><path d="M84 46h40l-6 46c-2 10-8 14-14 14s-12-4-14-14z" fill="#ff7a00" stroke="#1b0f24" stroke-width="4"/><rect x="100" y="106" width="8" height="26" fill="#1b0f24"/><rect x="86" y="130" width="36" height="8" rx="4" fill="#1b0f24"/><rect x="142" y="96" width="62" height="14" rx="4" fill="#fff" stroke="#1b0f24" stroke-width="3"/><rect x="186" y="96" width="18" height="14" fill="#ff7a00" stroke="#1b0f24" stroke-width="3"/><path d="M150 90q6-10 0-18t0-20" fill="none" stroke="#9a8fa3" stroke-width="4" stroke-linecap="round"/><circle cx="110" cy="88" r="80" fill="none" stroke="#ff2e7e" stroke-width="10" opacity=".9"/><path d="M54 32l112 112" stroke="#ff2e7e" stroke-width="10"/></svg>`
+};
+
+const T=[
+{l:'З',w:1,c:'var(--pink)',s:'gas',t:'Газ і чадний газ',d:'Запах газу або тиха загроза без запаху',
+ ok:['Відчув запах газу: не чіпай вимикачі, відчини вікна й виходь з квартири','Дзвони 104 або 101 вже з вулиці чи від сусідів','Генератор вмикай лише надворі, далеко від вікон і дверей','Болить голова, нудить, хилить у сон у теплій кімнаті? Одразу на свіже повітря й кажи дорослим'],
+ no:['Не обігрівай кімнату газовою плитою чи духовкою','Не запалюй сірники й запальничку, якщо пахне газом','Не заходь у підвал чи під\'їзд, де пахне газом','Не лишай без нагляду свічки під час відключень світла'],
+ k:'Чадний газ (CO) не має ні запаху, ні кольору. Тому головне правило: при перших симптомах свіже повітря і 103.'},
+{l:'И',w:1,c:'var(--orange)',s:'el',t:'Електроприлади й обігрівачі',d:'Тепло вдома не має стати пожежею',
+ ok:['Обігрівач став щонайменше за метр від штор, ліжка й одягу','Вимикай прилади з розетки, коли йдеш з дому','Павербанки й телефони заряджай на столі, не під подушкою','Іскрить розетка чи пахне горілим: вимкни живлення й клич дорослих'],
+ no:['Не вмикай кілька потужних приладів в один подовжувач','Не суши шкарпетки й рукавиці на обігрівачі','Не торкайся приладів мокрими руками','Не лишай гірлянду увімкненою на ніч'],
+ k:'Більшість зимових пожеж вдома починаються з перевантаженої розетки або обігрівача біля тканини.'},
+{l:'М',w:1,c:'var(--violet)',s:'frost',t:'Мороз',d:'Обмороження й переохолодження',
+ ok:['Вдягайся шарами, обов\'язково шапка, рукавиці, сухе взуття','Побіліла шкіра, оніміли пальці: швидко йди в тепло','Зігрівайся поступово: тепла (не гаряча) вода, теплий напій','Сильне обмороження, пухирі: до лікаря'],
+ no:['Не розтирай обморожене снігом: це травмує шкіру','Не сиди нерухомо довго на морозі','Не гуляй з мокрими ногами чи руками','Не притуляйся язиком чи губами до металу на морозі'],
+ k:'Відчув, що вже не холодно, а просто не відчуваєш пальців? Це тривожний знак, час у тепло.'},
+{l:'А',w:1,c:'var(--coral)',s:'alarm',t:'Повітряна тривога',d:'Канікули не скасовують безпеку',
+ ok:['Встанови застосунок «Повітряна тривога» і тримай звук увімкненим','Почув тривогу: одразу в найближче укриття','Немає укриття: правило двох стін, подалі від вікон','Тримай телефон і павербанк зарядженими, знай, де укриття біля дому, ковзанки, ТЦ'],
+ no:['Не знімай і не публікуй роботу ППО чи місця влучань: це допомагає ворогу','Не стій біля вікон і не виходь «подивитися»','Не повертайся з укриття до відбою','Не ігноруй тривогу, навіть якщо «завжди тихо»'],
+ k:'Укриття — це звичка, а не паніка. Почув сирену — пішов.'},
+{l:'К',w:2,c:'var(--pink)',s:'ice',t:'Ожеледиця',d:'Слизько, як на ковзанці, тільки без захисту',
+ ok:['Взуття з рельєфною підошвою, без високих підборів','Іди повільно, дрібними кроками, на всю стопу','Руки тримай вільними, не в кишенях','Падаєш: згрупуйся й падай на бік, не на спину і не на прямі руки'],
+ no:['Не бігай слизькими сходами й тротуарами','Не катайся на санчатах біля доріг','Не дивись у телефон на ходу, коли слизько','Не чіпляйся до машин на санчатах чи лижах'],
+ k:'Гірку обирай далеко від дороги, без дерев і стовпів унизу.'},
+{l:'А',w:2,c:'var(--orange)',s:'roof',t:'Бурульки й сніг з дахів',d:'Небезпека, яка висить над головою',
+ ok:['Ходи подалі від стін будинків, де звисають бурульки','Помітив стрічку чи огородження: обійди','Почув тріск зверху біля будинку: притиснись до стіни','Побачив велику бурульку над входом: повідом дорослих чи ЖЕК'],
+ no:['Не стій під дахами й балконами у відлигу','Не збивай бурульки сам','Не задирай голову, щоб подивитись, що падає','Не ховайся від снігопаду під карнизами'],
+ k:'Найнебезпечніше — у відлигу після морозу: бурульки тануть і падають самі.'},
+{l:'Н',w:2,c:'var(--violet)',s:'lake',t:'Лід на річках і ставках',d:'Тонкий лід не попереджає',
+ ok:['Обирай облаштовані ковзанки, а не річку чи ставок','Провалився: розкинь руки широко, вибирайся туди, звідки прийшов','Вибрався: відповзай лежачи, не вставай','Рятуєш друга: лягай, подай шарф чи палицю, кличи 101'],
+ no:['Не виходь на лід водойм, особливо поодинці','Не стрибай і не перевіряй лід ногою','Не підходь до ополонки стоячи','Не ходи по льоду біля очерету, труб і течії'],
+ k:'Найбезпечніший лід — на ковзанці. Будь-який лід на водоймі — ризик.'},
+{l:'І',w:2,c:'var(--mint)',s:'flu',t:'ГРВІ та грип',d:'Щоб канікули не пройшли під ковдрою',
+ ok:['Мий руки з милом щонайменше 20 секунд','Провітрюй кімнату, пий воду й висипайся','Кашляй і чхай у лікоть або серветку','Температура, слабкість: лишайся вдома, скажи батькам, за потреби лікар'],
+ no:['Не ходи хворим на гуляння і в гості','Не пий з однієї пляшки з друзями','Не приймай ліки самостійно, без дорослих','Не торкайся обличчя немитими руками'],
+ k:'Здоровий сон, вода і чисті руки — найдешевший захист.'},
+{l:'К',w:2,c:'var(--coral)',s:'fire',t:'Ялинка, гірлянди, піротехніка',d:'Свято без пожежі й опіків',
+ ok:['Гірлянди тільки справні, з цілими дротами','Ялинку став подалі від обігрівачів і свічок','Знай, де вогнегасник і як вийти з будинку','Під час воєнного стану петарди й феєрверки під забороною'],
+ no:['Не запускай петарди: це заборонено й лякає людей та тварин','Не прикрашай ялинку свічками','Не лишай гірлянду увімкненою без нагляду','Не кидай петарди в під\'їздах, з балконів, у людей'],
+ k:'Помітив дим чи вогонь: виходь, зачини двері, дзвони 101. Речі не рятуй.'},
+{l:'У',w:2,c:'var(--yellow)',yl:1,s:'bomb',t:'Підозрілі предмети',d:'Уламки, міни й «дивні знахідки»',
+ ok:['Побачив щось підозріле: не чіпай, відійди, запам\'ятай місце','Повідом 101 або 102 і дорослих','Ходи тільки перевіреними стежками, особливо в лісі й полі','Помічай таблички «Міни!» та огородження'],
+ no:['Не підіймай уламки ракет і дронів «на пам\'ять»','Не бери подарунки й іграшки від незнайомців','Не заходь на огороджені території','Не фотографуй зблизька й не кидай у предмет снігом'],
+ k:'Цікава знахідка може вибухнути. Твоє завдання — відійти й повідомити.'},
+{l:'Л',w:2,c:'var(--pink)',s:'net',t:'Безпека в інтернеті',d:'Коротко, але важливо',
+ ok:['Увімкни двофакторну автентифікацію в месенджерах і іграх','Підозріле повідомлення чи погрози: скрін, блок, скажи дорослим','Профіль закритий, геолокація вимкнена','Сумніваєшся — дзвони на 116 111'],
+ no:['Не переходь за посиланнями «ти виграв подарунок»','Не надсилай фото документів, банківських карток, адресу','Не зустрічайся наодинці з онлайн-знайомими','Не публікуй фото наслідків обстрілів і роботи ППО'],
+ k:'Якщо хтось просить тримати переписку в таємниці від батьків — це червоний прапорець.'},
+{l:'И',w:2,c:'var(--orange)',s:'drink',t:'Свята, алкоголь, енергетики, паління',d:'Твоє здоров\'я — твій вибір',
+ ok:['Продаж алкоголю, сигарет, вейпів і енергетиків до 18 років заборонено','«Ні» — нормальна відповідь, пояснювати не треба','Домовся з батьками, коли й як повертаєшся додому','Другу погано: поклади на бік, дзвони 103, кличи дорослих'],
+ no:['Не пий з чужих склянок і не лишай свій напій без нагляду','Не пробуй енергетики: серцебиття, тривога, безсоння','Не пробуй вейпи й сигарети: залежність формується швидко','Не лишайся в компанії, де тобі некомфортно'],
+ k:'Справжні друзі не тиснуть. Хто наполягає «спробуй» — той не друг.'}
+];
+
+const Q=[
+['Газ','У квартирі пахне газом. Що робиш першим?',['Вмикаю світло, щоб краще бачити','Відчиняю вікна, виходжу й дзвоню 104 з вулиці','Запалюю сірник, щоб знайти витік'],1,'Іскра від вимикача чи вогню може спричинити вибух. Спершу — повітря й вихід.'],
+['Лід','Друг провалився під лід. Як допомогти?',['Підбігти й подати руку','Лягти, підповзти й подати шарф чи палицю, кликати 101','Стрибнути поруч, щоб пробити лід'],1,'Лежачи вага розподіляється, і лід менше ламається.'],
+['Мороз','Пальці побіліли й онімі. Що робити?',['Розтерти снігом','Піти в тепло й зігрівати поступово','Опустити в гарячу воду'],1,'Сніг і гаряча вода травмують обморожену шкіру.'],
+['Тривога','Повітряна тривога, а ти з друзями на ковзанці.',['Докатаємось, у нас тихо','Знімемо небо для сторіз','Йдемо в найближче укриття'],2,'Тривога означає реальну загрозу. А зйомка ППО допомагає ворогу.'],
+['Бурульки','Біля будинку зверху почувся тріск.',['Відбігти на дорогу','Притиснутися до стіни','Підняти голову й подивитися'],1,'Біля стіни захищає карниз, а лід падає на відстані від неї.'],
+['Предмети','У лісі в снігу лежить дивний металевий предмет.',['Забрати додому','Не чіпати, відійти, повідомити 101 або 102','Обережно відкопати й сфотографувати'],1,'Вибухонебезпечні предмети не можна чіпати навіть «обережно».'],
+['Інтернет','Незнайомець у грі обіцяє скіни за фото банківської картки батьків.',['Надіслати, це ж гра','Заскрінити, заблокувати, сказати дорослим','Надіслати тільки половину номера'],1,'Це шахрайство. Жодних даних карток і документів.'],
+['Енергетики','Що правда про енергетики для підлітків?',['Корисні замість сніданку','Їх заборонено продавати до 18, вони навантажують серце','Допомагають краще спати'],1,'Велика доза кофеїну спричиняє серцебиття, тривожність і безсоння.'],
+['Обігрівач','Як правильно користуватися обігрівачем?',['Сушити на ньому рукавиці','Ставити далеко від штор і вимикати, коли йдеш','Вмикати кілька в один подовжувач'],1,'Тканина на обігрівачі й перевантажена розетка — найчастіші причини пожеж.'],
+['Генератор','Світла немає, сім\'я вмикає генератор. Де йому місце?',['На закритому балконі','Тільки надворі, далеко від вікон','У коридорі, щоб не вкрали'],1,'Генератор виділяє чадний газ, який у приміщенні може вбити.']
+];
+
+const st={open:[],q:{}};
+const $=id=>document.getElementById(id);
+const dlg=$('dlg');let cur=0;
+
+function tile(t,i){
+  const r=[-4,3,-2,4,-3,2,-4,3][i%8];
+  return `<button class="L${t.yl?' yl':''}" data-i="${i}" style="--c:${t.c};--r:${r}deg" aria-label="Літера ${t.l}: ${t.t}">${t.l}<small>${t.t.split(' ')[0]}</small></button>`;
+}
+$('w1').innerHTML=T.map((t,i)=>t.w==1?tile(t,i):'').join('');
+$('w2').innerHTML=T.map((t,i)=>t.w==2?tile(t,i):'').join('');
+
+function sync(){
+  document.querySelectorAll('.L').forEach(b=>b.classList.toggle('done',st.open.includes(+b.dataset.i)));
+  $('cnt').textContent=st.open.length;$('barI').style.width=st.open.length/12*100+'%';
+}
+function sparks(el){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const r=el.getBoundingClientRect(),cs=['#ff2e7e','#ffd400','#ff7a00','#7b3cff','#14d9a4','#fff'];
+  for(let k=0;k<14;k++){
+    const s=document.createElement('i');s.className='spark';
+    const a=k/14*Math.PI*2,d=70+Math.random()*80;
+    s.style.cssText=`left:${r.left+r.width/2-7}px;top:${r.top+r.height/2-7}px;background:${cs[k%6]};--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d}px;border:2px solid #1b0f24`;
+    document.body.appendChild(s);setTimeout(()=>s.remove(),750);
+  }
+}
+const li=(a)=>a.map((x,j)=>`<li style="--i:${j}">${x}</li>`).join('');
+function open(i){
+  cur=i;const t=T[i];
+  $('mh').className='mh'+(t.yl?' yl':'');$('mh').style.setProperty('--c',t.c);
+  $('mh').innerHTML=`${S[t.s]}<div><div class="big">${t.l}</div><h2 id="mt">${t.t}</h2><p>${t.d}</p></div>`;
+  $('mb').innerHTML=`<div class="col"><h3><span style="background:var(--mint)">✓</span>Роби так</h3><ul>${li(t.ok)}</ul></div><div class="col"><h3><span style="background:var(--coral)">✕</span>Ніколи не</h3><ul>${li(t.no)}</ul></div><div class="key"><b>Запам'ятай</b>${t.k}</div><div class="nav"><button class="btn" id="prv">← Попередня</button><button class="btn go" id="nxt">Зрозуміло, далі →</button></div>`;
+  if(!st.open.includes(i)){st.open.push(i);sync();save();}
+  if(!dlg.open)dlg.showModal();
+  $('mb').scrollIntoView?.({block:'nearest'});dlg.scrollTop=0;
+  $('prv').onclick=()=>open((cur+11)%12);
+  $('nxt').onclick=()=>open((cur+1)%12);
+}
+document.querySelector('.hero').addEventListener('click',e=>{
+  const b=e.target.closest('.L');if(!b)return;
+  b.animate?.([{transform:'scale(1)'},{transform:'scale(1.18) rotate(6deg)'},{transform:'scale(1)'}],{duration:350});
+  sparks(b);setTimeout(()=>open(+b.dataset.i),matchMedia('(prefers-reduced-motion:reduce)').matches?0:380);
+});
+$('xBtn').onclick=()=>dlg.close();
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+document.addEventListener('keydown',e=>{if(!dlg.open)return;if(e.key==='ArrowRight')open((cur+1)%12);if(e.key==='ArrowLeft')open((cur+11)%12)});
+
+function drawQ(){
+  $('qs').innerHTML=Q.map((q,i)=>{
+    const a=st.q[i];
+    return `<div class="q"><p><em>${i+1}. ${q[0]}</em>${q[1]}</p>${q[2].map((o,j)=>`<button class="opt${a!=null&&j===q[3]?' ok':''}${a===j&&j!==q[3]?' no':''}" data-q="${i}" data-o="${j}" ${a!=null?'disabled':''}>${o}</button>`).join('')}${a!=null?`<p class="why">${a===q[3]?'Правильно! ':'Не зовсім. '}${q[4]}</p>`:''}</div>`;
+  }).join('');
+  const ok=Object.entries(st.q).filter(([i,a])=>Q[i][3]===a).length;
+  $('sc').textContent=`${ok} / 10${Object.keys(st.q).length===10?(ok>=9?' · Ти експерт з безпеки!':ok>=6?' · Непогано, перечитай кілька літер':' · Відкрий літери ще раз'):''}`;
+}
+$('qs').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;st.q[b.dataset.q]=+b.dataset.o;drawQ();save();});
+$('rst').onclick=()=>{st.q={};drawQ();save();};
+
+function save(){try{localStorage.setItem('zyma8',JSON.stringify(st))}catch(e){}}
+function start(d){
+  let s=d&&d.open?d:null;
+  if(!s){try{s=JSON.parse(localStorage.getItem('zyma8')||'null')}catch(e){}}
+  if(s){st.open=s.open||[];st.q=s.q||{};}
+  sync();drawQ();
+}
+window.claude?.hot?.snapshot?.(()=>st);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+
+const h=document.querySelector('.hero');
+for(let k=0;k<10;k++){const f=document.createElement('span');f.className='flake';f.textContent='✻';f.setAttribute('aria-hidden','true');f.style.cssText=`left:${k*10+Math.random()*6}%;top:${Math.random()*80}%;font-size:${16+Math.random()*26}px;animation-delay:-${Math.random()*9}s`;h.prepend(f);}
+}
+</script>
+</body>
+</html>

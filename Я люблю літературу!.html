@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Я люблю літературу!</title>
+<meta name="claude:search" content="Інтерактивна гра-вікторина для підсумкового онлайн-уроку української літератури у 8 класі, у стилі телешоу «Я люблю Україну». Увесь клас разом проходить шість раундів: емодзі-ребуси, чорна скринька, хто я, пазли з рядків і подій, бліц правда чи вигадка. Є спільний лічильник відгадок і таймер, картки відкриваються кліком.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121012);--ink:light-dark(#1a1416,#f3eee9);--red:#b3122e;--red2:light-dark(#fbe9ec,#3a1219);--sun:#f2b705;--card:light-dark(#f6f1ee,#1f1a1c);--mute:light-dark(#6b5f62,#b9aeb0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Rubik,system-ui,sans-serif;line-height:1.08;margin:0}
+button{font:600 16px Inter,sans-serif;min-height:44px;border-radius:12px;border:0;cursor:pointer;color:inherit}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--red);color:#fff;padding:22px 0 0}
+header h1{font-size:clamp(34px,6vw,52px);font-weight:800}
+header h1 span{color:var(--sun)}
+header p{margin:6px 0 16px;opacity:.9;max-width:70ch}
+.score{display:flex;padding-bottom:18px}
+.team{background:rgba(0,0,0,.22);border-radius:16px;padding:12px 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.team .lbl{font:700 18px Rubik,sans-serif}
+.team b{font:800 40px Rubik,sans-serif;min-width:2ch;text-align:center;color:var(--sun)}
+.team button{background:#fff;color:var(--red);width:44px;font-size:22px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--red2)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:8px}
+nav a{flex:none;text-decoration:none;color:var(--ink);font:600 15px Inter;padding:10px 14px;border-radius:999px;background:var(--card)}
+nav a.on{background:var(--red);color:#fff}
+.timer{margin-left:auto;display:flex;gap:6px;align-items:center;flex:none}
+.timer b{font:800 22px Rubik;min-width:3.2ch;text-align:right}
+.timer button{background:var(--sun);color:#1a1416;padding:0 12px}
+</style>
+<header>
+  <div class="wrap">
+    <h1>Я люблю <span>літературу!</span></h1>
+    <p>Підсумкова гра за І семестр · 8 клас · 30 хвилин без оцінок. Увесь клас грає разом, шість раундів, картки відкриваються кліком.</p>
+    <div class="score">
+      <div class="team"><span class="lbl">Разом ми розгадали:</span><button data-t="0" data-d="-1" aria-label="Мінус одна відгадка">−</button><b id="s0">0</b><button data-t="0" data-d="1" aria-label="Плюс одна відгадка">+</button></div>
+    </div>
+  </div>
+</header>
+<nav><div class="wrap" id="nav">
+  <a href="#plan">План</a><a href="#emoji">1 · Емодзі</a><a href="#box">2 · Скринька</a><a href="#who">3 · Хто я?</a><a href="#puzzle">4 · Пазли</a><a href="#blitz">5 · Бліц</a><a href="#final">6 · Фінал</a>
+  <div class="timer"><b id="tm">1:00</b><button id="tgo">▶ 1 хв</button><button id="tgo2">▶ 30 с</button></div>
+</div></nav>
+
+<style>
+main{padding:26px 0 60px}
+section{display:none}section.on{display:block}
+section h2{font-size:clamp(30px,4.5vw,44px);margin-bottom:6px}
+.lead{color:var(--mute);margin:0 0 18px;max-width:70ch}
+.tip{background:var(--red2);border-left:5px solid var(--red);padding:10px 14px;border-radius:8px;margin:0 0 20px;max-width:80ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.card{background:var(--card);border-radius:18px;padding:18px;text-align:left;display:flex;flex-direction:column;gap:8px;min-height:170px;border:2px solid transparent;transition:border-color .2s,transform .2s}
+.card:hover{border-color:var(--red);transform:translateY(-2px)}
+.card .n{font:800 15px Rubik;color:var(--red)}
+.card .big{font-size:40px;line-height:1.2;letter-spacing:2px}
+.card .ans{display:none;border-top:2px dashed var(--red);padding-top:8px}
+.card.open .ans{display:block}
+.card.open{background:var(--red2)}
+.card small{color:var(--mute);font-weight:400}
+.hint{font-weight:400;font-size:16px}
+.hint li{margin:4px 0}
+.hint li.h{display:none}
+</style>
+<main class="wrap">
+
+<section id="plan">
+  <h2>Сценарій уроку</h2>
+  <p class="lead">Показуйте цю сторінку через демонстрацію екрана. Увесь клас грає однією командою: учні відповідають у мікрофон або в чат, а за кожну правильну відгадку ви додаєте «+» до спільного лічильника вгорі. Таймер праворуч у меню.</p>
+  <div class="steps" id="steps"></div>
+  <p class="tip"><b>Порада для онлайну:</b> хто знає відповідь, пише «+» у чат, і ви даєте слово першому. Тихіших учнів можна запрошувати на ім’я, щоб кожен устиг відповісти хоча б раз.</p>
+</section>
+<style>
+.steps{display:grid;gap:8px;margin-bottom:22px}
+.step{display:grid;grid-template-columns:70px minmax(0,1fr);gap:12px;align-items:center;background:var(--card);border-radius:14px;padding:12px 14px}
+.step b{font:800 22px Rubik;color:var(--red)}
+.bar{height:8px;background:var(--red2);border-radius:4px;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--red);border-radius:4px}
+</style>
+
+<section id="emoji">
+  <h2>Раунд 1. Емодзі-ребус</h2>
+  <p class="lead">Упізнайте твір за смайликами. Хто назве твір і автора, той і розгадав. Клік по картці відкриває відповідь.</p>
+  <div class="grid" id="g-emoji"></div>
+</section>
+
+<section id="box">
+  <h2>Раунд 2. Чорна скринька</h2>
+  <p class="lead">У скриньці лежить предмет із твору. Ведучий читає підказки по одній (кнопка «Ще підказка»). Спробуйте вгадати з якомога меншої кількості підказок.</p>
+  <div class="grid" id="g-box"></div>
+</section>
+
+<section id="who">
+  <h2>Раунд 3. Хто я?</h2>
+  <p class="lead">Персонаж розповідає про себе. Учень може зачитати підказки «від першої особи» з інтонацією героя. Відкривайте підказки по одній, поки клас не вгадає.</p>
+  <div class="grid" id="g-who"></div>
+</section>
+
+<style>
+.pz{background:var(--card);border-radius:18px;padding:18px;margin-bottom:16px}
+.pz h3{font-size:22px;margin-bottom:4px}
+.pz p{margin:0 0 12px;color:var(--mute)}
+.pool,.built{display:flex;flex-wrap:wrap;gap:8px;min-height:52px}
+.built{border:2px dashed var(--red);border-radius:12px;padding:8px;margin-bottom:10px;flex-direction:column}
+.pool button{background:var(--bg);border:2px solid var(--red);padding:8px 14px;text-align:left}
+.built span{background:var(--red);color:#fff;padding:8px 12px;border-radius:10px}
+.built.ok{border-color:#1b8a4a;border-style:solid}.built.ok span{background:#1b8a4a}
+.built.bad{border-color:var(--sun);border-style:solid}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.row button{background:var(--red2);padding:0 16px}
+.msg{font-weight:600;min-height:1.5em;margin-top:6px}
+</style>
+<section id="puzzle">
+  <h2>Раунд 4. Літературні пазли</h2>
+  <p class="lead">Складіть рядки вірша або події твору в правильному порядку: клікайте шматочки по черзі. Учні по черзі підказують у чат або в мікрофон наступний шматочок, а ви клікаєте.</p>
+  <div id="g-pz"></div>
+</section>
+
+<style>
+.bl{display:grid;gap:10px}
+.st{background:var(--card);border-radius:14px;padding:14px 16px;display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:center}
+.st b{font:800 20px Rubik;color:var(--red)}
+.st .v{display:flex;gap:6px}
+.st .v button{background:var(--bg);border:2px solid var(--mute);padding:0 12px;font-size:15px}
+.st .r{grid-column:2/-1;display:none;font-size:15px}
+.st.done .r{display:block}
+.st.done.good{background:#e3f5ea}.st.done.wrong{background:#fff4d6}
+:root[data-theme=dark] .st.done.good{background:#14301f}:root[data-theme=dark] .st.done.wrong{background:#3a2f10}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .st.done.good{background:#14301f}:root:not([data-theme=light]) .st.done.wrong{background:#3a2f10}}
+@media(max-width:600px){.st{grid-template-columns:28px minmax(0,1fr)}.st .v{grid-column:2}}
+</style>
+<section id="blitz">
+  <h2>Раунд 5. Бліц «Правда чи вигадка»</h2>
+  <p class="lead">Ведучий читає твердження, учні голосують у чаті: <b>П</b> або <b>В</b>. Потім натисніть кнопку — з’явиться пояснення. Порахуйте, чий голос переміг у чаті.</p>
+  <div class="bl" id="g-bl"></div>
+</section>
+
+<style>
+.fin{background:var(--red);color:#fff;border-radius:22px;padding:clamp(20px,4vw,40px)}
+.fin h2{color:var(--sun)}
+.fin ol{font-size:18px;max-width:70ch}
+.fin li{margin:10px 0}
+.win{font:800 clamp(26px,4vw,40px) Rubik;margin-top:18px}
+</style>
+<section id="final">
+  <div class="fin">
+    <h2>Раунд 6. «Мікрофон по колу»</h2>
+    <p>Без балів, 3–4 хвилини. Кожен учень по черзі вмикає мікрофон і продовжує одне з речень:</p>
+    <ol>
+      <li>«Найсильніший герой семестру — … , бо …»</li>
+      <li>«Мені найбільше запам’ятався рядок / епізод …»</li>
+      <li>«Якби я міг (могла) поставити запитання одному з героїв, я б спитав(-ла) …»</li>
+      <li>«Мого імені / моєї родини стосується історія, схожа на …» (місток до «Мене звати Варвара»)</li>
+    </ol>
+    <div class="win" id="win"></div>
+  </div>
+</section>
+</main>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const plan=[
+ ['2 хв','Вступ: правила гри, клас грає однією командою'],
+ ['5 хв','Раунд 1. Емодзі-ребус — 9 творів'],
+ ['5 хв','Раунд 2. Чорна скринька — предмети з творів'],
+ ['6 хв','Раунд 3. Хто я? — герої розповідають про себе'],
+ ['6 хв','Раунд 4. Пазли — рядки віршів і події творів'],
+ ['3 хв','Раунд 5. Бліц «Правда чи вигадка»'],
+ ['3 хв','Раунд 6. Мікрофон по колу + оголошення переможців']
+];
+$('steps').innerHTML=plan.map(([t,x])=>`<div class="step"><b>${t}</b><div>${x}<div class="bar"><i style="width:${parseInt(t)/6*100}%"></i></div></div></div>`).join('');
+
+const emoji=[
+ ['🐦 🐭 🐸 🏹🏹🏹🏹🏹','Іван Білик, «Дарунки скіфів»','Птах, миша, жаба і п’ять стріл — дарунки скіфів перському цареві Дарію.'],
+ ['🐎 🛡️ 🌳🌳 😗💨 🏹👁️','Билина про Іллю Муромця та Соловія-розбійника','Богатир переміг розбійника, що свистів на дубах.'],
+ ['👑 👧👧👧 📚 ⛪','Раїса Іванченко, «Ярославни»','Освічені доньки Ярослава Мудрого, Софія Київська.'],
+ ['🎵 🙏 📜 1️⃣','«Давидові псалми», Псалом 1','Переспів біблійних псалмів (Т. Шевченко).'],
+ ['👶 🛷 ❄️ 🌕 = 🌰','Богдан-Ігор Антонич, «Різдво»','Бог народився на санях, а місяць у долонях Марії — золотий горіх.'],
+ ['📓 ✏️ 🔤 🌿 4️⃣ 🎨','Дзвінка Матіяш, «Мене звати Варвара»','Щоденник, історія імені, гілочка святої Варвари, меценатка Ханенко.'],
+ ['⛓️ 🧔×700 🔑 🔓 🥚','Дума про Марусю Богуславку','Невольниця визволяє козаків на Великдень.'],
+ ['🍃🌿 🪵 ⚔️ 🏃‍♂️💨','Історична пісня «Чи не той то хміль»','Хміль — образ Богдана Хмельницького.'],
+ ['🧙‍♂️ ⚔️ 🐺 🏕️ 📜✍️','Марія Морозенко, «Іван Сірко — великий характерник»','Легендарний кошовий отаман і характерник.']
+];
+$('g-emoji').innerHTML=emoji.map((e,i)=>`<button class="card flip"><span class="n">Ребус ${i+1}</span><span class="big">${e[0]}</span><span class="ans"><b>${e[1]}</b><br><small>${e[2]}</small></span></button>`).join('');
+
+const box=[
+ ['П’ять стріл',['Цей дарунок мав пояснити, що буде з ворогом, якщо він не втече.','Він приїхав разом із птахом, мишею і жабою.','Їх отримав цар Дарій.'],'«Дарунки скіфів»'],
+ ['Ключі від темниці',['Їх узяли тоді, коли господар поїхав молитися.','Вони відчинили двері, за якими сиділи сімсот невольників.','Їх тримала в руках попівна з Богуслава.'],'Дума про Марусю Богуславку'],
+ ['Золотий горіх',['Насправді це не горіх, а щось набагато більше і світліше.','Його принесли лемки у крисанях.','Він лежить у долоні Марії в містечку Дуклі.'],'Антонич, «Різдво»'],
+ ['Гілочка, поставлена у воду',['Її зрізають на початку грудня.','Кажуть, що до Різдва вона має розквітнути.','Вона носить ім’я святої, як і головна героїня-щоденниця.'],'«Мене звати Варвара»'],
+ ['Хміль',['Він в’ється коло тичин.','Його назва схожа на прізвище гетьмана.','Від нього тікають ляхи в історичній пісні.'],'«Чи не той то хміль»'],
+ ['Стремено',['Без нього вершнику важко сісти на коня.','До нього прив’язали полоненого.','Так богатир привіз розбійника до князя Володимира.'],'Билина про Іллю Муромця'],
+ ['Пісня-сватання',['Її склав відважний варяг-воїн.','Посол Інгвар мав нею зворушити серце князівни.','Вона адресована Єлизаветі Ярославні.'],'«Ярославни»']
+];
+const hintCard=(a,i,lbl)=>`<div class="card hc"><span class="n">${lbl} ${i+1}</span><ol class="hint">${a[1].map((h,k)=>`<li class="${k?'h':''}">${h}</li>`).join('')}</ol><div class="row"><button class="more">Ще підказка</button><button class="show">Відповідь</button></div><span class="ans"><b>${a[0]}</b><br><small>${a[2]}</small></span></div>`;
+$('g-box').innerHTML=box.map((a,i)=>hintCard(a,i,'Скринька')).join('');
+
+const who=[
+ ['Перський цар Дарій',['Моє військо було величезним, але воювати не було з ким.','Мій ворог відступав і лишав по собі спалену землю.','Мені прислали дивні дарунки, і я довго думав, що вони означають.'],'«Дарунки скіфів»'],
+ ['Ілля Муромець',['Довгі роки я не міг навіть звестися на ноги.','Мене зцілили мандрівні калики, і я отримав богатирську силу.','Я поїхав прямою дорогою до Києва, хоч мене відмовляли.'],'Билина'],
+ ['Соловій-розбійник',['Я живу високо, у гнізді на дубах.','Мій голос змушує траву лягати, а коней падати.','Мене привезли до князя Володимира, прив’язавши до стремена.'],'Билина'],
+ ['Єлизавета Ярославна',['Мій батько будує храми й збирає книжки.','У мене є сестри Анна та Анастасія.','До мене сватається відважний варяг Гаральд.'],'«Ярославни»'],
+ ['Маруся Богуславка',['Я давно живу далеко від дому, у багатстві.','Я не забула, коли настає Великдень.','Я попрошу переказати рідним у Богуславі, щоб мене не чекали.'],'Дума'],
+ ['Богдан Хмельницький',['Мене оспівують як рослину, що в’ється.','Мої вороги кидають вози й тікають.','Я гетьман, і зі мною — козацьке військо.'],'«Чи не той то хміль»'],
+ ['Іван Сірко',['Ще змалку в мене виявили незвичайні здібності.','Мене навчали чути світ і загартовувати тіло й дух.','Я кошовий отаман і найвідоміший характерник Запорожжя.'],'Марія Морозенко'],
+ ['Варвара Сабадаш',['Я записую свої думки в щоденник.','Учителька задала нам дізнатися історію свого імені.','Так я відкрила для себе святу Варвару й меценатку Варвару Ханенко.'],'Дзвінка Матіяш'],
+ ['Варвара Ханенко',['Мій батько — відомий меценат Микола Терещенко.','Разом із чоловіком Богданом ми збирали мистецтво.','Нашою колекцією і сьогодні можна милуватися в київському музеї.'],'«Мене звати Варвара»']
+];
+$('g-who').innerHTML=who.map((a,i)=>hintCard(a,i,'Герой')).join('');
+
+const pz=[
+ ['Т. Шевченко, Псалом 1','Складіть строфу.',['Блаженний муж на лукаву','Не вступає раду,','І не стане на путь злого,','І з лютим не сяде.']],
+ ['Б.-І. Антонич, «Різдво»','Складіть строфу.',['Народився бог на санях','в лемківськім містечку Дуклі.','Прийшли лемки у крисанях','і принесли місяць круглий.']],
+ ['«Чи не той то хміль»','Складіть початок пісні.',['Чи не той то хміль,','Що коло тичин в’ється?','Гей, той то Хмельницький,','Що з ляхами б’ється.']],
+ ['Дума про Марусю Богуславку','Розставте події по порядку.',['Сімсот козаків багато років томляться в темниці','Маруся приходить і нагадує, що сьогодні Великдень','Пан їде до мечеті й лишає Марусі ключі','Маруся відмикає темницю і випускає невольників','Маруся просить переказати рідним, щоб її не шукали']],
+ ['Билина про Іллю Муромця','Розставте події по порядку.',['Ілля роками не може ходити','Калики перехожі зцілюють Іллю','Ілля вирушає прямою дорогою до Києва','Ілля стрілою перемагає Соловія','Ілля привозить Соловія до князя Володимира']],
+ ['«Дарунки скіфів»','Розставте події по порядку.',['Перське військо переправляється до Скіфії','Скіфи відступають і не дають бою','Дарій отримує дивні дарунки','Перси розгадують зміст дарунків','Дарій змушений відступити']]
+];
+const shuf=a=>{let b=a.map((x,i)=>i);do{for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}}while(b.every((x,i)=>x===i));return b};
+const S={sc:[0],pz:pz.map(()=>({order:shuf(pz[0][2]).slice(0,0),pick:[]}))};
+pz.forEach((p,i)=>S.pz[i].order=shuf(p[2]));
+function drawPz(){
+ $('g-pz').innerHTML=pz.map((p,i)=>{const st=S.pz[i];const left=st.order.filter(k=>!st.pick.includes(k));const full=st.pick.length===p[2].length;const ok=full&&st.pick.every((k,j)=>k===j);
+ return `<div class="pz"><h3>${p[0]}</h3><p>${p[1]}</p><div class="built ${full?(ok?'ok':'bad'):''}">${st.pick.map(k=>`<span>${p[2][k]}</span>`).join('')}</div><div class="pool">${left.map(k=>`<button data-p="${i}" data-k="${k}">${p[2][k]}</button>`).join('')}</div><div class="row"><button data-u="${i}">↶ Крок назад</button><button data-r="${i}">Почати знову</button></div><div class="msg">${full?(ok?'✅ Правильно! Так тримати.':'🤔 Майже. Натисніть «Почати знову».'):''}</div></div>`}).join('');
+}
+
+const bl=[
+ ['Скіфи надіслали Дарію птаха, мишу, жабу і п’ять стріл.',1,'Так, і цей «лист без слів» був грізним попередженням.'],
+ ['Скіфи одразу вийшли на відкритий бій з персами.',0,'Ні: вони відступали, нищачи все на шляху, і виснажували ворога.'],
+ ['Соловій-розбійник сидів у гнізді на дубах.',1,'Так, звідти він свистів і заступав дорогу до Києва.'],
+ ['Варяг Гаральд сватався до князівни Анни.',0,'Ні, до Єлизавети. Анна згодом стала королевою Франції.'],
+ ['Антонич переніс Різдво в лемківське містечко Дуклю.',1,'Так, біблійна подія у вірші стає своєю, карпатською.'],
+ ['Маруся Богуславка — донька священика з Богуслава.',1,'Так, вона «попівна богуславка».'],
+ ['У пісні «Чи не той то хміль» ідеться про Івана Сірка.',0,'Ні, хміль — це Богдан Хмельницький.'],
+ ['Іван Сірко був гетьманом України.',0,'Ні, він кошовий отаман Запорозької Січі.'],
+ ['Варвара Ханенко — донька мецената Миколи Терещенка.',1,'Так, і разом із чоловіком Богданом Ханенком вона заснувала знамениту колекцію.'],
+ ['4 грудня, на святу Варвару, у воду ставлять гілочку, щоб вона зацвіла до Різдва.',1,'Так, про цю традицію дізнається героїня повісті Дзвінки Матіяш.']
+];
+$('g-bl').innerHTML=bl.map((b,i)=>`<div class="st" data-i="${i}"><b>${i+1}</b><span>${b[0]}</span><span class="v"><button data-a="1">Правда</button><button data-a="0">Вигадка</button></span><span class="r"></span></div>`).join('');
+
+function drawScore(){
+ $('s0').textContent=S.sc[0];
+ $('win').textContent=`Разом ми розгадали ${S.sc[0]} — перемогла література! 🎉`;
+}
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.t){S.sc[t.dataset.t]=Math.max(0,S.sc[t.dataset.t]+ +t.dataset.d);drawScore();save()}
+ else if(t.classList.contains('flip'))t.classList.toggle('open');
+ else if(t.classList.contains('more')){const h=t.closest('.card').querySelector('li.h');if(h)h.classList.remove('h')}
+ else if(t.classList.contains('show'))t.closest('.card').classList.add('open');
+ else if(t.dataset.p){S.pz[t.dataset.p].pick.push(+t.dataset.k);drawPz();save()}
+ else if(t.dataset.u){S.pz[t.dataset.u].pick.pop();drawPz();save()}
+ else if(t.dataset.r){const i=+t.dataset.r;S.pz[i]={order:shuf(pz[i][2]),pick:[]};drawPz();save()}
+ else if(t.dataset.a){const st=t.closest('.st'),b=bl[st.dataset.i],ok=+t.dataset.a===b[1];st.className='st done '+(ok?'good':'wrong');st.querySelector('.r').textContent=(b[1]?'✅ Правда. ':'❌ Вигадка. ')+b[2]}
+});
+
+let left=0,iv=null;
+const tick=()=>{$('tm').textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');if(left<=0){clearInterval(iv);iv=null;$('tm').style.color='var(--red)';return}left--};
+const go=s=>{clearInterval(iv);left=s;$('tm').style.color='';tick();iv=setInterval(tick,1000)};
+$('tgo').onclick=()=>go(60);$('tgo2').onclick=()=>go(30);
+
+const views=['plan','emoji','box','who','puzzle','blitz','final'];
+function route(){const h=location.hash.slice(1);const v=views.includes(h)?h:'plan';views.forEach(x=>$(x).classList.toggle('on',x===v));document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+v));if(v==='final')drawScore()}
+addEventListener('hashchange',route);
+
+function save(){try{localStorage.setItem('ilovelit1',JSON.stringify({sc:S.sc}))}catch(e){}}
+window.claude?.hot?.snapshot?.(()=>({sc:S.sc,pz:S.pz}));
+function start(d){
+ try{const l=JSON.parse(localStorage.getItem('ilovelit1')||'null');if(l&&!d.sc)d=Object.assign({},l,d)}catch(e){}
+ if(Array.isArray(d.sc))S.sc=[d.sc[0]|0];
+ if(Array.isArray(d.pz)&&d.pz.length===pz.length)S.pz=d.pz;
+ drawPz();drawScore();route();
+}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
